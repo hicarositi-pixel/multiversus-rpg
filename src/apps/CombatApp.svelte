@@ -1,12 +1,30 @@
 <script>
-    import { onMount } from 'svelte';
+    import { onMount, onDestroy } from 'svelte';
     import { fade, slide, scale } from 'svelte/transition';
     import { CombatThemes } from './CombatThemeDB.js'; 
     import { LevelCalculator } from '../LevelSystem.js';
+    import { calculateWarPotential } from '../utils/WarPotential.js';
 
     export let actor;
 
     const MODULE_ID = "multiversus-rpg";
+
+    let pgRevision = 0;
+    $: warPotential = (pgRevision >= 0 && actor) ? calculateWarPotential(actor) : { totalPG: 0, talentsPG: 0, intrinsicPG: 0, breakdown: [] };
+
+    let pgHooks = [];
+    onMount(() => {
+        const bump = (doc) => { if (!doc?.parent || doc.parent.id === actor?.id || doc.id === actor?.id) pgRevision++; };
+        pgHooks = [
+            ["createItem", Hooks.on("createItem", bump)],
+            ["updateItem", Hooks.on("updateItem", bump)],
+            ["deleteItem", Hooks.on("deleteItem", bump)],
+            ["updateActor", Hooks.on("updateActor", bump)]
+        ];
+    });
+    onDestroy(() => {
+        pgHooks.forEach(([ev, id]) => Hooks.off(ev, id));
+    });
 
     // =========================================================
     // 1. SETTINGS E TEMA GLOBAL
@@ -123,11 +141,24 @@
         ];
     }
 
-    // Garante array de trauma em caso de dados antigos
+    let activeSet = 1;
+
+    // Garante array de trauma e alt object em caso de dados antigos
     combatForms = combatForms.map(f => ({
         ...f,
-        limbs: f.limbs.map(l => ({ ...l, trauma: l.trauma || [] }))
+        limbs: f.limbs.map(l => ({ ...l, trauma: l.trauma || [], alt: l.alt || { lar: 0, har: 0, nonPhysicalDef: false } }))
     }));
+
+    async function resetLayout() {
+        if (!activeForm) return;
+        activeForm.limbs = JSON.parse(JSON.stringify(DEFAULT_LIMBS));
+        activeForm.limbs.forEach(l => l.alt = { lar: 0, har: 0, nonPhysicalDef: false });
+        combatForms = combatForms;
+        selectedLimbId = null;
+        triggerReactivity();
+        saveData();
+        ui.notifications.info(`Layout da forma '${activeForm.name}' resetado para o padrão!`);
+    }
 
     let galleryItems = actor.getFlag(MODULE_ID, 'combat_gallery') || [];
 
@@ -176,14 +207,13 @@
         await actor.update({ [`flags.${MODULE_ID}.combat_forms`]: combatForms }, { render: false });
     }
 
-    async function addNewForm() {
-        const newId = foundry.utils.randomID();
-        const newForm = {
-            id: newId,
+    async function addForm() {
+        let newForm = {
+            id: foundry.utils.randomID(),
             name: `Forma ${combatForms.length + 1}`,
             bg: "",
             img: "https://i.imgur.com/1DyBPgD.png",
-            limbs: JSON.parse(JSON.stringify(DEFAULT_LIMBS))
+            limbs: JSON.parse(JSON.stringify(DEFAULT_LIMBS)).map(l => ({...l, alt: {lar:0, har:0, nonPhysicalDef:false}}))
         };
         combatForms = [...combatForms, newForm];
         activeFormId = newForm.id;
@@ -227,10 +257,11 @@
             if (!target) continue;
 
             // 1. Lógica de Armadura (Perfuração afeta LAR e HAR)
-            const baseLAR = Number(target.lar || 0);
+            const baseLAR = Number(activeSet === 1 ? (target.lar || 0) : (target.alt?.lar || 0));
+            const hasNonPhysDef = activeSet === 1 ? target.nonPhysicalDef : target.alt?.nonPhysicalDef;
             
             // 2. Lógica do Dano Não Físico (Ignora LAR se o membro não possuir Defesa Não Física)
-            let ignoreArmor = isNonPhysical && !target.nonPhysicalDef;
+            let ignoreArmor = isNonPhysical && !hasNonPhysDef;
             
             // LAR efetiva pós-perfuração (Mínimo 0)
             let effectiveLAR = ignoreArmor ? 0 : Math.max(0, baseLAR - Pen_in);
@@ -464,15 +495,20 @@
                 </div>
             {/each}
             {#if editingMode}
-                <button class="tab add-tab" on:click={addNewForm} title="Adicionar Forma">+</button>
+                <button class="tab add-tab" on:click={addForm} title="Adicionar Forma">+</button>
             {/if}
             <button class="tab {activeFormId === 'gallery' ? 'active gallery-mode' : ''}" style="margin-left:auto;" on:click={() => activeFormId = 'gallery'}>GALERIA</button>
         </div>
         <div class="tools">
+            <div class="pg-combat-badge" title="Potencial de Guerra — Talentos/Memórias: {warPotential.talentsPG} PG | HIs (×4): {warPotential.intrinsicPG} PG" style="display:flex; align-items:center; gap:5px; padding:3px 9px; border-radius:4px; background:rgba(255,170,0,0.12); border:1px solid #ffaa00; color:#ffea00; font-weight:bold; font-size:11px; margin-right:6px; white-space:nowrap;">
+                <i class="fas fa-crosshairs"></i> PG: {warPotential.totalPG}
+            </div>
             {#if activeFormId !== 'gallery'}
+                <button class="tool-btn {activeSet === 1 ? 'on' : ''}" on:click={() => activeSet = 1}>SET 1</button>
+                <button class="tool-btn {activeSet === 2 ? 'on' : ''}" on:click={() => activeSet = 2}>SET 2</button>
                 <button class="tool-btn {editingMode ? 'on' : ''}" on:click={() => editingMode = !editingMode} title="Modo Edição"><i class="fas fa-edit"></i> EDITAR</button>
             {/if}
-            <button class="tool-btn" on:click={() => showConfig = true} title="Temas"><i class="fas fa-palette"></i></button>
+            <button class="tool-btn icon-only" on:click={() => showConfig = true} title="Temas"><i class="fas fa-palette"></i></button>
         </div>
     </div>
 
@@ -521,6 +557,7 @@
                         <button on:click={() => openImageModal('sil', currentImg)}><i class="fas fa-user"></i> IMG CORPO</button>
                         <button on:click={() => openImageModal('bg', currentBg)}><i class="fas fa-image"></i> IMG FUNDO</button>
                         <button class="add" on:click={addLimb}><i class="fas fa-plus"></i> NOVO MEMBRO</button>
+                        <button class="add" on:click={resetLayout} style="background: #ff4444; color: white;"><i class="fas fa-sync"></i> RESETAR LAYOUT</button>
                     </div>
                 {/if}
 
@@ -558,8 +595,13 @@
                         </div>
 
                         <div class="armor-flags">
-                            {#if limb.lar > 0}<span class="a-flag l" title="Leve">{limb.lar}</span>{/if}
-                            {#if limb.har > 0}<span class="a-flag h" title="Pesada (Visual)">{limb.har}</span>{/if}
+                            {#if activeSet === 1}
+                                {#if limb.lar > 0}<span class="a-flag l" title="Leve">{limb.lar}</span>{/if}
+                                {#if limb.har > 0}<span class="a-flag h" title="Pesada (Visual)">{limb.har}</span>{/if}
+                            {:else}
+                                {#if limb.alt?.lar > 0}<span class="a-flag l" title="Leve">{limb.alt.lar}</span>{/if}
+                                {#if limb.alt?.har > 0}<span class="a-flag h" title="Pesada (Visual)">{limb.alt.har}</span>{/if}
+                            {/if}
                         </div>
                         
                         {#if editingMode}
@@ -590,10 +632,16 @@
                     <div class="calc-title">{selectedLimb ? selectedLimb.name : "SELECIONE ALVO"}</div>
                     {#if selectedLimb}
                         <div class="armor-edit">
-                            <label>Arm. Leve<input type="number" bind:value={selectedLimb.lar} on:change={triggerReactivity}></label>
-                            <label>Arm. Pesada<input type="number" bind:value={selectedLimb.har} on:change={triggerReactivity}></label>
+                            {#if activeSet === 1}
+                                <label>Arm. Leve<input type="number" bind:value={selectedLimb.lar} on:change={triggerReactivity}></label>
+                                <label>Arm. Pesada<input type="number" bind:value={selectedLimb.har} on:change={triggerReactivity}></label>
+                                <label style="color: #a855f7;">Não-Físico<input type="checkbox" bind:checked={selectedLimb.nonPhysicalDef} on:change={triggerReactivity} class="custom-chk non-phys"></label>
+                            {:else}
+                                <label>Arm. Leve<input type="number" bind:value={selectedLimb.alt.lar} on:change={triggerReactivity}></label>
+                                <label>Arm. Pesada<input type="number" bind:value={selectedLimb.alt.har} on:change={triggerReactivity}></label>
+                                <label style="color: #a855f7;">Não-Físico<input type="checkbox" bind:checked={selectedLimb.alt.nonPhysicalDef} on:change={triggerReactivity} class="custom-chk non-phys"></label>
+                            {/if}
                             <label>HP Total<input type="number" bind:value={selectedLimb.hp} on:change={triggerReactivity}></label>
-                            <label style="color: #a855f7;">Não-Físico<input type="checkbox" bind:checked={selectedLimb.nonPhysicalDef} on:change={triggerReactivity} class="custom-chk non-phys"></label>
                         </div>
                         <div class="dmg-inputs">
                             <div class="grp"><label style="color:var(--c-shock)">Não Letal</label><input type="number" bind:value={inputShock}></div>
@@ -706,10 +754,11 @@
     .tab.add-tab:hover { border-color: var(--c-primary); color: var(--c-primary);}
     .tab-del { background: transparent; border: none; color: #ff3333; cursor: pointer; padding: 5px; font-size: 10px; margin-left: -5px; }
     
-    .tools { display: flex; gap: 5px;}
-    .tool-btn { background: #222; border: 1px solid #444; color: #ccc; padding: 6px 12px; cursor: pointer; font-weight: bold; border-radius: 4px; transition: 0.2s;}
+    .tools { display: flex; gap: 5px; align-items: center;}
+    .tool-btn { height: 32px; min-width: 32px; display: flex; align-items: center; justify-content: center; gap: 5px; background: #222; border: 1px solid #444; color: #ccc; padding: 0 12px; cursor: pointer; font-size: 11px; font-weight: bold; border-radius: 4px; transition: 0.2s;}
     .tool-btn:hover { background: #333; }
     .tool-btn.on { background: var(--c-primary); color: #000; border-color: var(--c-primary); }
+    .tool-btn.icon-only { padding: 0; width: 32px; }
 
     .dash-content { display: flex; flex: 1; overflow: hidden; position: relative; }
     

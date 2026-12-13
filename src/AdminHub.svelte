@@ -8,11 +8,11 @@
     import PassManager from './PassManager.svelte';
     import StoreApp from './StoreApp.svelte'; 
     import OriginManager from './OriginManager.svelte';
-    import OracleApp from './OracleApp.svelte';
     import NexusApp from './database/NexusApp.svelte';
     import CalendarApp from './apps/CalendarApp.svelte'; // Adicione isto
     import ArchetypeManager from './apps/ArchetypeManager.svelte';
     import ThemeStudioApp from './apps/ThemeStudioApp.svelte';
+    import BondsDossierManager from './apps/BondsDossierManager.svelte';
     
     const dispatch = createEventDispatcher();
 
@@ -213,14 +213,6 @@
                             </div>
                         </button>
 
-                        <button class="modern-app ai-theme" on:click={() => openApp('oracle')}>
-                            <div class="icon-box"><i class="fas fa-brain"></i></div>
-                            <div class="app-meta">
-                                <span class="name">O GUIA</span>
-                                <span class="desc">Assistente Inteligente</span>
-                            </div>
-                        </button>
-
                         <button class="modern-app ai-theme" on:click={() => openApp('nexus')}>
                             <div class="icon-box"><i class="fas fa-database"></i></div>
                             <div class="app-meta">
@@ -242,6 +234,14 @@
                             <div class="app-meta">
                                 <span class="name">THEME_STUDIO</span>
                                 <span class="desc">Criador & Editor de Temas (Ficha & Talentos)</span>
+                            </div>
+                        </button>
+
+                        <button class="modern-app bonds-theme" on:click={() => openApp('bonds')}>
+                            <div class="icon-box"><i class="fas fa-chess-rook"></i></div>
+                            <div class="app-meta">
+                                <span class="name">VÍNCULOS_SYS</span>
+                                <span class="desc">Quadros de Vínculos, Dossiês & Extensões</span>
                             </div>
                         </button>
                     </div>
@@ -267,10 +267,6 @@
                         </div>
                     </div>
 
-                {:else if currentApp === 'oracle'}
-                    <div class="full-app-wrapper">
-                        <OracleApp actor={game.user.character || game.actors.contents[0]} />
-                    </div>
                 {:else if currentApp === 'origin'}
                     <div class="full-app-wrapper"><OriginManager /></div>
                 {:else if currentApp === 'xp'}
@@ -285,6 +281,8 @@
                     <div class="full-app-wrapper"><ArchetypeManager /></div>
                 {:else if currentApp === 'themes'}
                     <div class="full-app-wrapper"><ThemeStudioApp /></div>
+                {:else if currentApp === 'bonds'}
+                    <div class="full-app-wrapper"><BondsDossierManager /></div>
                 {/if}
             </main>
 
@@ -383,6 +381,7 @@
     .ai-theme { --app-color: #ffffff; }
     .arche-theme { --app-color: #00ff41; }
     .studio-theme { --app-color: #00e5ff; }
+    .bonds-theme { --app-color: #dc143c; }
 
     .modern-app:hover { 
         border-color: var(--app-color);

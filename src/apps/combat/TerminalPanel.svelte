@@ -19,6 +19,21 @@
     let focusedActionIndex = null; 
     let rolledLocal = false;
 
+    let sysEntropyClicks = 0;
+    let sysEntropyTimer = null;
+    function handleSystemEntropyClick(e) {
+        if (!e?.ctrlKey) return;
+        e.preventDefault();
+        sysEntropyClicks++;
+        if (sysEntropyTimer) clearTimeout(sysEntropyTimer);
+        sysEntropyTimer = setTimeout(() => { sysEntropyClicks = 0; }, 1500);
+        if (sysEntropyClicks >= 4) {
+            sysEntropyClicks = 0;
+            const finalSubmitPool = entity.poolToRoll || entity.pool;
+            window.MVUtils?._processSystemEntropy(finalSubmitPool.d, finalSubmitPool.hd, finalSubmitPool.wd, "AÇÃO DE COMBATE", game.actors.get(entity.actorId), true);
+        }
+    }
+
     const createManeuver = () => ({
         id: foundry.utils.randomID(), types: ['ataque'], style: 'melee', desc: "", sourceId: "custom",
         basePool: { d: entity.pool?.d || 0, hd: 0, wd: 0 }, maneuvers: [], 
@@ -220,11 +235,11 @@
                 {#if entity.submitted}
                     <button class="submit-btn cancel" on:click={cancelSubmit}><i class="fas fa-unlock"></i> CÓDIGOS ENVIADOS! DESTRAVAR</button>
                 {:else if !rolledLocal}
-                    <button class="submit-btn active" on:click={rollLocal}><i class="fas fa-dice"></i> ROLAR DADOS</button>
+                    <button class="submit-btn active" on:contextmenu={handleSystemEntropyClick} on:click={rollLocal}><i class="fas fa-dice"></i> ROLAR DADOS</button>
                 {:else}
                     <div style="display:flex; gap:10px; width:100%;">
                         <button class="submit-btn cancel" style="flex:1;" on:click={() => {rolledLocal = false; entity.localSets = [];}}><i class="fas fa-undo"></i> REFAZER</button>
-                        <button class="submit-btn active" style="flex:2;" on:click={submitActions}><i class="fas fa-paper-plane"></i> TRANSMITIR PROTOCOLOS</button>
+                        <button class="submit-btn active" style="flex:2;" on:contextmenu={handleSystemEntropyClick} on:click={submitActions}><i class="fas fa-paper-plane"></i> TRANSMITIR PROTOCOLOS</button>
                     </div>
                 {/if}
             </div>

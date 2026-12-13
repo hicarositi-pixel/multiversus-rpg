@@ -32,6 +32,117 @@
     let availableOriginRerolls = 0;
     let configuredOriginRerollName = "Re-roll de Origem";
 
+    // Controle de Rascunho / Retomada entre Sessões
+    let pendingDraft = null;
+    let hasRolledOriginInDraft = false;
+    let draftLoaded = false;
+    let draftSaveTimer = null;
+
+    function buildDraftSnapshot() {
+        return {
+            currentStep,
+            newCharName,
+            selectedPlayerId,
+            selectedOriginId: selectedOrigin?.id || null,
+            selectedOriginName: selectedOrigin?.name || "",
+            rollCategory,
+            hasRolledOrigin: hasRolledOriginInDraft || Boolean(rollCategory),
+            customTalentName,
+            customTalentDesc,
+            selectedTalents: selectedTalents.map(t => ({ ...t })),
+            attributes: Object.fromEntries(Object.entries(attributes).map(([k, v]) => [k, v.val])),
+            skills: Object.fromEntries(Object.entries(skills).map(([k, v]) => [k, v.val])),
+            updatedAt: Date.now()
+        };
+    }
+
+    function scheduleDraftSave() {
+        if (!draftLoaded || pendingDraft || isProcessing) return;
+        const hasAnyProgress = Boolean(
+            newCharName.trim() ||
+            selectedOrigin ||
+            rollCategory ||
+            hasRolledOriginInDraft ||
+            selectedTalents.length > 0 ||
+            customTalentName.trim() ||
+            customTalentDesc.trim() ||
+            currentStep > 1
+        );
+        if (!hasAnyProgress) return;
+        if (draftSaveTimer) clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(async () => {
+            try {
+                await game.user.setFlag(MODULE_ID, "creatorDraft", buildDraftSnapshot());
+            } catch (e) {}
+        }, 450);
+    }
+
+    function applyDraft(draft) {
+        if (!draft) return;
+        currentStep = Number(draft.currentStep) || 1;
+        newCharName = draft.newCharName || "";
+        if (isPrivilegedCreator && draft.selectedPlayerId !== undefined) {
+            selectedPlayerId = draft.selectedPlayerId;
+        }
+        rollCategory = draft.rollCategory || rollCategory || "";
+        hasRolledOriginInDraft = Boolean(draft.hasRolledOrigin || draft.rollCategory);
+        customTalentName = draft.customTalentName || "";
+        customTalentDesc = draft.customTalentDesc || "";
+        if (Array.isArray(draft.selectedTalents)) {
+            selectedTalents = draft.selectedTalents;
+        }
+        if (draft.selectedOriginId && origins.length > 0) {
+            selectedOrigin = origins.find(o => o.id === draft.selectedOriginId) || null;
+        }
+        if (draft.attributes && typeof draft.attributes === "object") {
+            for (const [k, v] of Object.entries(draft.attributes)) {
+                if (attributes[k]) attributes[k].val = Math.max(1, Math.min(5, Number(v) || 1));
+            }
+            attributes = { ...attributes };
+        }
+        if (draft.skills && typeof draft.skills === "object") {
+            for (const [k, v] of Object.entries(draft.skills)) {
+                if (skills[k]) skills[k].val = Math.max(0, Math.min(5, Number(v) || 0));
+            }
+            skills = { ...skills };
+        }
+        pendingDraft = null;
+        ui.notifications.info("Sessão de criação retomada de onde você parou.");
+    }
+
+    async function cancelAndDiscardDraft(closeAfter = false) {
+        const draftSource = pendingDraft || buildDraftSnapshot();
+        const rolledOrigin = Boolean(draftSource?.hasRolledOrigin || draftSource?.rollCategory || hasRolledOriginInDraft || rollCategory);
+
+        if (rolledOrigin) {
+            Hooks.callAll("nexusAgentCreationCancelled", {
+                userName: game.user.name,
+                charName: (draftSource?.newCharName || newCharName || "").trim() || "Sem nome",
+                originName: draftSource?.selectedOriginName || selectedOrigin?.name || "Nenhuma",
+                rollCategory: draftSource?.rollCategory || rollCategory || "Rolou Origem"
+            });
+        }
+
+        if (draftSaveTimer) clearTimeout(draftSaveTimer);
+        await game.user.unsetFlag(MODULE_ID, "creatorDraft");
+
+        pendingDraft = null;
+        currentStep = 1;
+        newCharName = "";
+        selectedOrigin = null;
+        customTalentName = "";
+        customTalentDesc = "";
+        selectedTalents = [];
+        hasRolledOriginInDraft = false;
+        for (const k of Object.keys(attributes)) attributes[k].val = 1;
+        attributes = { ...attributes };
+        for (const k of Object.keys(skills)) skills[k].val = 0;
+        skills = { ...skills };
+
+        ui.notifications.info("Rascunho de criação descartado.");
+        if (closeAfter) dispatch('close');
+    }
+
     function refreshOriginRerollStatus() {
         try {
             configuredOriginRerollName = (game.settings.get(MODULE_ID, "originRerollItemName") || "Re-roll de Origem").trim();
@@ -251,6 +362,13 @@
     $: usedPoints = calculateUsedPoints(attributes, skills);
     $: pointsLeft = totalPoints - usedPoints;
     $: canProceedPoints = pointsLeft === 0 && newCharName.trim() !== "";
+    $: if (draftLoaded) {
+        // Reativo para auto-salvar o progresso da sessão
+        void currentStep; void newCharName; void selectedOrigin; void rollCategory;
+        void selectedTalents; void customTalentName; void customTalentDesc;
+        void attributes; void skills; void selectedPlayerId;
+        scheduleDraftSave();
+    }
 
     onMount(() => {
         rollCategory = game.user.getFlag(MODULE_ID, "lastOriginRollCategory") || "";
@@ -266,9 +384,16 @@
             } catch (e) {
                 powersArchiveCache = [];
             }
+
+            const savedDraft = game.user.getFlag(MODULE_ID, "creatorDraft");
+            if (savedDraft && typeof savedDraft === "object") {
+                pendingDraft = savedDraft;
+            }
+            draftLoaded = true;
         })();
 
         return () => {
+            if (draftSaveTimer) clearTimeout(draftSaveTimer);
             Hooks.off("storeUpdate", storeHookId);
         };
     });
@@ -330,7 +455,9 @@
         if (result === 66 || result === 69) rarity = "Pactado (66 ou 69)";
         
         rollCategory = `${result} - ${rarity}`;
+        hasRolledOriginInDraft = true;
         await game.user.setFlag(MODULE_ID, "lastOriginRollCategory", rollCategory);
+        await game.user.setFlag(MODULE_ID, "creatorDraft", buildDraftSnapshot());
         refreshOriginRerollStatus();
 
         const ownerUser = selectedPlayerId ? game.users.get(selectedPlayerId) : (!game.user.isGM ? game.user : null);
@@ -469,7 +596,8 @@
             const ownerUser = targetOwnerId ? game.users.get(targetOwnerId) : null;
             let newActor = null;
 
-            if (game.user.can("ACTOR_CREATE")) {
+            // Tenta criar diretamente sem exigir confirmação manual de Mestre
+            try {
                 const cls = getDocumentClass("Actor");
                 newActor = await cls.create(actorData);
                 if (newActor && itemsToCreate.length > 0) {
@@ -478,17 +606,18 @@
                 if (newActor && ownerUser && !ownerUser.isGM && !ownerUser.character && (game.user.isGM || ownerUser.id === game.user.id)) {
                     await ownerUser.update({ character: newActor.id });
                 }
-            } else {
-                const activeGM = game.users.find(u => u.isGM && u.active);
+            } catch (directErr) {
+                // Fallback silencioso via socket caso o Foundry bloqueie criação direta por permissão do mundo
+                const activeGM = game.users.activeGM || game.users.find(u => u.isGM && u.active);
                 if (!activeGM) {
-                    throw new Error("Um Mestre precisa estar online para registrar um Novo Agente.");
+                    throw new Error("Sem permissão 'Criar Novos Atores' no Foundry e nenhum Mestre online. Seu rascunho foi salvo para retomar depois!");
                 }
                 const requestId = foundry.utils.randomID();
                 const createdActorId = await new Promise((resolve, reject) => {
                     const timeout = setTimeout(() => {
                         Hooks.off("creatorActorCreated", hookId);
-                        reject(new Error("Tempo esgotado aguardando confirmação do Mestre."));
-                    }, 15000);
+                        reject(new Error("Não foi possível concluir a criação automática. Verifique se 'Criar Novos Atores' está liberado para Jogadores nas permissões do Foundry."));
+                    }, 10000);
 
                     const hookId = Hooks.on("creatorActorCreated", (res) => {
                         if (res?.requestId !== requestId) return;
@@ -512,6 +641,12 @@
                 });
                 newActor = game.actors.get(createdActorId) || null;
             }
+
+            // Limpa o rascunho salvo após criação concluída
+            if (draftSaveTimer) clearTimeout(draftSaveTimer);
+            await game.user.unsetFlag(MODULE_ID, "creatorDraft");
+            hasRolledOriginInDraft = false;
+            pendingDraft = null;
 
             Hooks.callAll("nexusAgentCreated", {
                 charName: newCharName.trim(),
@@ -598,6 +733,33 @@
 
         <!-- PAINEL LATERAL DE STEPS -->
         <div class="side-panel custom-scroll">
+            {#if pendingDraft}
+                <div style="background: rgba(0, 229, 255, 0.1); border: 1px solid #00e5ff; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <div style="font-size: 12px; font-weight: bold; color: #00e5ff;">
+                        <i class="fas fa-history"></i> SESSÃO ANTERIOR ENCONTRADA
+                    </div>
+                    <div style="font-size: 11px; color: #cbd5e1;">
+                        {pendingDraft.newCharName || 'Agente sem nome'} • Passo {pendingDraft.currentStep || 1}
+                        {#if pendingDraft.selectedOriginName} • Origem: <b>{pendingDraft.selectedOriginName}</b>{/if}
+                        {#if pendingDraft.rollCategory} • Rolagem: <b>{pendingDraft.rollCategory}</b>{/if}
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" on:click={() => applyDraft(pendingDraft)} style="flex: 1; background: #00ff41; color: #000; border: none; padding: 7px 10px; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer;">
+                            <i class="fas fa-play"></i> RETOMAR DE ONDE PAROU
+                        </button>
+                        <button type="button" on:click={() => cancelAndDiscardDraft(false)} style="background: rgba(255, 51, 51, 0.15); color: #ff5555; border: 1px solid #ff4444; padding: 7px 10px; border-radius: 4px; font-weight: bold; font-size: 11px; cursor: pointer;">
+                            <i class="fas fa-trash"></i> CANCELAR & RECOMEÇAR
+                        </button>
+                    </div>
+                </div>
+            {:else if hasRolledOriginInDraft || selectedOrigin || newCharName.trim() || selectedTalents.length > 0}
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); border: 1px dashed #333; padding: 6px 10px; border-radius: 4px; margin-bottom: 10px; font-size: 10px; color: #94a3b8;">
+                    <span><i class="fas fa-save" style="color:#00ff41;"></i> Progresso salvo automaticamente entre sessões</span>
+                    <button type="button" on:click={() => cancelAndDiscardDraft(true)} style="background: transparent; border: 1px solid #ff4444; color: #ff5555; padding: 3px 8px; border-radius: 3px; font-size: 10px; font-weight: bold; cursor: pointer;">
+                        CANCELAR CRIAÇÃO
+                    </button>
+                </div>
+            {/if}
             
             <div class="steps-indicator">
                 <div class="step {currentStep === 1 ? 'active' : currentStep > 1 ? 'done' : ''}" on:click={()=>currentStep=1}>1. ORIGEM</div>

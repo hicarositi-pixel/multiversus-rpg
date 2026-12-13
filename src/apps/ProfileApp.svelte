@@ -9,6 +9,8 @@
     import { BookAutomation } from '../BookAutomation.js';
     import { SHEET_THEMES } from '../data/SheetThemeDB.js'; 
     import { ExclusivityDatabase } from '../database/ExclusivityDatabase.js';
+    import { AURA_TYPES, applyVisualTransformation } from '../extensions/TokenTransformSystem.js';
+    import { calculateWarPotential } from '../utils/WarPotential.js';
 
     export let actor;
     export let flags = {}; 
@@ -21,6 +23,8 @@
 
     // === 1. HERANÇA DE TEMA ===
     let themeRevision = 0;
+    let pgRevision = 0;
+    $: warPotential = (pgRevision >= 0 && flags && actor) ? calculateWarPotential(actor) : { totalPG: 0, talentsPG: 0, intrinsicPG: 0, breakdown: [] };
     $: activeThemeKey = flags.sheetConfig?.theme || 'terminal';
     $: currentThemeData = (themeRevision >= 0) ? (SHEET_THEMES[activeThemeKey] || SHEET_THEMES['terminal']) : SHEET_THEMES['terminal'];
     $: cssVariables = Object.entries(currentThemeData?.vars || {}).map(([key, val]) => `${key}: ${val};`).join(' ');
@@ -63,26 +67,45 @@
     let visualProfiles = flags.visualProfiles || [];
     $: { if (flags.visualProfiles !== undefined) visualProfiles = flags.visualProfiles; }
     let showVisualProfiles = false;
-    let newProfile = { name: "Nova Forma", actorImg: "", tokenImg: "", halfBodyImg: "" };
+    let newProfile = {
+        name: "Nova Forma",
+        actorImg: "",
+        tokenImg: "",
+        halfBodyImg: "",
+        soundUrl: "",
+        soundVolume: 0.8,
+        auraType: "none",
+        auraColor: "#ffea00",
+        auraColor2: "#ff6600",
+        auraIntensity: 1.0
+    };
 
     function toggleVisualProfiles() {
         showVisualProfiles = !showVisualProfiles;
     }
 
     function addVisualProfile() {
-        if (!newProfile.actorImg && !newProfile.tokenImg && !newProfile.halfBodyImg) {
-            return ui.notifications.warn("Insira pelo menos a URL do Avatar, do Token ou da Arte de Combate (Half).");
+        if (!newProfile.actorImg && !newProfile.tokenImg && !newProfile.halfBodyImg && newProfile.auraType === "none") {
+            return ui.notifications.warn("Insira pelo menos uma imagem ou um efeito de aura.");
         }
         const p = {
             id: foundry.utils.randomID(),
-            name: newProfile.name,
-            actorImg: newProfile.actorImg,
-            tokenImg: newProfile.tokenImg,
-            halfBodyImg: newProfile.halfBodyImg || ""
+            ...newProfile
         };
         const updatedProfiles = [...visualProfiles, p];
         actor.update({ [`flags.${MODULE_ID}.visualProfiles`]: updatedProfiles }, { render: false });
-        newProfile = { name: "Nova Forma", actorImg: "", tokenImg: "", halfBodyImg: "" };
+        newProfile = {
+            name: "Nova Forma",
+            actorImg: "",
+            tokenImg: "",
+            halfBodyImg: "",
+            soundUrl: "",
+            soundVolume: 0.8,
+            auraType: "none",
+            auraColor: "#ffea00",
+            auraColor2: "#ff6600",
+            auraIntensity: 1.0
+        };
     }
 
     function removeVisualProfile(id) {
@@ -99,28 +122,7 @@
     }
 
     async function applyVisualProfile(p) {
-        const updates = {};
-        if (p.actorImg) updates.img = p.actorImg;
-        if (p.tokenImg) {
-            updates["prototypeToken.texture.src"] = p.tokenImg;
-            updates[`flags.${MODULE_ID}.tokenImg`] = p.tokenImg;
-        }
-        if (p.halfBodyImg) {
-            updates[`flags.${MODULE_ID}.halfBodyImg`] = p.halfBodyImg;
-        }
-        if (p.name) updates["prototypeToken.name"] = p.name;
-        
-        await actor.update(updates, { render: false });
-
-        const activeTokens = actor.getActiveTokens();
-        for (let t of activeTokens) {
-            const tUpdates = {};
-            if (p.tokenImg) tUpdates["texture.src"] = p.tokenImg;
-            if (p.name) tUpdates["name"] = p.name;
-            await t.document.update(tUpdates);
-        }
-        
-        ui.notifications.info(`Visual alterado para: ${p.name}`);
+        await applyVisualTransformation(actor, null, p);
         showVisualProfiles = false;
     }
 
@@ -418,11 +420,20 @@ $: strokeDashoffset = 283 - (283 * activeLvlInfo.progress / 100);
     // === AÇÕES DO SISTEMA ===
     onMount(async () => {
         const themeHookId = Hooks.on("nexusThemesUpdated", () => { themeRevision++; });
+        const bumpPG = (itemDoc) => { if (!itemDoc?.parent || itemDoc.parent.id === actor?.id) pgRevision++; };
+        const h1 = Hooks.on("createItem", bumpPG);
+        const h2 = Hooks.on("updateItem", bumpPG);
+        const h3 = Hooks.on("deleteItem", bumpPG);
         allOriginsList = await OriginDatabase.load();
         const originID = flags.origin || "humano";
         loadOriginData(originID);
         glossary = SystemBookDB.getGlossary();
-        return () => Hooks.off("nexusThemesUpdated", themeHookId);
+        return () => {
+            Hooks.off("nexusThemesUpdated", themeHookId);
+            Hooks.off("createItem", h1);
+            Hooks.off("updateItem", h2);
+            Hooks.off("deleteItem", h3);
+        };
     });
 
     async function loadOriginData(originID) {
@@ -569,6 +580,14 @@ async function importPlayerXP() {
                                 <input type="text" value={p.actorImg} on:change={(e) => updateVisualProfile(p.id, 'actorImg', e.target.value)} placeholder="URL do Avatar" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
                                 <input type="text" value={p.tokenImg} on:change={(e) => updateVisualProfile(p.id, 'tokenImg', e.target.value)} placeholder="URL do Token" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
                                 <input type="text" value={p.halfBodyImg || ""} on:change={(e) => updateVisualProfile(p.id, 'halfBodyImg', e.target.value)} placeholder="URL da Arte de Combate (Half)" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
+                                <input type="text" value={p.soundUrl || ""} on:change={(e) => updateVisualProfile(p.id, 'soundUrl', e.target.value)} placeholder="URL do Som da Transformação (opcional)" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
+                                <div style="display:flex; gap:5px; align-items:center;">
+                                    <select value={p.auraType || 'none'} on:change={(e) => updateVisualProfile(p.id, 'auraType', e.target.value)} style="flex:1; background:#000; border:1px solid #444; color:#fff; padding:4px; border-radius:4px; font-size:10px;">
+                                        {#each AURA_TYPES as at}<option value={at.id}>{at.label}</option>{/each}
+                                    </select>
+                                    <input type="color" value={p.auraColor || '#ffea00'} on:change={(e) => updateVisualProfile(p.id, 'auraColor', e.target.value)} title="Cor Primária da Aura" style="width:28px; height:24px; padding:0; border:1px solid #444; background:#000;" />
+                                    <input type="color" value={p.auraColor2 || '#ff6600'} on:change={(e) => updateVisualProfile(p.id, 'auraColor2', e.target.value)} title="Cor Secundária da Aura" style="width:28px; height:24px; padding:0; border:1px solid #444; background:#000;" />
+                                </div>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 5px; width: 100px;">
                                 <button class="btn-info" style="border-color: #00ff41; color: #00ff41; height: auto; padding: 8px; width: 100%; box-sizing: border-box;" on:click={() => applyVisualProfile(p)}>APLICAR</button>
@@ -583,6 +602,14 @@ async function importPlayerXP() {
                             <input type="text" bind:value={newProfile.actorImg} placeholder="URL do Avatar" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
                             <input type="text" bind:value={newProfile.tokenImg} placeholder="URL do Token" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
                             <input type="text" bind:value={newProfile.halfBodyImg} placeholder="URL da Arte de Combate (Half)" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
+                            <input type="text" bind:value={newProfile.soundUrl} placeholder="URL do Som da Transformação (opcional)" style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid #444; color: #aaa; padding: 5px; border-radius: 4px; font-size: 10px; font-family: inherit;">
+                            <div style="display:flex; gap:5px; align-items:center;">
+                                <select bind:value={newProfile.auraType} style="flex:1; background:#000; border:1px solid #444; color:#fff; padding:4px; border-radius:4px; font-size:10px;">
+                                    {#each AURA_TYPES as at}<option value={at.id}>{at.label}</option>{/each}
+                                </select>
+                                <input type="color" bind:value={newProfile.auraColor} title="Cor Primária da Aura" style="width:28px; height:24px; padding:0; border:1px solid #444; background:#000;" />
+                                <input type="color" bind:value={newProfile.auraColor2} title="Cor Secundária da Aura" style="width:28px; height:24px; padding:0; border:1px solid #444; background:#000;" />
+                            </div>
                         </div>
                         <button class="btn-info" style="border-color: var(--c-primary); color: var(--c-primary); flex-shrink: 0; padding: 10px; width: 100px; box-sizing: border-box; height: 100%; display: flex; align-items: center; justify-content: center;" on:click={addVisualProfile}>+ ADICIONAR</button>
                     </div>
@@ -912,6 +939,10 @@ async function importPlayerXP() {
                 <div class="res-line main">
                     <span class="lbl">Pontos Disponíveis</span>
                     <span class="val" style="color: {availablePoints < 0 ? '#ff3333' : 'var(--c-primary)'}">{availablePoints}</span>
+                </div>
+                <div class="res-line" style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.15);" title="Talentos/Memórias: {warPotential.talentsPG} PG | Habilidades Intrínsecas (HI ×4): {warPotential.intrinsicPG} PG">
+                    <span class="lbl" style="color: #ffaa00;"><i class="fas fa-crosshairs"></i> Potencial de Guerra</span>
+                    <span class="val" style="color: #ffea00; font-weight: bold; text-shadow: 0 0 8px rgba(255,170,0,0.5);">{warPotential.totalPG} PG</span>
                 </div>
                 {#if !gmMode}
                     <div class="res-line" style="margin-top: 5px; font-size: 9px; justify-content: center; color: #888;">

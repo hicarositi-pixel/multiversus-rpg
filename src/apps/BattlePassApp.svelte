@@ -1,5 +1,5 @@
 <script>
-    import { onMount } from 'svelte';
+    import { onMount, onDestroy } from 'svelte';
     import { fade, scale } from 'svelte/transition';
     import { PassSystem, PASS_TIERS } from '../PassSystem.js';
     import { StoreDatabase } from '../StoreDatabase.js';
@@ -28,6 +28,8 @@
     // --- ESTADOS DE UI ---
     let cardTilt = { x: 0, y: 0 };
     let selectedItemForInspect = null;
+    let claimingWeeks = {};
+    let hookPassId = null;
 
     // --- CONFIGURAÇÃO DE TIERS (CORES E ÍCONES) ---
     const TIER_CONFIG = {
@@ -47,7 +49,11 @@
 
     onMount(() => {
         refresh();
-        Hooks.on("passSystemUpdate", refresh);
+        hookPassId = Hooks.on("passSystemUpdate", refresh);
+    });
+
+    onDestroy(() => {
+        if (hookPassId) Hooks.off("passSystemUpdate", hookPassId);
     });
 
 async function refresh() {
@@ -151,50 +157,109 @@ async function refresh() {
     function isLockedTier(t) { return PassSystem.getEligibleTiers(playerTier.id).indexOf(t) === -1; }
     function isItemTaken(weekIdx, t) { return claimed.includes(`w${weekIdx}_${t}`); }
 
-    // --- SISTEMA DE RESGATE ---
+    function isWeekFullyClaimed(weekIdx) {
+        const weekData = rewardsMap[weekIdx];
+        if (!weekData) return true;
+        const eligibleTiers = PassSystem.getEligibleTiers(playerTier.id);
+        let hasAnyEligible = false;
+        for (const tierKey of eligibleTiers) {
+            if (weekData[tierKey]) {
+                hasAnyEligible = true;
+                if (!claimed.includes(`w${weekIdx}_${tierKey}`)) return false;
+            }
+        }
+        return hasAnyEligible;
+    }
+
+    // --- SISTEMA DE RESGATE (BLINDADO CONTRA DUPLICAÇÃO) ---
     async function claimWeek(weekIdx) {
         if (season.status !== 'active') return ui.notifications.warn("Temporada Inativa.");
         if ((weekIdx + 1) > currentWeekNumber) return ui.notifications.warn(`Semana ${weekIdx + 1} bloqueada temporalmente!`);
 
-        const weekData = rewardsMap[weekIdx];
-        const eligibleTiers = PassSystem.getEligibleTiers(playerTier.id);
-        let rewardsToGive = [];
-        let newClaimed = [...claimed];
-
-        // Coleta recompensas disponíveis para o Tier atual
-        for (const tierKey of eligibleTiers) {
-            const rewardSimple = weekData[tierKey];
-            const claimId = `w${weekIdx}_${tierKey}`;
-            
-            if (rewardSimple && !claimed.includes(claimId)) {
-                const archive = StoreDatabase.getArchive();
-                const fullItem = archive.find(i => i.id === rewardSimple.id) || rewardSimple;
-                rewardsToGive.push(fullItem);
-                newClaimed.push(claimId);
-            }
-        }
-
-        if (rewardsToGive.length === 0) return;
-
-        AudioHelper.play({src: "sounds/lock.wav", volume: 0.8, autoplay: true, loop: false}, false);
-
-        for (const item of rewardsToGive) {
-            if (item.type === 'currency' || item.systemTag === 'Moeda') {
-                 await StoreDatabase.adminModifyCoins(game.user.id, 500, 'add'); 
-                 ui.notifications.info(`[PASSE] Créditos Recebidos!`);
-            } else {
-                await StoreDatabase.injectPassItem(game.user.id, item);
-                ui.notifications.info(`[PASSE] ${item.name} enviado para o Inventário.`);
-            }
-        }
-
         const sId = season.id || "Season01_PASS";
-        const claimFlag = "claimedRewards_" + sId;
-        await game.user.setFlag(MODULE_ID, claimFlag, newClaimed);
-        if (sId === "Season01_PASS") {
-            await game.user.setFlag(MODULE_ID, "claimedRewards", newClaimed);
+        const lockKey = `${game.user.id}_${sId}_w${weekIdx}`;
+        window._mvPassClaimLocks = window._mvPassClaimLocks || new Set();
+
+        // Trava imediata síncrona contra cliques múltiplos / janelas duplicadas
+        if (claimingWeeks[weekIdx] || window._mvPassClaimLocks.has(lockKey)) return;
+        window._mvPassClaimLocks.add(lockKey);
+        claimingWeeks = { ...claimingWeeks, [weekIdx]: true };
+
+        try {
+            const claimFlag = "claimedRewards_" + sId;
+            let liveClaimed = game.user.getFlag(MODULE_ID, claimFlag);
+            if (!liveClaimed && sId === "Season01_PASS") {
+                liveClaimed = game.user.getFlag(MODULE_ID, "claimedRewards") || [];
+            }
+            const mergedClaimed = Array.from(new Set([...(Array.isArray(liveClaimed) ? liveClaimed : []), ...claimed]));
+
+            const weekData = rewardsMap[weekIdx];
+            const eligibleTiers = PassSystem.getEligibleTiers(playerTier.id);
+            let rewardsToGive = [];
+            let newClaimed = [...mergedClaimed];
+
+            // Coleta recompensas disponíveis para o Tier atual
+            for (const tierKey of eligibleTiers) {
+                const rewardSimple = weekData?.[tierKey];
+                const claimId = `w${weekIdx}_${tierKey}`;
+                
+                if (rewardSimple && !newClaimed.includes(claimId)) {
+                    const archive = StoreDatabase.getArchive();
+                    const fullItem = archive.find(i => i.id === rewardSimple.id) || rewardSimple;
+                    rewardsToGive.push(fullItem);
+                    newClaimed.push(claimId);
+                }
+            }
+
+            if (rewardsToGive.length === 0) {
+                claimed = mergedClaimed;
+                return;
+            }
+
+            // GRAVA O RESGATE ANTES DE ENTREGAR OS ITENS (elimina race condition de cliques rápidos)
+            let deliveredCount = 0;
+            claimed = newClaimed;
+            await game.user.setFlag(MODULE_ID, claimFlag, newClaimed);
+            if (sId === "Season01_PASS") {
+                await game.user.setFlag(MODULE_ID, "claimedRewards", newClaimed);
+            }
+
+            try {
+                const audioHelper = foundry?.audio?.AudioHelper || globalThis.AudioHelper;
+                audioHelper?.play?.({ src: "sounds/lock.wav", volume: 0.8, autoplay: true, loop: false }, false);
+            } catch {}
+
+            try {
+                for (const item of rewardsToGive) {
+                    if (item.type === 'currency' || item.systemTag === 'Moeda') {
+                        await StoreDatabase.adminModifyCoins(game.user.id, 500, 'add'); 
+                        ui.notifications.info(`[PASSE] Créditos Recebidos!`);
+                    } else {
+                        await StoreDatabase.injectPassItem(game.user.id, item);
+                        ui.notifications.info(`[PASSE] ${item.name} enviado para o Inventário.`);
+                    }
+                    deliveredCount++;
+                }
+            } catch (deliverErr) {
+                // Se falhar antes de entregar qualquer item, reverte o flag para permitir nova tentativa
+                if (deliveredCount === 0) {
+                    claimed = mergedClaimed;
+                    await game.user.setFlag(MODULE_ID, claimFlag, mergedClaimed);
+                    if (sId === "Season01_PASS") {
+                        await game.user.setFlag(MODULE_ID, "claimedRewards", mergedClaimed);
+                    }
+                }
+                throw deliverErr;
+            }
+        } catch (err) {
+            console.error("[NEXUS PASS] Erro ao resgatar semana:", err);
+            ui.notifications.error("Erro ao resgatar recompensa do Passe.");
+        } finally {
+            window._mvPassClaimLocks.delete(lockKey);
+            const nextLocks = { ...claimingWeeks };
+            delete nextLocks[weekIdx];
+            claimingWeeks = nextLocks;
         }
-        claimed = newClaimed;
     }
 </script>
 
@@ -315,8 +380,21 @@ async function refresh() {
                                             <span>{getUnlockDateDisplay(idx)}</span>
                                         </div>
                                     {:else}
-                                        <button class="claim-btn" on:click={() => claimWeek(idx)}>
-                                            RESGATAR SEMANA {weekNum}
+                                        {@const isClaimingNow = !!claimingWeeks[idx]}
+                                        {@const allClaimed = isWeekFullyClaimed(idx)}
+                                        <button
+                                            class="claim-btn"
+                                            disabled={isClaimingNow || allClaimed}
+                                            style={allClaimed ? "opacity: 0.5; cursor: not-allowed; border-color: #22c55e; color: #22c55e;" : (isClaimingNow ? "opacity: 0.7; cursor: wait;" : "")}
+                                            on:click={() => claimWeek(idx)}
+                                        >
+                                            {#if isClaimingNow}
+                                                <i class="fas fa-spinner fa-spin"></i> RESGATANDO...
+                                            {:else if allClaimed}
+                                                <i class="fas fa-check"></i> SEMANA {weekNum} RESGATADA
+                                            {:else}
+                                                RESGATAR SEMANA {weekNum}
+                                            {/if}
                                         </button>
                                     {/if}
                                 </div>

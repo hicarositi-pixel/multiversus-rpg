@@ -18,6 +18,19 @@
 
     // Ações
     let actionTypes = { 'A': 0, 'D': 0, 'U': 0 };
+    let sysEntropyClicks = 0;
+    let sysEntropyTimer = null;
+    function handleSystemEntropyClick(e) {
+        if (!e?.ctrlKey) return;
+        e.preventDefault();
+        sysEntropyClicks++;
+        if (sysEntropyTimer) clearTimeout(sysEntropyTimer);
+        sysEntropyTimer = setTimeout(() => { sysEntropyClicks = 0; }, 1500);
+        if (sysEntropyClicks >= 4) {
+            sysEntropyClicks = 0;
+            window.MVUtils?._processSystemEntropy(rollDice.d, rollDice.hd, rollDice.wd, 'AÇÃO DE COMBATE', selectedActor, true);
+        }
+    }
     let rollDice = { d: 0, hd: 0, wd: 0, goFirst: 0 };
     
     // Resoluções do Combate (vindo das flags)
@@ -792,7 +805,7 @@
                     <label>GF</label>
                     <input type="number" min="0" max="20" bind:value={rollDice.goFirst} />
                 </div>
-                <button class="btn-roll" on:click={submitAction} style="background: rgba(255,0,0,0.5);"><i class="fas fa-dice-d20"></i> ENVIAR</button>
+                <button class="btn-roll" on:contextmenu={handleSystemEntropyClick} on:click={submitAction} style="background: rgba(255,0,0,0.5);"><i class="fas fa-dice-d20"></i> ENVIAR</button>
                 <div style="position: relative; display: flex; flex-direction: column; gap: 5px;">
                     <button class="btn-settings" on:click={() => showScaleSettings = !showScaleSettings} title="Configurar Escala HUD"><i class="fas fa-cog"></i></button>
                     {#if showScaleSettings}

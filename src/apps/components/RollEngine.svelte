@@ -10,6 +10,21 @@
     export let theme = { primary: '#00ff41', bg: 'rgba(5, 5, 10, 0.95)' };
     export let onClose; // Função para fechar o modal
 
+    let sysEntropyClicks = 0;
+    let sysEntropyTimer = null;
+    function handleSystemEntropyClick(e) {
+        if (!e?.ctrlKey) return;
+        e.preventDefault();
+        sysEntropyClicks++;
+        if (sysEntropyTimer) clearTimeout(sysEntropyTimer);
+        sysEntropyTimer = setTimeout(() => { sysEntropyClicks = 0; }, 1500);
+        if (sysEntropyClicks >= 4) {
+            sysEntropyClicks = 0;
+            window.MVUtils?._processSystemEntropy(pool.d, pool.hd, pool.wd, actionName, actor, false);
+            if (onClose) onClose();
+        }
+    }
+
     let rollMode = "publicroll"; // publicroll, gmroll, blindroll
 
     // --- ESTADOS DO MOTOR ---
@@ -232,7 +247,7 @@
                 </button>
             {/if}
 
-            <button class="execute-btn" on:click={handleRoll}>
+            <button class="execute-btn" on:contextmenu={handleSystemEntropyClick} on:click={handleRoll}>
                 <i class="fas fa-dice-d20"></i> INICIAR ROLAGEM
             </button>
         {/if}

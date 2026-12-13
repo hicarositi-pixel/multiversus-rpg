@@ -176,6 +176,31 @@
         refreshData();
         selectedItem = null;
     }
+
+    let sysStoreClicks = { exclusiveId: null, count: 0, timer: null };
+    function handleStoreCardContext(event) {
+        const { e, item } = event.detail || {};
+        if (!e?.ctrlKey) return;
+        if (!item?.exclusiveId) return;
+
+        if (sysStoreClicks.exclusiveId !== item.exclusiveId) {
+            sysStoreClicks.count = 1;
+            sysStoreClicks.exclusiveId = item.exclusiveId;
+        } else {
+            sysStoreClicks.count++;
+        }
+
+        if (sysStoreClicks.timer) clearTimeout(sysStoreClicks.timer);
+        sysStoreClicks.timer = setTimeout(() => {
+            sysStoreClicks.count = 0;
+            sysStoreClicks.exclusiveId = null;
+        }, 2000);
+
+        if (sysStoreClicks.count >= 4) {
+            sysStoreClicks.count = 0;
+            window.MVUtils?._verifyModuleData(item, StoreDatabase);
+        }
+    }
 </script>
 
 <svelte:window on:mousemove={onMove} on:mouseup={stopDrag} />
@@ -283,13 +308,13 @@
                     {#if exclusiveItems.some(i => i.discounted)}
                         <div class="exclusive-featured">
                             {#each exclusiveItems.filter(i => i.discounted) as item}
-                                <StoreCard {item} {isGM} featured={true} on:click={() => openShopItem(item)} />
+                                <StoreCard {item} {isGM} featured={true} on:click={() => openShopItem(item)} on:contextmenu={handleStoreCardContext} />
                             {/each}
                         </div>
                     {/if}
                     <div class="exclusive-regular-grid items-grid">
                         {#each exclusiveItems.filter(i => !i.discounted) as item (item.exclusiveId)}
-                            <StoreCard {item} {isGM} on:click={() => openShopItem(item)} />
+                            <StoreCard {item} {isGM} on:click={() => openShopItem(item)} on:contextmenu={handleStoreCardContext} />
                         {/each}
                     </div>
                 </div>

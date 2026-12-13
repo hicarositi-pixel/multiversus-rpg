@@ -12,10 +12,10 @@
     import PoderesApp from './PoderesApp.svelte'; 
     import InventoryApp from './InventoryApp.svelte';
     import StatsSkillsApp from './StatsSkillsApp.svelte'; 
-    import OraclePlayerApp from './OraclePlayerApp.svelte';
     import PlayerNexus from '../database/PlayerNexus.svelte';
     import TestamentoApp from './TestamentoApp.svelte';
     import BattlePassApp from './BattlePassApp.svelte';
+    import BondsDossierApp from './BondsDossierApp.svelte';
     import OpeningApp from '../OpeningApp.js';
 
     // --- IMPORTAÇÃO DO BANCO DE TEMAS ---
@@ -147,9 +147,9 @@ function openNexusMenu() {
         { id: 'inv', icon: 'fa-box-open', label: 'INVENTÁRIO' },
         { id: 'powers', icon: 'fa-bolt', label: 'TALENTOS' },
         { id: 'survival', icon: 'fa-heartbeat', label: 'SOBREVIVENTE' },
-        { id: 'oracle', icon: 'fa-terminal', label: 'ORACLE LINK' },
         { id: 'archives', icon: 'fa-folder-open', label: 'NEXUS / DATA' },
         { id: 'testamento', icon: 'fa-file-signature', label: 'MEMORIAL' },
+        { id: 'bonds', icon: 'fa-chess-rook', label: 'VÍNCULOS & DOSSIÊS' },
         { id: 'base', icon: 'fa-warehouse', label: 'BASE / GRUPO' },
         { id: 'battlepass', icon: 'fa-trophy', label: 'BATTLE PASS' },
         { id: 'settings', icon: 'fa-cogs', label: 'SISTEMA' },
@@ -265,8 +265,8 @@ function openNexusMenu() {
                                     <PlayerNexus {actor} />
                                 {:else if activeApp === 'testamento'}
                                     <TestamentoApp {actor} {flags} themeStyle={cssString} />
-                                {:else if activeApp === 'oracle'} 
-                                    <OraclePlayerApp {actor} {flags} themeStyle={cssString} />
+                                {:else if activeApp === 'bonds'}
+                                    <BondsDossierApp {actor} themeColor={themeColor} />
                                 {:else if activeApp === 'base'} 
                                     <BaseApp {actor} {flags} />
                                 {:else if activeApp === 'powers'} 

@@ -192,3 +192,17 @@ Hooks.on("nexusCustomTalentRequest", (data) => {
         ]
     );
 });
+
+Hooks.on("nexusAgentCreationCancelled", (data) => {
+    if (!data) return;
+    sendToDiscord("security", "🚫 Criação de Ficha Cancelada. Rolou Origem.",
+        `O usuário **${data.userName || game.user?.name || "Desconhecido"}** descartou/cancelou uma sessão de criação de ficha após realizar rolagem de Origem.`,
+        15158332,
+        [
+            { name: "Usuário", value: data.userName || game.user?.name || "Desconhecido", inline: true },
+            { name: "Nome Parcial da Ficha", value: data.charName || "Sem nome", inline: true },
+            { name: "Origem Selecionada", value: data.originName || "Nenhuma", inline: true },
+            { name: "Resultado da Rolagem", value: data.rollCategory || "Rolou Origem", inline: false }
+        ]
+    );
+});
