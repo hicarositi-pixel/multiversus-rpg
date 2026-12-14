@@ -7,6 +7,7 @@
   import EquipmentPanel from './components/EquipmentPanel.svelte';
   import CraftingApp from '../../crafting/CraftingApp.svelte';
   import { CraftDB } from '../../crafting/CraftDB.js';
+  import { StoreDatabase } from '../classes/StoreDatabase.js';
 
   export let actor;
   export let isLeader; 
@@ -33,6 +34,14 @@
   
   let showCrafting = false;
   let showCreator = false;
+  let showDbImporter = false;
+  let importSource = 'store'; // 'store' | 'world'
+  let importSearch = '';
+  let importDimW = 1;
+  let importDimH = 1;
+  let importQty = 1;
+  let storeArchive = [];
+  let worldItems = [];
   let selectedItem = null;
   let isEditing = false; 
   let isMaximizedModal = false;
@@ -185,7 +194,79 @@
 
   function handleKeydown(e) {
     if ((e.key === 'r' || e.key === 'R') && selectedItem) rotateSelectedItem();
-    if (e.key === 'Escape') { selectedItem = null; showCreator = false; showCrafting = false; isEditing = false; }
+    if (e.key === 'Escape') { selectedItem = null; showCreator = false; showCrafting = false; showDbImporter = false; isEditing = false; }
+  }
+
+  // --- IMPORTADOR DIRETO DO BANCO DA MESA & LOJA ---
+  function openDbImporter() {
+    if (!isGM) return;
+    try {
+      storeArchive = Array.isArray(StoreDatabase.getArchive()) ? StoreDatabase.getArchive() : [];
+    } catch {
+      storeArchive = [];
+    }
+    try {
+      worldItems = game?.items ? Array.from(game.items) : [];
+    } catch {
+      worldItems = [];
+    }
+    importSearch = '';
+    showDbImporter = true;
+  }
+
+  function extractFullHtmlDesc(raw) {
+    if (!raw) return "";
+    const parts = [];
+    if (raw.customCss) parts.push(`<style>${raw.customCss}</style>`);
+    if (raw.customHtml) {
+      parts.push(raw.customHtml);
+    } else {
+      const sysDesc = raw.system?.description;
+      const body = (typeof sysDesc === 'object' && sysDesc !== null)
+        ? (sysDesc.value || sysDesc.chat || "")
+        : (sysDesc || raw.desc || raw.description || raw.flags?.["multiversus-rpg"]?.description || "");
+      if (body) parts.push(String(body));
+    }
+    return parts.join("\n").trim();
+  }
+
+  $: filteredImportList = (() => {
+    const q = importSearch.trim().toLowerCase();
+    const list = importSource === 'store' ? storeArchive : worldItems;
+    if (!q) return list;
+    return list.filter(it => {
+      const name = String(it?.name || "").toLowerCase();
+      const cat = String(it?.systemTag || it?.category || it?.type || "").toLowerCase();
+      const rar = String(it?.rarity || it?.flags?.["multiversus-rpg"]?.rarity || it?.system?.rarity || "").toLowerCase();
+      return name.includes(q) || cat.includes(q) || rar.includes(q);
+    });
+  })();
+
+  async function importItemFromDatabase(raw) {
+    if (!isGM || !raw) return;
+    const isStore = importSource === 'store';
+    const wVal = Math.max(1, Math.min(4, parseInt(importDimW) || (isStore ? Number(raw.w) : 1) || 1));
+    const hVal = Math.max(1, Math.min(4, parseInt(importDimH) || (isStore ? Number(raw.h) : 1) || 1));
+    const qtyVal = Math.max(1, parseInt(importQty) || 1);
+
+    const itemData = {
+      id: foundry.utils.randomID(),
+      sourceId: raw.id || null,
+      sourceOrigin: isStore ? 'store' : 'world',
+      name: raw.name || "Item Importado",
+      type: raw.systemTag || raw.category || raw.type || "Recurso",
+      rarity: raw.rarity || raw.flags?.["multiversus-rpg"]?.rarity || raw.system?.rarity || "Comum",
+      img: raw.img || "icons/svg/item-bag.svg",
+      desc: extractFullHtmlDesc(raw),
+      qty: qtyVal,
+      w: wVal,
+      h: hVal,
+      stored: false
+    };
+
+    localItems = [...localItems, itemData];
+    await actor.update({ "flags.multiversus-rpg.inventory": localItems }, { render: false });
+    ui.notifications.info(`[INVENTÁRIO] ${itemData.name} (${wVal}×${hVal}, Qtd ${qtyVal}) adicionado à mochila!`);
   }
 
   // --- CRUD ---
@@ -287,9 +368,10 @@
     </div>
 
     <div class="os-actions">
-        <button class="action-btn" on:click={() => showCrafting = true}><i class="fas fa-hammer"></i></button>
+        <button class="action-btn" on:click={() => showCrafting = true} title="Forja / Crafting"><i class="fas fa-hammer"></i></button>
         {#if isGM}
-            <button class="action-btn" on:click={() => showCreator = true}><i class="fas fa-plus"></i></button>
+            <button class="action-btn" on:click={openDbImporter} title="Puxar Item da Loja ou Banco da Mesa"><i class="fas fa-database"></i></button>
+            <button class="action-btn" on:click={() => showCreator = true} title="Criar Item Manual"><i class="fas fa-plus"></i></button>
         {/if}
         {#if selectedItem && selectedItem.stored}
             <button class="action-btn" on:click={rotateSelectedItem} title="Girar (R)"><i class="fas fa-sync"></i></button>
@@ -470,6 +552,59 @@
     </div>
   {/if}
 
+  {#if showDbImporter}
+    <div class="modal-backdrop" on:click={() => showDbImporter = false}>
+        <div class="data-window importer" on:click|stopPropagation>
+            <div class="win-header" style="--theme: #00e5ff">
+                <div class="win-title"><i class="fas fa-database"></i> PUXAR ITEM DO BANCO DA MESA / LOJA</div>
+                <button class="win-close" on:click={() => showDbImporter = false}>✕</button>
+            </div>
+            <div class="imp-toolbar">
+                <div class="imp-tabs">
+                    <button type="button" class="imp-tab {importSource === 'store' ? 'active' : ''}" on:click={() => importSource = 'store'}>
+                        <i class="fas fa-store"></i> LOJA ({storeArchive.length})
+                    </button>
+                    <button type="button" class="imp-tab {importSource === 'world' ? 'active' : ''}" on:click={() => importSource = 'world'}>
+                        <i class="fas fa-cubes"></i> BANCO DA MESA ({worldItems.length})
+                    </button>
+                </div>
+                <div class="imp-controls">
+                    <input type="text" class="imp-search" bind:value={importSearch} placeholder="Pesquisar por nome, tipo ou raridade..." />
+                    <label class="imp-dim">W <input type="number" min="1" max="4" bind:value={importDimW} /></label>
+                    <label class="imp-dim">H <input type="number" min="1" max="4" bind:value={importDimH} /></label>
+                    <label class="imp-dim">QTD <input type="number" min="1" max="999" bind:value={importQty} /></label>
+                </div>
+            </div>
+            <div class="imp-list">
+                {#if filteredImportList.length === 0}
+                    <div class="imp-empty">Nenhum item encontrado nesta fonte.</div>
+                {:else}
+                    {#each filteredImportList as entry (entry.id || entry.name)}
+                        {@const rar = entry.rarity || entry.flags?.["multiversus-rpg"]?.rarity || entry.system?.rarity || "Comum"}
+                        {@const rCol = RARITY_COLORS[rar] || "#a0a0a0"}
+                        <div class="imp-row" style="--rcol: {rCol}">
+                            <img src={entry.img || "icons/svg/item-bag.svg"} alt={entry.name} />
+                            <div class="imp-meta">
+                                <strong>{entry.name}</strong>
+                                <div class="imp-tags">
+                                    <span class="imp-tag" style="color: {rCol}; border-color: {rCol};">{rar}</span>
+                                    <span class="imp-tag">{entry.systemTag || entry.category || entry.type || "Item"}</span>
+                                    {#if extractFullHtmlDesc(entry)}
+                                        <span class="imp-tag ok"><i class="fas fa-code"></i> HTML/Desc</span>
+                                    {/if}
+                                </div>
+                            </div>
+                            <button type="button" class="imp-pull-btn" on:click={() => importItemFromDatabase(entry)}>
+                                <i class="fas fa-download"></i> PUXAR
+                            </button>
+                        </div>
+                    {/each}
+                {/if}
+            </div>
+        </div>
+    </div>
+  {/if}
+
   {#if showCrafting}
     <CraftingApp actor={actor} onClose={() => showCrafting = false} />
   {/if}
@@ -586,6 +721,28 @@
   .custom-scroll::-webkit-scrollbar-track { background: #050505; }
   .custom-scroll::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
   .custom-scroll::-webkit-scrollbar-thumb:hover { background: #00ff41; }
+
+  /* IMPORTADOR DE BANCO / LOJA */
+  .data-window.importer { width: 680px; max-width: 94vw; max-height: 82vh; display: flex; flex-direction: column; overflow: hidden; }
+  .imp-toolbar { padding: 12px 15px; background: #0a0e14; border-bottom: 1px solid #222; display: flex; flex-direction: column; gap: 10px; }
+  .imp-tabs { display: flex; gap: 8px; }
+  .imp-tab { flex: 1; background: #111; border: 1px solid #333; color: #888; padding: 7px 10px; font-family: 'Share Tech Mono'; font-size: 11px; cursor: pointer; border-radius: 4px; transition: 0.15s; }
+  .imp-tab.active { background: rgba(0, 229, 255, 0.14); border-color: #00e5ff; color: #00e5ff; font-weight: bold; }
+  .imp-controls { display: flex; gap: 8px; align-items: center; }
+  .imp-search { flex: 1; padding: 6px 10px !important; font-size: 12px; }
+  .imp-dim { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #00e5ff; white-space: nowrap; }
+  .imp-dim input { width: 46px !important; padding: 4px !important; text-align: center; }
+  .imp-list { flex: 1; overflow-y: auto; padding: 12px 15px; display: flex; flex-direction: column; gap: 8px; background: #05070a; }
+  .imp-empty { text-align: center; color: #666; padding: 30px; font-style: italic; }
+  .imp-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #0d1117; border: 1px solid #222; border-left: 3px solid var(--rcol, #555); border-radius: 4px; }
+  .imp-row img { width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid #333; background: #000; flex-shrink: 0; }
+  .imp-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .imp-meta strong { color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .imp-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .imp-tag { font-size: 9px; padding: 1px 6px; border: 1px solid #333; border-radius: 3px; color: #aaa; font-family: 'Share Tech Mono'; }
+  .imp-tag.ok { border-color: #22c55e; color: #4ade80; }
+  .imp-pull-btn { background: rgba(0, 255, 65, 0.14); border: 1px solid #00ff41; color: #00ff41; padding: 6px 12px; border-radius: 4px; font-family: 'Share Tech Mono'; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0; transition: 0.15s; }
+  .imp-pull-btn:hover { background: #00ff41; color: #000; }
 
   @keyframes pulse { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
   @keyframes scan { 0% { top: -20%; opacity: 0; } 50% { opacity: 0.5; } 100% { top: 120%; opacity: 0; } }

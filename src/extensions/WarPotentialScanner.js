@@ -135,13 +135,26 @@ function isTypingInField(target) {
     return false;
 }
 
+const CRIMINAL_NOTE_PREFIX = "[FICHA CRIMINAL] ";
+const activeGMDialogs = new Map();
+
+function extractCriminalFromNotes(notes) {
+    if (!Array.isArray(notes) || notes.length === 0) return "";
+    const found = notes.find(n =>
+        n && (n.tag === "criminal" || /^\[FICHA CRIMINAL\]/i.test(String(n.text || "").trim()))
+    );
+    if (!found) return "";
+    return String(found.text || "").replace(/^\[FICHA CRIMINAL\]\s*/i, "").trim();
+}
+
 function resolveTargetToken() {
     if (!canvas?.ready || !canvas.tokens) return null;
 
+    // Prioriza o token sob o cursor (funciona perfeitamente para jogadores mesmo sem selecionar ou antes do toggle do Target)
+    if (canvas.tokens.hover?.actor) return canvas.tokens.hover;
+
     const targeted = game.user.targets ? Array.from(game.user.targets)[0] : null;
     if (targeted?.actor) return targeted;
-
-    if (canvas.tokens.hover?.actor) return canvas.tokens.hover;
 
     const controlled = canvas.tokens.controlled || [];
     if (controlled.length > 0) {
@@ -157,7 +170,9 @@ function findProfessionalProfile(actor) {
     const empty = {
         found: false,
         bucket: null,
+        kind: "",
         entryId: null,
+        entry: null,
         title: "",
         faction: "",
         status: "",
@@ -180,6 +195,7 @@ function findProfessionalProfile(actor) {
     const factions = Array.isArray(atlas.factions) ? atlas.factions : [];
     const resolveFactionName = (entry) => {
         if (!entry) return "";
+        if (entry.factionName && typeof entry.factionName === "string") return entry.factionName;
         if (entry.faction && typeof entry.faction === "string") {
             const byId = factions.find(f => f.id === entry.faction);
             return byId ? byId.name : entry.faction;
@@ -214,15 +230,19 @@ function findProfessionalProfile(actor) {
     if (entry?.fame !== undefined && entry?.fame !== "") statusParts.push(`Fama: ${entry.fame}`);
     else if (entry?.reputation !== undefined && entry?.reputation !== "") statusParts.push(`Rep: ${entry.reputation}`);
 
+    const criminalFromNotes = extractCriminalFromNotes(entry?.playerNotes);
+
     return {
         found: Boolean(entry),
         bucket,
+        kind: bucket === "players" ? "player" : (bucket === "npcs" ? "npc" : ""),
         entryId: entry?.id || null,
+        entry: entry || null,
         title: savedScan.title || entry?.title || entry?.role || actorAtlasFlag.title || "",
         faction: factionStr,
         status: savedScan.status || statusParts.join(" • ") || "",
         age: savedScan.age || entry?.age || actorAtlasFlag.age || "",
-        criminalRecord: savedScan.criminalRecord || entry?.criminalRecord || entry?.crimes || ""
+        criminalRecord: criminalFromNotes || entry?.criminalRecord || entry?.crimes || savedScan.criminalRecord || ""
     };
 }
 
@@ -239,7 +259,7 @@ async function syncProfileRetroactively(actor, profMeta, values, pgVal) {
         lastPG: pgVal
     });
 
-    // 2. Se existir Perfil Profissional no mvAtlasData, atualiza retroativamente
+    // 2. Se existir Perfil Profissional no mvAtlasData, atualiza retroativamente (incluindo Ficha Criminal como Anotação)
     if (profMeta?.found && profMeta.bucket && profMeta.entryId) {
         try {
             const atlas = foundry.utils.deepClone(game.settings.get(MODULE_ID, ATLAS_KEY) || {});
@@ -248,9 +268,31 @@ async function syncProfileRetroactively(actor, profMeta, values, pgVal) {
                 const idx = arr.findIndex(e => e && e.id === profMeta.entryId);
                 if (idx !== -1) {
                     if (values.age) arr[idx].age = values.age;
-                    if (values.criminalRecord) arr[idx].criminalRecord = values.criminalRecord;
                     if (values.title && !arr[idx].title) arr[idx].title = values.title;
                     arr[idx].warPotential = pgVal;
+
+                    const crimClean = String(values.criminalRecord || "").trim();
+                    if (crimClean) {
+                        arr[idx].criminalRecord = crimClean;
+                        if (!Array.isArray(arr[idx].playerNotes)) arr[idx].playerNotes = [];
+                        const noteText = `${CRIMINAL_NOTE_PREFIX}${crimClean}`;
+                        const existingIdx = arr[idx].playerNotes.findIndex(n =>
+                            n && (n.tag === "criminal" || /^\[FICHA CRIMINAL\]/i.test(String(n.text || "").trim()))
+                        );
+                        const noteObj = {
+                            id: existingIdx >= 0 ? (arr[idx].playerNotes[existingIdx].id || foundry.utils.randomID(6)) : foundry.utils.randomID(6),
+                            tag: "criminal",
+                            author: game.user.name,
+                            date: new Date().toLocaleDateString("pt-BR"),
+                            text: noteText
+                        };
+                        if (existingIdx >= 0) {
+                            arr[idx].playerNotes[existingIdx] = noteObj;
+                        } else {
+                            arr[idx].playerNotes.unshift(noteObj);
+                        }
+                    }
+
                     await game.settings.set(MODULE_ID, ATLAS_KEY, atlas);
                 }
             }
@@ -514,15 +556,23 @@ async function sendPrivateScanChatMessage(requesterUser, targetActor, pg, extras
 }
 
 function openGMApprovalDialog(reqPayload) {
+    if (reqPayload.requestId && activeGMDialogs.has(reqPayload.requestId)) return;
+
     const requester = game.users.get(reqPayload.requesterId);
-    const targetActor = game.actors.get(reqPayload.targetActorId);
-    if (!targetActor) return;
+    const sceneToken = (reqPayload.tokenId && canvas?.tokens?.get(reqPayload.tokenId))
+        || (reqPayload.sceneId && reqPayload.tokenId && game.scenes?.get(reqPayload.sceneId)?.tokens?.get(reqPayload.tokenId))
+        || null;
+    const targetActor = sceneToken?.actor || game.actors.get(reqPayload.targetActorId) || null;
+    if (!targetActor) {
+        ui.notifications?.warn("Medição de Potencial: não foi possível localizar a ficha do alvo.");
+        return;
+    }
 
     const calc = calculateWarPotential(targetActor);
     const prof = findProfessionalProfile(targetActor);
     const theme = resolveUserTheme();
     const dlgId = `mv-pg-dlg-${foundry.utils.randomID()}`;
-    const targetImg = targetActor.img || "icons/svg/mystery-man.svg";
+    const targetImg = sceneToken?.document?.texture?.src || targetActor.img || "icons/svg/mystery-man.svg";
 
     const content = `
         <style>
@@ -897,6 +947,8 @@ function openGMApprovalDialog(reqPayload) {
                     <div class="mv-pg-pills">
                         <span class="mv-pg-pill">Talentos/Memórias: <b>${calc.talentsPG} PG</b></span>
                         <span class="mv-pg-pill">HIs (×4): <b>${calc.intrinsicPG} PG</b></span>
+                        <span class="mv-pg-pill">Atributos: <b>${calc.statsPG} PG</b></span>
+                        <span class="mv-pg-pill">Perícias: <b>${calc.skillsPG} PG</b></span>
                     </div>
                 </div>
                 <div class="mv-pg-input-wrap" title="Você pode ajustar o valor final antes de liberar">
@@ -960,7 +1012,7 @@ function openGMApprovalDialog(reqPayload) {
         </form>
     `;
 
-    new Dialog({
+    const dlg = new Dialog({
         title: `SCANNER DE POTENCIAL // ${requester?.name || "Jogador"} → ${targetActor.name}`,
         content,
         render: (html) => {
@@ -983,11 +1035,21 @@ function openGMApprovalDialog(reqPayload) {
             });
             syncRowStates();
         },
+        close: () => {
+            if (reqPayload.requestId) activeGMDialogs.delete(reqPayload.requestId);
+        },
         buttons: {
             approve: {
                 icon: '<i class="fas fa-check-circle"></i>',
                 label: "Autorizar Medição",
                 callback: async (html) => {
+                    if (reqPayload.requestId) {
+                        activeGMDialogs.delete(reqPayload.requestId);
+                        game.socket?.emit(`module.${MODULE_ID}`, {
+                            type: "MV_PG_SCAN_RESOLVED",
+                            requestId: reqPayload.requestId
+                        });
+                    }
                     const finalPG = Number(html.find("#pg-override-val").val());
                     const pgVal = Number.isFinite(finalPG) ? finalPG : calc.totalPG;
 
@@ -997,7 +1059,7 @@ function openGMApprovalDialog(reqPayload) {
                     const statusVal = String(html.find("#pg-in-status").val() || "").trim();
                     const crimVal = String(html.find("#pg-in-crim").val() || "").trim();
 
-                    // Salva retroativamente na ficha e no Perfil Profissional do mvAtlasData
+                    // Salva retroativamente na ficha e no Perfil Profissional do mvAtlasData (incluindo Ficha Criminal como Anotação)
                     await syncProfileRetroactively(targetActor, prof, {
                         title: titleVal,
                         age: ageVal,
@@ -1020,7 +1082,7 @@ function openGMApprovalDialog(reqPayload) {
                         criminalRecord: crimVal,
                         allowOpenProfile: html.find("#pg-chk-open-atlas").is(":checked"),
                         targetActorId: targetActor.id,
-                        profileId: prof.entry?.id || "",
+                        profileId: prof.entryId || prof.entry?.id || "",
                         profileKind: prof.kind || "",
                         profileName: prof.entry?.name || targetActor.name
                     };
@@ -1046,6 +1108,13 @@ function openGMApprovalDialog(reqPayload) {
                 icon: '<i class="fas fa-ban"></i>',
                 label: "Negar",
                 callback: () => {
+                    if (reqPayload.requestId) {
+                        activeGMDialogs.delete(reqPayload.requestId);
+                        game.socket?.emit(`module.${MODULE_ID}`, {
+                            type: "MV_PG_SCAN_RESOLVED",
+                            requestId: reqPayload.requestId
+                        });
+                    }
                     if (requester && requester.id !== game.user.id) {
                         game.socket.emit(`module.${MODULE_ID}`, {
                             type: "MV_PG_SCAN_DENIED",
@@ -1056,7 +1125,10 @@ function openGMApprovalDialog(reqPayload) {
             }
         },
         default: "approve"
-    }, { width: 560, classes: ["dialog", "mv-pg-gm-dialog"] }).render(true);
+    }, { width: 560, classes: ["dialog", "mv-pg-gm-dialog"] });
+
+    if (reqPayload.requestId) activeGMDialogs.set(reqPayload.requestId, dlg);
+    dlg.render(true);
 }
 
 export const WarPotentialScanner = {
@@ -1080,6 +1152,7 @@ export const WarPotentialScanner = {
             });
         });
 
+        // Usa capture: true para rodar ANTES do keybinding nativo "Target Token (T)" do Foundry
         window.addEventListener("keydown", (e) => {
             if (e.key !== "t" && e.key !== "T") return;
             if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
@@ -1101,31 +1174,42 @@ export const WarPotentialScanner = {
                 requesterName: game.user.name,
                 sceneId: canvas.scene?.id || null,
                 tokenId: targetToken.id,
-                targetActorId: targetToken.actor.id
+                targetActorId: targetToken.actor.id,
+                targetName: targetToken.name || targetToken.actor.name
             };
 
             if (game.user.isGM) {
                 openGMApprovalDialog(payload);
             } else {
-                const activeGM = game.users.activeGM || game.users.find(u => u.isGM && u.active);
-                if (!activeGM) {
+                const onlineGMs = game.users.filter(u => u.isGM && u.active);
+                if (onlineGMs.length === 0) {
                     ui.notifications.warn("Nenhum Mestre online para autorizar a Medição de Potencial.");
                     return;
                 }
                 game.socket.emit(`module.${MODULE_ID}`, payload);
-                ui.notifications.info("Medição de Potencial solicitada. Aguardando autorização do Mestre...");
+                ui.notifications.info(`Medição de Potencial em [${payload.targetName}] solicitada. Aguardando autorização do Mestre...`);
             }
-        });
+        }, { capture: true });
 
-        Hooks.once("ready", () => {
-            if (!game.socket) return;
+        const bindSocket = () => {
+            if (window._mvPGScannerSocketBound || !game?.socket) return;
+            window._mvPGScannerSocketBound = true;
+
             game.socket.on(`module.${MODULE_ID}`, (payload) => {
                 if (!payload) return;
 
                 if (payload.type === "MV_PG_SCAN_REQUEST" && game.user.isGM) {
-                    const primaryGM = game.users.activeGM || game.users.find(u => u.isGM && u.active);
-                    if (primaryGM && primaryGM.id !== game.user.id) return;
+                    playScanBeep();
+                    ui.notifications?.info(`📡 ${payload.requesterName || "Jogador"} solicitou Medição de Potencial em [${payload.targetName || "Alvo"}].`);
                     openGMApprovalDialog(payload);
+                }
+
+                if (payload.type === "MV_PG_SCAN_RESOLVED" && game.user.isGM && payload.requestId) {
+                    const existing = activeGMDialogs.get(payload.requestId);
+                    if (existing) {
+                        activeGMDialogs.delete(payload.requestId);
+                        try { existing.close(); } catch {}
+                    }
                 }
 
                 if (payload.type === "MV_PG_SCAN_APPROVED" && payload.targetUserId === game.user.id) {
@@ -1141,6 +1225,12 @@ export const WarPotentialScanner = {
                     ui.notifications.warn("O Mestre negou a solicitação de Medição de Potencial.");
                 }
             });
-        });
+        };
+
+        if (game?.ready && game?.socket) {
+            bindSocket();
+        } else {
+            Hooks.once("ready", bindSocket);
+        }
     }
 };

@@ -10,7 +10,7 @@
     const MODULE_ID = "multiversus-rpg";
 
     let pgRevision = 0;
-    $: warPotential = (pgRevision >= 0 && actor) ? calculateWarPotential(actor) : { totalPG: 0, talentsPG: 0, intrinsicPG: 0, breakdown: [] };
+    $: warPotential = (pgRevision >= 0 && actor) ? calculateWarPotential(actor) : { totalPG: 0, talentsPG: 0, intrinsicPG: 0, statsPG: 0, skillsPG: 0, breakdown: [] };
 
     let pgHooks = [];
     onMount(() => {
@@ -500,7 +500,7 @@
             <button class="tab {activeFormId === 'gallery' ? 'active gallery-mode' : ''}" style="margin-left:auto;" on:click={() => activeFormId = 'gallery'}>GALERIA</button>
         </div>
         <div class="tools">
-            <div class="pg-combat-badge" title="Potencial de Guerra — Talentos/Memórias: {warPotential.talentsPG} PG | HIs (×4): {warPotential.intrinsicPG} PG" style="display:flex; align-items:center; gap:5px; padding:3px 9px; border-radius:4px; background:rgba(255,170,0,0.12); border:1px solid #ffaa00; color:#ffea00; font-weight:bold; font-size:11px; margin-right:6px; white-space:nowrap;">
+            <div class="pg-combat-badge" title="Potencial de Guerra — Talentos/Memórias: {warPotential.talentsPG} PG | HIs (×4): {warPotential.intrinsicPG} PG | Atributos: {warPotential.statsPG} PG | Perícias: {warPotential.skillsPG} PG" style="display:flex; align-items:center; gap:5px; padding:3px 9px; border-radius:4px; background:rgba(255,170,0,0.12); border:1px solid #ffaa00; color:#ffea00; font-weight:bold; font-size:11px; margin-right:6px; white-space:nowrap;">
                 <i class="fas fa-crosshairs"></i> PG: {warPotential.totalPG}
             </div>
             {#if activeFormId !== 'gallery'}

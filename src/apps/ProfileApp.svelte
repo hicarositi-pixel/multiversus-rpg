@@ -24,7 +24,7 @@
     // === 1. HERANÇA DE TEMA ===
     let themeRevision = 0;
     let pgRevision = 0;
-    $: warPotential = (pgRevision >= 0 && flags && actor) ? calculateWarPotential(actor) : { totalPG: 0, talentsPG: 0, intrinsicPG: 0, breakdown: [] };
+    $: warPotential = (pgRevision >= 0 && flags && actor) ? calculateWarPotential(actor) : { totalPG: 0, talentsPG: 0, intrinsicPG: 0, statsPG: 0, skillsPG: 0, breakdown: [] };
     $: activeThemeKey = flags.sheetConfig?.theme || 'terminal';
     $: currentThemeData = (themeRevision >= 0) ? (SHEET_THEMES[activeThemeKey] || SHEET_THEMES['terminal']) : SHEET_THEMES['terminal'];
     $: cssVariables = Object.entries(currentThemeData?.vars || {}).map(([key, val]) => `${key}: ${val};`).join(' ');
@@ -940,7 +940,7 @@ async function importPlayerXP() {
                     <span class="lbl">Pontos Disponíveis</span>
                     <span class="val" style="color: {availablePoints < 0 ? '#ff3333' : 'var(--c-primary)'}">{availablePoints}</span>
                 </div>
-                <div class="res-line" style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.15);" title="Talentos/Memórias: {warPotential.talentsPG} PG | Habilidades Intrínsecas (HI ×4): {warPotential.intrinsicPG} PG">
+                <div class="res-line" style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.15);" title="Talentos/Memórias: {warPotential.talentsPG} PG | HIs (×4): {warPotential.intrinsicPG} PG | Atributos: {warPotential.statsPG} PG | Perícias: {warPotential.skillsPG} PG">
                     <span class="lbl" style="color: #ffaa00;"><i class="fas fa-crosshairs"></i> Potencial de Guerra</span>
                     <span class="val" style="color: #ffea00; font-weight: bold; text-shadow: 0 0 8px rgba(255,170,0,0.5);">{warPotential.totalPG} PG</span>
                 </div>

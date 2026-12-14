@@ -30,9 +30,18 @@
             auraType: "ki_saiyan",
             auraColor: "#ffea00",
             auraColor2: "#ff6600",
-            auraIntensity: 1.0
+            auraIntensity: 1.0,
+            customAnimPath: "",
+            customUseTint: false,
+            customTintColor: "#ffffff",
+            customScale: 1.6,
+            customOpacity: 0.9,
+            customBlendAdd: true,
+            customBelowToken: true
         };
     }
+
+    const hasSequencer = Boolean(globalThis.Sequence && globalThis.Sequencer);
 
     $: activeAura = token?.document?.getFlag(MODULE_ID, "activeAura") || null;
 
@@ -64,20 +73,42 @@
         await saveProfiles(visualProfiles.filter(p => p.id !== id));
     }
 
+    function bringFilePickerToFront(fp) {
+        const bump = () => {
+            try {
+                const el = fp?.element?.[0] || fp?.element;
+                if (el?.style) el.style.zIndex = "100500";
+                fp?.bringToTop?.();
+            } catch {}
+            document.querySelectorAll(".filepicker, .application.filepicker, #filepicker").forEach((node) => {
+                if (node?.style) node.style.zIndex = "100500";
+            });
+        };
+        setTimeout(bump, 40);
+        setTimeout(bump, 180);
+        setTimeout(bump, 400);
+    }
+
     function pickAudio(targetCallback, current = "") {
-        new FilePicker({
+        const FP = foundry?.applications?.apps?.FilePicker?.implementation || globalThis.FilePicker;
+        const fp = new FP({
             type: "audio",
             current,
             callback: (path) => targetCallback(path)
-        }).browse();
+        });
+        fp.browse();
+        bringFilePickerToFront(fp);
     }
 
     function pickImage(targetCallback, current = "") {
-        new FilePicker({
+        const FP = foundry?.applications?.apps?.FilePicker?.implementation || globalThis.FilePicker;
+        const fp = new FP({
             type: "imagevideo",
             current,
             callback: (path) => targetCallback(path)
-        }).browse();
+        });
+        fp.browse();
+        bringFilePickerToFront(fp);
     }
 
     async function handleTransform(p) {
@@ -206,16 +237,55 @@
                                         {/each}
                                     </select>
                                 </label>
-                                <label>Cor Primária
-                                    <input type="color" value={p.auraColor || "#ffea00"} on:change={(e) => updateProfileField(p.id, 'auraColor', e.target.value)} style="height:28px; padding:0;" />
-                                </label>
-                                <label>Cor Secundária
-                                    <input type="color" value={p.auraColor2 || "#ff6600"} on:change={(e) => updateProfileField(p.id, 'auraColor2', e.target.value)} style="height:28px; padding:0;" />
-                                </label>
-                                <label>Intensidade ({(p.auraIntensity ?? 1.0).toFixed(1)}x)
-                                    <input type="range" min="0.5" max="2" step="0.1" value={p.auraIntensity ?? 1.0} on:change={(e) => updateProfileField(p.id, 'auraIntensity', parseFloat(e.target.value))} />
-                                </label>
+                                {#if (p.auraType || "none") !== "custom_anim"}
+                                    <label>Cor Primária
+                                        <input type="color" value={p.auraColor || "#ffea00"} on:change={(e) => updateProfileField(p.id, 'auraColor', e.target.value)} style="height:28px; padding:0;" />
+                                    </label>
+                                    <label>Cor Secundária
+                                        <input type="color" value={p.auraColor2 || "#ff6600"} on:change={(e) => updateProfileField(p.id, 'auraColor2', e.target.value)} style="height:28px; padding:0;" />
+                                    </label>
+                                    <label>Intensidade ({(p.auraIntensity ?? 1.0).toFixed(1)}x)
+                                        <input type="range" min="0.5" max="2" step="0.1" value={p.auraIntensity ?? 1.0} on:change={(e) => updateProfileField(p.id, 'auraIntensity', parseFloat(e.target.value))} />
+                                    </label>
+                                {:else}
+                                    <label style="grid-column: span 3;">Arquivo da Animação (.webm / .mp4 / .gif / .webp{hasSequencer ? " ou chave Sequencer" : ""})
+                                        <div class="tt-input-pick">
+                                            <input type="text" value={p.customAnimPath || ""} on:change={(e) => updateProfileField(p.id, 'customAnimPath', e.target.value)} placeholder={hasSequencer ? "modules/jb2a_.../aura.webm ou jb2a.aura..." : "modules/outro-modulo/.../animacao.webm"} />
+                                            <button type="button" on:click={() => pickImage(path => updateProfileField(p.id, 'customAnimPath', path), p.customAnimPath || "modules/")} title="Escolher Animação em outro módulo"><i class="fas fa-film"></i></button>
+                                        </div>
+                                    </label>
+                                {/if}
                             </div>
+
+                            {#if (p.auraType || "none") === "custom_anim"}
+                                <div class="tt-custom-box">
+                                    <div class="tt-grid-4">
+                                        <label class="tt-chk-inline">
+                                            <input type="checkbox" checked={Boolean(p.customUseTint)} on:change={(e) => updateProfileField(p.id, 'customUseTint', e.target.checked)} />
+                                            <span>Tingir Cor Geral</span>
+                                        </label>
+                                        <label>Cor Geral (Tint)
+                                            <input type="color" value={p.customTintColor || "#ffffff"} disabled={!p.customUseTint} on:change={(e) => updateProfileField(p.id, 'customTintColor', e.target.value)} style="height:28px; padding:0; opacity:{p.customUseTint ? 1 : 0.35};" />
+                                        </label>
+                                        <label>Tamanho ({Number(p.customScale ?? 1.6).toFixed(1)}x)
+                                            <input type="range" min="0.5" max="3.5" step="0.1" value={p.customScale ?? 1.6} on:change={(e) => updateProfileField(p.id, 'customScale', parseFloat(e.target.value))} />
+                                        </label>
+                                        <label>Opacidade ({Math.round(Number(p.customOpacity ?? 0.9) * 100)}%)
+                                            <input type="range" min="0.1" max="1" step="0.05" value={p.customOpacity ?? 0.9} on:change={(e) => updateProfileField(p.id, 'customOpacity', parseFloat(e.target.value))} />
+                                        </label>
+                                    </div>
+                                    <div class="tt-custom-toggles">
+                                        <label class="tt-chk-inline">
+                                            <input type="checkbox" checked={p.customBlendAdd !== false} on:change={(e) => updateProfileField(p.id, 'customBlendAdd', e.target.checked)} />
+                                            <span>Brilho Aditivo (Remove fundo preto)</span>
+                                        </label>
+                                        <label class="tt-chk-inline">
+                                            <input type="checkbox" checked={p.customBelowToken !== false} on:change={(e) => updateProfileField(p.id, 'customBelowToken', e.target.checked)} />
+                                            <span>Exibir atrás do Token</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            {/if}
                         </div>
                     {/if}
                 </div>
@@ -271,16 +341,55 @@
                             {/each}
                         </select>
                     </label>
-                    <label>Cor Primária
-                        <input type="color" bind:value={newProfile.auraColor} style="height:28px; padding:0;" />
-                    </label>
-                    <label>Cor Secundária
-                        <input type="color" bind:value={newProfile.auraColor2} style="height:28px; padding:0;" />
-                    </label>
-                    <label>Intensidade ({newProfile.auraIntensity.toFixed(1)}x)
-                        <input type="range" min="0.5" max="2" step="0.1" bind:value={newProfile.auraIntensity} />
-                    </label>
+                    {#if newProfile.auraType !== "custom_anim"}
+                        <label>Cor Primária
+                            <input type="color" bind:value={newProfile.auraColor} style="height:28px; padding:0;" />
+                        </label>
+                        <label>Cor Secundária
+                            <input type="color" bind:value={newProfile.auraColor2} style="height:28px; padding:0;" />
+                        </label>
+                        <label>Intensidade ({newProfile.auraIntensity.toFixed(1)}x)
+                            <input type="range" min="0.5" max="2" step="0.1" bind:value={newProfile.auraIntensity} />
+                        </label>
+                    {:else}
+                        <label style="grid-column: span 3;">Arquivo da Animação (.webm / .mp4 / .gif / .webp{hasSequencer ? " ou chave Sequencer" : ""})
+                            <div class="tt-input-pick">
+                                <input type="text" bind:value={newProfile.customAnimPath} placeholder={hasSequencer ? "modules/jb2a_.../aura.webm ou jb2a.aura..." : "modules/outro-modulo/.../animacao.webm"} />
+                                <button type="button" on:click={() => pickImage(path => newProfile.customAnimPath = path, newProfile.customAnimPath || "modules/")} title="Escolher Animação em outro módulo"><i class="fas fa-film"></i></button>
+                            </div>
+                        </label>
+                    {/if}
                 </div>
+
+                {#if newProfile.auraType === "custom_anim"}
+                    <div class="tt-custom-box">
+                        <div class="tt-grid-4">
+                            <label class="tt-chk-inline">
+                                <input type="checkbox" bind:checked={newProfile.customUseTint} />
+                                <span>Tingir Cor Geral</span>
+                            </label>
+                            <label>Cor Geral (Tint)
+                                <input type="color" bind:value={newProfile.customTintColor} disabled={!newProfile.customUseTint} style="height:28px; padding:0; opacity:{newProfile.customUseTint ? 1 : 0.35};" />
+                            </label>
+                            <label>Tamanho ({Number(newProfile.customScale).toFixed(1)}x)
+                                <input type="range" min="0.5" max="3.5" step="0.1" bind:value={newProfile.customScale} />
+                            </label>
+                            <label>Opacidade ({Math.round(Number(newProfile.customOpacity) * 100)}%)
+                                <input type="range" min="0.1" max="1" step="0.05" bind:value={newProfile.customOpacity} />
+                            </label>
+                        </div>
+                        <div class="tt-custom-toggles">
+                            <label class="tt-chk-inline">
+                                <input type="checkbox" bind:checked={newProfile.customBlendAdd} />
+                                <span>Brilho Aditivo (Remove fundo preto)</span>
+                            </label>
+                            <label class="tt-chk-inline">
+                                <input type="checkbox" bind:checked={newProfile.customBelowToken} />
+                                <span>Exibir atrás do Token</span>
+                            </label>
+                        </div>
+                    </div>
+                {/if}
 
                 <div style="display:flex; justify-content:flex-end; margin-top:10px;">
                     <button type="button" class="tt-btn add" on:click={addProfile}>
@@ -297,7 +406,7 @@
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.72);
-        z-index: 99999;
+        z-index: 95;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -459,6 +568,38 @@
         color: #00e5ff;
         padding: 0 8px;
         border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .tt-custom-box {
+        margin-top: 8px;
+        padding: 8px 10px;
+        background: rgba(0, 229, 255, 0.06);
+        border: 1px dashed rgba(0, 229, 255, 0.35);
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .tt-custom-toggles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-top: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tt-chk-inline {
+        flex-direction: row !important;
+        align-items: center;
+        gap: 6px !important;
+        cursor: pointer;
+        color: #cbd5e1 !important;
+    }
+    .tt-chk-inline input[type="checkbox"] {
+        width: 14px !important;
+        height: 14px !important;
+        margin: 0;
+        accent-color: #00e5ff;
         cursor: pointer;
     }
 </style>

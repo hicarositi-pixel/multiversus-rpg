@@ -16,8 +16,29 @@ export const AURA_TYPES = [
     { id: "lightning", label: "Descarga Elétrica / Raios", icon: "fa-bolt" },
     { id: "flame_ring", label: "Anel de Chamas / Inferno", icon: "fa-fire-alt" },
     { id: "void_pulse", label: "Abismo / Pulso Sombrio", icon: "fa-circle-notch" },
-    { id: "divine_halo", label: "Halo Divino / Radiante", icon: "fa-sun" }
+    { id: "divine_halo", label: "Halo Divino / Radiante", icon: "fa-sun" },
+    { id: "custom_anim", label: "Animação Personalizada (Outro Módulo / Arquivo)", icon: "fa-film" }
 ];
+
+function isVideoPath(path) {
+    return /\.(webm|mp4|m4v|ogv)(\?.*)?$/i.test(String(path || "").trim());
+}
+
+function isSequencerDbKey(path) {
+    const clean = String(path || "").trim();
+    if (!clean || clean.includes("/") || clean.includes("\\")) return false;
+    if (/\.(webm|mp4|m4v|ogv|gif|webp|png|jpe?g|svg)(\?.*)?$/i.test(clean)) return false;
+    return Boolean(globalThis.Sequence && globalThis.Sequencer?.Database?.entryExists?.(clean));
+}
+
+function stopSequencerAura(token) {
+    if (!token) return;
+    try {
+        if (globalThis.Sequencer?.EffectManager?.endEffects) {
+            globalThis.Sequencer.EffectManager.endEffects({ name: `mv-custom-aura-${token.id}`, object: token });
+        }
+    } catch {}
+}
 
 function hexToNumber(hex, fallback = 0xffea00) {
     if (typeof hex === "number") return hex;
@@ -84,6 +105,20 @@ export function triggerTransformBurst(token, color1 = "#ffea00", color2 = "#ff66
 
 function removeAuraGraphics(token) {
     if (!token) return;
+    stopSequencerAura(token);
+    if (token._mvAuraState?.videoEl) {
+        try {
+            token._mvAuraState.videoEl.pause();
+            token._mvAuraState.videoEl.removeAttribute("src");
+            token._mvAuraState.videoEl.load();
+        } catch {}
+    }
+    if (token._mvAuraState?.sprite) {
+        try {
+            token._mvAuraState.sprite.parent?.removeChild(token._mvAuraState.sprite);
+            token._mvAuraState.sprite.destroy({ texture: Boolean(token._mvAuraState.ownsTexture), baseTexture: Boolean(token._mvAuraState.ownsTexture) });
+        } catch {}
+    }
     if (token._mvAuraState?.graphics) {
         try {
             token._mvAuraState.graphics.parent?.removeChild(token._mvAuraState.graphics);
@@ -93,12 +128,134 @@ function removeAuraGraphics(token) {
     token._mvAuraState = null;
 }
 
+function mountCustomAnimationAura(token, aura) {
+    const rawPath = String(aura.customAnimPath || "").trim();
+    if (!rawPath) {
+        removeAuraGraphics(token);
+        return;
+    }
+
+    const scaleMult = Math.min(3.5, Math.max(0.4, Number(aura.customScale ?? 1.6)));
+    const opacity = Math.min(1, Math.max(0.1, Number(aura.customOpacity ?? 0.9)));
+    const useTint = Boolean(aura.customUseTint);
+    const tintNum = useTint ? hexToNumber(aura.customTintColor || aura.color, 0xffffff) : 0xffffff;
+    const blendAdd = aura.customBlendAdd !== false;
+    const belowToken = aura.customBelowToken !== false;
+
+    const sig = JSON.stringify({ rawPath, scaleMult, opacity, useTint, tintNum, blendAdd, belowToken });
+    if (token._mvAuraState?.isCustom && token._mvAuraState.customSig === sig) {
+        return;
+    }
+
+    removeAuraGraphics(token);
+
+    // 1) Se for chave do banco do Sequencer e o módulo Sequencer estiver ativo
+    if (isSequencerDbKey(rawPath)) {
+        try {
+            const seq = new globalThis.Sequence();
+            const eff = seq.effect()
+                .file(rawPath)
+                .name(`mv-custom-aura-${token.id}`)
+                .attachTo(token)
+                .scaleToObject(scaleMult)
+                .opacity(opacity)
+                .belowTokens(belowToken)
+                .persist();
+            if (useTint) eff.tint(tintNum);
+            seq.play();
+            token._mvAuraState = { isCustom: true, isSequencer: true, customSig: sig, aura };
+            return;
+        } catch (err) {
+            console.warn("[MV Transform] Falha ao tocar animação via Sequencer, tentando PIXI:", err);
+        }
+    }
+
+    // 2) Renderização nativa PIXI Sprite (funciona com .webm, .mp4, .gif, .webp, .png de qualquer módulo sem depender do Sequencer!)
+    const cleanPath = sanitizeUrl(rawPath) || rawPath;
+    let texture = null;
+    let videoEl = null;
+    let ownsTexture = false;
+
+    try {
+        if (isVideoPath(cleanPath)) {
+            videoEl = document.createElement("video");
+            videoEl.src = cleanPath;
+            videoEl.crossOrigin = "anonymous";
+            videoEl.loop = true;
+            videoEl.muted = true;
+            videoEl.playsInline = true;
+            videoEl.autoplay = true;
+            videoEl.play().catch(() => {});
+            texture = PIXI.Texture.from(videoEl);
+            ownsTexture = true;
+        } else {
+            texture = PIXI.Texture.from(cleanPath);
+        }
+    } catch (err) {
+        console.warn("[MV Transform] Falha ao carregar animação personalizada:", err);
+        return;
+    }
+
+    const sprite = new PIXI.Sprite(texture);
+    sprite.anchor.set(0.5, 0.5);
+    sprite.alpha = opacity;
+    sprite.tint = tintNum;
+    sprite.zIndex = belowToken ? -10 : 120;
+    try {
+        sprite.blendMode = blendAdd ? (PIXI.BLEND_MODES?.ADD ?? "add") : (PIXI.BLEND_MODES?.NORMAL ?? "normal");
+    } catch {}
+
+    const syncSize = () => {
+        if (sprite.destroyed || !token.document) return;
+        const w = token.w || (token.document.width * (canvas.grid?.size || 100));
+        const h = token.h || (token.document.height * (canvas.grid?.size || 100));
+        const targetSize = Math.max(w, h) * scaleMult;
+        sprite.position.set(w / 2, h / 2);
+        sprite.width = targetSize;
+        sprite.height = targetSize;
+    };
+    syncSize();
+    if (videoEl) {
+        videoEl.addEventListener("loadedmetadata", syncSize, { once: true });
+    } else if (texture?.baseTexture && !texture.baseTexture.valid) {
+        texture.baseTexture.once?.("loaded", syncSize);
+    }
+
+    try {
+        if (belowToken) token.addChildAt(sprite, 0);
+        else token.addChild(sprite);
+    } catch {
+        token.addChild(sprite);
+    }
+
+    token._mvAuraState = {
+        isCustom: true,
+        isSequencer: false,
+        customSig: sig,
+        sprite,
+        videoEl,
+        ownsTexture,
+        syncSize,
+        aura
+    };
+    ensureTicker();
+}
+
 export function syncTokenAura(token) {
     if (!token || !token.document || !globalThis.PIXI) return;
     const aura = token.document.getFlag(MODULE_ID, "activeAura");
     if (!aura || !aura.type || aura.type === "none") {
         removeAuraGraphics(token);
         return;
+    }
+
+    if (aura.type === "custom_anim") {
+        mountCustomAnimationAura(token, aura);
+        return;
+    }
+
+    if (token._mvAuraState?.isCustom) {
+        removeAuraGraphics(token);
     }
 
     if (!token._mvAuraState || !token._mvAuraState.graphics || token._mvAuraState.graphics.destroyed) {
@@ -420,7 +577,11 @@ function tickAllAuras(tickerOrDelta) {
 
     for (const token of canvas.tokens.placeables) {
         if (token._mvAuraState) {
-            drawAuraFrame(token, token._mvAuraState, deltaSec);
+            if (token._mvAuraState.isCustom) {
+                token._mvAuraState.syncSize?.();
+            } else {
+                drawAuraFrame(token, token._mvAuraState, deltaSec);
+            }
         }
     }
 
@@ -495,6 +656,13 @@ export async function applyVisualTransformation(actor, token, profile) {
             color: profile.auraColor || "#ffea00",
             color2: profile.auraColor2 || profile.auraColor || "#ff6600",
             intensity: Number(profile.auraIntensity ?? 1.0),
+            customAnimPath: String(profile.customAnimPath || "").trim(),
+            customUseTint: Boolean(profile.customUseTint),
+            customTintColor: profile.customTintColor || profile.auraColor || "#ffffff",
+            customScale: Number(profile.customScale ?? 1.6),
+            customOpacity: Number(profile.customOpacity ?? 0.9),
+            customBlendAdd: profile.customBlendAdd !== false,
+            customBelowToken: profile.customBelowToken !== false,
             profileId: profile.id,
             profileName: profile.name
         }
