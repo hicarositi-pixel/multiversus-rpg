@@ -4,13 +4,22 @@
     import StoreCard from './StoreCard.svelte'; 
     import { StoreDatabase } from './StoreDatabase.js';
     import { normalizeStoreItem } from './utils/PowerRules.js';
+    import { SHEET_THEMES } from './data/SheetThemeDB.js';
+    import { CustomThemeDB } from './database/CustomThemeDB.js';
 
     export let storeItems = []; 
     const dispatch = createEventDispatcher();
 
     // CONFIGURAÇÃO
-    const TAGS = ["Talentos Principais", "Talentos Secundários", "Memórias", "Habilidades Especiais", "Habilidades Intrínsecas", "Itens", "Veículos", "Portais", "Bases", "Contatos", "Criaturas", "Origens", "Passe"];
+    const TAGS = ["Talentos Principais", "Talentos Secundários", "Memórias", "Habilidades Especiais", "Habilidades Intrínsecas", "Itens", "Veículos", "Portais", "Bases", "Contatos", "Criaturas", "Origens", "Temas", "Passe"];
     const RARITIES = ["Comum", "Raro", "Lendário", "Mítico", "Universal", "Multiversal"];
+    $: availableSheetThemes = (() => {
+        try { CustomThemeDB.syncAll(); } catch {}
+        return Object.entries(SHEET_THEMES || {}).map(([key, obj]) => ({
+            key,
+            label: obj?.label || key.toUpperCase()
+        }));
+    })();
 
     // REGRAS
     const PB_RULES = {
@@ -204,6 +213,10 @@ function refreshAllData() {
         return XP_RULES[draft.systemTag] ?? 0;
     })();
     $: suggPrice = (() => {
+        if (draft.systemTag === "Temas") {
+            const lvl = rarityWeight[draft.rarity] || 1;
+            return 50 + ((lvl - 1) * 30);
+        }
         if (draft.systemTag === "Habilidades Intrínsecas") {
             return (PB_RULES["Talentos Principais"][draft.rarity] || 0) * 100;
         }
@@ -224,6 +237,9 @@ function refreshAllData() {
             if (itemToSave.system.costPerDie === 0) itemToSave.system.costPerDie = suggPB;
             if (itemToSave.system.xpCost === 0) itemToSave.system.xpCost = suggXP;
             if (itemToSave.price === 0) itemToSave.price = suggPrice;
+            if (itemToSave.systemTag === "Temas") {
+                itemToSave.system.inExclusiveRotation = false;
+            }
 
             const normRes = normalizeStoreItem(itemToSave);
 
@@ -455,6 +471,17 @@ function refreshAllData() {
                     <div class="field"><label>TIPO</label> <select bind:value={draft.systemTag}>{#each TAGS as t} <option value={t}>{t}</option> {/each}</select></div>
                     <div class="field"><label>RARIDADE</label> <select bind:value={draft.rarity}>{#each RARITIES as r} <option value={r}>{r}</option> {/each}</select></div>
                 </div>
+                {#if draft.systemTag === "Temas"}
+                    <div class="field">
+                        <label style="color:#38bdf8;">TEMA DE FICHA VINCULADO (DESBLOQUEIO NO ESTOQUE)</label>
+                        <select bind:value={draft.system.themeKey}>
+                            <option value="">-- Detectar pelo Nome do Item --</option>
+                            {#each availableSheetThemes as st}
+                                <option value={st.key}>{st.label} ({st.key})</option>
+                            {/each}
+                        </select>
+                    </div>
+                {/if}
                 <div class="field"><label>TAG DE SÉRIE (BASE)</label> <input type="text" bind:value={serialBase} placeholder="Ex: MVB-01" style="color: #00ff41;" disabled={isManualMode} /></div>
                 <div class="field"><label>IMAGEM (URL)</label> <input type="text" bind:value={draft.img} /></div>
                 <div class="preview-card-box">

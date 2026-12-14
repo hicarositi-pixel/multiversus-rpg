@@ -15,6 +15,7 @@ export function initDados3DAddonV4() {
     const NS = "multiversus-rpg";
     const LS_CFG_KEY = "mv_ore_three3d_cfg_v35";
     const MAX_SIMULTANEOUS = 4;
+    window._mvDiceV4Active = true;
 
     // ------------------------------------------------------------------------
     // 0. DESATIVA APENAS OS HOOKS DO v3.5 EM MEMÓRIA (ZERO CONFLITO / ZERO DUPLICAÇÃO)
@@ -24,11 +25,7 @@ export function initDados3DAddonV4() {
             const list = Hooks.events?.[hookName];
             if (!Array.isArray(list)) return;
             [...list].forEach((entry) => {
-                const src = String(entry?.fn || "");
-                if (
-                    src.includes("Aviso Three.js ORE v3.5") ||
-                    src.includes("fromInteractiveRollerId") && !src.includes("MV_ADDON_V4_TAG")
-                ) {
+                if (entry?.fn?._mvDiceV35 && !entry?.fn?._mvDiceV4) {
                     Hooks.off(hookName, entry.id ?? entry.fn);
                 }
             });
@@ -105,7 +102,7 @@ export function initDados3DAddonV4() {
     };
 
     const DEFAULT_CFG = {
-        skip3D: false, muted: false, allowInCombat: false, fastMode: false,
+        skip3D: false, muted: false, allowInCombat: true, fastMode: false,
         preset: "follow_theme", useThemeColors: true,
         diceColor: "#1d4ed8", numColor: "#ffffff", hdColor: "#b91c1c", wdColor: "#eab308",
         material: "glossy", faceImageUrl: "", rollEffect: "shockwave", critEffect: "white_burst"
@@ -141,6 +138,7 @@ export function initDados3DAddonV4() {
         const theme = getActiveUserTheme();
         const autoNum = getLuminance(theme.primary) > 0.72 ? "#06080f" : "#ffffff";
         return {
+            preset: cfg.preset || "follow_theme",
             diceColor: cfg.useThemeColors ? theme.primary : toHex6(cfg.diceColor, "#1d4ed8"),
             numColor: cfg.useThemeColors ? autoNum : toHex6(cfg.numColor, "#ffffff"),
             hdColor: toHex6(cfg.hdColor, "#b91c1c"),
@@ -832,7 +830,7 @@ export function initDados3DAddonV4() {
             }
             return null;
         }
-        if (opts.theme?.key === "gameplay") {
+        if (opts.theme?.key === "gameplay" || opts.diceStyle?.preset === "arcade_pixel") {
             return launchArcade2DStage(opts);
         }
         return launchThree3DStage(opts);
@@ -1768,8 +1766,7 @@ if (p < 0.28) {
     // ------------------------------------------------------------------------
     // 9. HOOKS DE CHAT: PRIVACIDADE v13 + NOME/NOTA + VITRINE DE MINI-DADOS
     // ------------------------------------------------------------------------
-    Hooks.on("preCreateChatMessage", (doc) => {
-        /* MV_ADDON_V4_TAG */
+    const _v4PreCreate = (doc) => {
         try {
             let content = String(doc.content || "");
             if (!content.includes("ore-chat-card")) return;
@@ -1814,11 +1811,20 @@ if (p < 0.28) {
                     fromInteractiveRollerId: inp.skipSelfMsg ? game.user.id : null
                 };
                 pendingRollInput = null;
+            } else {
+                // Garante que mesmo rolagens diretas (sem passar pelo pendingRollInput) carimbem o tema e estilo 3D do usuário para todos os jogadores
+                updates[`flags.${NS}.mvOreMeta`] = {
+                    diceStyle: getMyDiceStyle(),
+                    themeKey: detectActiveThemeKey(game.user),
+                    fromInteractiveRollerId: null
+                };
             }
 
             if (Object.keys(updates).length) doc.updateSource(updates);
         } catch (_) {}
-    });
+    };
+    _v4PreCreate._mvDiceV4 = true;
+    Hooks.on("preCreateChatMessage", _v4PreCreate);
 
     function parseMessageToRoll(message) {
         const html = String(message?.content || "");
@@ -1846,13 +1852,15 @@ if (p < 0.28) {
             dice = rawVals.map((v) => (v === 10 && hdLeft-- > 0) ? { type: "hd", val: 10 } : { type: "d", val: v });
         }
 
+        const authorId = message.author?.id || message.user;
+        const isMine = authorId === game.user?.id;
         const stamped = message.flags?.[NS]?.mvRollTheme;
-        const themeKey = meta?.themeKey || stamped?.key || "terminal";
-        const theme = stamped?.primary ? { ...stamped, key: themeKey } : {
+        const themeKey = meta?.themeKey || stamped?.key || (isMine ? detectActiveThemeKey(game.user) : "terminal");
+        const theme = stamped?.primary ? { ...stamped, key: themeKey } : (isMine ? { ...getActiveUserTheme(), key: themeKey } : {
             key: themeKey, primary: "#00ff41", secondary: "#00bfff", bg: "#070a12",
             fontHead: "'Share Tech Mono', monospace", fontBody: "'Share Tech Mono', monospace", radius: "8px"
-        };
-        const diceStyle = meta?.diceStyle || { diceColor: theme.primary, numColor: "#ffffff", hdColor: "#b91c1c", wdColor: "#eab308", material: "glossy", fontHead: theme.fontHead };
+        });
+        const diceStyle = meta?.diceStyle || (isMine ? getMyDiceStyle() : { preset: "follow_theme", diceColor: theme.primary, numColor: "#ffffff", hdColor: "#b91c1c", wdColor: "#eab308", material: "glossy", fontHead: theme.fontHead });
         return { actionName, actorName, dice, theme, diceStyle, meta };
     }
 
@@ -1907,9 +1915,9 @@ if (p < 0.28) {
         decorateChatCardWithDiceTray(msg, el);
     });
 
-    Hooks.on("createChatMessage", (message) => {
-        /* MV_ADDON_V4_TAG */
+    const _v4Create = (message) => {
         try {
+            if (message.flags?.[NS]?.mvPartialRoll?.isPartial) return;
             const cfg = getCfg();
             if (cfg.skip3D) return;
             if (!cfg.allowInCombat && game.combat?.started) return;
@@ -1947,7 +1955,9 @@ if (p < 0.28) {
         } catch (err) {
             console.warn("Multiversus | Aviso Dados Add-On v4:", err);
         }
-    });
+    };
+    _v4Create._mvDiceV4 = true;
+    Hooks.on("createChatMessage", _v4Create);
 
     // ------------------------------------------------------------------------
     // 10. BOOT + CONEXÃO COM BOTÕES PERMANENTES & API EXTENSÍVEL

@@ -118,7 +118,7 @@ export function initTemaGlobalUI() {
         }
     };
 
-    const TIER_RANK = { cobre: 0, prata: 1, ouro: 2, diamante: 3, gambiarrite: 4, none: 99 };
+    const TIER_RANK = { cobre: 0, prata: 1, ouro: 2, diamante: 3, gambiarrite: 4, exclusivo: 99, none: 99 };
 
     function getAllThemesCatalog() {
         const catalog = {};
@@ -169,10 +169,34 @@ export function initTemaGlobalUI() {
         }
     }
 
+    function userOwnsThemeInStash(themeKey, themeLabel, user = game.user) {
+        if (!user) return false;
+        try {
+            const pData = user.getFlag?.(NS, "playerData") || { items: [] };
+            const items = Array.isArray(pData.items) ? pData.items : [];
+            const k = String(themeKey || "").toLowerCase().trim();
+            const lbl = String(themeLabel || "").toLowerCase().trim();
+            return items.some((it) => {
+                if (!it) return false;
+                const tag = String(it.systemTag || it.type || it.system?.category || "").toLowerCase();
+                if (!tag.includes("tema")) return false;
+                const itKey = String(it.themeKey || it.system?.themeKey || "").toLowerCase().trim();
+                const itName = String(it.name || "").toLowerCase().trim();
+                if (itKey && itKey === k) return true;
+                if (k && itName.includes(k)) return true;
+                if (lbl && itName.includes(lbl)) return true;
+                return false;
+            });
+        } catch (_) {
+            return false;
+        }
+    }
+
     function canUserUseTheme(theme, user = game.user) {
         if (!theme || !user) return false;
         if (user.isGM) return true;
         if (Array.isArray(theme.allowedUsers) && theme.allowedUsers.includes(user.id)) return true;
+        if (userOwnsThemeInStash(theme.key, theme.label, user)) return true;
         const req = TIER_RANK[String(theme.minPassTier || "cobre").toLowerCase()] ?? 0;
         if (req >= 99) return false;
         return getUserPassRank(user) >= req;
@@ -594,6 +618,7 @@ export function initTemaGlobalUI() {
         const body = document.body;
         body.classList.add("mv-ui-themed");
         body.classList.toggle("mv-ui-lite", isLite);
+        body.dataset.mvUiTheme = theme.key || "terminal";
 
         body.style.setProperty("--mv-ui-p", theme.primary);
         body.style.setProperty("--mv-ui-s", theme.secondary);

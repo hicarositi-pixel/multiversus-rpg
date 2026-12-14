@@ -85,6 +85,7 @@
                 enabled: true,
                 shapePreset: "rounded-glass",
                 iconShape: "clipped",
+                iconLayout: "grid",
                 bgAnimation: "embers",
                 hoverAnimation: "heat-wave",
                 scannerAnimation: "burn-aura",
@@ -191,6 +192,10 @@
                     enabled: Boolean(src?.modularConfig?.enabled),
                     shapePreset: src?.modularConfig?.shapePreset || "rounded-glass",
                     iconShape: src?.modularConfig?.iconShape || "clipped",
+                    iconLayout: src?.modularConfig?.iconLayout || src?.iconLayout || "grid",
+                    customIconPositions: src?.modularConfig?.customIconPositions
+                        ? JSON.parse(JSON.stringify(src.modularConfig.customIconPositions))
+                        : {},
                     bgAnimation: src?.modularConfig?.bgAnimation || "none",
                     hoverAnimation: src?.modularConfig?.hoverAnimation || "neon-glow",
                     scannerAnimation: src?.modularConfig?.scannerAnimation || "pulse-ring",
@@ -369,6 +374,341 @@
         const raw = (editTalent.css || "").replace(/&/g, `.power-card.theme-preview-live`);
         return `<style>${raw}</style>`;
     })();
+
+    // =========================================================================
+    // IMPORTAR / EXPORTAR TEMAS EM JSON
+    // =========================================================================
+    let importFileInputEl = null;
+
+    function exportCurrentThemeJSON() {
+        const key = (isCreatingNew ? newKeyInput : selectedKey || "tema").trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_') || "tema";
+        const payload = studioMode === 'sheet'
+            ? {
+                mvThemeExport: true,
+                version: 1,
+                kind: 'sheet',
+                key,
+                theme: {
+                    ...JSON.parse(JSON.stringify(editSheet)),
+                    class: `theme-${key}`,
+                    extraCSS: editSheet.rawExtraCSS || ""
+                }
+            }
+            : {
+                mvThemeExport: true,
+                version: 1,
+                kind: 'talent',
+                key,
+                theme: JSON.parse(JSON.stringify(editTalent))
+            };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${key}_${studioMode === 'sheet' ? 'Tema_Ficha' : 'Tema_Talento'}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        ui.notifications.info(`Tema [${key}] exportado em JSON!`);
+    }
+
+    function triggerImportThemeJSON() {
+        importFileInputEl?.click();
+    }
+
+    async function handleImportThemeFile(e) {
+        const file = e.target?.files?.[0];
+        if (!file) return;
+        try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            const kind = parsed.kind === 'talent' ? 'talent' : 'sheet';
+            const rawTheme = parsed.theme || parsed;
+            const importedKey = String(parsed.key || rawTheme.key || file.name.replace(/\.json$/i, '')).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+
+            studioMode = kind;
+            isCreatingNew = true;
+            newKeyInput = importedKey;
+            selectedKey = importedKey;
+            editorSubTab = 'visual';
+
+            if (kind === 'sheet') {
+                editSheet = {
+                    label: rawTheme.label || importedKey.toUpperCase(),
+                    class: `theme-${importedKey}`,
+                    desc: rawTheme.desc || "",
+                    icon: rawTheme.icon || "fa-terminal",
+                    minPassTier: rawTheme.minPassTier || "cobre",
+                    allowedUsers: Array.isArray(rawTheme.allowedUsers) ? [...rawTheme.allowedUsers] : [],
+                    hideWhenLocked: Boolean(rawTheme.hideWhenLocked),
+                    vars: {
+                        "--c-primary": "#00ff41",
+                        "--c-secondary": "#00bfff",
+                        "--c-bg": "#050505",
+                        "--c-panel": "rgba(12, 16, 20, 0.85)",
+                        "--c-text": "#ffffff",
+                        "--font-head": "'Share Tech Mono', monospace",
+                        "--font-body": "'Share Tech Mono', monospace",
+                        ...(rawTheme.vars || {})
+                    },
+                    modularConfig: {
+                        enabled: Boolean(rawTheme.modularConfig?.enabled),
+                        shapePreset: rawTheme.modularConfig?.shapePreset || "rounded-glass",
+                        iconShape: rawTheme.modularConfig?.iconShape || "clipped",
+                        iconLayout: rawTheme.modularConfig?.iconLayout || rawTheme.iconLayout || "grid",
+                        customIconPositions: rawTheme.modularConfig?.customIconPositions
+                            ? JSON.parse(JSON.stringify(rawTheme.modularConfig.customIconPositions))
+                            : {},
+                        bgAnimation: rawTheme.modularConfig?.bgAnimation || "none",
+                        hoverAnimation: rawTheme.modularConfig?.hoverAnimation || "neon-glow",
+                        scannerAnimation: rawTheme.modularConfig?.scannerAnimation || "pulse-ring",
+                        barStyle: rawTheme.modularConfig?.barStyle || "gradient-flow",
+                        overlayImageUrl: rawTheme.modularConfig?.overlayImageUrl || ""
+                    },
+                    rawExtraCSS: rawTheme.rawExtraCSS !== undefined ? rawTheme.rawExtraCSS : (rawTheme.extraCSS || "")
+                };
+            } else {
+                const col = rawTheme.color || "#00ff41";
+                editTalent = {
+                    label: rawTheme.label || importedKey.toUpperCase(),
+                    icon: rawTheme.icon || "fa-bolt",
+                    color: col,
+                    desc: rawTheme.desc || "",
+                    minPassTier: rawTheme.minPassTier || "cobre",
+                    allowedUsers: Array.isArray(rawTheme.allowedUsers) ? [...rawTheme.allowedUsers] : [],
+                    hideWhenLocked: Boolean(rawTheme.hideWhenLocked),
+                    modularConfig: {
+                        bgStyle: rawTheme.modularConfig?.bgStyle || "linear-v",
+                        bgColor1: rawTheme.modularConfig?.bgColor1 || "#08080c",
+                        bgColor2: rawTheme.modularConfig?.bgColor2 || "#181824",
+                        borderColor: rawTheme.modularConfig?.borderColor || col,
+                        accentColor: rawTheme.modularConfig?.accentColor || col,
+                        nameColor: rawTheme.modularConfig?.nameColor || "#ffffff",
+                        borderStyle: rawTheme.modularConfig?.borderStyle || "solid",
+                        cardRadius: rawTheme.modularConfig?.cardRadius || "6px",
+                        iconBoxShape: rawTheme.modularConfig?.iconBoxShape || "rounded",
+                        cardAnimation: rawTheme.modularConfig?.cardAnimation || "holo-shine",
+                        fontFamily: rawTheme.modularConfig?.fontFamily || "'Segoe UI', sans-serif",
+                        dieNormalColor: rawTheme.modularConfig?.dieNormalColor || col,
+                        dieNormalAnim: rawTheme.modularConfig?.dieNormalAnim || "none",
+                        dieHardColor: rawTheme.modularConfig?.dieHardColor || "#ffffff",
+                        dieHardAnim: rawTheme.modularConfig?.dieHardAnim || "none",
+                        dieWiggleColor: rawTheme.modularConfig?.dieWiggleColor || "#ffcc00",
+                        dieWiggleAnim: rawTheme.modularConfig?.dieWiggleAnim || "reactor-pulse"
+                    },
+                    css: rawTheme.css || ""
+                };
+            }
+            ui.notifications.info(`Tema [${importedKey}] importado! Revise e clique em SALVAR TEMA para aplicar na mesa.`);
+        } catch (err) {
+            console.error("ThemeStudio | Erro ao importar JSON:", err);
+            ui.notifications.error("Arquivo JSON de tema inválido.");
+        } finally {
+            if (e.target) e.target.value = "";
+        }
+    }
+
+    // =========================================================================
+    // EDITOR VISUAL INTERATIVO DE LAYOUT DE ÍCONES (ARRASTAR & ALINHAR)
+    // =========================================================================
+    const DESKTOP_ICON_DEFS = [
+        { id: 'combat', icon: 'fa-crosshairs', label: 'ESTATÍSTICAS DE COMBATE' },
+        { id: 'profile', icon: 'fa-id-card', label: 'PERFIL' },
+        { id: 'stats', icon: 'fa-dna', label: 'ATRIBUTOS' },
+        { id: 'inv', icon: 'fa-box-open', label: 'INVENTÁRIO' },
+        { id: 'powers', icon: 'fa-bolt', label: 'TALENTOS' },
+        { id: 'survival', icon: 'fa-heartbeat', label: 'SOBREVIVENTE' },
+        { id: 'archives', icon: 'fa-folder-open', label: 'NEXUS / DATA' },
+        { id: 'testamento', icon: 'fa-file-signature', label: 'MEMORIAL' },
+        { id: 'bonds', icon: 'fa-chess-rook', label: 'VÍNCULOS & DOSSIÊS' },
+        { id: 'base', icon: 'fa-warehouse', label: 'BASE / GRUPO' },
+        { id: 'battlepass', icon: 'fa-trophy', label: 'BATTLE PASS' },
+        { id: 'settings', icon: 'fa-cogs', label: 'SISTEMA' },
+        { id: 'shutdown', icon: 'fa-power-off', label: 'DESLIGAR', danger: true }
+    ];
+
+    let showIconLayoutModal = false;
+    let draftIconPositions = {};
+    let draggingIconId = null;
+    let snapEnabled = true;
+    let showHelperGrid = true;
+    let iconCanvasEl = null;
+    let alignGuides = { x: null, y: null, matchedXIds: [], matchedYIds: [], centerX: false, centerY: false };
+
+    function buildPresetPositions(preset) {
+        const pos = {};
+        const total = DESKTOP_ICON_DEFS.length;
+        DESKTOP_ICON_DEFS.forEach((ic, idx) => {
+            if (preset === 'pentagram') {
+                const pts = [
+                    { x: 50, y: 15 }, { x: 68, y: 39 }, { x: 61, y: 74 }, { x: 39, y: 74 }, { x: 32, y: 39 },
+                    { x: 14, y: 20 }, { x: 10, y: 40 }, { x: 10, y: 60 }, { x: 14, y: 80 },
+                    { x: 86, y: 20 }, { x: 90, y: 40 }, { x: 90, y: 60 }, { x: 86, y: 80 }
+                ];
+                pos[ic.id] = { ...pts[idx % pts.length] };
+            } else if (preset === 'circle') {
+                if (idx === total - 1) {
+                    pos[ic.id] = { x: 50, y: 50 };
+                } else {
+                    const ang = ((idx / (total - 1)) * Math.PI * 2) - (Math.PI / 2);
+                    pos[ic.id] = {
+                        x: Number((50 + Math.cos(ang) * 34).toFixed(1)),
+                        y: Number((50 + Math.sin(ang) * 36).toFixed(1))
+                    };
+                }
+            } else if (preset === 'dock_bottom') {
+                const row = idx < 7 ? 0 : 1;
+                const col = row === 0 ? idx : idx - 7;
+                const colsInRow = row === 0 ? 7 : total - 7;
+                const x = 12 + (col / Math.max(1, colsInRow - 1)) * 76;
+                const y = row === 0 ? 70 : 87;
+                pos[ic.id] = { x: Number(x.toFixed(1)), y };
+            } else if (preset === 'sidebar_left') {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                pos[ic.id] = { x: col === 0 ? 11 : 24, y: Number((12 + row * 13.5).toFixed(1)) };
+            } else if (preset === 'twin_wings') {
+                const isRight = idx >= 7;
+                const localIdx = isRight ? idx - 7 : idx;
+                const col = localIdx % 2;
+                const row = Math.floor(localIdx / 2);
+                const x = isRight ? (col === 0 ? 76 : 89) : (col === 0 ? 11 : 24);
+                const y = Number((18 + row * 21).toFixed(1));
+                pos[ic.id] = { x, y };
+            } else {
+                // grid padrão (5 por linha)
+                const col = idx % 5;
+                const row = Math.floor(idx / 5);
+                pos[ic.id] = { x: Number((14 + col * 18).toFixed(1)), y: Number((18 + row * 28).toFixed(1)) };
+            }
+        });
+        return pos;
+    }
+
+    function openIconLayoutEditor() {
+        const existing = editSheet.modularConfig?.customIconPositions;
+        const hasValid = existing && Object.keys(existing).length >= DESKTOP_ICON_DEFS.length;
+        draftIconPositions = hasValid
+            ? JSON.parse(JSON.stringify(existing))
+            : buildPresetPositions(editSheet.modularConfig?.iconLayout || 'grid');
+        alignGuides = { x: null, y: null, matchedXIds: [], matchedYIds: [], centerX: false, centerY: false };
+        showIconLayoutModal = true;
+    }
+
+    function loadPresetIntoVisualEditor(preset) {
+        draftIconPositions = buildPresetPositions(preset);
+        alignGuides = { x: null, y: null, matchedXIds: [], matchedYIds: [], centerX: false, centerY: false };
+    }
+
+    function onIconPointerDown(e, iconId) {
+        e.preventDefault();
+        e.stopPropagation();
+        draggingIconId = iconId;
+
+        const onMove = (ev) => {
+            if (!draggingIconId || !iconCanvasEl) return;
+            const rect = iconCanvasEl.getBoundingClientRect();
+            let rawX = ((ev.clientX - rect.left) / rect.width) * 100;
+            let rawY = ((ev.clientY - rect.top) / rect.height) * 100;
+            rawX = Math.max(4, Math.min(96, rawX));
+            rawY = Math.max(7, Math.min(93, rawY));
+
+            let snappedX = rawX;
+            let snappedY = rawY;
+            let guideX = null;
+            let guideY = null;
+            const matchedXIds = [];
+            const matchedYIds = [];
+            let centerX = false;
+            let centerY = false;
+
+            const useSnap = snapEnabled && !ev.altKey;
+            const TOL_X = 1.25;
+            const TOL_Y = 1.6;
+
+            if (useSnap) {
+                // 1) Alinhamento com centro horizontal/vertical da ficha (50%)
+                if (Math.abs(rawX - 50) <= TOL_X) {
+                    snappedX = 50;
+                    guideX = 50;
+                    centerX = true;
+                }
+                if (Math.abs(rawY - 50) <= TOL_Y) {
+                    snappedY = 50;
+                    guideY = 50;
+                    centerY = true;
+                }
+
+                // 2) Alinhamento com qualquer outro ícone
+                let bestDx = guideX !== null ? Math.abs(rawX - guideX) : TOL_X + 1;
+                let bestDy = guideY !== null ? Math.abs(rawY - guideY) : TOL_Y + 1;
+
+                for (const [otherId, pt] of Object.entries(draftIconPositions)) {
+                    if (otherId === draggingIconId || !pt) continue;
+                    const dx = Math.abs(rawX - pt.x);
+                    if (dx <= TOL_X && dx <= bestDx) {
+                        bestDx = dx;
+                        snappedX = pt.x;
+                        guideX = pt.x;
+                        centerX = Math.abs(pt.x - 50) < 0.05;
+                    }
+                    const dy = Math.abs(rawY - pt.y);
+                    if (dy <= TOL_Y && dy <= bestDy) {
+                        bestDy = dy;
+                        snappedY = pt.y;
+                        guideY = pt.y;
+                        centerY = Math.abs(pt.y - 50) < 0.05;
+                    }
+                }
+
+                // Marca todos os ícones alinhados naquela linha X ou Y
+                if (guideX !== null) {
+                    for (const [otherId, pt] of Object.entries(draftIconPositions)) {
+                        if (otherId !== draggingIconId && pt && Math.abs(pt.x - guideX) < 0.15) {
+                            matchedXIds.push(otherId);
+                        }
+                    }
+                }
+                if (guideY !== null) {
+                    for (const [otherId, pt] of Object.entries(draftIconPositions)) {
+                        if (otherId !== draggingIconId && pt && Math.abs(pt.y - guideY) < 0.15) {
+                            matchedYIds.push(otherId);
+                        }
+                    }
+                }
+            }
+
+            draftIconPositions = {
+                ...draftIconPositions,
+                [draggingIconId]: {
+                    x: Number(snappedX.toFixed(1)),
+                    y: Number(snappedY.toFixed(1))
+                }
+            };
+            alignGuides = { x: guideX, y: guideY, matchedXIds, matchedYIds, centerX, centerY };
+        };
+
+        const onUp = () => {
+            draggingIconId = null;
+            alignGuides = { x: null, y: null, matchedXIds: [], matchedYIds: [], centerX: false, centerY: false };
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+    }
+
+    function applyIconLayoutModal() {
+        editSheet.modularConfig = {
+            ...editSheet.modularConfig,
+            iconLayout: 'custom',
+            customIconPositions: JSON.parse(JSON.stringify(draftIconPositions))
+        };
+        showIconLayoutModal = false;
+        ui.notifications.info("Layout personalizado de ícones aplicado! Clique em SALVAR TEMA para confirmar.");
+    }
 </script>
 
 <div class="theme-studio-root" in:fade={{ duration: 200 }}>
@@ -384,6 +724,13 @@
         </div>
 
         <div class="topbar-actions">
+            <input type="file" accept=".json,application/json" bind:this={importFileInputEl} on:change={handleImportThemeFile} style="display:none;" />
+            <button class="action-btn io-btn" on:click={triggerImportThemeJSON} title="Importar um tema exportado (.json)">
+                <i class="fas fa-file-import"></i> IMPORTAR JSON
+            </button>
+            <button class="action-btn io-btn" on:click={exportCurrentThemeJSON} title="Exportar o tema atual em arquivo .json">
+                <i class="fas fa-file-export"></i> EXPORTAR JSON
+            </button>
             <button class="action-btn new-btn" on:click={startNewTheme}>
                 <i class="fas fa-plus-circle"></i> + CRIAR {studioMode === 'sheet' ? 'TEMA DE FICHA' : 'TEMA DE TALENTO'}
             </button>
@@ -458,6 +805,11 @@
                 <button class:active={editorSubTab === 'modular'} on:click={() => editorSubTab = 'modular'}>
                     <i class="fas fa-magic"></i> 2. ANIMAÇÕES & MÓDULOS
                 </button>
+                {#if studioMode === 'sheet'}
+                    <button class="layout-launch-tab" on:click={openIconLayoutEditor} title="Abrir Ficha Interativa para arrastar e alinhar os 13 ícones">
+                        <i class="fas fa-arrows-alt"></i> POSIÇÃO DOS ÍCONES
+                    </button>
+                {/if}
                 <button class:active={editorSubTab === 'access'} on:click={() => editorSubTab = 'access'}>
                     <i class="fas fa-ticket-alt"></i> 3. PASSE & JOGADORES
                 </button>
@@ -604,6 +956,22 @@
                                         <option value="diamond">Losango / Gema 45°</option>
                                         <option value="rounded">Quadrado Suave (14px)</option>
                                     </select>
+                                </div>
+
+                                <div class="field">
+                                    <label>DISPOSIÇÃO DOS ÍCONES NA FICHA</label>
+                                    <select bind:value={editSheet.modularConfig.iconLayout}>
+                                        <option value="grid">Grade Padrão (Desktop)</option>
+                                        <option value="pentagram">Estrela / Pentagrama Mágico (Pontas + Arcos)</option>
+                                        <option value="circle">Círculo Orbital / Mandala</option>
+                                        <option value="dock_bottom">Dock Inferior (Centro Livre)</option>
+                                        <option value="sidebar_left">Barra Lateral Esquerda</option>
+                                        <option value="twin_wings">Asas Laterais (Esquerda & Direita)</option>
+                                        <option value="custom">✨ Personalizado (Arrastar & Alinhar na Ficha)</option>
+                                    </select>
+                                    <button type="button" class="open-layout-editor-btn" on:click={openIconLayoutEditor}>
+                                        <i class="fas fa-arrows-alt"></i> ABRIR EDITOR VISUAL DE FICHA (ARRASTAR & ALINHAR)
+                                    </button>
                                 </div>
 
                                 <div class="field">
@@ -1120,6 +1488,119 @@
             {/if}
         </aside>
     </div>
+
+    {#if showIconLayoutModal}
+        <div class="icon-layout-modal-backdrop" in:fade={{ duration: 150 }}>
+            <div class="icon-layout-modal">
+                <div class="ilm-header">
+                    <div class="ilm-title">
+                        <i class="fas fa-arrows-alt"></i>
+                        <span>EDITOR VISUAL DE ÍCONES DA FICHA — {editSheet.label}</span>
+                    </div>
+                    <div class="ilm-controls">
+                        <label class="ilm-toggle" title="Ativar/desativar imã de alinhamento (ou segure ALT enquanto arrasta)">
+                            <input type="checkbox" bind:checked={snapEnabled} />
+                            <span><i class="fas fa-magnet"></i> Imã / Alinhar</span>
+                        </label>
+                        <label class="ilm-toggle" title="Exibir grade guia 10% no fundo">
+                            <input type="checkbox" bind:checked={showHelperGrid} />
+                            <span><i class="fas fa-border-all"></i> Grade Guia</span>
+                        </label>
+                        <button type="button" class="ilm-btn apply" on:click={applyIconLayoutModal}>
+                            <i class="fas fa-check"></i> APLICAR POSIÇÕES
+                        </button>
+                        <button type="button" class="ilm-btn close" on:click={() => showIconLayoutModal = false}>
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ilm-presets-bar">
+                    <span class="ilm-presets-lbl"><i class="fas fa-magic"></i> BASE RÁPIDA:</span>
+                    <button type="button" on:click={() => loadPresetIntoVisualEditor('grid')}>Grade</button>
+                    <button type="button" on:click={() => loadPresetIntoVisualEditor('pentagram')}>Pentagrama</button>
+                    <button type="button" on:click={() => loadPresetIntoVisualEditor('circle')}>Círculo</button>
+                    <button type="button" on:click={() => loadPresetIntoVisualEditor('dock_bottom')}>Dock Inferior</button>
+                    <button type="button" on:click={() => loadPresetIntoVisualEditor('sidebar_left')}>Lateral Esq.</button>
+                    <button type="button" on:click={() => loadPresetIntoVisualEditor('twin_wings')}>Asas Laterais</button>
+                    <span class="ilm-hint">Arraste qualquer ícone. Linhas guias acendem ao alinhar com o centro ou outros ícones (segure <b>ALT</b> para mover livre).</span>
+                </div>
+
+                <div class="ilm-stage-wrap">
+                    {@html previewSheetScopedCSS}
+                    <div class="ilm-sheet-shell root-terminal theme-{activePreviewKey}" style="{previewSheetVars}">
+                        <div class="ilm-status-bar status-bar">
+                            <div><span class="led"></span> ONLINE</div>
+                            <div>MULTIVERSUS OS // {editSheet.label}</div>
+                            <div>PREVIEW DE FICHA</div>
+                        </div>
+
+                        <div
+                            class="ilm-canvas desktop-grid layout-custom"
+                            class:show-grid={showHelperGrid}
+                            bind:this={iconCanvasEl}
+                        >
+                            <!-- Eixos centrais sutis -->
+                            {#if showHelperGrid}
+                                <div class="ilm-center-axis-x"></div>
+                                <div class="ilm-center-axis-y"></div>
+                            {/if}
+
+                            <!-- Linhas Laser de Alinhamento Dinâmico -->
+                            {#if alignGuides.x !== null}
+                                <div
+                                    class="ilm-snap-line vertical"
+                                    class:is-center={alignGuides.centerX}
+                                    style="left: {alignGuides.x}%;"
+                                >
+                                    <span class="ilm-snap-badge">X: {alignGuides.x}% {alignGuides.centerX ? '• CENTRO' : '• ALINHADO'}</span>
+                                </div>
+                            {/if}
+                            {#if alignGuides.y !== null}
+                                <div
+                                    class="ilm-snap-line horizontal"
+                                    class:is-center={alignGuides.centerY}
+                                    style="top: {alignGuides.y}%;"
+                                >
+                                    <span class="ilm-snap-badge">Y: {alignGuides.y}% {alignGuides.centerY ? '• CENTRO' : '• ALINHADO'}</span>
+                                </div>
+                            {/if}
+
+                            <!-- 13 Ícones Arrastáveis -->
+                            {#each DESKTOP_ICON_DEFS as ic (ic.id)}
+                                {@const pos = draftIconPositions[ic.id] || { x: 50, y: 50 }}
+                                {@const isDragging = draggingIconId === ic.id}
+                                {@const isMatched = alignGuides.matchedXIds.includes(ic.id) || alignGuides.matchedYIds.includes(ic.id)}
+                                <div
+                                    class="ilm-drag-icon icon-btn"
+                                    class:danger={ic.danger}
+                                    class:is-dragging={isDragging}
+                                    class:is-matched={isMatched}
+                                    style="left: {pos.x}%; top: {pos.y}%;"
+                                    on:pointerdown={(e) => onIconPointerDown(e, ic.id)}
+                                    title="Arraste para posicionar ({pos.x}%, {pos.y}%)"
+                                >
+                                    {#if isDragging}
+                                        <div class="ilm-coord-pill">
+                                            X: {pos.x}% · Y: {pos.y}%
+                                            {#if alignGuides.x !== null} <span>↔</span>{/if}
+                                            {#if alignGuides.y !== null} <span>↕</span>{/if}
+                                        </div>
+                                    {/if}
+                                    <div class="icon-frame">
+                                        <i class="fas {ic.icon}"></i>
+                                    </div>
+                                    <div class="label-box">
+                                        <span class="icon-label">{ic.label}</span>
+                                    </div>
+                                </div>
+                            {/each}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {/if}
 </div>
 
 <style>
@@ -1777,4 +2258,355 @@
     .talent-preview-stage .die-screen { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 6px; }
     .talent-preview-stage .btn-buy { width: 92%; border: 1px solid #555; background: #333; color: #fff; border-radius: 4px; padding: 4px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: 9px; font-weight: bold; }
     .preview-tip { font-size: 10px; color: #64748b; text-align: center; line-height: 1.4; }
+
+    /* BOTÕES IMPORT/EXPORT & ATALHO DE LAYOUT */
+    .action-btn.io-btn {
+        background: rgba(14, 165, 233, 0.14);
+        border: 1px solid #38bdf8;
+        color: #bae6fd;
+    }
+    .action-btn.io-btn:hover {
+        background: #38bdf8;
+        color: #020612;
+    }
+    .layout-launch-tab {
+        background: rgba(56, 189, 248, 0.16) !important;
+        border-color: #38bdf8 !important;
+        color: #7dd3fc !important;
+        font-weight: 800 !important;
+    }
+    .layout-launch-tab:hover {
+        background: #38bdf8 !important;
+        color: #020612 !important;
+    }
+    .open-layout-editor-btn {
+        margin-top: 8px;
+        width: 100%;
+        padding: 9px 12px;
+        background: linear-gradient(90deg, rgba(14, 165, 233, 0.25), rgba(56, 189, 248, 0.14));
+        border: 1px solid #38bdf8;
+        border-radius: 5px;
+        color: #e0f2fe;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        cursor: pointer;
+        transition: 0.18s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .open-layout-editor-btn:hover {
+        background: #38bdf8;
+        color: #020612;
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+    }
+
+    /* MODAL EDITOR VISUAL DE ÍCONES (ARRASTAR & ALINHAR) */
+    .icon-layout-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(2, 6, 14, 0.88);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+    }
+    .icon-layout-modal {
+        width: min(1040px, 96vw);
+        height: min(740px, 92vh);
+        background: #060a14;
+        border: 1.5px solid #38bdf8;
+        border-radius: 10px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 32px rgba(56, 189, 248, 0.28);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .ilm-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        background: #0a1222;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .ilm-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 12.5px;
+        color: #7dd3fc;
+        letter-spacing: 1px;
+    }
+    .ilm-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .ilm-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        color: #cbd5e1;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 4px 9px;
+        border-radius: 4px;
+    }
+    .ilm-btn {
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        border: 1px solid transparent;
+    }
+    .ilm-btn.apply {
+        background: #16a34a;
+        border-color: #86efac;
+        color: #ffffff;
+    }
+    .ilm-btn.apply:hover {
+        background: #22c55e;
+        color: #020612;
+    }
+    .ilm-btn.close {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: #ef4444;
+        color: #fecaca;
+    }
+    .ilm-btn.close:hover {
+        background: #ef4444;
+        color: #ffffff;
+    }
+    .ilm-presets-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        background: #070d19;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        flex-wrap: wrap;
+    }
+    .ilm-presets-lbl {
+        font-size: 10px;
+        font-weight: 800;
+        color: #94a3b8;
+        margin-right: 4px;
+    }
+    .ilm-presets-bar button {
+        background: #111c33;
+        border: 1px solid rgba(125, 211, 252, 0.35);
+        color: #e0f2fe;
+        font-family: inherit;
+        font-size: 10.5px;
+        padding: 3px 9px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .ilm-presets-bar button:hover {
+        background: #38bdf8;
+        color: #020612;
+    }
+    .ilm-hint {
+        margin-left: auto;
+        font-size: 10px;
+        color: #94a3b8;
+    }
+    .ilm-stage-wrap {
+        flex: 1;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #020409;
+        overflow: hidden;
+    }
+    .ilm-sheet-shell {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1.5px solid var(--c-primary, #00ff41);
+        border-radius: 6px;
+        background: var(--c-bg, #050505);
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 0 32px rgba(0, 0, 0, 0.9);
+    }
+    .ilm-status-bar {
+        height: 32px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 14px;
+        background: rgba(0, 0, 0, 0.8);
+        border-bottom: 1px solid var(--c-primary, #00ff41);
+        color: var(--c-primary, #00ff41);
+        font-size: 10.5px;
+        font-weight: 700;
+        z-index: 4;
+    }
+    .ilm-canvas {
+        flex: 1;
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+        user-select: none;
+        touch-action: none;
+    }
+    .ilm-canvas.show-grid {
+        background-image:
+            linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        background-size: 10% 10%;
+    }
+    .ilm-center-axis-x {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: rgba(56, 189, 248, 0.22);
+        pointer-events: none;
+        z-index: 1;
+    }
+    .ilm-center-axis-y {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(56, 189, 248, 0.22);
+        pointer-events: none;
+        z-index: 1;
+    }
+    .ilm-snap-line {
+        position: absolute;
+        pointer-events: none;
+        z-index: 25;
+    }
+    .ilm-snap-line.vertical {
+        top: 0;
+        bottom: 0;
+        width: 0;
+        border-left: 1.5px dashed #38bdf8;
+        box-shadow: 0 0 10px #38bdf8;
+    }
+    .ilm-snap-line.horizontal {
+        left: 0;
+        right: 0;
+        height: 0;
+        border-top: 1.5px dashed #38bdf8;
+        box-shadow: 0 0 10px #38bdf8;
+    }
+    .ilm-snap-line.is-center {
+        border-color: #facc15;
+        box-shadow: 0 0 12px #facc15;
+    }
+    .ilm-snap-badge {
+        position: absolute;
+        background: rgba(2, 6, 16, 0.94);
+        border: 1px solid #38bdf8;
+        color: #7dd3fc;
+        font-size: 9px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 3px;
+        white-space: nowrap;
+    }
+    .ilm-snap-line.is-center .ilm-snap-badge {
+        border-color: #facc15;
+        color: #fef08a;
+    }
+    .ilm-snap-line.vertical .ilm-snap-badge {
+        top: 6px;
+        left: 6px;
+    }
+    .ilm-snap-line.horizontal .ilm-snap-badge {
+        left: 6px;
+        top: 5px;
+    }
+    .ilm-drag-icon {
+        position: absolute !important;
+        transform: translate(-50%, -50%) !important;
+        width: 132px !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        cursor: grab;
+        z-index: 10;
+        transition: filter 0.12s ease;
+    }
+    .ilm-drag-icon .icon-frame {
+        width: 54px;
+        height: 54px;
+        border: 2px solid var(--c-primary, #00ff41);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        background: rgba(0, 0, 0, 0.55);
+        color: var(--c-primary, #00ff41);
+        clip-path: polygon(15% 0, 100% 0, 100% 85%, 85% 100%, 0 100%, 0 15%);
+        pointer-events: none;
+    }
+    .ilm-drag-icon .icon-label {
+        font-size: 9px;
+        font-weight: 700;
+        background: rgba(0, 0, 0, 0.85);
+        border: 1px solid var(--c-primary, #00ff41);
+        padding: 2px 7px;
+        border-radius: 3px;
+        color: var(--c-primary, #00ff41);
+        white-space: nowrap;
+        max-width: 136px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+        pointer-events: none;
+    }
+    .ilm-drag-icon.is-dragging {
+        cursor: grabbing;
+        z-index: 40;
+        filter: drop-shadow(0 0 14px #38bdf8);
+    }
+    .ilm-drag-icon.is-matched {
+        filter: drop-shadow(0 0 12px #facc15);
+    }
+    .ilm-coord-pill {
+        position: absolute;
+        top: -26px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #020612;
+        border: 1px solid #38bdf8;
+        color: #e0f2fe;
+        font-size: 9.5px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+        pointer-events: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+    .ilm-coord-pill span {
+        color: #facc15;
+    }
 </style>

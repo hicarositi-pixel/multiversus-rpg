@@ -3216,6 +3216,4 @@ export const THEME_DB = {
     `
   },
 
-  
-  
 };

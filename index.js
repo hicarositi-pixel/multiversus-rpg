@@ -5271,7 +5271,7 @@ function create_if_block_9$w(ctx) {
     }
   };
 }
-function create_if_block_8$C(ctx) {
+function create_if_block_8$D(ctx) {
   let span;
   return {
     c() {
@@ -6460,7 +6460,7 @@ function create_each_block_1$N(key_1, ctx) {
   let dispose;
   let if_block0 = (
     /*p*/
-    ctx[70].soundUrl && create_if_block_8$C()
+    ctx[70].soundUrl && create_if_block_8$D()
   );
   let if_block1 = (
     /*p*/
@@ -6638,7 +6638,7 @@ function create_each_block_1$N(key_1, ctx) {
       ) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_8$C();
+          if_block0 = create_if_block_8$D();
           if_block0.c();
           if_block0.m(div1, t6);
         }
@@ -9703,7 +9703,7 @@ function get_each_context_6$a(ctx, list, i) {
   child_ctx[222] = list[i][1];
   return child_ctx;
 }
-function get_each_context_7$7(ctx, list, i) {
+function get_each_context_7$9(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[211] = list[i];
   const constants_0 = (
@@ -10884,7 +10884,7 @@ function create_each_block_12$1(ctx) {
     }
   };
 }
-function create_if_block_28$3(ctx) {
+function create_if_block_28$4(ctx) {
   let div3;
   let div2;
   let div0;
@@ -10921,7 +10921,7 @@ function create_if_block_28$3(ctx) {
   }
   let if_block1 = (
     /*exclusividades*/
-    ctx[31].length === 0 && create_if_block_29$2()
+    ctx[31].length === 0 && create_if_block_29$3()
   );
   return {
     c() {
@@ -11034,7 +11034,7 @@ function create_if_block_28$3(ctx) {
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_29$2();
+          if_block1 = create_if_block_29$3();
           if_block1.c();
           if_block1.m(div1, null);
         }
@@ -11555,7 +11555,7 @@ function create_each_block_11$3(key_2, ctx) {
     }
   };
 }
-function create_if_block_29$2(ctx) {
+function create_if_block_29$3(ctx) {
   let div;
   return {
     c() {
@@ -11861,7 +11861,7 @@ function create_each_block_9$5(ctx) {
     }
   };
 }
-function create_if_block_22$6(ctx) {
+function create_if_block_22$7(ctx) {
   let div7;
   let div6;
   let div0;
@@ -11930,7 +11930,7 @@ function create_if_block_22$6(ctx) {
   let if_block1 = (
     /*originData*/
     ctx[9].enhancements && /*originData*/
-    ctx[9].enhancements.length > 0 && create_if_block_23$6(ctx)
+    ctx[9].enhancements.length > 0 && create_if_block_23$7(ctx)
   );
   return {
     c() {
@@ -12146,7 +12146,7 @@ function create_if_block_22$6(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_23$6(ctx2);
+          if_block1 = create_if_block_23$7(ctx2);
           if_block1.c();
           if_block1.m(div5, null);
         }
@@ -12465,7 +12465,7 @@ function create_if_block_25$5(ctx) {
     }
   };
 }
-function create_if_block_23$6(ctx) {
+function create_if_block_23$7(ctx) {
   let div2;
   let div0;
   let span0;
@@ -12491,7 +12491,7 @@ function create_if_block_23$6(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_7.length; i += 1) {
-    each_blocks[i] = create_each_block_7$7(get_each_context_7$7(ctx, each_value_7, i));
+    each_blocks[i] = create_each_block_7$9(get_each_context_7$9(ctx, each_value_7, i));
   }
   return {
     c() {
@@ -12556,11 +12556,11 @@ function create_if_block_23$6(ctx) {
         );
         let i;
         for (i = 0; i < each_value_7.length; i += 1) {
-          const child_ctx = get_each_context_7$7(ctx2, each_value_7, i);
+          const child_ctx = get_each_context_7$9(ctx2, each_value_7, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_7$7(child_ctx);
+            each_blocks[i] = create_each_block_7$9(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div1, null);
           }
@@ -12600,7 +12600,7 @@ function create_else_block_1$A(ctx) {
     }
   };
 }
-function create_if_block_24$5(ctx) {
+function create_if_block_24$6(ctx) {
   let i;
   let t_1;
   return {
@@ -12621,7 +12621,7 @@ function create_if_block_24$5(ctx) {
     }
   };
 }
-function create_each_block_7$7(ctx) {
+function create_each_block_7$9(ctx) {
   let div1;
   let div0;
   let strong;
@@ -12653,7 +12653,7 @@ function create_each_block_7$7(ctx) {
     if (
       /*isEnhActive*/
       ctx2[225]
-    ) return create_if_block_24$5;
+    ) return create_if_block_24$6;
     return create_else_block_1$A;
   }
   let current_block_type = select_block_type_3(ctx);
@@ -12845,7 +12845,7 @@ function create_each_block_7$7(ctx) {
     }
   };
 }
-function create_if_block_21$7(ctx) {
+function create_if_block_21$8(ctx) {
   let div3;
   let div2;
   let div0;
@@ -12971,7 +12971,7 @@ function create_if_block_21$7(ctx) {
     }
   };
 }
-function create_if_block_20$8(ctx) {
+function create_if_block_20$9(ctx) {
   let div4;
   let header;
   let div0;
@@ -13114,7 +13114,7 @@ function create_if_block_20$8(ctx) {
     }
   };
 }
-function create_if_block_19$8(ctx) {
+function create_if_block_19$a(ctx) {
   let div9;
   let header;
   let div0;
@@ -13419,7 +13419,7 @@ function create_if_block_19$8(ctx) {
     }
   };
 }
-function create_if_block_17$d(ctx) {
+function create_if_block_17$e(ctx) {
   let div1;
   let div0;
   let t0_value = (
@@ -13445,7 +13445,7 @@ function create_if_block_17$d(ctx) {
   let div1_intro;
   let if_block = (
     /*activeTerm*/
-    ctx[43].img && create_if_block_18$b(ctx)
+    ctx[43].img && create_if_block_18$d(ctx)
   );
   return {
     c() {
@@ -13495,7 +13495,7 @@ function create_if_block_17$d(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_18$b(ctx2);
+          if_block = create_if_block_18$d(ctx2);
           if_block.c();
           if_block.m(div1, null);
         }
@@ -13523,7 +13523,7 @@ function create_if_block_17$d(ctx) {
     }
   };
 }
-function create_if_block_18$b(ctx) {
+function create_if_block_18$d(ctx) {
   let img;
   let img_src_value;
   return {
@@ -13551,7 +13551,7 @@ function create_if_block_18$b(ctx) {
     }
   };
 }
-function create_if_block_16$g(ctx) {
+function create_if_block_16$h(ctx) {
   let div1;
   let img;
   let img_src_value;
@@ -14153,7 +14153,7 @@ function create_if_block_9$v(ctx) {
     }
   };
 }
-function create_if_block_8$B(ctx) {
+function create_if_block_8$C(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -15755,7 +15755,7 @@ function create_fragment$1e(ctx) {
   );
   let if_block2 = (
     /*showExclusividades*/
-    ctx[30] && create_if_block_28$3(ctx)
+    ctx[30] && create_if_block_28$4(ctx)
   );
   let if_block3 = (
     /*showExcPicker*/
@@ -15764,27 +15764,27 @@ function create_fragment$1e(ctx) {
   let if_block4 = (
     /*showOriginAbilitiesManager*/
     ctx[38] && /*isGM*/
-    ctx[62] && create_if_block_22$6(ctx)
+    ctx[62] && create_if_block_22$7(ctx)
   );
   let if_block5 = (
     /*activePopup*/
-    ctx[36] && create_if_block_21$7(ctx)
+    ctx[36] && create_if_block_21$8(ctx)
   );
   let if_block6 = (
     /*activeViewer*/
-    ctx[39] && create_if_block_20$8(ctx)
+    ctx[39] && create_if_block_20$9(ctx)
   );
   let if_block7 = (
     /*activeEditor*/
-    ctx[40] && create_if_block_19$8(ctx)
+    ctx[40] && create_if_block_19$a(ctx)
   );
   let if_block8 = (
     /*activeTerm*/
-    ctx[43] && create_if_block_17$d(ctx)
+    ctx[43] && create_if_block_17$e(ctx)
   );
   let if_block9 = (
     /*showImages*/
-    ctx[53] && create_if_block_16$g(ctx)
+    ctx[53] && create_if_block_16$h(ctx)
   );
   let if_block10 = !/*gmMode*/
   ctx[2] && /*missingXP*/
@@ -15806,7 +15806,7 @@ function create_fragment$1e(ctx) {
   );
   let if_block16 = (
     /*isGM*/
-    ctx[62] && create_if_block_8$B(ctx)
+    ctx[62] && create_if_block_8$C(ctx)
   );
   const if_block_creators = [create_if_block_2$$, create_else_block$Y];
   const if_blocks = [];
@@ -16960,7 +16960,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_28$3(ctx2);
+          if_block2 = create_if_block_28$4(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(div58, t2);
@@ -17007,7 +17007,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block4, 1);
           }
         } else {
-          if_block4 = create_if_block_22$6(ctx2);
+          if_block4 = create_if_block_22$7(ctx2);
           if_block4.c();
           transition_in(if_block4, 1);
           if_block4.m(div58, t4);
@@ -17030,7 +17030,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block5, 1);
           }
         } else {
-          if_block5 = create_if_block_21$7(ctx2);
+          if_block5 = create_if_block_21$8(ctx2);
           if_block5.c();
           transition_in(if_block5, 1);
           if_block5.m(div58, t5);
@@ -17053,7 +17053,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block6, 1);
           }
         } else {
-          if_block6 = create_if_block_20$8(ctx2);
+          if_block6 = create_if_block_20$9(ctx2);
           if_block6.c();
           transition_in(if_block6, 1);
           if_block6.m(div58, t6);
@@ -17076,7 +17076,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block7, 1);
           }
         } else {
-          if_block7 = create_if_block_19$8(ctx2);
+          if_block7 = create_if_block_19$a(ctx2);
           if_block7.c();
           transition_in(if_block7, 1);
           if_block7.m(div58, t7);
@@ -17099,7 +17099,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block8, 1);
           }
         } else {
-          if_block8 = create_if_block_17$d(ctx2);
+          if_block8 = create_if_block_17$e(ctx2);
           if_block8.c();
           transition_in(if_block8, 1);
           if_block8.m(div1, null);
@@ -17133,7 +17133,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block9, 1);
           }
         } else {
-          if_block9 = create_if_block_16$g(ctx2);
+          if_block9 = create_if_block_16$h(ctx2);
           if_block9.c();
           transition_in(if_block9, 1);
           if_block9.m(div6, t15);
@@ -22814,6 +22814,37 @@ ${modCSS}`;
     (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$H}`, { type: "THEMES_UPDATED" });
   },
   /**
+   * Verifica se o usuário possui um item da categoria "Temas" no Estoque da Loja
+   * que desbloqueia este tema (enquanto o item permanecer no estoque).
+   */
+  userOwnsThemeInStash(theme, user = game.user) {
+    var _a;
+    if (!theme || !user) return false;
+    try {
+      const pData = ((_a = user.getFlag) == null ? void 0 : _a.call(user, MODULE_ID$H, "playerData")) || {};
+      const stash = Array.isArray(pData.items) ? pData.items : [];
+      if (stash.length === 0) return false;
+      const norm = (s = "") => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^tema\s*[:\-–]\s*/i, "").trim();
+      let themeKey = theme.key || "";
+      if (!themeKey && theme.class && theme.class.startsWith("theme-")) {
+        themeKey = theme.class.replace(/^theme-/, "");
+      }
+      const themeLabelNorm = norm(theme.label || themeKey);
+      const themeKeyNorm = norm(themeKey);
+      return stash.some((item) => {
+        var _a2;
+        if (!item || item.systemTag !== "Temas") return false;
+        const itemThemeKey = String(((_a2 = item.system) == null ? void 0 : _a2.themeKey) || item.themeKey || "").trim();
+        if (itemThemeKey && themeKey && itemThemeKey === themeKey) return true;
+        const itemNameNorm = norm(item.name || "");
+        if (!itemNameNorm) return false;
+        return itemNameNorm === themeLabelNorm || itemNameNorm === themeKeyNorm || themeLabelNorm && itemNameNorm.includes(themeLabelNorm);
+      });
+    } catch {
+      return false;
+    }
+  },
+  /**
    * Verifica se um usuário tem acesso ao tema (Ficha ou Talento)
    */
   canUserUseTheme(theme, user = game.user) {
@@ -22822,6 +22853,7 @@ ${modCSS}`;
     if (user.isGM) return true;
     const allowedUsers = Array.isArray(theme.allowedUsers) ? theme.allowedUsers : [];
     if (allowedUsers.includes(user.id)) return true;
+    if (CustomThemeDB.userOwnsThemeInStash(theme, user)) return true;
     const minTier = theme.minPassTier || "cobre";
     if (minTier === "none" || minTier === "exclusivo") {
       return false;
@@ -24277,7 +24309,7 @@ function get_each_context_5$h(ctx, list, i) {
   child_ctx[139] = i;
   return child_ctx;
 }
-function create_if_block_20$7(ctx) {
+function create_if_block_20$8(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -24321,7 +24353,7 @@ function create_if_block_20$7(ctx) {
     }
   };
 }
-function create_if_block_19$7(ctx) {
+function create_if_block_19$9(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -24384,12 +24416,12 @@ function create_each_block_5$h(ctx) {
   }
   let if_block0 = (
     /*editingMode*/
-    ctx[10] && create_if_block_20$7(ctx)
+    ctx[10] && create_if_block_20$8(ctx)
   );
   let if_block1 = (
     /*editingMode*/
     ctx[10] && /*combatForms*/
-    ctx[3].length > 1 && create_if_block_19$7(ctx)
+    ctx[3].length > 1 && create_if_block_19$9(ctx)
   );
   return {
     c() {
@@ -24438,7 +24470,7 @@ function create_each_block_5$h(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_20$7(ctx);
+          if_block0 = create_if_block_20$8(ctx);
           if_block0.c();
           if_block0.m(div, t2);
         }
@@ -24454,7 +24486,7 @@ function create_each_block_5$h(ctx) {
         if (if_block1) {
           if_block1.p(ctx, dirty);
         } else {
-          if_block1 = create_if_block_19$7(ctx);
+          if_block1 = create_if_block_19$9(ctx);
           if_block1.c();
           if_block1.m(div, null);
         }
@@ -24474,7 +24506,7 @@ function create_each_block_5$h(ctx) {
     }
   };
 }
-function create_if_block_18$a(ctx) {
+function create_if_block_18$c(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -24507,7 +24539,7 @@ function create_if_block_18$a(ctx) {
     }
   };
 }
-function create_if_block_17$c(ctx) {
+function create_if_block_17$d(ctx) {
   let button0;
   let t0;
   let button0_class_value;
@@ -24659,7 +24691,7 @@ function create_else_block$W(ctx) {
   let dispose;
   let if_block0 = (
     /*currentBg*/
-    ctx[25] && create_if_block_16$f(ctx)
+    ctx[25] && create_if_block_16$g(ctx)
   );
   let if_block1 = (
     /*editingMode*/
@@ -24894,7 +24926,7 @@ function create_else_block$W(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_16$f(ctx2);
+          if_block0 = create_if_block_16$g(ctx2);
           if_block0.c();
           if_block0.m(div0, t0);
         }
@@ -25161,7 +25193,7 @@ function create_if_block_3$W(ctx) {
     }
   };
 }
-function create_if_block_16$f(ctx) {
+function create_if_block_16$g(ctx) {
   let img;
   let img_src_value;
   return {
@@ -25624,7 +25656,7 @@ function create_else_block_2$m(ctx) {
     }
   };
 }
-function create_if_block_8$A(ctx) {
+function create_if_block_8$B(ctx) {
   let t;
   let if_block1_anchor;
   let if_block0 = (
@@ -25882,7 +25914,7 @@ function create_each_block_3$q(key_2, ctx) {
     if (
       /*activeSet*/
       ctx2[8] === 1
-    ) return create_if_block_8$A;
+    ) return create_if_block_8$B;
     return create_else_block_2$m;
   }
   let current_block_type_1 = select_block_type_2(ctx);
@@ -27701,11 +27733,11 @@ function create_fragment$1c(ctx) {
   }
   let if_block0 = (
     /*editingMode*/
-    ctx[10] && create_if_block_18$a(ctx)
+    ctx[10] && create_if_block_18$c(ctx)
   );
   let if_block1 = (
     /*activeFormId*/
-    ctx[2] !== "gallery" && create_if_block_17$c(ctx)
+    ctx[2] !== "gallery" && create_if_block_17$d(ctx)
   );
   const if_block_creators = [create_if_block_3$W, create_else_block$W];
   const if_blocks = [];
@@ -27932,7 +27964,7 @@ function create_fragment$1c(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_18$a(ctx2);
+          if_block0 = create_if_block_18$c(ctx2);
           if_block0.c();
           if_block0.m(div0, t2);
         }
@@ -27963,7 +27995,7 @@ function create_fragment$1c(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_17$c(ctx2);
+          if_block1 = create_if_block_17$d(ctx2);
           if_block1.c();
           if_block1.m(div2, t8);
         }
@@ -32340,7 +32372,7 @@ function create_if_block$17(ctx) {
   let div29_intro;
   let if_block0 = (
     /*isGM*/
-    ctx[6] && create_if_block_8$z(ctx)
+    ctx[6] && create_if_block_8$A(ctx)
   );
   let if_block1 = (
     /*isGM*/
@@ -32805,7 +32837,7 @@ function create_if_block$17(ctx) {
     }
   };
 }
-function create_if_block_8$z(ctx) {
+function create_if_block_8$A(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -33776,7 +33808,7 @@ function get_each_context_6$9(ctx, list, i) {
   child_ctx[60] = list[i];
   return child_ctx;
 }
-function get_each_context_7$6(ctx, list, i) {
+function get_each_context_7$8(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[63] = list[i];
   return child_ctx;
@@ -33860,7 +33892,7 @@ function create_if_block$16(ctx) {
     if (
       /*activeTab*/
       ctx2[2] === "creator"
-    ) return create_if_block_8$y;
+    ) return create_if_block_8$z;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block1 = current_block_type && current_block_type(ctx);
@@ -34031,7 +34063,7 @@ function create_if_block_9$t(ctx) {
     }
   };
 }
-function create_if_block_8$y(ctx) {
+function create_if_block_8$z(ctx) {
   let div9;
   let div0;
   let input0;
@@ -34626,7 +34658,7 @@ function create_if_block_1$10(ctx) {
     }
   };
 }
-function create_each_block_7$6(ctx) {
+function create_each_block_7$8(ctx) {
   let option;
   let t_1_value = (
     /*k*/
@@ -34690,7 +34722,7 @@ function create_each_block_5$f(ctx) {
   let each_value_7 = ensure_array_like(Object.keys(MATERIALS_DB));
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_7.length; i += 1) {
-    each_blocks_1[i] = create_each_block_7$6(get_each_context_7$6(ctx, each_value_7, i));
+    each_blocks_1[i] = create_each_block_7$8(get_each_context_7$8(ctx, each_value_7, i));
   }
   function select0_change_handler() {
     ctx[35].call(
@@ -34820,11 +34852,11 @@ function create_each_block_5$f(ctx) {
         each_value_7 = ensure_array_like(Object.keys(MATERIALS_DB));
         let i;
         for (i = 0; i < each_value_7.length; i += 1) {
-          const child_ctx = get_each_context_7$6(ctx, each_value_7, i);
+          const child_ctx = get_each_context_7$8(ctx, each_value_7, i);
           if (each_blocks_1[i]) {
             each_blocks_1[i].p(child_ctx, dirty);
           } else {
-            each_blocks_1[i] = create_each_block_7$6(child_ctx);
+            each_blocks_1[i] = create_each_block_7$8(child_ctx);
             each_blocks_1[i].c();
             each_blocks_1[i].m(select0, null);
           }
@@ -37123,7 +37155,7 @@ function create_if_block$15(ctx) {
     }
   };
 }
-function create_if_block_8$x(ctx) {
+function create_if_block_8$y(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -37200,7 +37232,7 @@ function create_each_block_1$I(key_1, ctx) {
     (ctx[2] || /*isLeader*/
     ctx[1]) && /*p*/
     ctx[46].id !== /*group*/
-    ctx[0].leader && create_if_block_8$x(ctx)
+    ctx[0].leader && create_if_block_8$y(ctx)
   );
   return {
     key: key_1,
@@ -37322,7 +37354,7 @@ function create_each_block_1$I(key_1, ctx) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_8$x(ctx);
+          if_block = create_if_block_8$y(ctx);
           if_block.c();
           if_block.m(div1, t8);
         }
@@ -41232,7 +41264,7 @@ function create_else_block_1$v(ctx) {
     create_if_block_5$E,
     create_if_block_6$C,
     create_if_block_7$A,
-    create_if_block_8$w
+    create_if_block_8$x
   ];
   const if_blocks = [];
   function select_block_type_2(ctx2, dirty) {
@@ -41821,7 +41853,7 @@ function create_if_block_9$r(ctx) {
     }
   };
 }
-function create_if_block_8$w(ctx) {
+function create_if_block_8$x(ctx) {
   let basemissions;
   let current;
   basemissions = new BaseMissions({
@@ -42671,7 +42703,7 @@ function create_if_block$11(ctx) {
   let dispose;
   let if_block0 = (
     /*childHabilidades*/
-    ctx[18].length > 0 && create_if_block_8$v(ctx)
+    ctx[18].length > 0 && create_if_block_8$w(ctx)
   );
   let if_block1 = (
     /*isConfiguring*/
@@ -42952,7 +42984,7 @@ function create_if_block$11(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_8$v(ctx2);
+          if_block0 = create_if_block_8$w(ctx2);
           if_block0.c();
           if_block0.m(div3, null);
         }
@@ -43076,7 +43108,7 @@ function create_if_block$11(ctx) {
     }
   };
 }
-function create_if_block_8$v(ctx) {
+function create_if_block_8$w(ctx) {
   let button;
   let i;
   let i_class_value;
@@ -44902,7 +44934,7 @@ class PowerInventoryCard extends SvelteComponent {
     init(this, options, instance$14, create_fragment$14, safe_not_equal, { item: 0, actor: 1, isGM: 2 }, null, [-1, -1, -1]);
   }
 }
-function create_if_block_8$u(ctx) {
+function create_if_block_8$v(ctx) {
   let div;
   let button0;
   let t1;
@@ -45627,7 +45659,7 @@ function create_fragment$13(ctx) {
   let dispose;
   let if_block0 = (
     /*isGM*/
-    ctx[4] && create_if_block_8$u(ctx)
+    ctx[4] && create_if_block_8$v(ctx)
   );
   let if_block1 = (
     /*img*/
@@ -45827,7 +45859,7 @@ function create_fragment$13(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_8$u(ctx);
+          if_block0 = create_if_block_8$v(ctx);
           if_block0.c();
           if_block0.m(div1, t5);
         }
@@ -48114,6 +48146,7 @@ const StoreDatabase$1 = {
       let possibleItems = archive.filter((item) => {
         var _a, _b, _c;
         if (((_a = item.system) == null ? void 0 : _a.stock) === 0) return false;
+        if (item.systemTag === "Temas") return false;
         if (!((_b = item.system) == null ? void 0 : _b.inExclusiveRotation)) return false;
         if (activeStoreIds.includes(item.id)) return false;
         if (item.rarity !== chosenRarity) return false;
@@ -48137,6 +48170,7 @@ const StoreDatabase$1 = {
         let fItems = archive.filter((item) => {
           var _a, _b, _c;
           if (((_a = item.system) == null ? void 0 : _a.stock) === 0) return false;
+          if (item.systemTag === "Temas") return false;
           if (!((_b = item.system) == null ? void 0 : _b.inExclusiveRotation)) return false;
           if (activeStoreIds.includes(item.id)) return false;
           if ((_c = item.system) == null ? void 0 : _c.isThematic) {
@@ -48456,7 +48490,7 @@ function get_each_context_2$o(ctx, list, i) {
   child_ctx[78] = list[i];
   return child_ctx;
 }
-function create_if_block_16$e(ctx) {
+function create_if_block_16$f(ctx) {
   let div;
   let button0;
   let t1;
@@ -48619,7 +48653,7 @@ function create_if_block_10$n(ctx) {
     }
   };
 }
-function create_if_block_8$t(ctx) {
+function create_if_block_8$u(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
@@ -50589,12 +50623,12 @@ function create_fragment$11(ctx) {
   let if_block0 = (
     /*activeCategoryTab*/
     ctx[7] === "intrinsecas" && /*isGM*/
-    ctx[21] && create_if_block_16$e(ctx)
+    ctx[21] && create_if_block_16$f(ctx)
   );
   const if_block_creators = [
     create_if_block_5$A,
     create_if_block_6$z,
-    create_if_block_8$t,
+    create_if_block_8$u,
     create_if_block_10$n,
     create_if_block_12$k
   ];
@@ -51025,7 +51059,7 @@ function create_fragment$11(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_16$e(ctx2);
+          if_block0 = create_if_block_16$f(ctx2);
           if_block0.c();
           if_block0.m(div13, t36);
         }
@@ -51867,7 +51901,7 @@ function create_if_block_9$p(ctx) {
     }
   };
 }
-function create_if_block_8$s(ctx) {
+function create_if_block_8$t(ctx) {
   let div1;
   let div0;
   let t0;
@@ -52395,7 +52429,7 @@ function create_fragment$10(ctx) {
   ctx[7] && create_if_block_9$p(ctx);
   let if_block1 = (
     /*showHeader*/
-    ctx[11] && create_if_block_8$s(ctx)
+    ctx[11] && create_if_block_8$t(ctx)
   );
   let if_block2 = (
     /*inGrid*/
@@ -52576,7 +52610,7 @@ function create_fragment$10(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_8$s(ctx2);
+          if_block1 = create_if_block_8$t(ctx2);
           if_block1.c();
           if_block1.m(div11, t7);
         }
@@ -53150,7 +53184,7 @@ function create_else_block_2$h(ctx) {
     }
   };
 }
-function create_if_block_8$r(ctx) {
+function create_if_block_8$s(ctx) {
   let div;
   let img;
   let img_src_value;
@@ -53623,7 +53657,7 @@ function create_each_block_1$C(key_1, ctx) {
         /*slot*/
         (_a = ctx2[63].alt) == null ? void 0 : _a.itemUrl
       )
-    ) return create_if_block_8$r;
+    ) return create_if_block_8$s;
     return create_else_block_2$h;
   }
   let current_block_type_1 = select_block_type_1(ctx);
@@ -58710,7 +58744,7 @@ function create_if_block_5$w(ctx) {
   let mounted;
   let dispose;
   let if_block0 = !/*hideModalSidebar*/
-  ctx[19] && create_if_block_8$q(ctx);
+  ctx[19] && create_if_block_8$r(ctx);
   function select_block_type_1(ctx2, dirty) {
     if (
       /*isGM*/
@@ -58886,7 +58920,7 @@ function create_if_block_5$w(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_8$q(ctx2);
+          if_block0 = create_if_block_8$r(ctx2);
           if_block0.c();
           if_block0.m(div6, t7);
         }
@@ -58966,7 +59000,7 @@ function create_if_block_5$w(ctx) {
     }
   };
 }
-function create_if_block_8$q(ctx) {
+function create_if_block_8$r(ctx) {
   let div3;
   let div1;
   let img;
@@ -61848,7 +61882,7 @@ function create_if_block_2$J(ctx) {
   let if_block3 = (
     /*canEdit*/
     ctx[17] && !/*isGM*/
-    ctx[18] && create_if_block_29$1(ctx)
+    ctx[18] && create_if_block_29$2(ctx)
   );
   function click_handler_6() {
     return (
@@ -61864,7 +61898,7 @@ function create_if_block_2$J(ctx) {
     ctx[11][
       /*key*/
       ctx[83]
-    ] && create_if_block_22$5(ctx)
+    ] && create_if_block_22$6(ctx)
   );
   let if_block5 = (
     /*expandedStats*/
@@ -62057,7 +62091,7 @@ function create_if_block_2$J(ctx) {
         if (if_block3) {
           if_block3.p(ctx, dirty);
         } else {
-          if_block3 = create_if_block_29$1(ctx);
+          if_block3 = create_if_block_29$2(ctx);
           if_block3.c();
           if_block3.m(div3, null);
         }
@@ -62091,7 +62125,7 @@ function create_if_block_2$J(ctx) {
             transition_in(if_block4, 1);
           }
         } else {
-          if_block4 = create_if_block_22$5(ctx);
+          if_block4 = create_if_block_22$6(ctx);
           if_block4.c();
           transition_in(if_block4, 1);
           if_block4.m(div6, t10);
@@ -62520,7 +62554,7 @@ function create_if_block_30$1(ctx) {
     }
   };
 }
-function create_if_block_29$1(ctx) {
+function create_if_block_29$2(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -62558,7 +62592,7 @@ function create_if_block_29$1(ctx) {
     }
   };
 }
-function create_if_block_22$5(ctx) {
+function create_if_block_22$6(ctx) {
   let div8;
   let div7;
   let span0;
@@ -62619,7 +62653,7 @@ function create_if_block_22$5(ctx) {
   let dispose;
   let if_block0 = (
     /*canEdit*/
-    ctx[17] && create_if_block_28$2(ctx)
+    ctx[17] && create_if_block_28$3(ctx)
   );
   let if_block1 = (
     /*canEdit*/
@@ -62635,11 +62669,11 @@ function create_if_block_22$5(ctx) {
   );
   let if_block4 = (
     /*canEdit*/
-    ctx[17] && create_if_block_24$4(ctx)
+    ctx[17] && create_if_block_24$5(ctx)
   );
   let if_block5 = (
     /*canEdit*/
-    ctx[17] && create_if_block_23$5(ctx)
+    ctx[17] && create_if_block_23$6(ctx)
   );
   function click_handler_13() {
     return (
@@ -62769,7 +62803,7 @@ function create_if_block_22$5(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_28$2(ctx);
+          if_block0 = create_if_block_28$3(ctx);
           if_block0.c();
           if_block0.m(div0, t4);
         }
@@ -62841,7 +62875,7 @@ function create_if_block_22$5(ctx) {
         if (if_block4) {
           if_block4.p(ctx, dirty);
         } else {
-          if_block4 = create_if_block_24$4(ctx);
+          if_block4 = create_if_block_24$5(ctx);
           if_block4.c();
           if_block4.m(div4, t16);
         }
@@ -62862,7 +62896,7 @@ function create_if_block_22$5(ctx) {
         if (if_block5) {
           if_block5.p(ctx, dirty);
         } else {
-          if_block5 = create_if_block_23$5(ctx);
+          if_block5 = create_if_block_23$6(ctx);
           if_block5.c();
           if_block5.m(div4, null);
         }
@@ -62905,7 +62939,7 @@ function create_if_block_22$5(ctx) {
     }
   };
 }
-function create_if_block_28$2(ctx) {
+function create_if_block_28$3(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63057,7 +63091,7 @@ function create_if_block_25$4(ctx) {
     }
   };
 }
-function create_if_block_24$4(ctx) {
+function create_if_block_24$5(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63095,7 +63129,7 @@ function create_if_block_24$4(ctx) {
     }
   };
 }
-function create_if_block_23$5(ctx) {
+function create_if_block_23$6(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63283,7 +63317,7 @@ function create_else_block_2$f(ctx) {
     }
   };
 }
-function create_if_block_21$6(ctx) {
+function create_if_block_21$7(ctx) {
   let img;
   let img_src_value;
   return {
@@ -63340,7 +63374,7 @@ function create_else_block_1$q(ctx) {
     }
   };
 }
-function create_if_block_20$6(ctx) {
+function create_if_block_20$7(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -63400,21 +63434,21 @@ function create_if_block_20$6(ctx) {
     }
   };
 }
-function create_if_block_16$d(ctx) {
+function create_if_block_16$e(ctx) {
   let div;
   let t0;
   let t1;
   let if_block0 = (
     /*skill*/
-    ctx[86].h_normal > 0 && create_if_block_19$6(ctx)
+    ctx[86].h_normal > 0 && create_if_block_19$8(ctx)
   );
   let if_block1 = (
     /*skill*/
-    ctx[86].h_hard > 0 && create_if_block_18$9(ctx)
+    ctx[86].h_hard > 0 && create_if_block_18$b(ctx)
   );
   let if_block2 = (
     /*skill*/
-    ctx[86].h_wiggle > 0 && create_if_block_17$b(ctx)
+    ctx[86].h_wiggle > 0 && create_if_block_17$c(ctx)
   );
   return {
     c() {
@@ -63442,7 +63476,7 @@ function create_if_block_16$d(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_19$6(ctx2);
+          if_block0 = create_if_block_19$8(ctx2);
           if_block0.c();
           if_block0.m(div, t0);
         }
@@ -63457,7 +63491,7 @@ function create_if_block_16$d(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_18$9(ctx2);
+          if_block1 = create_if_block_18$b(ctx2);
           if_block1.c();
           if_block1.m(div, t1);
         }
@@ -63472,7 +63506,7 @@ function create_if_block_16$d(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_17$b(ctx2);
+          if_block2 = create_if_block_17$c(ctx2);
           if_block2.c();
           if_block2.m(div, null);
         }
@@ -63491,7 +63525,7 @@ function create_if_block_16$d(ctx) {
     }
   };
 }
-function create_if_block_19$6(ctx) {
+function create_if_block_19$8(ctx) {
   let span;
   let t0;
   let t1_value = (
@@ -63523,7 +63557,7 @@ function create_if_block_19$6(ctx) {
     }
   };
 }
-function create_if_block_18$9(ctx) {
+function create_if_block_18$b(ctx) {
   let span;
   let t0;
   let t1_value = (
@@ -63555,7 +63589,7 @@ function create_if_block_18$9(ctx) {
     }
   };
 }
-function create_if_block_17$b(ctx) {
+function create_if_block_17$c(ctx) {
   let span;
   let t0;
   let t1_value = (
@@ -63854,7 +63888,7 @@ function create_if_block_5$v(ctx) {
   );
   let if_block3 = (
     /*canEdit*/
-    ctx[17] && create_if_block_8$p(ctx)
+    ctx[17] && create_if_block_8$q(ctx)
   );
   let if_block4 = (
     /*canEdit*/
@@ -64037,7 +64071,7 @@ function create_if_block_5$v(ctx) {
         if (if_block3) {
           if_block3.p(ctx, dirty);
         } else {
-          if_block3 = create_if_block_8$p(ctx);
+          if_block3 = create_if_block_8$q(ctx);
           if_block3.c();
           if_block3.m(div2, null);
         }
@@ -64227,7 +64261,7 @@ function create_if_block_9$m(ctx) {
     }
   };
 }
-function create_if_block_8$p(ctx) {
+function create_if_block_8$q(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -64368,7 +64402,7 @@ function create_each_block_1$z(ctx) {
     if (
       /*skill*/
       ctx2[86].img
-    ) return create_if_block_21$6;
+    ) return create_if_block_21$7;
     return create_else_block_2$f;
   }
   let current_block_type = select_block_type_1(ctx);
@@ -64389,7 +64423,7 @@ function create_each_block_1$z(ctx) {
       /*canEdit*/
       ctx2[17] && /*skill*/
       ctx2[86].isCustom
-    ) return create_if_block_20$6;
+    ) return create_if_block_20$7;
     return create_else_block_1$q;
   }
   let current_block_type_1 = select_block_type_2(ctx);
@@ -64421,7 +64455,7 @@ function create_each_block_1$z(ctx) {
   ] && /*skill*/
   (ctx[86].h_normal > 0 || /*skill*/
   ctx[86].h_hard > 0 || /*skill*/
-  ctx[86].h_wiggle > 0) && create_if_block_16$d(ctx);
+  ctx[86].h_wiggle > 0) && create_if_block_16$e(ctx);
   let if_block3 = (
     /*canEdit*/
     ctx[17] && !/*isGM*/
@@ -64567,7 +64601,7 @@ function create_each_block_1$z(ctx) {
         if (if_block2) {
           if_block2.p(ctx, dirty);
         } else {
-          if_block2 = create_if_block_16$d(ctx);
+          if_block2 = create_if_block_16$e(ctx);
           if_block2.c();
           if_block2.m(div4, t5);
         }
@@ -66081,7 +66115,7 @@ function create_each_block_5$d(ctx) {
     }
   };
 }
-function create_if_block_18$8(ctx) {
+function create_if_block_18$a(ctx) {
   let span0;
   let t1;
   let span1;
@@ -66171,7 +66205,7 @@ function create_else_block_2$e(ctx) {
     }
   };
 }
-function create_if_block_17$a(ctx) {
+function create_if_block_17$b(ctx) {
   let button0;
   let t1;
   let button1;
@@ -66235,7 +66269,7 @@ function create_if_block_14$e(ctx) {
   let if_block1_anchor;
   let mounted;
   let dispose;
-  let if_block0 = show_if && create_if_block_16$c(ctx);
+  let if_block0 = show_if && create_if_block_16$d(ctx);
   let if_block1 = game.user.isGM && create_if_block_15$d(ctx);
   return {
     c() {
@@ -66276,7 +66310,7 @@ function create_if_block_14$e(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_16$c(ctx2);
+          if_block0 = create_if_block_16$d(ctx2);
           if_block0.c();
           if_block0.m(t2.parentNode, t2);
         }
@@ -66300,7 +66334,7 @@ function create_if_block_14$e(ctx) {
     }
   };
 }
-function create_if_block_16$c(ctx) {
+function create_if_block_16$d(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -66468,7 +66502,7 @@ function create_else_block$H(ctx) {
     }
   };
 }
-function create_if_block_8$o(ctx) {
+function create_if_block_8$p(ctx) {
   let div;
   return {
     c() {
@@ -68043,7 +68077,7 @@ function create_fragment$X(ctx) {
   }
   let if_block0 = (
     /*activeItem*/
-    ctx[3] && create_if_block_18$8(ctx)
+    ctx[3] && create_if_block_18$a(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
@@ -68053,7 +68087,7 @@ function create_fragment$X(ctx) {
     if (
       /*activeDraft*/
       ctx2[4]
-    ) return create_if_block_17$a;
+    ) return create_if_block_17$b;
     return create_else_block_2$e;
   }
   let current_block_type = select_block_type(ctx);
@@ -68071,7 +68105,7 @@ function create_fragment$X(ctx) {
       /*currentFolders*/
       ctx2[7].length === 0 && /*currentItems*/
       ctx2[6].length === 0
-    ) return create_if_block_8$o;
+    ) return create_if_block_8$p;
     return create_else_block$H;
   }
   let current_block_type_1 = select_block_type_1(ctx);
@@ -68164,7 +68198,7 @@ function create_fragment$X(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_18$8(ctx2);
+          if_block0 = create_if_block_18$a(ctx2);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -70174,7 +70208,7 @@ function create_else_block_12(ctx) {
     }
   };
 }
-function create_if_block_24$3(ctx) {
+function create_if_block_24$4(ctx) {
   let img;
   let img_src_value;
   return {
@@ -70233,7 +70267,7 @@ function create_else_block_11(ctx) {
     }
   };
 }
-function create_if_block_23$4(ctx) {
+function create_if_block_23$5(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70310,7 +70344,7 @@ function create_else_block_10(ctx) {
     }
   };
 }
-function create_if_block_22$4(ctx) {
+function create_if_block_22$5(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70392,7 +70426,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_21$5;
+    ) return create_if_block_21$6;
     return create_else_block_9;
   }
   let current_block_type = select_block_type_3(ctx);
@@ -70401,7 +70435,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_20$5;
+    ) return create_if_block_20$6;
     return create_else_block_8;
   }
   let current_block_type_1 = select_block_type_4(ctx);
@@ -70410,7 +70444,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_19$5;
+    ) return create_if_block_19$7;
     return create_else_block_7;
   }
   let current_block_type_2 = select_block_type_5(ctx);
@@ -70419,7 +70453,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_18$7;
+    ) return create_if_block_18$9;
     return create_else_block_6$1;
   }
   let current_block_type_3 = select_block_type_6(ctx);
@@ -70428,7 +70462,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_17$9;
+    ) return create_if_block_17$a;
     return create_else_block_5$2;
   }
   let current_block_type_4 = select_block_type_7(ctx);
@@ -70437,7 +70471,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_16$b;
+    ) return create_if_block_16$c;
     return create_else_block_4$4;
   }
   let current_block_type_5 = select_block_type_8(ctx);
@@ -70674,7 +70708,7 @@ function create_else_block_9(ctx) {
     }
   };
 }
-function create_if_block_21$5(ctx) {
+function create_if_block_21$6(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70750,7 +70784,7 @@ function create_else_block_8(ctx) {
     }
   };
 }
-function create_if_block_20$5(ctx) {
+function create_if_block_20$6(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70826,7 +70860,7 @@ function create_else_block_7(ctx) {
     }
   };
 }
-function create_if_block_19$5(ctx) {
+function create_if_block_19$7(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70902,7 +70936,7 @@ function create_else_block_6$1(ctx) {
     }
   };
 }
-function create_if_block_18$7(ctx) {
+function create_if_block_18$9(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70978,7 +71012,7 @@ function create_else_block_5$2(ctx) {
     }
   };
 }
-function create_if_block_17$9(ctx) {
+function create_if_block_17$a(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -71054,7 +71088,7 @@ function create_else_block_4$4(ctx) {
     }
   };
 }
-function create_if_block_16$b(ctx) {
+function create_if_block_16$c(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -71691,7 +71725,7 @@ function create_if_block_9$k(ctx) {
     }
   };
 }
-function create_if_block_8$n(ctx) {
+function create_if_block_8$o(ctx) {
   let div;
   let button;
   let mounted;
@@ -71751,7 +71785,7 @@ function create_each_block_1$x(key_1, ctx) {
   let dispose;
   let if_block = (
     /*isEditing*/
-    ctx[1] && create_if_block_8$n(ctx)
+    ctx[1] && create_if_block_8$o(ctx)
   );
   function click_handler_6() {
     return (
@@ -71812,7 +71846,7 @@ function create_each_block_1$x(key_1, ctx) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_8$n(ctx);
+          if_block = create_if_block_8$o(ctx);
           if_block.c();
           if_block.m(div2, null);
         }
@@ -72370,7 +72404,7 @@ function create_fragment$U(ctx) {
       /*draft*/
       ctx2[0].bodyArt || /*draft*/
       ctx2[0].img
-    ) return create_if_block_24$3;
+    ) return create_if_block_24$4;
     return create_else_block_12;
   }
   let current_block_type = select_block_type(ctx);
@@ -72379,7 +72413,7 @@ function create_fragment$U(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_23$4;
+    ) return create_if_block_23$5;
     return create_else_block_11;
   }
   let current_block_type_1 = select_block_type_1(ctx);
@@ -72388,7 +72422,7 @@ function create_fragment$U(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_22$4;
+    ) return create_if_block_22$5;
     return create_else_block_10;
   }
   let current_block_type_2 = select_block_type_2(ctx);
@@ -73827,7 +73861,7 @@ function create_if_block_5$r(ctx) {
   let dispose;
   let if_block0 = (
     /*draftItem*/
-    ctx[5].type !== "doc" && create_if_block_8$m(ctx)
+    ctx[5].type !== "doc" && create_if_block_8$n(ctx)
   );
   let if_block1 = (
     /*draftItem*/
@@ -73949,7 +73983,7 @@ function create_if_block_5$r(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_8$m(ctx2);
+          if_block0 = create_if_block_8$n(ctx2);
           if_block0.c();
           if_block0.m(div2, null);
         }
@@ -74011,7 +74045,7 @@ function create_if_block_5$r(ctx) {
     }
   };
 }
-function create_if_block_8$m(ctx) {
+function create_if_block_8$n(ctx) {
   let div;
   let label;
   let input;
@@ -78208,7 +78242,7 @@ class BattlePassAdmin extends SvelteComponent {
   }
 }
 const { window: window_1$5 } = globals;
-function create_if_block_7$o(ctx) {
+function create_if_block_8$m(ctx) {
   let div;
   return {
     c() {
@@ -78226,7 +78260,7 @@ function create_if_block_7$o(ctx) {
     }
   };
 }
-function create_if_block_6$p(ctx) {
+function create_if_block_7$o(ctx) {
   let div;
   let span0;
   let t1;
@@ -78269,7 +78303,7 @@ function create_if_block_6$p(ctx) {
     }
   };
 }
-function create_if_block_5$q(ctx) {
+function create_if_block_6$p(ctx) {
   let div;
   return {
     c() {
@@ -78291,8 +78325,12 @@ function create_if_block_5$q(ctx) {
 function create_if_block_2$D(ctx) {
   let if_block_anchor;
   function select_block_type_2(ctx2, dirty) {
+    if (
+      /*item*/
+      ctx2[0].systemTag === "Temas"
+    ) return create_if_block_3$B;
     if (!/*isRendered*/
-    ctx2[8]) return create_if_block_3$B;
+    ctx2[8]) return create_if_block_4$v;
     return create_else_block_2$a;
   }
   let current_block_type = select_block_type_2(ctx);
@@ -78420,13 +78458,13 @@ function create_else_block_2$a(ctx) {
     }
   };
 }
-function create_if_block_3$B(ctx) {
+function create_if_block_4$v(ctx) {
   let if_block_anchor;
   function select_block_type_3(ctx2, dirty) {
     if (
       /*confirmMode*/
       ctx2[5] === "activate"
-    ) return create_if_block_4$v;
+    ) return create_if_block_5$q;
     return create_else_block_1$k;
   }
   let current_block_type = select_block_type_3(ctx);
@@ -78457,6 +78495,30 @@ function create_if_block_3$B(ctx) {
         detach(if_block_anchor);
       }
       if_block.d(detaching);
+    }
+  };
+}
+function create_if_block_3$B(ctx) {
+  let button;
+  return {
+    c() {
+      button = element("button");
+      button.innerHTML = `<i class="fas fa-palette"></i> TEMA ATIVO (NO ESTOQUE)`;
+      attr(button, "class", "cyber-btn disabled svelte-17r03qk");
+      button.disabled = true;
+      set_style(button, "border-color", "#38bdf8");
+      set_style(button, "color", "#38bdf8");
+      set_style(button, "opacity", "0.95");
+      set_style(button, "cursor", "default");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
     }
   };
 }
@@ -78492,7 +78554,7 @@ function create_else_block_1$k(ctx) {
     }
   };
 }
-function create_if_block_4$v(ctx) {
+function create_if_block_5$q(ctx) {
   let div0;
   let t1;
   let div1;
@@ -78742,11 +78804,11 @@ function create_fragment$Q(ctx) {
   let if_block0 = (
     /*isRendered*/
     ctx[8] && /*mode*/
-    ctx[2] === "inventory" && create_if_block_7$o()
+    ctx[2] === "inventory" && create_if_block_8$m()
   );
   let if_block1 = (
     /*mode*/
-    ctx[2] === "shop" && create_if_block_6$p(ctx)
+    ctx[2] === "shop" && create_if_block_7$o(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
@@ -78760,7 +78822,7 @@ function create_fragment$Q(ctx) {
     if (
       /*mode*/
       ctx2[2] === "view"
-    ) return create_if_block_5$q;
+    ) return create_if_block_6$p;
   }
   let current_block_type = select_block_type(ctx);
   let if_block2 = current_block_type && current_block_type(ctx);
@@ -79008,7 +79070,7 @@ function create_fragment$Q(ctx) {
       ) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_7$o();
+          if_block0 = create_if_block_8$m();
           if_block0.c();
           if_block0.m(div4, null);
         }
@@ -79029,7 +79091,7 @@ function create_fragment$Q(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_6$p(ctx2);
+          if_block1 = create_if_block_7$o(ctx2);
           if_block1.c();
           if_block1.m(div9, t19);
         }
@@ -84216,7 +84278,7 @@ function create_if_block_9$h(ctx) {
   let dispose;
   let if_block0 = (
     /*editTab*/
-    ctx[7] === "meta" && create_if_block_16$a(ctx)
+    ctx[7] === "meta" && create_if_block_16$b(ctx)
   );
   let if_block1 = (
     /*editTab*/
@@ -84402,7 +84464,7 @@ function create_if_block_9$h(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_16$a(ctx2);
+          if_block0 = create_if_block_16$b(ctx2);
           if_block0.c();
           if_block0.m(div1, t8);
         }
@@ -84484,7 +84546,7 @@ function create_if_block_9$h(ctx) {
     }
   };
 }
-function create_if_block_16$a(ctx) {
+function create_if_block_16$b(ctx) {
   let h3;
   let t1;
   let label0;
@@ -91713,7 +91775,7 @@ function create_else_block$x(ctx) {
   let if_block0 = (
     /*isGM*/
     ctx[17] && /*viewMode*/
-    ctx[2] === "list" && create_if_block_17$8(ctx)
+    ctx[2] === "list" && create_if_block_17$9(ctx)
   );
   let if_block1 = (
     /*viewMode*/
@@ -91816,7 +91878,7 @@ function create_else_block$x(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_17$8(ctx2);
+          if_block0 = create_if_block_17$9(ctx2);
           if_block0.c();
           if_block0.m(div1, t3);
         }
@@ -92014,7 +92076,7 @@ function create_if_block$H(ctx) {
     }
   };
 }
-function create_if_block_17$8(ctx) {
+function create_if_block_17$9(ctx) {
   let div;
   let button;
   let t1;
@@ -92022,7 +92084,7 @@ function create_if_block_17$8(ctx) {
   let dispose;
   let if_block = (
     /*showCreateOptions*/
-    ctx[12] && create_if_block_18$6(ctx)
+    ctx[12] && create_if_block_18$8(ctx)
   );
   return {
     c() {
@@ -92061,7 +92123,7 @@ function create_if_block_17$8(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_18$6(ctx2);
+          if_block = create_if_block_18$8(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div, null);
@@ -92084,7 +92146,7 @@ function create_if_block_17$8(ctx) {
     }
   };
 }
-function create_if_block_18$6(ctx) {
+function create_if_block_18$8(ctx) {
   let div;
   let button0;
   let t1;
@@ -92194,7 +92256,7 @@ function create_if_block_8$h(ctx) {
   let dispose;
   let if_block0 = (
     /*isSidebarOpen*/
-    ctx[5] && create_if_block_16$9(ctx)
+    ctx[5] && create_if_block_16$a(ctx)
   );
   let each_value_1 = ensure_array_like(
     /*categories*/
@@ -92316,7 +92378,7 @@ function create_if_block_8$h(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_16$9(ctx2);
+          if_block0 = create_if_block_16$a(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(t0.parentNode, t0);
@@ -92419,7 +92481,7 @@ function create_if_block_8$h(ctx) {
     }
   };
 }
-function create_if_block_16$9(ctx) {
+function create_if_block_16$a(ctx) {
   let div;
   let div_transition;
   let current;
@@ -97028,13 +97090,14 @@ class NexusOpening extends Application {
 }
 function get_each_context_1$n(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[27] = list[i];
+  child_ctx[29] = list[i];
+  child_ctx[31] = i;
   return child_ctx;
 }
 function get_each_context$t(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[24] = list[i];
-  child_ctx[26] = i;
+  child_ctx[26] = list[i];
+  child_ctx[28] = i;
   return child_ctx;
 }
 function create_else_block_1$f(ctx) {
@@ -97081,7 +97144,7 @@ function create_else_block_1$f(ctx) {
       div3 = element("div");
       header = element("header");
       div0 = element("div");
-      div0.innerHTML = `<span class="led svelte-nhusvf"></span> ONLINE`;
+      div0.innerHTML = `<span class="led svelte-12hdxgq"></span> ONLINE`;
       t1 = space();
       div1 = element("div");
       t2 = text("MULTIVERSUS OS // ");
@@ -97097,15 +97160,15 @@ function create_else_block_1$f(ctx) {
       if_block.c();
       attr(div0, "class", "bar-left");
       attr(div1, "class", "bar-center");
-      attr(button, "class", "btn-return-menu svelte-nhusvf");
+      attr(button, "class", "btn-return-menu svelte-12hdxgq");
       attr(button, "title", "Abrir Menu Principal");
       attr(div2, "class", "bar-right");
       set_style(div2, "display", "flex");
       set_style(div2, "align-items", "center");
       set_style(div2, "gap", "10px");
-      attr(header, "class", "status-bar svelte-nhusvf");
-      attr(main, "class", "viewport svelte-nhusvf");
-      attr(div3, "class", "os-container svelte-nhusvf");
+      attr(header, "class", "status-bar svelte-12hdxgq");
+      attr(main, "class", "viewport svelte-12hdxgq");
+      attr(div3, "class", "os-container svelte-12hdxgq");
     },
     m(target, anchor) {
       insert(target, div3, anchor);
@@ -97129,16 +97192,16 @@ function create_else_block_1$f(ctx) {
           button,
           "click",
           /*openNexusMenu*/
-          ctx[12]
+          ctx[14]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if ((!current || dirty & /*currentThemeData*/
+      if ((!current || dirty[0] & /*currentThemeData*/
       4) && t3_value !== (t3_value = /*currentThemeData*/
       ctx2[2].label + "")) set_data(t3, t3_value);
-      if ((!current || dirty & /*actor*/
+      if ((!current || dirty[0] & /*actor*/
       1) && t5_value !== (t5_value = /*actor*/
       ctx2[0].name + "")) set_data(t5, t5_value);
       let previous_block_index = current_block_type_index;
@@ -97242,20 +97305,20 @@ function create_if_block$E(ctx) {
       if_block1.c();
       if (!src_url_equal(img.src, img_src_value = /*actor*/
       ctx[0].img)) attr(img, "src", img_src_value);
-      attr(img, "class", "bio-img svelte-nhusvf");
+      attr(img, "class", "bio-img svelte-12hdxgq");
       attr(img, "alt", "Avatar");
       attr(div0, "class", "scanner-beam");
-      attr(div1, "class", "bio-scanner svelte-nhusvf");
+      attr(div1, "class", "bio-scanner svelte-12hdxgq");
       toggle_class(
         div1,
         "scanning",
         /*loginState*/
         ctx[3] === "verifying"
       );
-      attr(h1, "class", "svelte-nhusvf");
-      attr(div2, "class", "login-info svelte-nhusvf");
-      attr(div3, "class", "login-container svelte-nhusvf");
-      attr(div4, "class", "login-layer svelte-nhusvf");
+      attr(h1, "class", "svelte-12hdxgq");
+      attr(div2, "class", "login-info svelte-12hdxgq");
+      attr(div3, "class", "login-container svelte-12hdxgq");
+      attr(div4, "class", "login-layer svelte-12hdxgq");
     },
     m(target, anchor) {
       insert(target, div4, anchor);
@@ -97278,7 +97341,7 @@ function create_if_block$E(ctx) {
       if_block1.m(div3, null);
     },
     p(ctx2, dirty) {
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1 && !src_url_equal(img.src, img_src_value = /*actor*/
       ctx2[0].img)) {
         attr(img, "src", img_src_value);
@@ -97297,7 +97360,7 @@ function create_if_block$E(ctx) {
         if_block0.d(1);
         if_block0 = null;
       }
-      if (dirty & /*loginState*/
+      if (dirty[0] & /*loginState*/
       8) {
         toggle_class(
           div1,
@@ -97306,10 +97369,10 @@ function create_if_block$E(ctx) {
           ctx2[3] === "verifying"
         );
       }
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1 && t3_value !== (t3_value = /*actor*/
       ctx2[0].name.toUpperCase() + "")) set_data(t3, t3_value);
-      if (dirty & /*loginState*/
+      if (dirty[0] & /*loginState*/
       8 && t6_value !== (t6_value = /*loginState*/
       ctx2[3] === "idle" ? "SISTEMA BLOQUEADO" : "PROCESSANDO LOGIN...")) set_data(t6, t6_value);
       if (current_block_type === (current_block_type = select_block_type_1(ctx2)) && if_block1) {
@@ -97365,7 +97428,7 @@ function create_else_block_2$7(ctx) {
     create_if_block_13$a,
     create_if_block_14$a,
     create_if_block_15$9,
-    create_if_block_16$8,
+    create_if_block_16$9,
     create_else_block_3$4
   ];
   const if_blocks = [];
@@ -97444,11 +97507,11 @@ function create_else_block_2$7(ctx) {
       if_block.c();
       attr(i0, "class", "fas fa-terminal");
       attr(span, "class", "win-title");
-      attr(div0, "class", "header-left svelte-nhusvf");
-      attr(button, "class", "win-close svelte-nhusvf");
-      attr(div1, "class", "window-header svelte-nhusvf");
-      attr(div2, "class", "window-content-area svelte-nhusvf");
-      attr(div3, "class", "window-frame svelte-nhusvf");
+      attr(div0, "class", "header-left svelte-12hdxgq");
+      attr(button, "class", "win-close svelte-12hdxgq");
+      attr(div1, "class", "window-header svelte-12hdxgq");
+      attr(div2, "class", "window-content-area svelte-12hdxgq");
+      attr(div3, "class", "window-frame svelte-12hdxgq");
     },
     m(target, anchor) {
       insert(target, div3, anchor);
@@ -97471,13 +97534,13 @@ function create_else_block_2$7(ctx) {
           button,
           "click",
           /*click_handler_1*/
-          ctx[18]
+          ctx[20]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (!current || dirty & /*activeApp*/
+      if (!current || dirty[0] & /*activeApp*/
       32) set_data(
         t2,
         /*activeApp*/
@@ -97525,9 +97588,10 @@ function create_else_block_2$7(ctx) {
 }
 function create_if_block_4$n(ctx) {
   let div;
+  let div_class_value;
   let each_value_1 = ensure_array_like(
     /*desktopIcons*/
-    ctx[14]
+    ctx[16]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_1.length; i += 1) {
@@ -97539,7 +97603,14 @@ function create_if_block_4$n(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "desktop-grid svelte-nhusvf");
+      attr(div, "class", div_class_value = "desktop-grid layout-" + /*iconLayout*/
+      ctx[10] + " svelte-12hdxgq");
+      attr(
+        div,
+        "data-icon-layout",
+        /*iconLayout*/
+        ctx[10]
+      );
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -97550,11 +97621,11 @@ function create_if_block_4$n(ctx) {
       }
     },
     p(ctx2, dirty) {
-      if (dirty & /*desktopIcons, activeApp*/
-      16416) {
+      if (dirty[0] & /*iconLayout, desktopIcons, customIconPositions, activeApp*/
+      67104) {
         each_value_1 = ensure_array_like(
           /*desktopIcons*/
-          ctx2[14]
+          ctx2[16]
         );
         let i;
         for (i = 0; i < each_value_1.length; i += 1) {
@@ -97571,6 +97642,20 @@ function create_if_block_4$n(ctx) {
           each_blocks[i].d(1);
         }
         each_blocks.length = each_value_1.length;
+      }
+      if (dirty[0] & /*iconLayout*/
+      1024 && div_class_value !== (div_class_value = "desktop-grid layout-" + /*iconLayout*/
+      ctx2[10] + " svelte-12hdxgq")) {
+        attr(div, "class", div_class_value);
+      }
+      if (dirty[0] & /*iconLayout*/
+      1024) {
+        attr(
+          div,
+          "data-icon-layout",
+          /*iconLayout*/
+          ctx2[10]
+        );
       }
     },
     i: noop,
@@ -97589,7 +97674,7 @@ function create_else_block_3$4(ctx) {
     c() {
       div = element("div");
       div.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <span>MÓDULO OFF-LINE</span>`;
-      attr(div, "class", "wip-msg svelte-nhusvf");
+      attr(div, "class", "wip-msg svelte-12hdxgq");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -97604,7 +97689,7 @@ function create_else_block_3$4(ctx) {
     }
   };
 }
-function create_if_block_16$8(ctx) {
+function create_if_block_16$9(ctx) {
   let battlepassapp;
   let current;
   battlepassapp = new BattlePassApp({
@@ -97629,10 +97714,10 @@ function create_if_block_16$8(ctx) {
     },
     p(ctx2, dirty) {
       const battlepassapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) battlepassapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*flags*/
       2) battlepassapp_changes.flags = /*flags*/
       ctx2[1];
       battlepassapp.$set(battlepassapp_changes);
@@ -97662,7 +97747,7 @@ function create_if_block_15$9(ctx) {
       ),
       system: (
         /*system*/
-        ctx[11]
+        ctx[13]
       ),
       flags: (
         /*flags*/
@@ -97670,7 +97755,7 @@ function create_if_block_15$9(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[9]
+        ctx[11]
       )
     }
   });
@@ -97684,18 +97769,18 @@ function create_if_block_15$9(ctx) {
     },
     p(ctx2, dirty) {
       const statsskillsapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) statsskillsapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*system*/
-      2048) statsskillsapp_changes.system = /*system*/
-      ctx2[11];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*system*/
+      8192) statsskillsapp_changes.system = /*system*/
+      ctx2[13];
+      if (dirty[0] & /*flags*/
       2) statsskillsapp_changes.flags = /*flags*/
       ctx2[1];
-      if (dirty & /*themeColor*/
-      512) statsskillsapp_changes.themeColor = /*themeColor*/
-      ctx2[9];
+      if (dirty[0] & /*themeColor*/
+      2048) statsskillsapp_changes.themeColor = /*themeColor*/
+      ctx2[11];
       statsskillsapp.$set(statsskillsapp_changes);
     },
     i(local) {
@@ -97727,7 +97812,7 @@ function create_if_block_14$a(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[9]
+        ctx[11]
       )
     }
   });
@@ -97741,15 +97826,15 @@ function create_if_block_14$a(ctx) {
     },
     p(ctx2, dirty) {
       const inventoryapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) inventoryapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*flags*/
       2) inventoryapp_changes.flags = /*flags*/
       ctx2[1];
-      if (dirty & /*themeColor*/
-      512) inventoryapp_changes.themeColor = /*themeColor*/
-      ctx2[9];
+      if (dirty[0] & /*themeColor*/
+      2048) inventoryapp_changes.themeColor = /*themeColor*/
+      ctx2[11];
       inventoryapp.$set(inventoryapp_changes);
     },
     i(local) {
@@ -97781,7 +97866,7 @@ function create_if_block_13$a(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[9]
+        ctx[11]
       )
     }
   });
@@ -97795,15 +97880,15 @@ function create_if_block_13$a(ctx) {
     },
     p(ctx2, dirty) {
       const poderesapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) poderesapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*flags*/
       2) poderesapp_changes.flags = /*flags*/
       ctx2[1];
-      if (dirty & /*themeColor*/
-      512) poderesapp_changes.themeColor = /*themeColor*/
-      ctx2[9];
+      if (dirty[0] & /*themeColor*/
+      2048) poderesapp_changes.themeColor = /*themeColor*/
+      ctx2[11];
       poderesapp.$set(poderesapp_changes);
     },
     i(local) {
@@ -97845,10 +97930,10 @@ function create_if_block_12$a(ctx) {
     },
     p(ctx2, dirty) {
       const baseapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) baseapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*flags*/
       2) baseapp_changes.flags = /*flags*/
       ctx2[1];
       baseapp.$set(baseapp_changes);
@@ -97878,7 +97963,7 @@ function create_if_block_11$b(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[9]
+        ctx[11]
       )
     }
   });
@@ -97892,12 +97977,12 @@ function create_if_block_11$b(ctx) {
     },
     p(ctx2, dirty) {
       const bondsdossierapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) bondsdossierapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*themeColor*/
-      512) bondsdossierapp_changes.themeColor = /*themeColor*/
-      ctx2[9];
+      if (dirty[0] & /*themeColor*/
+      2048) bondsdossierapp_changes.themeColor = /*themeColor*/
+      ctx2[11];
       bondsdossierapp.$set(bondsdossierapp_changes);
     },
     i(local) {
@@ -97929,7 +98014,7 @@ function create_if_block_10$c(ctx) {
       ),
       themeStyle: (
         /*cssString*/
-        ctx[10]
+        ctx[12]
       )
     }
   });
@@ -97943,15 +98028,15 @@ function create_if_block_10$c(ctx) {
     },
     p(ctx2, dirty) {
       const testamentoapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) testamentoapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*flags*/
       2) testamentoapp_changes.flags = /*flags*/
       ctx2[1];
-      if (dirty & /*cssString*/
-      1024) testamentoapp_changes.themeStyle = /*cssString*/
-      ctx2[10];
+      if (dirty[0] & /*cssString*/
+      4096) testamentoapp_changes.themeStyle = /*cssString*/
+      ctx2[12];
       testamentoapp.$set(testamentoapp_changes);
     },
     i(local) {
@@ -97985,7 +98070,7 @@ function create_if_block_9$d(ctx) {
     },
     p(ctx2, dirty) {
       const playernexus_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) playernexus_changes.actor = /*actor*/
       ctx2[0];
       playernexus.$set(playernexus_changes);
@@ -98019,7 +98104,7 @@ function create_if_block_8$f(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[9]
+        ctx[11]
       )
     }
   });
@@ -98033,15 +98118,15 @@ function create_if_block_8$f(ctx) {
     },
     p(ctx2, dirty) {
       const survivalapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) survivalapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*flags*/
       2) survivalapp_changes.flags = /*flags*/
       ctx2[1];
-      if (dirty & /*themeColor*/
-      512) survivalapp_changes.themeColor = /*themeColor*/
-      ctx2[9];
+      if (dirty[0] & /*themeColor*/
+      2048) survivalapp_changes.themeColor = /*themeColor*/
+      ctx2[11];
       survivalapp.$set(survivalapp_changes);
     },
     i(local) {
@@ -98076,7 +98161,7 @@ function create_if_block_7$h(ctx) {
   settingsapp.$on(
     "close",
     /*close_handler*/
-    ctx[19]
+    ctx[21]
   );
   return {
     c() {
@@ -98088,10 +98173,10 @@ function create_if_block_7$h(ctx) {
     },
     p(ctx2, dirty) {
       const settingsapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) settingsapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*flags*/
       2) settingsapp_changes.flags = /*flags*/
       ctx2[1];
       settingsapp.$set(settingsapp_changes);
@@ -98121,7 +98206,7 @@ function create_if_block_6$h(ctx) {
       ),
       system: (
         /*system*/
-        ctx[11]
+        ctx[13]
       ),
       flags: (
         /*flags*/
@@ -98129,7 +98214,7 @@ function create_if_block_6$h(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[9]
+        ctx[11]
       )
     }
   });
@@ -98143,18 +98228,18 @@ function create_if_block_6$h(ctx) {
     },
     p(ctx2, dirty) {
       const profileapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) profileapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*system*/
-      2048) profileapp_changes.system = /*system*/
-      ctx2[11];
-      if (dirty & /*flags*/
+      if (dirty[0] & /*system*/
+      8192) profileapp_changes.system = /*system*/
+      ctx2[13];
+      if (dirty[0] & /*flags*/
       2) profileapp_changes.flags = /*flags*/
       ctx2[1];
-      if (dirty & /*themeColor*/
-      512) profileapp_changes.themeColor = /*themeColor*/
-      ctx2[9];
+      if (dirty[0] & /*themeColor*/
+      2048) profileapp_changes.themeColor = /*themeColor*/
+      ctx2[11];
       profileapp.$set(profileapp_changes);
     },
     i(local) {
@@ -98182,11 +98267,11 @@ function create_if_block_5$i(ctx) {
       ),
       system: (
         /*system*/
-        ctx[11]
+        ctx[13]
       ),
       themeColor: (
         /*themeColor*/
-        ctx[9]
+        ctx[11]
       )
     }
   });
@@ -98200,15 +98285,15 @@ function create_if_block_5$i(ctx) {
     },
     p(ctx2, dirty) {
       const combatapp_changes = {};
-      if (dirty & /*actor*/
+      if (dirty[0] & /*actor*/
       1) combatapp_changes.actor = /*actor*/
       ctx2[0];
-      if (dirty & /*system*/
-      2048) combatapp_changes.system = /*system*/
+      if (dirty[0] & /*system*/
+      8192) combatapp_changes.system = /*system*/
+      ctx2[13];
+      if (dirty[0] & /*themeColor*/
+      2048) combatapp_changes.themeColor = /*themeColor*/
       ctx2[11];
-      if (dirty & /*themeColor*/
-      512) combatapp_changes.themeColor = /*themeColor*/
-      ctx2[9];
       combatapp.$set(combatapp_changes);
     },
     i(local) {
@@ -98235,14 +98320,15 @@ function create_each_block_1$n(ctx) {
   let div2;
   let span;
   let t3;
+  let button_style_value;
   let mounted;
   let dispose;
   function click_handler() {
     return (
       /*click_handler*/
-      ctx[17](
+      ctx[19](
         /*icon*/
-        ctx[27]
+        ctx[29]
       )
     );
   }
@@ -98257,20 +98343,32 @@ function create_each_block_1$n(ctx) {
       div2 = element("div");
       span = element("span");
       span.textContent = `${/*icon*/
-      ctx[27].label}`;
+      ctx[29].label}`;
       t3 = space();
       attr(i, "class", "fas " + /*icon*/
-      ctx[27].icon + " svelte-nhusvf");
+      ctx[29].icon + " svelte-12hdxgq");
       attr(div0, "class", "glitch-effect");
-      attr(div1, "class", "icon-frame svelte-nhusvf");
-      attr(span, "class", "icon-label svelte-nhusvf");
-      attr(div2, "class", "label-box");
-      attr(button, "class", "icon-btn svelte-nhusvf");
+      attr(div1, "class", "icon-frame svelte-12hdxgq");
+      attr(span, "class", "icon-label svelte-12hdxgq");
+      attr(div2, "class", "label-box svelte-12hdxgq");
+      attr(button, "class", "icon-btn svelte-12hdxgq");
+      attr(button, "style", button_style_value = getIconLayoutStyle(
+        /*iconLayout*/
+        ctx[10],
+        /*idx*/
+        ctx[31],
+        /*desktopIcons*/
+        ctx[16].length,
+        /*icon*/
+        ctx[29].id,
+        /*customIconPositions*/
+        ctx[9]
+      ));
       toggle_class(
         button,
         "danger",
         /*icon*/
-        ctx[27].id === "shutdown"
+        ctx[29].id === "shutdown"
       );
     },
     m(target, anchor) {
@@ -98290,6 +98388,21 @@ function create_each_block_1$n(ctx) {
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
+      if (dirty[0] & /*iconLayout, customIconPositions*/
+      1536 && button_style_value !== (button_style_value = getIconLayoutStyle(
+        /*iconLayout*/
+        ctx[10],
+        /*idx*/
+        ctx[31],
+        /*desktopIcons*/
+        ctx[16].length,
+        /*icon*/
+        ctx[29].id,
+        /*customIconPositions*/
+        ctx[9]
+      ))) {
+        attr(button, "style", button_style_value);
+      }
     },
     d(detaching) {
       if (detaching) {
@@ -98367,13 +98480,13 @@ function create_else_block$v(ctx) {
         if_block.d(1);
         if_block = null;
       }
-      if (dirty & /*bootText*/
+      if (dirty[0] & /*bootText*/
       16) set_data(
         t1,
         /*bootText*/
         ctx2[4]
       );
-      if (dirty & /*loginState*/
+      if (dirty[0] & /*loginState*/
       8) {
         toggle_class(
           span,
@@ -98417,8 +98530,8 @@ function create_if_block_1$z(ctx) {
       t0 = space();
       div1 = element("div");
       t1 = text(t1_value);
-      attr(div0, "class", "pass-input-box svelte-nhusvf");
-      attr(div1, "class", "login-msg blink svelte-nhusvf");
+      attr(div0, "class", "pass-input-box svelte-12hdxgq");
+      attr(div1, "class", "login-msg blink svelte-12hdxgq");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -98432,7 +98545,7 @@ function create_if_block_1$z(ctx) {
       append(div1, t1);
     },
     p(ctx2, dirty) {
-      if (dirty & /*inputBuffer*/
+      if (dirty[0] & /*inputBuffer*/
       64) {
         each_value = ensure_array_like(Array(6));
         let i;
@@ -98451,7 +98564,7 @@ function create_if_block_1$z(ctx) {
         }
         each_blocks.length = each_value.length;
       }
-      if (dirty & /*inputBuffer, savedPassword*/
+      if (dirty[0] & /*inputBuffer, savedPassword*/
       192 && t1_value !== (t1_value = /*inputBuffer*/
       ctx2[6].length < 6 ? (
         /*savedPassword*/
@@ -98489,7 +98602,7 @@ function create_each_block$t(ctx) {
   let div;
   let t0_value = (
     /*i*/
-    ctx[26] < /*inputBuffer*/
+    ctx[28] < /*inputBuffer*/
     ctx[6].length ? "●" : ""
   );
   let t0;
@@ -98499,12 +98612,12 @@ function create_each_block$t(ctx) {
       div = element("div");
       t0 = text(t0_value);
       t1 = space();
-      attr(div, "class", "digit-box svelte-nhusvf");
+      attr(div, "class", "digit-box svelte-12hdxgq");
       toggle_class(
         div,
         "filled",
         /*i*/
-        ctx[26] < /*inputBuffer*/
+        ctx[28] < /*inputBuffer*/
         ctx[6].length
       );
     },
@@ -98514,17 +98627,17 @@ function create_each_block$t(ctx) {
       append(div, t1);
     },
     p(ctx2, dirty) {
-      if (dirty & /*inputBuffer*/
+      if (dirty[0] & /*inputBuffer*/
       64 && t0_value !== (t0_value = /*i*/
-      ctx2[26] < /*inputBuffer*/
+      ctx2[28] < /*inputBuffer*/
       ctx2[6].length ? "●" : "")) set_data(t0, t0_value);
-      if (dirty & /*inputBuffer*/
+      if (dirty[0] & /*inputBuffer*/
       64) {
         toggle_class(
           div,
           "filled",
           /*i*/
-          ctx2[26] < /*inputBuffer*/
+          ctx2[28] < /*inputBuffer*/
           ctx2[6].length
         );
       }
@@ -98609,28 +98722,28 @@ function create_fragment$G(ctx) {
       div11 = element("div");
       t11 = space();
       if_block.c();
-      attr(div0, "class", "code-border code-top svelte-nhusvf");
-      attr(div1, "class", "code-border code-bottom svelte-nhusvf");
-      attr(div2, "class", "code-border code-left svelte-nhusvf");
-      attr(div3, "class", "code-border code-right svelte-nhusvf");
-      attr(div4, "class", "corner-decor top-left svelte-nhusvf");
-      attr(div5, "class", "corner-decor top-right svelte-nhusvf");
-      attr(div6, "class", "corner-decor bottom-left svelte-nhusvf");
-      attr(div7, "class", "corner-decor bottom-right svelte-nhusvf");
-      attr(div8, "class", "wallpaper-layer svelte-nhusvf");
+      attr(div0, "class", "code-border code-top svelte-12hdxgq");
+      attr(div1, "class", "code-border code-bottom svelte-12hdxgq");
+      attr(div2, "class", "code-border code-left svelte-12hdxgq");
+      attr(div3, "class", "code-border code-right svelte-12hdxgq");
+      attr(div4, "class", "corner-decor top-left svelte-12hdxgq");
+      attr(div5, "class", "corner-decor top-right svelte-12hdxgq");
+      attr(div6, "class", "corner-decor bottom-left svelte-12hdxgq");
+      attr(div7, "class", "corner-decor bottom-right svelte-12hdxgq");
+      attr(div8, "class", "wallpaper-layer svelte-12hdxgq");
       set_style(div8, "background-image", "url('" + /*wallpaperURL*/
       ctx[8] + "')");
-      attr(div9, "class", "grid-layer svelte-nhusvf");
-      attr(div10, "class", "scanlines svelte-nhusvf");
-      attr(div11, "class", "vignette svelte-nhusvf");
-      attr(div12, "class", "inner-terminal-screen svelte-nhusvf");
+      attr(div9, "class", "grid-layer svelte-12hdxgq");
+      attr(div10, "class", "scanlines svelte-12hdxgq");
+      attr(div11, "class", "vignette svelte-12hdxgq");
+      attr(div12, "class", "inner-terminal-screen svelte-12hdxgq");
       attr(div13, "class", div13_class_value = "cyber-frame root-terminal " + /*currentThemeData*/
-      ctx[2].class + " svelte-nhusvf");
+      ctx[2].class + " svelte-12hdxgq");
       attr(
         div13,
         "style",
         /*cssString*/
-        ctx[10]
+        ctx[12]
       );
     },
     m(target, anchor) {
@@ -98667,13 +98780,13 @@ function create_fragment$G(ctx) {
           window,
           "keydown",
           /*handleKeydown*/
-          ctx[13]
+          ctx[15]
         );
         mounted = true;
       }
     },
-    p(ctx2, [dirty]) {
-      if (!current || dirty & /*wallpaperURL*/
+    p(ctx2, dirty) {
+      if (!current || dirty[0] & /*wallpaperURL*/
       256) {
         set_style(div8, "background-image", "url('" + /*wallpaperURL*/
         ctx2[8] + "')");
@@ -98698,18 +98811,18 @@ function create_fragment$G(ctx) {
         transition_in(if_block, 1);
         if_block.m(div12, null);
       }
-      if (!current || dirty & /*currentThemeData*/
+      if (!current || dirty[0] & /*currentThemeData*/
       4 && div13_class_value !== (div13_class_value = "cyber-frame root-terminal " + /*currentThemeData*/
-      ctx2[2].class + " svelte-nhusvf")) {
+      ctx2[2].class + " svelte-12hdxgq")) {
         attr(div13, "class", div13_class_value);
       }
-      if (!current || dirty & /*cssString*/
-      1024) {
+      if (!current || dirty[0] & /*cssString*/
+      4096) {
         attr(
           div13,
           "style",
           /*cssString*/
-          ctx2[10]
+          ctx2[12]
         );
       }
     },
@@ -98733,6 +98846,72 @@ function create_fragment$G(ctx) {
   };
 }
 const MODULE_ID$r = "multiversus-rpg";
+function getIconLayoutStyle(layout, idx, total, iconId = "", customMap = {}) {
+  if (layout === "custom" && iconId && (customMap == null ? void 0 : customMap[iconId])) {
+    const pt = customMap[iconId];
+    return `left: ${pt.x}%; top: ${pt.y}%;`;
+  }
+  if (layout === "pentagram") {
+    const starTips = [
+      { x: "0px", y: "-178px" },
+      {
+        x: "170px",
+        // 0: Topo (Combate)
+        y: "-55px"
+      },
+      {
+        x: "105px",
+        // 1: Direita Superior (Perfil)
+        y: "144px"
+      },
+      {
+        x: "-105px",
+        // 2: Direita Inferior (Atributos)
+        y: "144px"
+      },
+      {
+        x: "-170px",
+        // 3: Esquerda Inferior (Inventário)
+        y: "-55px"
+      }
+    ];
+    const wingPts = [
+      {
+        x: "calc(-1 * min(325px, 39%))",
+        y: "-156px"
+      },
+      {
+        x: "calc(-1 * min(360px, 42%))",
+        y: "-52px"
+      },
+      {
+        x: "calc(-1 * min(360px, 42%))",
+        y: "52px"
+      },
+      {
+        x: "calc(-1 * min(325px, 39%))",
+        y: "156px"
+      },
+      { x: "min(325px, 39%)", y: "-156px" },
+      { x: "min(360px, 42%)", y: "-52px" },
+      { x: "min(360px, 42%)", y: "52px" },
+      { x: "min(325px, 39%)", y: "156px" }
+    ];
+    let pt;
+    if (idx < 5) pt = starTips[idx];
+    else pt = wingPts[(idx - 5) % wingPts.length];
+    return `left: calc(50% + ${pt.x}); top: calc(49% + ${pt.y});`;
+  }
+  if (layout === "circle") {
+    if (idx === total - 1) return `left: 50%; top: 49%;`;
+    const count = Math.max(1, total - 1);
+    const ang = idx / count * Math.PI * 2 - Math.PI / 2;
+    const rx = Math.round(Math.cos(ang) * 235);
+    const ry = Math.round(Math.sin(ang) * 190);
+    return `left: calc(50% + ${rx}px); top: calc(49% + ${ry}px);`;
+  }
+  return "";
+}
 function instance$G($$self, $$props, $$invalidate) {
   let flags;
   let system;
@@ -98741,13 +98920,15 @@ function instance$G($$self, $$props, $$invalidate) {
   let currentThemeData;
   let cssString;
   let themeColor;
+  let iconLayout;
+  let customIconPositions;
   let wallpaperURL;
   let { actor } = $$props;
   const isGM = game.user.isGM;
   let themeRevision = 0;
   onMount(() => {
     CustomThemeDB.syncAll();
-    $$invalidate(15, themeRevision++, themeRevision);
+    $$invalidate(17, themeRevision++, themeRevision);
     const hookId = Hooks.on("updateActor", (doc, changes) => {
       if (doc.id === actor.id) {
         if (doc.flags[MODULE_ID$r]) {
@@ -98756,7 +98937,7 @@ function instance$G($$self, $$props, $$invalidate) {
       }
     });
     const themeHookId = Hooks.on("nexusThemesUpdated", () => {
-      $$invalidate(15, themeRevision++, themeRevision);
+      $$invalidate(17, themeRevision++, themeRevision);
     });
     return () => {
       Hooks.off("updateActor", hookId);
@@ -98893,49 +99074,57 @@ function instance$G($$self, $$props, $$invalidate) {
     if ("actor" in $$props2) $$invalidate(0, actor = $$props2.actor);
   };
   $$self.$$.update = () => {
-    var _a, _b, _c, _d, _e, _f;
-    if ($$self.$$.dirty & /*actor*/
+    var _a, _b, _c, _d, _e, _f, _g, _h;
+    if ($$self.$$.dirty[0] & /*actor*/
     1) {
       $$invalidate(1, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$r]) || {});
     }
-    if ($$self.$$.dirty & /*actor*/
+    if ($$self.$$.dirty[0] & /*actor*/
     1) {
-      $$invalidate(11, system = (actor == null ? void 0 : actor.system) || {});
+      $$invalidate(13, system = (actor == null ? void 0 : actor.system) || {});
     }
-    if ($$self.$$.dirty & /*flags*/
+    if ($$self.$$.dirty[0] & /*flags*/
     2) {
       isGM ? true : ((_b = flags.sheetConfig) == null ? void 0 : _b.fastBoot) || false;
     }
-    if ($$self.$$.dirty & /*flags*/
+    if ($$self.$$.dirty[0] & /*flags*/
     2) {
       $$invalidate(7, savedPassword = ((_c = flags.sheetConfig) == null ? void 0 : _c.password) || "");
     }
-    if ($$self.$$.dirty & /*flags*/
+    if ($$self.$$.dirty[0] & /*flags*/
     2) {
-      $$invalidate(16, activeThemeKey = ((_d = flags.sheetConfig) == null ? void 0 : _d.theme) || "terminal");
+      $$invalidate(18, activeThemeKey = ((_d = flags.sheetConfig) == null ? void 0 : _d.theme) || "terminal");
     }
-    if ($$self.$$.dirty & /*themeRevision, activeThemeKey*/
-    98304) {
+    if ($$self.$$.dirty[0] & /*themeRevision, activeThemeKey*/
+    393216) {
       $$invalidate(2, currentThemeData = themeRevision >= 0 ? SHEET_THEMES[activeThemeKey] || SHEET_THEMES["terminal"] || {
         label: "TERMINAL_OS",
         class: "theme-terminal",
         vars: { "--c-primary": "#00ff41" }
       } : SHEET_THEMES["terminal"]);
     }
-    if ($$self.$$.dirty & /*currentThemeData*/
+    if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(10, cssString = Object.entries((currentThemeData == null ? void 0 : currentThemeData.vars) || {}).map(([key, value]) => `${key}: ${value};`).join(" "));
+      $$invalidate(12, cssString = Object.entries((currentThemeData == null ? void 0 : currentThemeData.vars) || {}).map(([key, value]) => `${key}: ${value};`).join(" "));
     }
-    if ($$self.$$.dirty & /*currentThemeData*/
+    if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(9, themeColor = ((_e = currentThemeData == null ? void 0 : currentThemeData.vars) == null ? void 0 : _e["--c-primary"]) || "#00ff41");
+      $$invalidate(11, themeColor = ((_e = currentThemeData == null ? void 0 : currentThemeData.vars) == null ? void 0 : _e["--c-primary"]) || "#00ff41");
     }
-    if ($$self.$$.dirty & /*flags*/
+    if ($$self.$$.dirty[0] & /*currentThemeData*/
+    4) {
+      $$invalidate(10, iconLayout = ((_f = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _f.iconLayout) || (currentThemeData == null ? void 0 : currentThemeData.iconLayout) || "grid");
+    }
+    if ($$self.$$.dirty[0] & /*currentThemeData*/
+    4) {
+      $$invalidate(9, customIconPositions = ((_g = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _g.customIconPositions) || (currentThemeData == null ? void 0 : currentThemeData.customIconPositions) || {});
+    }
+    if ($$self.$$.dirty[0] & /*flags*/
     2) {
-      $$invalidate(8, wallpaperURL = ((_f = flags.sheetConfig) == null ? void 0 : _f.wallpaper) || "https://mir-s3-cdn-cf.behance.net/project_modules/hd/e4316a93890387.5e70ade47b737.gif");
+      $$invalidate(8, wallpaperURL = ((_h = flags.sheetConfig) == null ? void 0 : _h.wallpaper) || "https://mir-s3-cdn-cf.behance.net/project_modules/hd/e4316a93890387.5e70ade47b737.gif");
     }
-    if ($$self.$$.dirty & /*themeRevision, activeThemeKey*/
-    98304) {
+    if ($$self.$$.dirty[0] & /*themeRevision, activeThemeKey*/
+    393216) {
       {
         if (themeRevision >= 0 && typeof ThemeEngine !== "undefined" && SHEET_THEMES[activeThemeKey]) {
           setTimeout(() => ThemeEngine.apply(activeThemeKey, SHEET_THEMES[activeThemeKey], true), 10);
@@ -98953,6 +99142,8 @@ function instance$G($$self, $$props, $$invalidate) {
     inputBuffer,
     savedPassword,
     wallpaperURL,
+    customIconPositions,
+    iconLayout,
     themeColor,
     cssString,
     system,
@@ -98969,7 +99160,7 @@ function instance$G($$self, $$props, $$invalidate) {
 class Ficha extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$G, create_fragment$G, safe_not_equal, { actor: 0 });
+    init(this, options, instance$G, create_fragment$G, safe_not_equal, { actor: 0 }, null, [-1, -1]);
   }
 }
 function get_each_context$s(ctx, list, i) {
@@ -100833,56 +101024,61 @@ class PassManager extends SvelteComponent {
     init(this, options, instance$E, create_fragment$E, safe_not_equal, {});
   }
 }
-function get_each_context_4$c(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[111] = list[i];
-  return child_ctx;
-}
 function get_each_context_5$9(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[119] = list[i];
+  child_ctx[116] = list[i];
   return child_ctx;
 }
-function get_each_context_2$g(ctx, list, i) {
+function get_each_context_6$8(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[111] = list[i];
+  child_ctx[124] = list[i];
+  return child_ctx;
+}
+function get_each_context_3$f(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[116] = list[i];
   const constants_0 = (
     /*storeItems*/
     child_ctx[0].some(function func_32(...args) {
       return (
         /*func_3*/
-        ctx[87](
+        ctx[89](
           /*item*/
-          child_ctx[111],
+          child_ctx[116],
           ...args
         )
       );
     })
   );
-  child_ctx[112] = constants_0;
+  child_ctx[117] = constants_0;
   return child_ctx;
 }
-function get_each_context_3$f(ctx, list, i) {
+function get_each_context_4$c(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[108] = list[i];
+  child_ctx[113] = list[i];
   return child_ctx;
 }
 function get_each_context$q(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[105] = list[i];
+  child_ctx[107] = list[i];
   return child_ctx;
 }
 function get_each_context_1$k(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[108] = list[i];
+  child_ctx[110] = list[i];
   return child_ctx;
 }
-function get_each_context_6$8(ctx, list, i) {
+function get_each_context_2$g(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[111] = list[i];
+  child_ctx[113] = list[i];
   return child_ctx;
 }
-function create_if_block_22$3(ctx) {
+function get_each_context_7$7(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[116] = list[i];
+  return child_ctx;
+}
+function create_if_block_23$4(ctx) {
   let div3;
   let div2;
   let h3;
@@ -100898,17 +101094,17 @@ function create_if_block_22$3(ctx) {
   let button;
   let mounted;
   let dispose;
-  let each_value_6 = ensure_array_like(
+  let each_value_7 = ensure_array_like(
     /*filteredAddItems*/
     ctx[24]
   );
   let each_blocks = [];
-  for (let i = 0; i < each_value_6.length; i += 1) {
-    each_blocks[i] = create_each_block_6$8(get_each_context_6$8(ctx, each_value_6, i));
+  for (let i = 0; i < each_value_7.length; i += 1) {
+    each_blocks[i] = create_each_block_7$7(get_each_context_7$7(ctx, each_value_7, i));
   }
   let if_block = (
     /*filteredAddItems*/
-    ctx[24].length === 0 && create_if_block_23$3()
+    ctx[24].length === 0 && create_if_block_24$3()
   );
   return {
     c() {
@@ -101012,23 +101208,23 @@ function create_if_block_22$3(ctx) {
             input0,
             "input",
             /*input0_input_handler*/
-            ctx[47]
+            ctx[48]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler*/
-            ctx[48]
+            ctx[49]
           ),
           listen(
             button,
             "click",
             /*click_handler_1*/
-            ctx[50]
+            ctx[51]
           ),
           listen(div3, "click", self(
             /*click_handler_2*/
-            ctx[51]
+            ctx[52]
           ))
         ];
         mounted = true;
@@ -101055,18 +101251,18 @@ function create_if_block_22$3(ctx) {
       }
       if (dirty[0] & /*filteredAddItems*/
       16777216 | dirty[1] & /*grantItemToPlayer*/
-      1024) {
-        each_value_6 = ensure_array_like(
+      2048) {
+        each_value_7 = ensure_array_like(
           /*filteredAddItems*/
           ctx2[24]
         );
         let i;
-        for (i = 0; i < each_value_6.length; i += 1) {
-          const child_ctx = get_each_context_6$8(ctx2, each_value_6, i);
+        for (i = 0; i < each_value_7.length; i += 1) {
+          const child_ctx = get_each_context_7$7(ctx2, each_value_7, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_6$8(child_ctx);
+            each_blocks[i] = create_each_block_7$7(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div1, t4);
           }
@@ -101074,7 +101270,7 @@ function create_if_block_22$3(ctx) {
         for (; i < each_blocks.length; i += 1) {
           each_blocks[i].d(1);
         }
-        each_blocks.length = each_value_6.length;
+        each_blocks.length = each_value_7.length;
       }
       if (
         /*filteredAddItems*/
@@ -101082,7 +101278,7 @@ function create_if_block_22$3(ctx) {
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_23$3();
+          if_block = create_if_block_24$3();
           if_block.c();
           if_block.m(div1, null);
         }
@@ -101102,7 +101298,7 @@ function create_if_block_22$3(ctx) {
     }
   };
 }
-function create_each_block_6$8(ctx) {
+function create_each_block_7$7(ctx) {
   let div1;
   let img;
   let img_src_value;
@@ -101111,20 +101307,20 @@ function create_each_block_6$8(ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[111].name + ""
+    ctx[116].name + ""
   );
   let t1;
   let t2;
   let span1;
   let t3_value = (
     /*item*/
-    ctx[111].systemTag + ""
+    ctx[116].systemTag + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*item*/
-    ctx[111].rarity + ""
+    ctx[116].rarity + ""
   );
   let t5;
   let t6;
@@ -101134,9 +101330,9 @@ function create_each_block_6$8(ctx) {
   function click_handler() {
     return (
       /*click_handler*/
-      ctx[49](
+      ctx[50](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
@@ -101156,7 +101352,7 @@ function create_each_block_6$8(ctx) {
       t6 = space();
       i = element("i");
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[111].img)) attr(img, "src", img_src_value);
+      ctx[116].img)) attr(img, "src", img_src_value);
       attr(img, "class", "item-thumb svelte-2f4mjh");
       attr(img, "loading", "lazy");
       attr(span0, "class", "i-name svelte-2f4mjh");
@@ -101190,18 +101386,18 @@ function create_each_block_6$8(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*filteredAddItems*/
       16777216 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[111].img)) {
+      ctx[116].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*filteredAddItems*/
       16777216 && t1_value !== (t1_value = /*item*/
-      ctx[111].name + "")) set_data(t1, t1_value);
+      ctx[116].name + "")) set_data(t1, t1_value);
       if (dirty[0] & /*filteredAddItems*/
       16777216 && t3_value !== (t3_value = /*item*/
-      ctx[111].systemTag + "")) set_data(t3, t3_value);
+      ctx[116].systemTag + "")) set_data(t3, t3_value);
       if (dirty[0] & /*filteredAddItems*/
       16777216 && t5_value !== (t5_value = /*item*/
-      ctx[111].rarity + "")) set_data(t5, t5_value);
+      ctx[116].rarity + "")) set_data(t5, t5_value);
     },
     d(detaching) {
       if (detaching) {
@@ -101212,7 +101408,7 @@ function create_each_block_6$8(ctx) {
     }
   };
 }
-function create_if_block_23$3(ctx) {
+function create_if_block_24$3(ctx) {
   let div;
   return {
     c() {
@@ -101230,7 +101426,7 @@ function create_if_block_23$3(ctx) {
     }
   };
 }
-function create_if_block_21$4(ctx) {
+function create_if_block_22$4(ctx) {
   let div4;
   let div3;
   let h3;
@@ -101353,29 +101549,29 @@ function create_if_block_21$4(ctx) {
             input0,
             "input",
             /*input0_input_handler_1*/
-            ctx[52]
+            ctx[53]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_1*/
-            ctx[53]
+            ctx[54]
           ),
           listen(
             button0,
             "click",
             /*saveQuickEdit*/
-            ctx[44]
+            ctx[45]
           ),
           listen(
             button1,
             "click",
             /*click_handler_3*/
-            ctx[54]
+            ctx[55]
           ),
           listen(div4, "click", self(
             /*click_handler_4*/
-            ctx[55]
+            ctx[56]
           ))
         ];
         mounted = true;
@@ -101413,7 +101609,7 @@ function create_if_block_21$4(ctx) {
     }
   };
 }
-function create_if_block_13$9(ctx) {
+function create_if_block_14$9(ctx) {
   let div4;
   let div2;
   let div0;
@@ -101432,30 +101628,30 @@ function create_if_block_13$9(ctx) {
   let dispose;
   let if_block0 = (
     /*playerSearchQuery*/
-    ctx[6] && create_if_block_20$4(ctx)
+    ctx[6] && create_if_block_21$5(ctx)
   );
-  let each_value_5 = ensure_array_like(
+  let each_value_6 = ensure_array_like(
     /*filteredPlayerList*/
     ctx[23]
   );
   const get_key = (ctx2) => (
     /*p*/
-    ctx2[119].id
+    ctx2[124].id
   );
-  for (let i2 = 0; i2 < each_value_5.length; i2 += 1) {
-    let child_ctx = get_each_context_5$9(ctx, each_value_5, i2);
+  for (let i2 = 0; i2 < each_value_6.length; i2 += 1) {
+    let child_ctx = get_each_context_6$8(ctx, each_value_6, i2);
     let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i2] = create_each_block_5$9(key, child_ctx));
+    each_1_lookup.set(key, each_blocks[i2] = create_each_block_6$8(key, child_ctx));
   }
   let if_block1 = (
     /*filteredPlayerList*/
-    ctx[23].length === 0 && create_if_block_18$5()
+    ctx[23].length === 0 && create_if_block_19$6()
   );
   function select_block_type_3(ctx2, dirty) {
     if (
       /*inspectedPlayer*/
       ctx2[14]
-    ) return create_if_block_14$9;
+    ) return create_if_block_15$8;
     return create_else_block_2$6;
   }
   let current_block_type = select_block_type_3(ctx);
@@ -101521,7 +101717,7 @@ function create_if_block_13$9(ctx) {
           input,
           "input",
           /*input_input_handler_2*/
-          ctx[88]
+          ctx[90]
         );
         mounted = true;
       }
@@ -101543,7 +101739,7 @@ function create_if_block_13$9(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_20$4(ctx2);
+          if_block0 = create_if_block_21$5(ctx2);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -101553,12 +101749,12 @@ function create_if_block_13$9(ctx) {
       }
       if (dirty[0] & /*inspectedPlayer, filteredPlayerList*/
       8404992 | dirty[1] & /*openInspector*/
-      512) {
-        each_value_5 = ensure_array_like(
+      1024) {
+        each_value_6 = ensure_array_like(
           /*filteredPlayerList*/
           ctx2[23]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_5, each_1_lookup, div1, destroy_block, create_each_block_5$9, t3, get_each_context_5$9);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_6, each_1_lookup, div1, destroy_block, create_each_block_6$8, t3, get_each_context_6$8);
       }
       if (
         /*filteredPlayerList*/
@@ -101566,7 +101762,7 @@ function create_if_block_13$9(ctx) {
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_18$5();
+          if_block1 = create_if_block_19$6();
           if_block1.c();
           if_block1.m(div1, null);
         }
@@ -101602,7 +101798,7 @@ function create_if_block_13$9(ctx) {
     }
   };
 }
-function create_if_block_3$r(ctx) {
+function create_if_block_4$l(ctx) {
   let div4;
   let t0;
   let div1;
@@ -101658,17 +101854,17 @@ function create_if_block_3$r(ctx) {
   let dispose;
   let if_block0 = (
     /*activeSection*/
-    ctx[12] === "thematic" && create_if_block_11$a(ctx)
+    ctx[12] === "thematic" && create_if_block_12$9(ctx)
   );
-  let each_value_3 = ensure_array_like(
+  let each_value_4 = ensure_array_like(
     /*TAGS*/
-    ctx[27]
+    ctx[28]
   );
   let each_blocks_1 = [];
-  for (let i2 = 0; i2 < each_value_3.length; i2 += 1) {
-    each_blocks_1[i2] = create_each_block_3$f(get_each_context_3$f(ctx, each_value_3, i2));
+  for (let i2 = 0; i2 < each_value_4.length; i2 += 1) {
+    each_blocks_1[i2] = create_each_block_4$c(get_each_context_4$c(ctx, each_value_4, i2));
   }
-  let each_value_2 = ensure_array_like(
+  let each_value_3 = ensure_array_like(
     /*activeSection*/
     ctx[12] === "thematic" ? (
       /*filteredArchive*/
@@ -101686,14 +101882,14 @@ function create_if_block_3$r(ctx) {
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[111].id
+    ctx2[116].id
   );
-  for (let i2 = 0; i2 < each_value_2.length; i2 += 1) {
-    let child_ctx = get_each_context_2$g(ctx, each_value_2, i2);
+  for (let i2 = 0; i2 < each_value_3.length; i2 += 1) {
+    let child_ctx = get_each_context_3$f(ctx, each_value_3, i2);
     let key = get_key(child_ctx);
-    each1_lookup.set(key, each_blocks[i2] = create_each_block_2$g(key, child_ctx));
+    each1_lookup.set(key, each_blocks[i2] = create_each_block_3$f(key, child_ctx));
   }
-  let if_block1 = show_if && create_if_block_4$l();
+  let if_block1 = show_if && create_if_block_5$h();
   return {
     c() {
       div4 = element("div");
@@ -101746,7 +101942,7 @@ function create_if_block_3$r(ctx) {
         ctx[8] === void 0
       ) add_render_callback(() => (
         /*select0_change_handler_1*/
-        ctx[78].call(select0)
+        ctx[80].call(select0)
       ));
       option1.__value = "recent";
       set_input_value(option1, option1.__value);
@@ -101762,7 +101958,7 @@ function create_if_block_3$r(ctx) {
         ctx[9] === void 0
       ) add_render_callback(() => (
         /*select1_change_handler_1*/
-        ctx[79].call(select1)
+        ctx[81].call(select1)
       ));
       attr(div1, "class", "filter-bar svelte-2f4mjh");
       attr(div2, "class", "header-info svelte-2f4mjh");
@@ -101829,19 +102025,19 @@ function create_if_block_3$r(ctx) {
             input,
             "input",
             /*input_input_handler_1*/
-            ctx[77]
+            ctx[79]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler_1*/
-            ctx[78]
+            ctx[80]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler_1*/
-            ctx[79]
+            ctx[81]
           )
         ];
         mounted = true;
@@ -101855,7 +102051,7 @@ function create_if_block_3$r(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_11$a(ctx2);
+          if_block0 = create_if_block_12$9(ctx2);
           if_block0.c();
           if_block0.m(div4, t0);
         }
@@ -101873,18 +102069,18 @@ function create_if_block_3$r(ctx) {
         );
       }
       if (dirty[0] & /*TAGS*/
-      134217728) {
-        each_value_3 = ensure_array_like(
+      268435456) {
+        each_value_4 = ensure_array_like(
           /*TAGS*/
-          ctx2[27]
+          ctx2[28]
         );
         let i2;
-        for (i2 = 0; i2 < each_value_3.length; i2 += 1) {
-          const child_ctx = get_each_context_3$f(ctx2, each_value_3, i2);
+        for (i2 = 0; i2 < each_value_4.length; i2 += 1) {
+          const child_ctx = get_each_context_4$c(ctx2, each_value_4, i2);
           if (each_blocks_1[i2]) {
             each_blocks_1[i2].p(child_ctx, dirty);
           } else {
-            each_blocks_1[i2] = create_each_block_3$f(child_ctx);
+            each_blocks_1[i2] = create_each_block_4$c(child_ctx);
             each_blocks_1[i2].c();
             each_blocks_1[i2].m(select0, null);
           }
@@ -101892,10 +102088,10 @@ function create_if_block_3$r(ctx) {
         for (; i2 < each_blocks_1.length; i2 += 1) {
           each_blocks_1[i2].d(1);
         }
-        each_blocks_1.length = each_value_3.length;
+        each_blocks_1.length = each_value_4.length;
       }
       if (dirty[0] & /*selectedFilterTag, TAGS*/
-      134217984) {
+      268435712) {
         select_option(
           select0,
           /*selectedFilterTag*/
@@ -101926,9 +102122,9 @@ function create_if_block_3$r(ctx) {
         )
       )) + "")) set_data(t11, t11_value);
       if (dirty[0] & /*storeItems, activeSection, filteredArchive, filteredStore, quickEditItem, TAGS*/
-      235016193 | dirty[1] & /*deletePermanent, editItem, toggleStore, toggleExclusive, toggleThematicStatus, toggleThematicItem*/
-      63) {
-        each_value_2 = ensure_array_like(
+      369233921 | dirty[1] & /*deletePermanent, editItem, toggleStore, toggleExclusive, toggleThematicStatus, toggleThematicItem*/
+      126) {
+        each_value_3 = ensure_array_like(
           /*activeSection*/
           ctx2[12] === "thematic" ? (
             /*filteredArchive*/
@@ -101944,7 +102140,7 @@ function create_if_block_3$r(ctx) {
             )
           )
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_2, each1_lookup, div3, destroy_block, create_each_block_2$g, t13, get_each_context_2$g);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_3, each1_lookup, div3, destroy_block, create_each_block_3$f, t13, get_each_context_3$f);
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392) show_if = /*activeSection*/
@@ -101957,7 +102153,7 @@ function create_if_block_3$r(ctx) {
       if (show_if) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_4$l();
+          if_block1 = create_if_block_5$h();
           if_block1.c();
           if_block1.m(div3, null);
         }
@@ -102004,100 +102200,105 @@ function create_if_block$B(ctx) {
   let t9;
   let select1;
   let t10;
+  let t11;
   let div4;
   let label3;
-  let t12;
-  let input1;
   let t13;
+  let input1;
+  let t14;
   let div5;
   let label4;
-  let t15;
-  let input2;
   let t16;
+  let input2;
+  let t17;
   let div6;
   let span;
-  let t18;
-  let storecard;
   let t19;
+  let storecard;
+  let t20;
   let div19;
   let h31;
-  let t21;
+  let t22;
   let div14;
   let div8;
   let label5;
-  let t22;
   let t23;
   let t24;
   let t25;
-  let input3;
   let t26;
+  let input3;
+  let t27;
   let div9;
   let label6;
-  let t27;
   let t28;
   let t29;
   let t30;
-  let input4;
   let t31;
+  let input4;
+  let t32;
   let div10;
   let label7;
-  let t32;
   let t33;
   let t34;
   let t35;
-  let input5;
   let t36;
+  let input5;
+  let t37;
   let div12;
   let div11;
   let label8;
-  let t38;
+  let t39;
   let select2;
   let option0;
   let option1;
-  let t41;
   let t42;
+  let t43;
   let div13;
   let label9;
-  let t44;
-  let input6;
   let t45;
+  let input6;
+  let t46;
   let div15;
   let h32;
-  let t47;
+  let t48;
   let button0;
-  let t48_value = (
+  let t49_value = (
     /*isManualMode*/
     ctx[2] ? "MODO HTML PURO (ATIVADO)" : "MODO TEMPLATE GAMA"
   );
-  let t48;
   let t49;
-  let div16;
   let t50;
+  let div16;
+  let t51;
   let div18;
   let label10;
-  let t52;
-  let div17;
   let t53;
+  let div17;
+  let t54;
   let button1;
   let current;
   let mounted;
   let dispose;
-  let each_value_1 = ensure_array_like(
+  let each_value_2 = ensure_array_like(
     /*TAGS*/
-    ctx[27]
-  );
-  let each_blocks_1 = [];
-  for (let i = 0; i < each_value_1.length; i += 1) {
-    each_blocks_1[i] = create_each_block_1$k(get_each_context_1$k(ctx, each_value_1, i));
-  }
-  let each_value = ensure_array_like(
-    /*RARITIES*/
     ctx[28]
   );
-  let each_blocks = [];
-  for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block$q(get_each_context$q(ctx, each_value, i));
+  let each_blocks_1 = [];
+  for (let i = 0; i < each_value_2.length; i += 1) {
+    each_blocks_1[i] = create_each_block_2$g(get_each_context_2$g(ctx, each_value_2, i));
   }
+  let each_value_1 = ensure_array_like(
+    /*RARITIES*/
+    ctx[29]
+  );
+  let each_blocks = [];
+  for (let i = 0; i < each_value_1.length; i += 1) {
+    each_blocks[i] = create_each_block_1$k(get_each_context_1$k(ctx, each_value_1, i));
+  }
+  let if_block0 = (
+    /*draft*/
+    ctx[1].systemTag === "Temas" && create_if_block_3$r(ctx)
+  );
   storecard = new StoreCard({
     props: {
       item: {
@@ -102111,7 +102312,7 @@ function create_if_block$B(ctx) {
       }
     }
   });
-  let if_block0 = (
+  let if_block1 = (
     /*draft*/
     ctx[1].system.isThematic && create_if_block_2$t(ctx)
   );
@@ -102121,7 +102322,7 @@ function create_if_block$B(ctx) {
     return create_else_block$s;
   }
   let current_block_type = select_block_type_1(ctx);
-  let if_block1 = current_block_type(ctx);
+  let if_block2 = current_block_type(ctx);
   return {
     c() {
       div20 = element("div");
@@ -102154,97 +102355,99 @@ function create_if_block$B(ctx) {
         each_blocks[i].c();
       }
       t10 = space();
+      if (if_block0) if_block0.c();
+      t11 = space();
       div4 = element("div");
       label3 = element("label");
       label3.textContent = "TAG DE SÉRIE (BASE)";
-      t12 = space();
-      input1 = element("input");
       t13 = space();
+      input1 = element("input");
+      t14 = space();
       div5 = element("div");
       label4 = element("label");
       label4.textContent = "IMAGEM (URL)";
-      t15 = space();
-      input2 = element("input");
       t16 = space();
+      input2 = element("input");
+      t17 = space();
       div6 = element("div");
       span = element("span");
       span.textContent = "CARD PREVIEW";
-      t18 = space();
-      create_component(storecard.$$.fragment);
       t19 = space();
+      create_component(storecard.$$.fragment);
+      t20 = space();
       div19 = element("div");
       h31 = element("h3");
       h31.textContent = "ECONOMIA & MECÂNICA";
-      t21 = space();
+      t22 = space();
       div14 = element("div");
       div8 = element("div");
       label5 = element("label");
-      t22 = text("CUSTO PB (Auto: ");
-      t23 = text(
+      t23 = text("CUSTO PB (Auto: ");
+      t24 = text(
         /*suggPB*/
         ctx[11]
       );
-      t24 = text(")");
-      t25 = space();
-      input3 = element("input");
+      t25 = text(")");
       t26 = space();
+      input3 = element("input");
+      t27 = space();
       div9 = element("div");
       label6 = element("label");
-      t27 = text("CUSTO XP (Auto: ");
-      t28 = text(
+      t28 = text("CUSTO XP (Auto: ");
+      t29 = text(
         /*suggXP*/
         ctx[21]
       );
-      t29 = text(")");
-      t30 = space();
-      input4 = element("input");
+      t30 = text(")");
       t31 = space();
+      input4 = element("input");
+      t32 = space();
       div10 = element("div");
       label7 = element("label");
-      t32 = text("PREÇO (Auto: ");
-      t33 = text(
+      t33 = text("PREÇO (Auto: ");
+      t34 = text(
         /*suggPrice*/
         ctx[20]
       );
-      t34 = text(")");
-      t35 = space();
-      input5 = element("input");
+      t35 = text(")");
       t36 = space();
+      input5 = element("input");
+      t37 = space();
       div12 = element("div");
       div11 = element("div");
       label8 = element("label");
       label8.textContent = "ITEM TEMÁTICO?";
-      t38 = space();
+      t39 = space();
       select2 = element("select");
       option0 = element("option");
       option0.textContent = "NÃO (Loja Normal)";
       option1 = element("option");
       option1.textContent = "SIM (Thematic Drop)";
-      t41 = space();
-      if (if_block0) if_block0.c();
       t42 = space();
+      if (if_block1) if_block1.c();
+      t43 = space();
       div13 = element("div");
       label9 = element("label");
       label9.textContent = "ESTOQUE (-1 = Infinito)";
-      t44 = space();
-      input6 = element("input");
       t45 = space();
+      input6 = element("input");
+      t46 = space();
       div15 = element("div");
       h32 = element("h3");
       h32.textContent = "EDITOR DE DOCUMENTO";
-      t47 = space();
+      t48 = space();
       button0 = element("button");
-      t48 = text(t48_value);
-      t49 = space();
-      div16 = element("div");
-      if_block1.c();
+      t49 = text(t49_value);
       t50 = space();
+      div16 = element("div");
+      if_block2.c();
+      t51 = space();
       div18 = element("div");
       label10 = element("label");
       label10.textContent = "PREVIEW DO DOCUMENTO FINAL:";
-      t52 = space();
-      div17 = element("div");
       t53 = space();
+      div17 = element("div");
+      t54 = space();
       button1 = element("button");
       button1.innerHTML = `<i class="fas fa-save"></i> COMPILAR &amp; SALVAR`;
       attr(h30, "class", "svelte-2f4mjh");
@@ -102260,7 +102463,7 @@ function create_if_block$B(ctx) {
         ctx[1].systemTag === void 0
       ) add_render_callback(() => (
         /*select0_change_handler*/
-        ctx[62].call(select0)
+        ctx[63].call(select0)
       ));
       attr(div1, "class", "field svelte-2f4mjh");
       attr(label2, "class", "svelte-2f4mjh");
@@ -102270,7 +102473,7 @@ function create_if_block$B(ctx) {
         ctx[1].rarity === void 0
       ) add_render_callback(() => (
         /*select1_change_handler*/
-        ctx[63].call(select1)
+        ctx[64].call(select1)
       ));
       attr(div2, "class", "field svelte-2f4mjh");
       attr(div3, "class", "row svelte-2f4mjh");
@@ -102314,7 +102517,7 @@ function create_if_block$B(ctx) {
         ctx[1].system.isThematic === void 0
       ) add_render_callback(() => (
         /*select2_change_handler*/
-        ctx[69].call(select2)
+        ctx[71].call(select2)
       ));
       attr(div11, "class", "field svelte-2f4mjh");
       attr(div12, "class", "row svelte-2f4mjh");
@@ -102388,78 +102591,80 @@ function create_if_block$B(ctx) {
         true
       );
       append(div7, t10);
+      if (if_block0) if_block0.m(div7, null);
+      append(div7, t11);
       append(div7, div4);
       append(div4, label3);
-      append(div4, t12);
+      append(div4, t13);
       append(div4, input1);
       set_input_value(
         input1,
         /*serialBase*/
         ctx[5]
       );
-      append(div7, t13);
+      append(div7, t14);
       append(div7, div5);
       append(div5, label4);
-      append(div5, t15);
+      append(div5, t16);
       append(div5, input2);
       set_input_value(
         input2,
         /*draft*/
         ctx[1].img
       );
-      append(div7, t16);
+      append(div7, t17);
       append(div7, div6);
       append(div6, span);
-      append(div6, t18);
+      append(div6, t19);
       mount_component(storecard, div6, null);
-      append(div20, t19);
+      append(div20, t20);
       append(div20, div19);
       append(div19, h31);
-      append(div19, t21);
+      append(div19, t22);
       append(div19, div14);
       append(div14, div8);
       append(div8, label5);
-      append(label5, t22);
       append(label5, t23);
       append(label5, t24);
-      append(div8, t25);
+      append(label5, t25);
+      append(div8, t26);
       append(div8, input3);
       set_input_value(
         input3,
         /*draft*/
         ctx[1].system.costPerDie
       );
-      append(div14, t26);
+      append(div14, t27);
       append(div14, div9);
       append(div9, label6);
-      append(label6, t27);
       append(label6, t28);
       append(label6, t29);
-      append(div9, t30);
+      append(label6, t30);
+      append(div9, t31);
       append(div9, input4);
       set_input_value(
         input4,
         /*draft*/
         ctx[1].system.xpCost
       );
-      append(div14, t31);
+      append(div14, t32);
       append(div14, div10);
       append(div10, label7);
-      append(label7, t32);
       append(label7, t33);
       append(label7, t34);
-      append(div10, t35);
+      append(label7, t35);
+      append(div10, t36);
       append(div10, input5);
       set_input_value(
         input5,
         /*draft*/
         ctx[1].price
       );
-      append(div14, t36);
+      append(div14, t37);
       append(div14, div12);
       append(div12, div11);
       append(div11, label8);
-      append(div11, t38);
+      append(div11, t39);
       append(div11, select2);
       append(select2, option0);
       append(select2, option1);
@@ -102469,35 +102674,35 @@ function create_if_block$B(ctx) {
         ctx[1].system.isThematic,
         true
       );
-      append(div12, t41);
-      if (if_block0) if_block0.m(div12, null);
-      append(div14, t42);
+      append(div12, t42);
+      if (if_block1) if_block1.m(div12, null);
+      append(div14, t43);
       append(div14, div13);
       append(div13, label9);
-      append(div13, t44);
+      append(div13, t45);
       append(div13, input6);
       set_input_value(
         input6,
         /*draft*/
         ctx[1].system.stock
       );
-      append(div19, t45);
+      append(div19, t46);
       append(div19, div15);
       append(div15, h32);
-      append(div15, t47);
+      append(div15, t48);
       append(div15, button0);
-      append(button0, t48);
-      append(div19, t49);
-      append(div19, div16);
-      if_block1.m(div16, null);
+      append(button0, t49);
       append(div19, t50);
+      append(div19, div16);
+      if_block2.m(div16, null);
+      append(div19, t51);
       append(div19, div18);
       append(div18, label10);
-      append(div18, t52);
+      append(div18, t53);
       append(div18, div17);
       div17.innerHTML = /*previewHTML*/
       ctx[22];
-      append(div19, t53);
+      append(div19, t54);
       append(div19, button1);
       current = true;
       if (!mounted) {
@@ -102506,73 +102711,73 @@ function create_if_block$B(ctx) {
             input0,
             "input",
             /*input0_input_handler_2*/
-            ctx[61]
+            ctx[62]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler*/
-            ctx[62]
+            ctx[63]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler*/
-            ctx[63]
+            ctx[64]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_2*/
-            ctx[64]
+            ctx[66]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler*/
-            ctx[65]
+            ctx[67]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler*/
-            ctx[66]
+            ctx[68]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler*/
-            ctx[67]
+            ctx[69]
           ),
           listen(
             input5,
             "input",
             /*input5_input_handler*/
-            ctx[68]
+            ctx[70]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler*/
-            ctx[69]
+            ctx[71]
           ),
           listen(
             input6,
             "input",
             /*input6_input_handler*/
-            ctx[71]
+            ctx[73]
           ),
           listen(
             button0,
             "click",
             /*click_handler_10*/
-            ctx[72]
+            ctx[74]
           ),
           listen(
             button1,
             "click",
             /*saveItem*/
-            ctx[30]
+            ctx[31]
           )
         ];
         mounted = true;
@@ -102580,7 +102785,7 @@ function create_if_block$B(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*draft, TAGS*/
-      134217730 && input0.value !== /*draft*/
+      268435458 && input0.value !== /*draft*/
       ctx2[1].name) {
         set_input_value(
           input0,
@@ -102589,18 +102794,18 @@ function create_if_block$B(ctx) {
         );
       }
       if (dirty[0] & /*TAGS*/
-      134217728) {
-        each_value_1 = ensure_array_like(
+      268435456) {
+        each_value_2 = ensure_array_like(
           /*TAGS*/
-          ctx2[27]
+          ctx2[28]
         );
         let i;
-        for (i = 0; i < each_value_1.length; i += 1) {
-          const child_ctx = get_each_context_1$k(ctx2, each_value_1, i);
+        for (i = 0; i < each_value_2.length; i += 1) {
+          const child_ctx = get_each_context_2$g(ctx2, each_value_2, i);
           if (each_blocks_1[i]) {
             each_blocks_1[i].p(child_ctx, dirty);
           } else {
-            each_blocks_1[i] = create_each_block_1$k(child_ctx);
+            each_blocks_1[i] = create_each_block_2$g(child_ctx);
             each_blocks_1[i].c();
             each_blocks_1[i].m(select0, null);
           }
@@ -102608,10 +102813,10 @@ function create_if_block$B(ctx) {
         for (; i < each_blocks_1.length; i += 1) {
           each_blocks_1[i].d(1);
         }
-        each_blocks_1.length = each_value_1.length;
+        each_blocks_1.length = each_value_2.length;
       }
       if (dirty[0] & /*draft, TAGS*/
-      134217730) {
+      268435458) {
         select_option(
           select0,
           /*draft*/
@@ -102619,18 +102824,18 @@ function create_if_block$B(ctx) {
         );
       }
       if (dirty[0] & /*RARITIES*/
-      268435456) {
-        each_value = ensure_array_like(
+      536870912) {
+        each_value_1 = ensure_array_like(
           /*RARITIES*/
-          ctx2[28]
+          ctx2[29]
         );
         let i;
-        for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context$q(ctx2, each_value, i);
+        for (i = 0; i < each_value_1.length; i += 1) {
+          const child_ctx = get_each_context_1$k(ctx2, each_value_1, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block$q(child_ctx);
+            each_blocks[i] = create_each_block_1$k(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(select1, null);
           }
@@ -102638,15 +102843,30 @@ function create_if_block$B(ctx) {
         for (; i < each_blocks.length; i += 1) {
           each_blocks[i].d(1);
         }
-        each_blocks.length = each_value.length;
+        each_blocks.length = each_value_1.length;
       }
       if (dirty[0] & /*draft, TAGS*/
-      134217730) {
+      268435458) {
         select_option(
           select1,
           /*draft*/
           ctx2[1].rarity
         );
+      }
+      if (
+        /*draft*/
+        ctx2[1].systemTag === "Temas"
+      ) {
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
+        } else {
+          if_block0 = create_if_block_3$r(ctx2);
+          if_block0.c();
+          if_block0.m(div7, t11);
+        }
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
       }
       if (!current || dirty[0] & /*isManualMode*/
       4) {
@@ -102663,7 +102883,7 @@ function create_if_block$B(ctx) {
         );
       }
       if (dirty[0] & /*draft, TAGS*/
-      134217730 && input2.value !== /*draft*/
+      268435458 && input2.value !== /*draft*/
       ctx2[1].img) {
         set_input_value(
           input2,
@@ -102685,12 +102905,12 @@ function create_if_block$B(ctx) {
       storecard.$set(storecard_changes);
       if (!current || dirty[0] & /*suggPB*/
       2048) set_data(
-        t23,
+        t24,
         /*suggPB*/
         ctx2[11]
       );
       if (dirty[0] & /*draft, TAGS*/
-      134217730 && to_number(input3.value) !== /*draft*/
+      268435458 && to_number(input3.value) !== /*draft*/
       ctx2[1].system.costPerDie) {
         set_input_value(
           input3,
@@ -102700,12 +102920,12 @@ function create_if_block$B(ctx) {
       }
       if (!current || dirty[0] & /*suggXP*/
       2097152) set_data(
-        t28,
+        t29,
         /*suggXP*/
         ctx2[21]
       );
       if (dirty[0] & /*draft, TAGS*/
-      134217730 && to_number(input4.value) !== /*draft*/
+      268435458 && to_number(input4.value) !== /*draft*/
       ctx2[1].system.xpCost) {
         set_input_value(
           input4,
@@ -102715,12 +102935,12 @@ function create_if_block$B(ctx) {
       }
       if (!current || dirty[0] & /*suggPrice*/
       1048576) set_data(
-        t33,
+        t34,
         /*suggPrice*/
         ctx2[20]
       );
       if (dirty[0] & /*draft, TAGS*/
-      134217730 && to_number(input5.value) !== /*draft*/
+      268435458 && to_number(input5.value) !== /*draft*/
       ctx2[1].price) {
         set_input_value(
           input5,
@@ -102729,7 +102949,7 @@ function create_if_block$B(ctx) {
         );
       }
       if (dirty[0] & /*draft, TAGS*/
-      134217730) {
+      268435458) {
         select_option(
           select2,
           /*draft*/
@@ -102740,19 +102960,19 @@ function create_if_block$B(ctx) {
         /*draft*/
         ctx2[1].system.isThematic
       ) {
-        if (if_block0) {
-          if_block0.p(ctx2, dirty);
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_2$t(ctx2);
-          if_block0.c();
-          if_block0.m(div12, null);
+          if_block1 = create_if_block_2$t(ctx2);
+          if_block1.c();
+          if_block1.m(div12, null);
         }
-      } else if (if_block0) {
-        if_block0.d(1);
-        if_block0 = null;
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
       }
       if (dirty[0] & /*draft, TAGS*/
-      134217730 && to_number(input6.value) !== /*draft*/
+      268435458 && to_number(input6.value) !== /*draft*/
       ctx2[1].system.stock) {
         set_input_value(
           input6,
@@ -102761,8 +102981,8 @@ function create_if_block$B(ctx) {
         );
       }
       if ((!current || dirty[0] & /*isManualMode*/
-      4) && t48_value !== (t48_value = /*isManualMode*/
-      ctx2[2] ? "MODO HTML PURO (ATIVADO)" : "MODO TEMPLATE GAMA")) set_data(t48, t48_value);
+      4) && t49_value !== (t49_value = /*isManualMode*/
+      ctx2[2] ? "MODO HTML PURO (ATIVADO)" : "MODO TEMPLATE GAMA")) set_data(t49, t49_value);
       if (!current || dirty[0] & /*isManualMode*/
       4) {
         toggle_class(
@@ -102772,14 +102992,14 @@ function create_if_block$B(ctx) {
           ctx2[2]
         );
       }
-      if (current_block_type === (current_block_type = select_block_type_1(ctx2)) && if_block1) {
-        if_block1.p(ctx2, dirty);
+      if (current_block_type === (current_block_type = select_block_type_1(ctx2)) && if_block2) {
+        if_block2.p(ctx2, dirty);
       } else {
-        if_block1.d(1);
-        if_block1 = current_block_type(ctx2);
-        if (if_block1) {
-          if_block1.c();
-          if_block1.m(div16, null);
+        if_block2.d(1);
+        if_block2 = current_block_type(ctx2);
+        if (if_block2) {
+          if_block2.c();
+          if_block2.m(div16, null);
         }
       }
       if (!current || dirty[0] & /*previewHTML*/
@@ -102801,15 +103021,16 @@ function create_if_block$B(ctx) {
       }
       destroy_each(each_blocks_1, detaching);
       destroy_each(each_blocks, detaching);
-      destroy_component(storecard);
       if (if_block0) if_block0.d();
-      if_block1.d();
+      destroy_component(storecard);
+      if (if_block1) if_block1.d();
+      if_block2.d();
       mounted = false;
       run_all(dispose);
     }
   };
 }
-function create_if_block_20$4(ctx) {
+function create_if_block_21$5(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -102827,7 +103048,7 @@ function create_if_block_20$4(ctx) {
           button,
           "click",
           /*click_handler_18*/
-          ctx[89]
+          ctx[91]
         );
         mounted = true;
       }
@@ -102842,11 +103063,11 @@ function create_if_block_20$4(ctx) {
     }
   };
 }
-function create_if_block_19$4(ctx) {
+function create_if_block_20$5(ctx) {
   let span;
   let t_1_value = (
     /*p*/
-    ctx[119].charName + ""
+    ctx[124].charName + ""
   );
   let t_1;
   return {
@@ -102862,7 +103083,7 @@ function create_if_block_19$4(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*filteredPlayerList*/
       8388608 && t_1_value !== (t_1_value = /*p*/
-      ctx2[119].charName + "")) set_data(t_1, t_1_value);
+      ctx2[124].charName + "")) set_data(t_1, t_1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -102871,7 +103092,7 @@ function create_if_block_19$4(ctx) {
     }
   };
 }
-function create_each_block_5$9(key_1, ctx) {
+function create_each_block_6$8(key_1, ctx) {
   let div2;
   let div0;
   let t0;
@@ -102879,7 +103100,7 @@ function create_each_block_5$9(key_1, ctx) {
   let span0;
   let t1_value = (
     /*p*/
-    ctx[119].name + ""
+    ctx[124].name + ""
   );
   let t1;
   let t2;
@@ -102887,7 +103108,7 @@ function create_each_block_5$9(key_1, ctx) {
   let span1;
   let t4_value = (
     /*p*/
-    ctx[119].coins + ""
+    ctx[124].coins + ""
   );
   let t4;
   let t5;
@@ -102895,14 +103116,14 @@ function create_each_block_5$9(key_1, ctx) {
   let dispose;
   let if_block = (
     /*p*/
-    ctx[119].charName && create_if_block_19$4(ctx)
+    ctx[124].charName && create_if_block_20$5(ctx)
   );
   function click_handler_19() {
     return (
       /*click_handler_19*/
-      ctx[90](
+      ctx[92](
         /*p*/
-        ctx[119]
+        ctx[124]
       )
     );
   }
@@ -102928,7 +103149,7 @@ function create_each_block_5$9(key_1, ctx) {
         div0,
         "background",
         /*p*/
-        ctx[119].color
+        ctx[124].color
       );
       attr(span0, "class", "p-name svelte-2f4mjh");
       attr(div1, "class", "p-ident svelte-2f4mjh");
@@ -102939,7 +103160,7 @@ function create_each_block_5$9(key_1, ctx) {
         "active",
         /*inspectedPlayer*/
         ((_a = ctx[14]) == null ? void 0 : _a.id) === /*p*/
-        ctx[119].id
+        ctx[124].id
       );
       this.first = div2;
     },
@@ -102970,20 +103191,20 @@ function create_each_block_5$9(key_1, ctx) {
           div0,
           "background",
           /*p*/
-          ctx[119].color
+          ctx[124].color
         );
       }
       if (dirty[0] & /*filteredPlayerList*/
       8388608 && t1_value !== (t1_value = /*p*/
-      ctx[119].name + "")) set_data(t1, t1_value);
+      ctx[124].name + "")) set_data(t1, t1_value);
       if (
         /*p*/
-        ctx[119].charName
+        ctx[124].charName
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_19$4(ctx);
+          if_block = create_if_block_20$5(ctx);
           if_block.c();
           if_block.m(div1, null);
         }
@@ -102993,7 +103214,7 @@ function create_each_block_5$9(key_1, ctx) {
       }
       if (dirty[0] & /*filteredPlayerList*/
       8388608 && t4_value !== (t4_value = /*p*/
-      ctx[119].coins + "")) set_data(t4, t4_value);
+      ctx[124].coins + "")) set_data(t4, t4_value);
       if (dirty[0] & /*inspectedPlayer, filteredPlayerList*/
       8404992) {
         toggle_class(
@@ -103001,7 +103222,7 @@ function create_each_block_5$9(key_1, ctx) {
           "active",
           /*inspectedPlayer*/
           ((_a = ctx[14]) == null ? void 0 : _a.id) === /*p*/
-          ctx[119].id
+          ctx[124].id
         );
       }
     },
@@ -103015,7 +103236,7 @@ function create_each_block_5$9(key_1, ctx) {
     }
   };
 }
-function create_if_block_18$5(ctx) {
+function create_if_block_19$6(ctx) {
   let div;
   return {
     c() {
@@ -103052,7 +103273,7 @@ function create_else_block_2$6(ctx) {
     }
   };
 }
-function create_if_block_14$9(ctx) {
+function create_if_block_15$8(ctx) {
   let div2;
   let h2;
   let t0_value = (
@@ -103098,15 +103319,15 @@ function create_if_block_14$9(ctx) {
   let dispose;
   let if_block = (
     /*inspectedPlayer*/
-    ctx[14].inventory.length === 0 && create_if_block_17$7()
+    ctx[14].inventory.length === 0 && create_if_block_18$7()
   );
-  let each_value_4 = ensure_array_like(
+  let each_value_5 = ensure_array_like(
     /*inspectedPlayer*/
     ctx[14].inventory
   );
   let each_blocks = [];
-  for (let i = 0; i < each_value_4.length; i += 1) {
-    each_blocks[i] = create_each_block_4$c(get_each_context_4$c(ctx, each_value_4, i));
+  for (let i = 0; i < each_value_5.length; i += 1) {
+    each_blocks[i] = create_each_block_5$9(get_each_context_5$9(ctx, each_value_5, i));
   }
   return {
     c() {
@@ -103222,31 +103443,31 @@ function create_if_block_14$9(ctx) {
             input,
             "input",
             /*input_input_handler_3*/
-            ctx[91]
+            ctx[93]
           ),
           listen(
             button0,
             "click",
             /*click_handler_20*/
-            ctx[92]
+            ctx[94]
           ),
           listen(
             button1,
             "click",
             /*click_handler_21*/
-            ctx[93]
+            ctx[95]
           ),
           listen(
             button2,
             "click",
             /*click_handler_22*/
-            ctx[94]
+            ctx[96]
           ),
           listen(
             button3,
             "click",
             /*click_handler_23*/
-            ctx[95]
+            ctx[97]
           )
         ];
         mounted = true;
@@ -103283,7 +103504,7 @@ function create_if_block_14$9(ctx) {
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_17$7();
+          if_block = create_if_block_18$7();
           if_block.c();
           if_block.m(div4, t17);
         }
@@ -103293,18 +103514,18 @@ function create_if_block_14$9(ctx) {
       }
       if (dirty[0] & /*inspectedPlayer*/
       16384 | dirty[1] & /*removeItemFromPlayer*/
-      256) {
-        each_value_4 = ensure_array_like(
+      512) {
+        each_value_5 = ensure_array_like(
           /*inspectedPlayer*/
           ctx2[14].inventory
         );
         let i;
-        for (i = 0; i < each_value_4.length; i += 1) {
-          const child_ctx = get_each_context_4$c(ctx2, each_value_4, i);
+        for (i = 0; i < each_value_5.length; i += 1) {
+          const child_ctx = get_each_context_5$9(ctx2, each_value_5, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_4$c(child_ctx);
+            each_blocks[i] = create_each_block_5$9(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div4, null);
           }
@@ -103312,7 +103533,7 @@ function create_if_block_14$9(ctx) {
         for (; i < each_blocks.length; i += 1) {
           each_blocks[i].d(1);
         }
-        each_blocks.length = each_value_4.length;
+        each_blocks.length = each_value_5.length;
       }
     },
     d(detaching) {
@@ -103328,7 +103549,7 @@ function create_if_block_14$9(ctx) {
     }
   };
 }
-function create_if_block_17$7(ctx) {
+function create_if_block_18$7(ctx) {
   let div;
   return {
     c() {
@@ -103346,7 +103567,7 @@ function create_if_block_17$7(ctx) {
     }
   };
 }
-function create_if_block_16$7(ctx) {
+function create_if_block_17$8(ctx) {
   let small;
   return {
     c() {
@@ -103364,7 +103585,7 @@ function create_if_block_16$7(ctx) {
     }
   };
 }
-function create_if_block_15$8(ctx) {
+function create_if_block_16$8(ctx) {
   let span;
   return {
     c() {
@@ -103382,7 +103603,7 @@ function create_if_block_15$8(ctx) {
     }
   };
 }
-function create_each_block_4$c(ctx) {
+function create_each_block_5$9(ctx) {
   let div1;
   let img;
   let img_src_value;
@@ -103391,7 +103612,7 @@ function create_each_block_4$c(ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[111].name + ""
+    ctx[116].name + ""
   );
   let t1;
   let t2;
@@ -103399,13 +103620,13 @@ function create_each_block_4$c(ctx) {
   let span1;
   let t4_value = (
     /*item*/
-    ctx[111].systemTag + ""
+    ctx[116].systemTag + ""
   );
   let t4;
   let t5;
   let t6_value = (
     /*item*/
-    ctx[111].rarity + ""
+    ctx[116].rarity + ""
   );
   let t6;
   let t7;
@@ -103416,18 +103637,18 @@ function create_each_block_4$c(ctx) {
   let dispose;
   let if_block0 = (
     /*item*/
-    ctx[111].isPassItem && create_if_block_16$7()
+    ctx[116].isPassItem && create_if_block_17$8()
   );
   let if_block1 = (
     /*item*/
-    ctx[111].active && create_if_block_15$8()
+    ctx[116].active && create_if_block_16$8()
   );
   function click_handler_24() {
     return (
       /*click_handler_24*/
-      ctx[96](
+      ctx[98](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
@@ -103453,7 +103674,7 @@ function create_each_block_4$c(ctx) {
       button.innerHTML = `<i class="fas fa-trash"></i>`;
       t9 = space();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[111].img)) attr(img, "src", img_src_value);
+      ctx[116].img)) attr(img, "src", img_src_value);
       attr(img, "class", "item-thumb svelte-2f4mjh");
       attr(img, "loading", "lazy");
       attr(span0, "class", "i-name svelte-2f4mjh");
@@ -103466,7 +103687,7 @@ function create_each_block_4$c(ctx) {
         div1,
         "is-pass",
         /*item*/
-        ctx[111].isPassItem
+        ctx[116].isPassItem
       );
     },
     m(target, anchor) {
@@ -103497,19 +103718,19 @@ function create_each_block_4$c(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*inspectedPlayer*/
       16384 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[111].img)) {
+      ctx[116].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*inspectedPlayer*/
       16384 && t1_value !== (t1_value = /*item*/
-      ctx[111].name + "")) set_data(t1, t1_value);
+      ctx[116].name + "")) set_data(t1, t1_value);
       if (
         /*item*/
-        ctx[111].isPassItem
+        ctx[116].isPassItem
       ) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_16$7();
+          if_block0 = create_if_block_17$8();
           if_block0.c();
           if_block0.m(span0, null);
         }
@@ -103519,17 +103740,17 @@ function create_each_block_4$c(ctx) {
       }
       if (dirty[0] & /*inspectedPlayer*/
       16384 && t4_value !== (t4_value = /*item*/
-      ctx[111].systemTag + "")) set_data(t4, t4_value);
+      ctx[116].systemTag + "")) set_data(t4, t4_value);
       if (dirty[0] & /*inspectedPlayer*/
       16384 && t6_value !== (t6_value = /*item*/
-      ctx[111].rarity + "")) set_data(t6, t6_value);
+      ctx[116].rarity + "")) set_data(t6, t6_value);
       if (
         /*item*/
-        ctx[111].active
+        ctx[116].active
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_15$8();
+          if_block1 = create_if_block_16$8();
           if_block1.c();
           if_block1.m(div0, null);
         }
@@ -103543,7 +103764,7 @@ function create_each_block_4$c(ctx) {
           div1,
           "is-pass",
           /*item*/
-          ctx[111].isPassItem
+          ctx[116].isPassItem
         );
       }
     },
@@ -103558,7 +103779,7 @@ function create_each_block_4$c(ctx) {
     }
   };
 }
-function create_if_block_11$a(ctx) {
+function create_if_block_12$9(ctx) {
   let div2;
   let h2;
   let t1;
@@ -103576,7 +103797,7 @@ function create_if_block_11$a(ctx) {
     if (
       /*thematicSettings*/
       ctx2[15].isActive
-    ) return create_if_block_12$9;
+    ) return create_if_block_13$9;
     return create_else_block_1$e;
   }
   let current_block_type = select_block_type_2(ctx);
@@ -103644,7 +103865,7 @@ function create_if_block_11$a(ctx) {
           input,
           "input",
           /*input_input_handler*/
-          ctx[76]
+          ctx[78]
         );
         mounted = true;
       }
@@ -103699,7 +103920,7 @@ function create_else_block_1$e(ctx) {
           button,
           "click",
           /*launchThematicDrop*/
-          ctx[42]
+          ctx[43]
         );
         mounted = true;
       }
@@ -103714,7 +103935,7 @@ function create_else_block_1$e(ctx) {
     }
   };
 }
-function create_if_block_12$9(ctx) {
+function create_if_block_13$9(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -103735,7 +103956,7 @@ function create_if_block_12$9(ctx) {
           button,
           "click",
           /*stopThematicDrop*/
-          ctx[43]
+          ctx[44]
         );
         mounted = true;
       }
@@ -103750,11 +103971,11 @@ function create_if_block_12$9(ctx) {
     }
   };
 }
-function create_each_block_3$f(ctx) {
+function create_each_block_4$c(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[108] + ""
+    ctx[113] + ""
   );
   let t_1;
   return {
@@ -103762,7 +103983,7 @@ function create_each_block_3$f(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[108];
+      ctx[113];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -103777,11 +103998,11 @@ function create_each_block_3$f(ctx) {
     }
   };
 }
-function create_if_block_10$b(ctx) {
+function create_if_block_11$a(ctx) {
   let small;
   let t_1_value = (
     /*item*/
-    ctx[111].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO"
+    ctx[116].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO"
   );
   let t_1;
   return {
@@ -103801,7 +104022,7 @@ function create_if_block_10$b(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && t_1_value !== (t_1_value = /*item*/
-      ctx2[111].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO")) set_data(t_1, t_1_value);
+      ctx2[116].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO")) set_data(t_1, t_1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -103810,7 +104031,7 @@ function create_if_block_10$b(ctx) {
     }
   };
 }
-function create_if_block_9$c(ctx) {
+function create_if_block_10$b(ctx) {
   let small;
   return {
     c() {
@@ -103832,7 +104053,7 @@ function create_if_block_9$c(ctx) {
     }
   };
 }
-function create_if_block_8$e(ctx) {
+function create_if_block_9$c(ctx) {
   let i;
   return {
     c() {
@@ -103852,14 +104073,14 @@ function create_if_block_8$e(ctx) {
     }
   };
 }
-function create_if_block_6$g(ctx) {
+function create_if_block_7$g(ctx) {
   var _a, _b;
   let button;
   let i;
   let t0;
   let t1_value = (
     /*item*/
-    ((_a = ctx[111].system) == null ? void 0 : _a.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO"
+    ((_a = ctx[116].system) == null ? void 0 : _a.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO"
   );
   let t1;
   let t2;
@@ -103869,15 +104090,15 @@ function create_if_block_6$g(ctx) {
   function click_handler_12() {
     return (
       /*click_handler_12*/
-      ctx[81](
+      ctx[83](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
   let if_block = (
     /*item*/
-    ((_b = ctx[111].system) == null ? void 0 : _b.isThematic) && create_if_block_7$g(ctx)
+    ((_b = ctx[116].system) == null ? void 0 : _b.isThematic) && create_if_block_8$e(ctx)
   );
   return {
     c() {
@@ -103898,19 +104119,19 @@ function create_if_block_6$g(ctx) {
         button,
         "border-color",
         /*item*/
-        ((_a2 = ctx[111].system) == null ? void 0 : _a2.isThematic) ? "#ff3333" : "#555"
+        ((_a2 = ctx[116].system) == null ? void 0 : _a2.isThematic) ? "#ff3333" : "#555"
       );
       set_style(
         button,
         "background",
         /*item*/
-        ((_b2 = ctx[111].system) == null ? void 0 : _b2.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
+        ((_b2 = ctx[116].system) == null ? void 0 : _b2.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
       );
       set_style(
         button,
         "color",
         /*item*/
-        ((_c = ctx[111].system) == null ? void 0 : _c.isThematic) ? "#ff5555" : "#888"
+        ((_c = ctx[116].system) == null ? void 0 : _c.isThematic) ? "#ff5555" : "#888"
       );
       attr(button, "title", "Alternar Item Temático? (Sim / Não)");
     },
@@ -103932,14 +104153,14 @@ function create_if_block_6$g(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && t1_value !== (t1_value = /*item*/
-      ((_a2 = ctx[111].system) == null ? void 0 : _a2.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO")) set_data(t1, t1_value);
+      ((_a2 = ctx[116].system) == null ? void 0 : _a2.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO")) set_data(t1, t1_value);
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392) {
         set_style(
           button,
           "border-color",
           /*item*/
-          ((_b2 = ctx[111].system) == null ? void 0 : _b2.isThematic) ? "#ff3333" : "#555"
+          ((_b2 = ctx[116].system) == null ? void 0 : _b2.isThematic) ? "#ff3333" : "#555"
         );
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
@@ -103948,7 +104169,7 @@ function create_if_block_6$g(ctx) {
           button,
           "background",
           /*item*/
-          ((_c = ctx[111].system) == null ? void 0 : _c.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
+          ((_c = ctx[116].system) == null ? void 0 : _c.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
         );
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
@@ -103957,17 +104178,17 @@ function create_if_block_6$g(ctx) {
           button,
           "color",
           /*item*/
-          ((_d = ctx[111].system) == null ? void 0 : _d.isThematic) ? "#ff5555" : "#888"
+          ((_d = ctx[116].system) == null ? void 0 : _d.isThematic) ? "#ff5555" : "#888"
         );
       }
       if (
         /*item*/
-        (_e = ctx[111].system) == null ? void 0 : _e.isThematic
+        (_e = ctx[116].system) == null ? void 0 : _e.isThematic
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_7$g(ctx);
+          if_block = create_if_block_8$e(ctx);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -103988,7 +104209,7 @@ function create_if_block_6$g(ctx) {
     }
   };
 }
-function create_if_block_7$g(ctx) {
+function create_if_block_8$e(ctx) {
   var _a;
   let button;
   let i;
@@ -103996,7 +104217,7 @@ function create_if_block_7$g(ctx) {
   let t0;
   let t1_value = (
     /*item*/
-    ((_a = ctx[111].system) == null ? void 0 : _a.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW"
+    ((_a = ctx[116].system) == null ? void 0 : _a.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW"
   );
   let t1;
   let mounted;
@@ -104004,9 +104225,9 @@ function create_if_block_7$g(ctx) {
   function click_handler_13() {
     return (
       /*click_handler_13*/
-      ctx[82](
+      ctx[84](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
@@ -104018,7 +104239,7 @@ function create_if_block_7$g(ctx) {
       t0 = space();
       t1 = text(t1_value);
       attr(i, "class", i_class_value = "fas " + /*item*/
-      (((_a2 = ctx[111].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"));
+      (((_a2 = ctx[116].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"));
       attr(button, "class", "toggle-btn svelte-2f4mjh");
       set_style(button, "width", "auto");
       set_style(button, "min-width", "96px");
@@ -104027,19 +104248,19 @@ function create_if_block_7$g(ctx) {
         button,
         "border-color",
         /*item*/
-        ((_b = ctx[111].system) == null ? void 0 : _b.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+        ((_b = ctx[116].system) == null ? void 0 : _b.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
       );
       set_style(
         button,
         "background",
         /*item*/
-        ((_c = ctx[111].system) == null ? void 0 : _c.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
+        ((_c = ctx[116].system) == null ? void 0 : _c.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
       );
       set_style(
         button,
         "color",
         /*item*/
-        ((_d = ctx[111].system) == null ? void 0 : _d.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+        ((_d = ctx[116].system) == null ? void 0 : _d.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
       );
       attr(button, "title", "Alternar Status Temático (Preview / Lançamento)");
     },
@@ -104058,19 +104279,19 @@ function create_if_block_7$g(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && i_class_value !== (i_class_value = "fas " + /*item*/
-      (((_a2 = ctx[111].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"))) {
+      (((_a2 = ctx[116].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"))) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && t1_value !== (t1_value = /*item*/
-      ((_b = ctx[111].system) == null ? void 0 : _b.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW")) set_data(t1, t1_value);
+      ((_b = ctx[116].system) == null ? void 0 : _b.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW")) set_data(t1, t1_value);
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392) {
         set_style(
           button,
           "border-color",
           /*item*/
-          ((_c = ctx[111].system) == null ? void 0 : _c.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+          ((_c = ctx[116].system) == null ? void 0 : _c.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
         );
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
@@ -104079,7 +104300,7 @@ function create_if_block_7$g(ctx) {
           button,
           "background",
           /*item*/
-          ((_d = ctx[111].system) == null ? void 0 : _d.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
+          ((_d = ctx[116].system) == null ? void 0 : _d.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
         );
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
@@ -104088,7 +104309,7 @@ function create_if_block_7$g(ctx) {
           button,
           "color",
           /*item*/
-          ((_e = ctx[111].system) == null ? void 0 : _e.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+          ((_e = ctx[116].system) == null ? void 0 : _e.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
         );
       }
     },
@@ -104101,16 +104322,16 @@ function create_if_block_7$g(ctx) {
     }
   };
 }
-function create_if_block_5$h(ctx) {
+function create_if_block_6$g(ctx) {
   let button;
   let mounted;
   let dispose;
   function click_handler_17() {
     return (
       /*click_handler_17*/
-      ctx[86](
+      ctx[88](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
@@ -104140,7 +104361,7 @@ function create_if_block_5$h(ctx) {
     }
   };
 }
-function create_each_block_2$g(key_1, ctx) {
+function create_each_block_3$f(key_1, ctx) {
   var _a, _b, _c;
   let div3;
   let img;
@@ -104150,7 +104371,7 @@ function create_each_block_2$g(key_1, ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[111].name + ""
+    ctx[116].name + ""
   );
   let t1;
   let t2;
@@ -104160,20 +104381,20 @@ function create_each_block_2$g(key_1, ctx) {
   let span1;
   let t5_value = (
     /*item*/
-    ctx[111].systemTag + ""
+    ctx[116].systemTag + ""
   );
   let t5;
   let t6;
   let show_if = !/*TAGS*/
-  ctx[27].includes(
+  ctx[28].includes(
     /*item*/
-    ctx[111].systemTag
+    ctx[116].systemTag
   );
   let t7;
   let span2;
   let t8_value = (
     /*item*/
-    ctx[111].rarity + ""
+    ctx[116].rarity + ""
   );
   let t8;
   let span2_class_value;
@@ -104187,7 +104408,7 @@ function create_each_block_2$g(key_1, ctx) {
   let t12;
   let t13_value = (
     /*item*/
-    ((_a = ctx[111].system) == null ? void 0 : _a.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)"
+    ((_a = ctx[116].system) == null ? void 0 : _a.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)"
   );
   let t13;
   let button1_class_value;
@@ -104195,7 +104416,7 @@ function create_each_block_2$g(key_1, ctx) {
   let button2;
   let t15_value = (
     /*inStore*/
-    ctx[112] ? "VENDENDO" : "OFFLINE"
+    ctx[117] ? "VENDENDO" : "OFFLINE"
   );
   let t15;
   let t16;
@@ -104205,58 +104426,58 @@ function create_each_block_2$g(key_1, ctx) {
   let dispose;
   let if_block0 = (
     /*item*/
-    ((_b = ctx[111].system) == null ? void 0 : _b.isThematic) && create_if_block_10$b(ctx)
+    ((_b = ctx[116].system) == null ? void 0 : _b.isThematic) && create_if_block_11$a(ctx)
   );
   let if_block1 = (
     /*item*/
-    ((_c = ctx[111].system) == null ? void 0 : _c.stock) === 0 && create_if_block_9$c()
+    ((_c = ctx[116].system) == null ? void 0 : _c.stock) === 0 && create_if_block_10$b()
   );
-  let if_block2 = show_if && create_if_block_8$e();
+  let if_block2 = show_if && create_if_block_9$c();
   function click_handler_11() {
     return (
       /*click_handler_11*/
-      ctx[80](
+      ctx[82](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
   let if_block3 = (
     /*activeSection*/
     (ctx[12] === "archive" || /*activeSection*/
-    ctx[12] === "thematic") && create_if_block_6$g(ctx)
+    ctx[12] === "thematic") && create_if_block_7$g(ctx)
   );
   function click_handler_14() {
     return (
       /*click_handler_14*/
-      ctx[83](
+      ctx[85](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
   function click_handler_15() {
     return (
       /*click_handler_15*/
-      ctx[84](
+      ctx[86](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
   function click_handler_16() {
     return (
       /*click_handler_16*/
-      ctx[85](
+      ctx[87](
         /*item*/
-        ctx[111]
+        ctx[116]
       )
     );
   }
   let if_block4 = (
     /*activeSection*/
     (ctx[12] === "archive" || /*activeSection*/
-    ctx[12] === "thematic") && create_if_block_5$h(ctx)
+    ctx[12] === "thematic") && create_if_block_6$g(ctx)
   );
   return {
     key: key_1,
@@ -104302,14 +104523,14 @@ function create_each_block_2$g(key_1, ctx) {
       t17 = space();
       if (if_block4) if_block4.c();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[111].img)) attr(img, "src", img_src_value);
+      ctx[116].img)) attr(img, "src", img_src_value);
       attr(img, "alt", "img");
       attr(img, "loading", "lazy");
       attr(img, "class", "svelte-2f4mjh");
       attr(span0, "class", "name");
       attr(span1, "class", "meta tag svelte-2f4mjh");
       attr(span2, "class", span2_class_value = "meta rarity " + /*item*/
-      ctx[111].rarity.toLowerCase() + " svelte-2f4mjh");
+      ctx[116].rarity.toLowerCase() + " svelte-2f4mjh");
       attr(div0, "class", "tags-row svelte-2f4mjh");
       attr(div1, "class", "info svelte-2f4mjh");
       attr(button0, "class", "icon-btn svelte-2f4mjh");
@@ -104317,7 +104538,7 @@ function create_each_block_2$g(key_1, ctx) {
       attr(button0, "title", "Estoque / Limites / Preço");
       attr(i1, "class", "fas fa-star");
       attr(button1, "class", button1_class_value = "toggle-btn " + /*item*/
-      (((_a2 = ctx[111].system) == null ? void 0 : _a2.inExclusiveRotation) ? "active" : "") + " svelte-2f4mjh");
+      (((_a2 = ctx[116].system) == null ? void 0 : _a2.inExclusiveRotation) ? "active" : "") + " svelte-2f4mjh");
       set_style(button1, "width", "auto");
       set_style(button1, "min-width", "90px");
       set_style(button1, "white-space", "nowrap");
@@ -104326,13 +104547,13 @@ function create_each_block_2$g(key_1, ctx) {
         button1,
         "background",
         /*item*/
-        ((_b2 = ctx[111].system) == null ? void 0 : _b2.inExclusiveRotation) ? "#00ff41" : "#333"
+        ((_b2 = ctx[116].system) == null ? void 0 : _b2.inExclusiveRotation) ? "#00ff41" : "#333"
       );
       set_style(
         button1,
         "color",
         /*item*/
-        ((_c2 = ctx[111].system) == null ? void 0 : _c2.inExclusiveRotation) ? "#000" : "#fff"
+        ((_c2 = ctx[116].system) == null ? void 0 : _c2.inExclusiveRotation) ? "#000" : "#fff"
       );
       attr(button1, "title", "Rotação Exclusiva");
       attr(button2, "class", "toggle-btn svelte-2f4mjh");
@@ -104340,7 +104561,7 @@ function create_each_block_2$g(key_1, ctx) {
         button2,
         "active",
         /*inStore*/
-        ctx[112]
+        ctx[117]
       );
       attr(button3, "class", "icon-btn svelte-2f4mjh");
       attr(button3, "title", "Editar");
@@ -104350,7 +104571,7 @@ function create_each_block_2$g(key_1, ctx) {
         div3,
         "is-store",
         /*inStore*/
-        ctx[112]
+        ctx[117]
       );
       this.first = div3;
     },
@@ -104406,20 +104627,20 @@ function create_each_block_2$g(key_1, ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[111].img)) {
+      ctx[116].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && t1_value !== (t1_value = /*item*/
-      ctx[111].name + "")) set_data(t1, t1_value);
+      ctx[116].name + "")) set_data(t1, t1_value);
       if (
         /*item*/
-        (_a2 = ctx[111].system) == null ? void 0 : _a2.isThematic
+        (_a2 = ctx[116].system) == null ? void 0 : _a2.isThematic
       ) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_10$b(ctx);
+          if_block0 = create_if_block_11$a(ctx);
           if_block0.c();
           if_block0.m(span0, t3);
         }
@@ -104429,11 +104650,11 @@ function create_each_block_2$g(key_1, ctx) {
       }
       if (
         /*item*/
-        ((_b2 = ctx[111].system) == null ? void 0 : _b2.stock) === 0
+        ((_b2 = ctx[116].system) == null ? void 0 : _b2.stock) === 0
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_9$c();
+          if_block1 = create_if_block_10$b();
           if_block1.c();
           if_block1.m(span0, null);
         }
@@ -104443,17 +104664,17 @@ function create_each_block_2$g(key_1, ctx) {
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && t5_value !== (t5_value = /*item*/
-      ctx[111].systemTag + "")) set_data(t5, t5_value);
+      ctx[116].systemTag + "")) set_data(t5, t5_value);
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392) show_if = !/*TAGS*/
-      ctx[27].includes(
+      ctx[28].includes(
         /*item*/
-        ctx[111].systemTag
+        ctx[116].systemTag
       );
       if (show_if) {
         if (if_block2) ;
         else {
-          if_block2 = create_if_block_8$e();
+          if_block2 = create_if_block_9$c();
           if_block2.c();
           if_block2.m(span1, null);
         }
@@ -104463,10 +104684,10 @@ function create_each_block_2$g(key_1, ctx) {
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && t8_value !== (t8_value = /*item*/
-      ctx[111].rarity + "")) set_data(t8, t8_value);
+      ctx[116].rarity + "")) set_data(t8, t8_value);
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && span2_class_value !== (span2_class_value = "meta rarity " + /*item*/
-      ctx[111].rarity.toLowerCase() + " svelte-2f4mjh")) {
+      ctx[116].rarity.toLowerCase() + " svelte-2f4mjh")) {
         attr(span2, "class", span2_class_value);
       }
       if (
@@ -104477,7 +104698,7 @@ function create_each_block_2$g(key_1, ctx) {
         if (if_block3) {
           if_block3.p(ctx, dirty);
         } else {
-          if_block3 = create_if_block_6$g(ctx);
+          if_block3 = create_if_block_7$g(ctx);
           if_block3.c();
           if_block3.m(div2, t11);
         }
@@ -104487,10 +104708,10 @@ function create_each_block_2$g(key_1, ctx) {
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && t13_value !== (t13_value = /*item*/
-      ((_c2 = ctx[111].system) == null ? void 0 : _c2.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)")) set_data(t13, t13_value);
+      ((_c2 = ctx[116].system) == null ? void 0 : _c2.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)")) set_data(t13, t13_value);
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
       100667392 && button1_class_value !== (button1_class_value = "toggle-btn " + /*item*/
-      (((_d = ctx[111].system) == null ? void 0 : _d.inExclusiveRotation) ? "active" : "") + " svelte-2f4mjh")) {
+      (((_d = ctx[116].system) == null ? void 0 : _d.inExclusiveRotation) ? "active" : "") + " svelte-2f4mjh")) {
         attr(button1, "class", button1_class_value);
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
@@ -104499,7 +104720,7 @@ function create_each_block_2$g(key_1, ctx) {
           button1,
           "background",
           /*item*/
-          ((_e = ctx[111].system) == null ? void 0 : _e.inExclusiveRotation) ? "#00ff41" : "#333"
+          ((_e = ctx[116].system) == null ? void 0 : _e.inExclusiveRotation) ? "#00ff41" : "#333"
         );
       }
       if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
@@ -104508,19 +104729,19 @@ function create_each_block_2$g(key_1, ctx) {
           button1,
           "color",
           /*item*/
-          ((_f = ctx[111].system) == null ? void 0 : _f.inExclusiveRotation) ? "#000" : "#fff"
+          ((_f = ctx[116].system) == null ? void 0 : _f.inExclusiveRotation) ? "#000" : "#fff"
         );
       }
       if (dirty[0] & /*storeItems, activeSection, filteredArchive, filteredStore*/
       100667393 && t15_value !== (t15_value = /*inStore*/
-      ctx[112] ? "VENDENDO" : "OFFLINE")) set_data(t15, t15_value);
+      ctx[117] ? "VENDENDO" : "OFFLINE")) set_data(t15, t15_value);
       if (dirty[0] & /*storeItems, activeSection, filteredArchive, filteredStore*/
       100667393) {
         toggle_class(
           button2,
           "active",
           /*inStore*/
-          ctx[112]
+          ctx[117]
         );
       }
       if (
@@ -104531,7 +104752,7 @@ function create_each_block_2$g(key_1, ctx) {
         if (if_block4) {
           if_block4.p(ctx, dirty);
         } else {
-          if_block4 = create_if_block_5$h(ctx);
+          if_block4 = create_if_block_6$g(ctx);
           if_block4.c();
           if_block4.m(div2, null);
         }
@@ -104545,7 +104766,7 @@ function create_each_block_2$g(key_1, ctx) {
           div3,
           "is-store",
           /*inStore*/
-          ctx[112]
+          ctx[117]
         );
       }
     },
@@ -104563,7 +104784,7 @@ function create_each_block_2$g(key_1, ctx) {
     }
   };
 }
-function create_if_block_4$l(ctx) {
+function create_if_block_5$h(ctx) {
   let div;
   return {
     c() {
@@ -104581,11 +104802,11 @@ function create_if_block_4$l(ctx) {
     }
   };
 }
-function create_each_block_1$k(ctx) {
+function create_each_block_2$g(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[108] + ""
+    ctx[113] + ""
   );
   let t_1;
   return {
@@ -104593,7 +104814,7 @@ function create_each_block_1$k(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[108];
+      ctx[113];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -104608,11 +104829,11 @@ function create_each_block_1$k(ctx) {
     }
   };
 }
-function create_each_block$q(ctx) {
+function create_each_block_1$k(ctx) {
   let option;
   let t_1_value = (
     /*r*/
-    ctx[105] + ""
+    ctx[110] + ""
   );
   let t_1;
   return {
@@ -104620,7 +104841,7 @@ function create_each_block$q(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*r*/
-      ctx[105];
+      ctx[110];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -104628,6 +104849,171 @@ function create_each_block$q(ctx) {
       append(option, t_1);
     },
     p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(option);
+      }
+    }
+  };
+}
+function create_if_block_3$r(ctx) {
+  let div;
+  let label;
+  let t1;
+  let select;
+  let option;
+  let mounted;
+  let dispose;
+  let each_value = ensure_array_like(
+    /*availableSheetThemes*/
+    ctx[27]
+  );
+  let each_blocks = [];
+  for (let i = 0; i < each_value.length; i += 1) {
+    each_blocks[i] = create_each_block$q(get_each_context$q(ctx, each_value, i));
+  }
+  return {
+    c() {
+      div = element("div");
+      label = element("label");
+      label.textContent = "TEMA DE FICHA VINCULADO (DESBLOQUEIO NO ESTOQUE)";
+      t1 = space();
+      select = element("select");
+      option = element("option");
+      option.textContent = "-- Detectar pelo Nome do Item --";
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      set_style(label, "color", "#38bdf8");
+      attr(label, "class", "svelte-2f4mjh");
+      option.__value = "";
+      set_input_value(option, option.__value);
+      attr(select, "class", "svelte-2f4mjh");
+      if (
+        /*draft*/
+        ctx[1].system.themeKey === void 0
+      ) add_render_callback(() => (
+        /*select_change_handler*/
+        ctx[65].call(select)
+      ));
+      attr(div, "class", "field svelte-2f4mjh");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, label);
+      append(div, t1);
+      append(div, select);
+      append(select, option);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(select, null);
+        }
+      }
+      select_option(
+        select,
+        /*draft*/
+        ctx[1].system.themeKey,
+        true
+      );
+      if (!mounted) {
+        dispose = listen(
+          select,
+          "change",
+          /*select_change_handler*/
+          ctx[65]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*availableSheetThemes*/
+      134217728) {
+        each_value = ensure_array_like(
+          /*availableSheetThemes*/
+          ctx2[27]
+        );
+        let i;
+        for (i = 0; i < each_value.length; i += 1) {
+          const child_ctx = get_each_context$q(ctx2, each_value, i);
+          if (each_blocks[i]) {
+            each_blocks[i].p(child_ctx, dirty);
+          } else {
+            each_blocks[i] = create_each_block$q(child_ctx);
+            each_blocks[i].c();
+            each_blocks[i].m(select, null);
+          }
+        }
+        for (; i < each_blocks.length; i += 1) {
+          each_blocks[i].d(1);
+        }
+        each_blocks.length = each_value.length;
+      }
+      if (dirty[0] & /*draft, TAGS*/
+      268435458) {
+        select_option(
+          select,
+          /*draft*/
+          ctx2[1].system.themeKey
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_each(each_blocks, detaching);
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_each_block$q(ctx) {
+  let option;
+  let t0_value = (
+    /*st*/
+    ctx[107].label + ""
+  );
+  let t0;
+  let t1;
+  let t2_value = (
+    /*st*/
+    ctx[107].key + ""
+  );
+  let t2;
+  let t3;
+  let option_value_value;
+  return {
+    c() {
+      option = element("option");
+      t0 = text(t0_value);
+      t1 = text(" (");
+      t2 = text(t2_value);
+      t3 = text(")");
+      option.__value = option_value_value = /*st*/
+      ctx[107].key;
+      set_input_value(option, option.__value);
+    },
+    m(target, anchor) {
+      insert(target, option, anchor);
+      append(option, t0);
+      append(option, t1);
+      append(option, t2);
+      append(option, t3);
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*availableSheetThemes*/
+      134217728 && t0_value !== (t0_value = /*st*/
+      ctx2[107].label + "")) set_data(t0, t0_value);
+      if (dirty[0] & /*availableSheetThemes*/
+      134217728 && t2_value !== (t2_value = /*st*/
+      ctx2[107].key + "")) set_data(t2, t2_value);
+      if (dirty[0] & /*availableSheetThemes*/
+      134217728 && option_value_value !== (option_value_value = /*st*/
+      ctx2[107].key)) {
+        option.__value = option_value_value;
+        set_input_value(option, option.__value);
+      }
+    },
     d(detaching) {
       if (detaching) {
         detach(option);
@@ -104665,8 +105051,8 @@ function create_if_block_2$t(ctx) {
         /*draft*/
         ctx[1].system.thematicStatus === void 0
       ) add_render_callback(() => (
-        /*select_change_handler*/
-        ctx[70].call(select)
+        /*select_change_handler_1*/
+        ctx[72].call(select)
       ));
       attr(div, "class", "field svelte-2f4mjh");
     },
@@ -104687,15 +105073,15 @@ function create_if_block_2$t(ctx) {
         dispose = listen(
           select,
           "change",
-          /*select_change_handler*/
-          ctx[70]
+          /*select_change_handler_1*/
+          ctx[72]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*draft, TAGS*/
-      134217730) {
+      268435458) {
         select_option(
           select,
           /*draft*/
@@ -104746,14 +105132,14 @@ function create_else_block$s(ctx) {
           textarea,
           "input",
           /*textarea_input_handler*/
-          ctx[75]
+          ctx[77]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*draft, TAGS*/
-      134217730) {
+      268435458) {
         set_input_value(
           textarea,
           /*draft*/
@@ -104830,13 +105216,13 @@ function create_if_block_1$w(ctx) {
             textarea0,
             "input",
             /*textarea0_input_handler*/
-            ctx[73]
+            ctx[75]
           ),
           listen(
             textarea1,
             "input",
             /*textarea1_input_handler*/
-            ctx[74]
+            ctx[76]
           )
         ];
         mounted = true;
@@ -104894,13 +105280,13 @@ function create_fragment$D(ctx) {
   let dispose;
   let if_block0 = (
     /*isAddingItem*/
-    ctx[18] && create_if_block_22$3(ctx)
+    ctx[18] && create_if_block_23$4(ctx)
   );
   let if_block1 = (
     /*quickEditItem*/
-    ctx[17] && create_if_block_21$4(ctx)
+    ctx[17] && create_if_block_22$4(ctx)
   );
-  const if_block_creators = [create_if_block$B, create_if_block_3$r, create_if_block_13$9];
+  const if_block_creators = [create_if_block$B, create_if_block_4$l, create_if_block_14$9];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -105011,31 +105397,31 @@ function create_fragment$D(ctx) {
             button0,
             "click",
             /*click_handler_5*/
-            ctx[56]
+            ctx[57]
           ),
           listen(
             button1,
             "click",
             /*click_handler_6*/
-            ctx[57]
+            ctx[58]
           ),
           listen(
             button2,
             "click",
             /*click_handler_7*/
-            ctx[58]
+            ctx[59]
           ),
           listen(
             button3,
             "click",
             /*click_handler_8*/
-            ctx[59]
+            ctx[60]
           ),
           listen(
             button4,
             "click",
             /*click_handler_9*/
-            ctx[60]
+            ctx[61]
           )
         ];
         mounted = true;
@@ -105049,7 +105435,7 @@ function create_fragment$D(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_22$3(ctx2);
+          if_block0 = create_if_block_23$4(ctx2);
           if_block0.c();
           if_block0.m(div, t0);
         }
@@ -105064,7 +105450,7 @@ function create_fragment$D(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_21$4(ctx2);
+          if_block1 = create_if_block_22$4(ctx2);
           if_block1.c();
           if_block1.m(div, t1);
         }
@@ -105244,6 +105630,7 @@ const func_2$1 = (i) => {
   return (_a = i.system) == null ? void 0 : _a.isThematic;
 };
 function instance$D($$self, $$props, $$invalidate) {
+  let availableSheetThemes;
   let filteredArchive;
   let filteredStore;
   let filteredAddItems;
@@ -105267,6 +105654,7 @@ function instance$D($$self, $$props, $$invalidate) {
     "Contatos",
     "Criaturas",
     "Origens",
+    "Temas",
     "Passe"
   ];
   const RARITIES = ["Comum", "Raro", "Lendário", "Mítico", "Universal", "Multiversal"];
@@ -105400,9 +105788,9 @@ function instance$D($$self, $$props, $$invalidate) {
     refreshAllData();
   });
   function refreshAllData() {
-    $$invalidate(46, archiveItems = StoreDatabase$1.getArchive());
+    $$invalidate(47, archiveItems = StoreDatabase$1.getArchive());
     $$invalidate(15, thematicSettings = StoreDatabase$1.getThematicSettings());
-    $$invalidate(45, playerList = game.users.filter((u) => !u.isGM).map((u) => {
+    $$invalidate(46, playerList = game.users.filter((u) => !u.isGM).map((u) => {
       var _a;
       const data = u.getFlag("multiversus-rpg", "playerData") || { coins: 0, items: [] };
       if (transactionValues[u.id] === void 0) $$invalidate(13, transactionValues[u.id] = 0, transactionValues);
@@ -105428,6 +105816,9 @@ function instance$D($$self, $$props, $$invalidate) {
       if (itemToSave.system.costPerDie === 0) itemToSave.system.costPerDie = suggPB;
       if (itemToSave.system.xpCost === 0) itemToSave.system.xpCost = suggXP;
       if (itemToSave.price === 0) itemToSave.price = suggPrice;
+      if (itemToSave.systemTag === "Temas") {
+        itemToSave.system.inExclusiveRotation = false;
+      }
       const normRes = normalizeStoreItem(itemToSave);
       if (isManualMode) {
         itemToSave.system.isManual = true;
@@ -105623,17 +106014,22 @@ function instance$D($$self, $$props, $$invalidate) {
   function input0_input_handler_2() {
     draft.name = this.value;
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function select0_change_handler() {
     draft.systemTag = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function select1_change_handler() {
     draft.rarity = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
+  }
+  function select_change_handler() {
+    draft.system.themeKey = select_value(this);
+    $$invalidate(1, draft);
+    $$invalidate(28, TAGS);
   }
   function input1_input_handler_2() {
     serialBase = this.value;
@@ -105642,37 +106038,37 @@ function instance$D($$self, $$props, $$invalidate) {
   function input2_input_handler() {
     draft.img = this.value;
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function input3_input_handler() {
     draft.system.costPerDie = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function input4_input_handler() {
     draft.system.xpCost = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function input5_input_handler() {
     draft.price = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function select2_change_handler() {
     draft.system.isThematic = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
-  function select_change_handler() {
+  function select_change_handler_1() {
     draft.system.thematicStatus = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function input6_input_handler() {
     draft.system.stock = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   const click_handler_10 = () => $$invalidate(2, isManualMode = !isManualMode);
   function textarea0_input_handler() {
@@ -105686,7 +106082,7 @@ function instance$D($$self, $$props, $$invalidate) {
   function textarea_input_handler() {
     draft.system.description = this.value;
     $$invalidate(1, draft);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function input_input_handler() {
     thematicDateInput = this.value;
@@ -105699,7 +106095,7 @@ function instance$D($$self, $$props, $$invalidate) {
   function select0_change_handler_1() {
     selectedFilterTag = select_value(this);
     $$invalidate(8, selectedFilterTag);
-    $$invalidate(27, TAGS);
+    $$invalidate(28, TAGS);
   }
   function select1_change_handler_1() {
     sortOption = select_value(this);
@@ -105734,7 +106130,7 @@ function instance$D($$self, $$props, $$invalidate) {
   $$self.$$.update = () => {
     if ($$self.$$.dirty[0] & /*searchQuery, selectedFilterTag, sortOption*/
     896 | $$self.$$.dirty[1] & /*archiveItems*/
-    32768) {
+    65536) {
       $$invalidate(26, filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, sortOption));
     }
     if ($$self.$$.dirty[0] & /*storeItems, searchQuery, selectedFilterTag, sortOption*/
@@ -105743,12 +106139,12 @@ function instance$D($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*addSearchQuery*/
     1024 | $$self.$$.dirty[1] & /*archiveItems*/
-    32768) {
+    65536) {
       $$invalidate(24, filteredAddItems = archiveItems.filter((i) => i.name.toLowerCase().includes(addSearchQuery.toLowerCase())));
     }
     if ($$self.$$.dirty[0] & /*playerSearchQuery*/
     64 | $$self.$$.dirty[1] & /*playerList*/
-    16384) {
+    32768) {
       $$invalidate(23, filteredPlayerList = playerList.filter((p) => {
         const q = playerSearchQuery.trim().toLowerCase();
         if (!q) return true;
@@ -105787,6 +106183,10 @@ function instance$D($$self, $$props, $$invalidate) {
     if ($$self.$$.dirty[0] & /*draft, suggPB*/
     2050) {
       $$invalidate(20, suggPrice = (() => {
+        if (draft.systemTag === "Temas") {
+          const lvl = rarityWeight[draft.rarity] || 1;
+          return 50 + (lvl - 1) * 30;
+        }
         if (draft.systemTag === "Habilidades Intrínsecas") {
           return (PB_RULES["Talentos Principais"][draft.rarity] || 0) * 100;
         }
@@ -105798,6 +106198,16 @@ function instance$D($$self, $$props, $$invalidate) {
       $$invalidate(22, previewHTML = isManualMode ? draft.system.description : generateHTML(simpleDesc, simpleWarn, serialBase, draft.name, draft.rarity, draft.systemTag));
     }
   };
+  $$invalidate(27, availableSheetThemes = (() => {
+    try {
+      CustomThemeDB.syncAll();
+    } catch {
+    }
+    return Object.entries(SHEET_THEMES || {}).map(([key, obj]) => ({
+      key,
+      label: (obj == null ? void 0 : obj.label) || key.toUpperCase()
+    }));
+  })());
   return [
     storeItems,
     draft,
@@ -105826,6 +106236,7 @@ function instance$D($$self, $$props, $$invalidate) {
     filteredAddItems,
     filteredStore,
     filteredArchive,
+    availableSheetThemes,
     TAGS,
     RARITIES,
     refreshAllData,
@@ -105863,13 +106274,14 @@ function instance$D($$self, $$props, $$invalidate) {
     input0_input_handler_2,
     select0_change_handler,
     select1_change_handler,
+    select_change_handler,
     input1_input_handler_2,
     input2_input_handler,
     input3_input_handler,
     input4_input_handler,
     input5_input_handler,
     select2_change_handler,
-    select_change_handler,
+    select_change_handler_1,
     input6_input_handler,
     click_handler_10,
     textarea0_input_handler,
@@ -105901,7 +106313,7 @@ function instance$D($$self, $$props, $$invalidate) {
 class StoreAdmin extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$D, create_fragment$D, safe_not_equal, { storeItems: 0 }, null, [-1, -1, -1, -1]);
+    init(this, options, instance$D, create_fragment$D, safe_not_equal, { storeItems: 0 }, null, [-1, -1, -1, -1, -1]);
   }
 }
 const MODULE_ID$q = "multiversus-rpg";
@@ -105955,76 +106367,76 @@ const StoreSocket = {
 const { window: window_1$4 } = globals;
 function get_each_context_4$b(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[53] = list[i];
+  child_ctx[56] = list[i];
   return child_ctx;
 }
 function get_each_context_3$e(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[53] = list[i];
+  child_ctx[56] = list[i];
   return child_ctx;
 }
 function get_each_context_1$j(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[53] = list[i];
+  child_ctx[56] = list[i];
   return child_ctx;
 }
 function get_each_context_2$f(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[53] = list[i];
+  child_ctx[56] = list[i];
   return child_ctx;
 }
 function get_each_context$p(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[53] = list[i];
+  child_ctx[56] = list[i];
   return child_ctx;
 }
 function get_each_context_5$8(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[64] = list[i];
+  child_ctx[67] = list[i];
   return child_ctx;
 }
 function get_each_context_6$7(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[67] = list[i];
+  child_ctx[70] = list[i];
   return child_ctx;
 }
-function create_if_block_17$6(ctx) {
+function create_if_block_19$5(ctx) {
   let itemwindow;
   let current;
   itemwindow = new ItemWindow({
     props: {
       item: (
         /*selectedItem*/
-        ctx[8]
+        ctx[10]
       ),
       mode: (
         /*viewMode*/
-        ctx[9]
+        ctx[11]
       ),
       isGM: (
         /*isGM*/
-        ctx[16]
+        ctx[18]
       ),
       themeColor: (
         /*themeColor*/
-        ctx[14]
+        ctx[16]
       )
     }
   });
   itemwindow.$on(
     "close",
     /*close_handler*/
-    ctx[33]
+    ctx[34]
   );
   itemwindow.$on(
     "buy",
     /*buy_handler*/
-    ctx[34]
+    ctx[35]
   );
   itemwindow.$on(
     "activate",
     /*activate_handler*/
-    ctx[35]
+    ctx[36]
   );
   return {
     c() {
@@ -106037,14 +106449,14 @@ function create_if_block_17$6(ctx) {
     p(ctx2, dirty) {
       const itemwindow_changes = {};
       if (dirty[0] & /*selectedItem*/
-      256) itemwindow_changes.item = /*selectedItem*/
-      ctx2[8];
+      1024) itemwindow_changes.item = /*selectedItem*/
+      ctx2[10];
       if (dirty[0] & /*viewMode*/
-      512) itemwindow_changes.mode = /*viewMode*/
-      ctx2[9];
+      2048) itemwindow_changes.mode = /*viewMode*/
+      ctx2[11];
       if (dirty[0] & /*themeColor*/
-      16384) itemwindow_changes.themeColor = /*themeColor*/
-      ctx2[14];
+      65536) itemwindow_changes.themeColor = /*themeColor*/
+      ctx2[16];
       itemwindow.$set(itemwindow_changes);
     },
     i(local) {
@@ -106061,12 +106473,12 @@ function create_if_block_17$6(ctx) {
     }
   };
 }
-function create_if_block_16$6(ctx) {
+function create_if_block_18$6(ctx) {
   let button;
   let t0;
   let t1_value = (
     /*activeTab*/
-    ctx[5] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN"
+    ctx[7] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN"
   );
   let t1;
   let t2;
@@ -106078,12 +106490,12 @@ function create_if_block_16$6(ctx) {
       t0 = text("[");
       t1 = text(t1_value);
       t2 = text("]");
-      attr(button, "class", "gm-btn svelte-1d7csa7");
+      attr(button, "class", "gm-btn svelte-cz8jz5");
       toggle_class(
         button,
         "active",
         /*activeTab*/
-        ctx[5] === "admin"
+        ctx[7] === "admin"
       );
     },
     m(target, anchor) {
@@ -106096,22 +106508,22 @@ function create_if_block_16$6(ctx) {
           button,
           "click",
           /*toggleAdminMode*/
-          ctx[24]
+          ctx[26]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*activeTab*/
-      32 && t1_value !== (t1_value = /*activeTab*/
-      ctx2[5] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN")) set_data(t1, t1_value);
+      128 && t1_value !== (t1_value = /*activeTab*/
+      ctx2[7] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN")) set_data(t1, t1_value);
       if (dirty[0] & /*activeTab*/
-      32) {
+      128) {
         toggle_class(
           button,
           "active",
           /*activeTab*/
-          ctx2[5] === "admin"
+          ctx2[7] === "admin"
         );
       }
     },
@@ -106124,7 +106536,7 @@ function create_if_block_16$6(ctx) {
     }
   };
 }
-function create_if_block_13$8(ctx) {
+function create_if_block_15$7(ctx) {
   let div2;
   let div1;
   let span0;
@@ -106165,7 +106577,7 @@ function create_if_block_13$8(ctx) {
   let dispose;
   let each_value_6 = ensure_array_like(
     /*RARITIES*/
-    ctx[18]
+    ctx[20]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_6.length; i += 1) {
@@ -106173,7 +106585,7 @@ function create_if_block_13$8(ctx) {
   }
   let each_value_5 = ensure_array_like(
     /*TAGS*/
-    ctx[17]
+    ctx[19]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_5.length; i += 1) {
@@ -106192,7 +106604,7 @@ function create_if_block_13$8(ctx) {
       span1 = element("span");
       t3 = text(
         /*userCoins*/
-        ctx[6]
+        ctx[8]
       );
       t4 = space();
       span2 = element("span");
@@ -106235,69 +106647,69 @@ function create_if_block_13$8(ctx) {
       t21 = space();
       button4 = element("button");
       button4.textContent = "ALL_DATA";
-      attr(span0, "class", "label svelte-1d7csa7");
-      attr(i0, "class", "fas fa-coins spin svelte-1d7csa7");
+      attr(span0, "class", "label svelte-cz8jz5");
+      attr(i0, "class", "fas fa-coins spin svelte-cz8jz5");
       attr(span1, "class", "numbers");
       attr(span2, "class", "unit");
-      attr(div0, "class", "value-box svelte-1d7csa7");
-      attr(div1, "class", "wallet-display svelte-1d7csa7");
-      attr(button0, "class", "svelte-1d7csa7");
+      attr(div0, "class", "value-box svelte-cz8jz5");
+      attr(div1, "class", "wallet-display svelte-cz8jz5");
+      attr(button0, "class", "svelte-cz8jz5");
       toggle_class(
         button0,
         "active",
         /*activeTab*/
-        ctx[5] === "mercado"
+        ctx[7] === "mercado"
       );
-      attr(button1, "class", "svelte-1d7csa7");
+      attr(button1, "class", "svelte-cz8jz5");
       toggle_class(
         button1,
         "active",
         /*activeTab*/
-        ctx[5] === "tematica"
+        ctx[7] === "tematica"
       );
-      attr(button2, "class", "svelte-1d7csa7");
+      attr(button2, "class", "svelte-cz8jz5");
       toggle_class(
         button2,
         "active",
         /*activeTab*/
-        ctx[5] === "exclusiva"
+        ctx[7] === "exclusiva"
       );
-      attr(button3, "class", "svelte-1d7csa7");
+      attr(button3, "class", "svelte-cz8jz5");
       toggle_class(
         button3,
         "active",
         /*activeTab*/
-        ctx[5] === "inventario"
+        ctx[7] === "inventario"
       );
-      attr(nav, "class", "cyber-tabs svelte-1d7csa7");
-      attr(div2, "class", "hud-top svelte-1d7csa7");
-      attr(span3, "class", "prompt svelte-1d7csa7");
+      attr(nav, "class", "cyber-tabs svelte-cz8jz5");
+      attr(div2, "class", "hud-top svelte-cz8jz5");
+      attr(span3, "class", "prompt svelte-cz8jz5");
       attr(input, "type", "text");
       attr(input, "placeholder", "Search database...");
       attr(input, "spellcheck", "false");
-      attr(input, "class", "svelte-1d7csa7");
-      attr(div3, "class", "deco-line svelte-1d7csa7");
-      attr(div4, "class", "input-group svelte-1d7csa7");
+      attr(input, "class", "svelte-cz8jz5");
+      attr(div3, "class", "deco-line svelte-cz8jz5");
+      attr(div4, "class", "input-group svelte-cz8jz5");
       option.__value = "Todas";
       set_input_value(option, option.__value);
-      attr(select, "class", "cyber-select svelte-1d7csa7");
+      attr(select, "class", "cyber-select svelte-cz8jz5");
       if (
         /*selectedRarity*/
-        ctx[3] === void 0
+        ctx[4] === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[42].call(select)
+        ctx[43].call(select)
       ));
-      attr(section, "class", "command-bar svelte-1d7csa7");
-      attr(button4, "class", "cyber-chip svelte-1d7csa7");
+      attr(section, "class", "command-bar svelte-cz8jz5");
+      attr(button4, "class", "cyber-chip svelte-cz8jz5");
       toggle_class(
         button4,
         "selected",
         /*selectedTag*/
         ctx[1] === "Todos"
       );
-      attr(div5, "class", "scroll-track svelte-1d7csa7");
-      attr(div6, "class", "tags-row svelte-1d7csa7");
+      attr(div5, "class", "scroll-track svelte-cz8jz5");
+      attr(div6, "class", "tags-row svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
@@ -106344,7 +106756,7 @@ function create_if_block_13$8(ctx) {
       select_option(
         select,
         /*selectedRarity*/
-        ctx[3],
+        ctx[4],
         true
       );
       insert(target, t20, anchor);
@@ -106363,43 +106775,43 @@ function create_if_block_13$8(ctx) {
             button0,
             "click",
             /*click_handler_1*/
-            ctx[37]
+            ctx[38]
           ),
           listen(
             button1,
             "click",
             /*click_handler_2*/
-            ctx[38]
+            ctx[39]
           ),
           listen(
             button2,
             "click",
             /*click_handler_3*/
-            ctx[39]
+            ctx[40]
           ),
           listen(
             button3,
             "click",
             /*click_handler_4*/
-            ctx[40]
+            ctx[41]
           ),
           listen(
             input,
             "input",
             /*input_input_handler*/
-            ctx[41]
+            ctx[42]
           ),
           listen(
             select,
             "change",
             /*select_change_handler*/
-            ctx[42]
+            ctx[43]
           ),
           listen(
             button4,
             "click",
             /*click_handler_6*/
-            ctx[44]
+            ctx[45]
           )
         ];
         mounted = true;
@@ -106407,45 +106819,45 @@ function create_if_block_13$8(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*userCoins*/
-      64) set_data(
+      256) set_data(
         t3,
         /*userCoins*/
-        ctx2[6]
+        ctx2[8]
       );
       if (dirty[0] & /*activeTab*/
-      32) {
+      128) {
         toggle_class(
           button0,
           "active",
           /*activeTab*/
-          ctx2[5] === "mercado"
+          ctx2[7] === "mercado"
         );
       }
       if (dirty[0] & /*activeTab*/
-      32) {
+      128) {
         toggle_class(
           button1,
           "active",
           /*activeTab*/
-          ctx2[5] === "tematica"
+          ctx2[7] === "tematica"
         );
       }
       if (dirty[0] & /*activeTab*/
-      32) {
+      128) {
         toggle_class(
           button2,
           "active",
           /*activeTab*/
-          ctx2[5] === "exclusiva"
+          ctx2[7] === "exclusiva"
         );
       }
       if (dirty[0] & /*activeTab*/
-      32) {
+      128) {
         toggle_class(
           button3,
           "active",
           /*activeTab*/
-          ctx2[5] === "inventario"
+          ctx2[7] === "inventario"
         );
       }
       if (dirty[0] & /*searchQuery*/
@@ -106458,10 +106870,10 @@ function create_if_block_13$8(ctx) {
         );
       }
       if (dirty[0] & /*RARITIES*/
-      262144) {
+      1048576) {
         each_value_6 = ensure_array_like(
           /*RARITIES*/
-          ctx2[18]
+          ctx2[20]
         );
         let i;
         for (i = 0; i < each_value_6.length; i += 1) {
@@ -106480,18 +106892,18 @@ function create_if_block_13$8(ctx) {
         each_blocks_1.length = each_value_6.length;
       }
       if (dirty[0] & /*selectedRarity, RARITIES*/
-      262152) {
+      1048592) {
         select_option(
           select,
           /*selectedRarity*/
-          ctx2[3]
+          ctx2[4]
         );
       }
       if (dirty[0] & /*selectedTag, TAGS*/
-      131074) {
+      524290) {
         each_value_5 = ensure_array_like(
           /*TAGS*/
-          ctx2[17]
+          ctx2[19]
         );
         let i;
         for (i = 0; i < each_value_5.length; i += 1) {
@@ -106534,11 +106946,11 @@ function create_if_block_13$8(ctx) {
     }
   };
 }
-function create_if_block_15$7(ctx) {
+function create_if_block_17$7(ctx) {
   let option;
   let t_value = (
     /*r*/
-    ctx[67].toUpperCase() + ""
+    ctx[70].toUpperCase() + ""
   );
   let t;
   return {
@@ -106546,7 +106958,7 @@ function create_if_block_15$7(ctx) {
       option = element("option");
       t = text(t_value);
       option.__value = /*r*/
-      ctx[67];
+      ctx[70];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -106565,7 +106977,7 @@ function create_each_block_6$7(ctx) {
   let if_block_anchor;
   let if_block = (
     /*r*/
-    ctx[67] !== "Todas" && create_if_block_15$7(ctx)
+    ctx[70] !== "Todas" && create_if_block_17$7(ctx)
   );
   return {
     c() {
@@ -106579,7 +106991,7 @@ function create_each_block_6$7(ctx) {
     p(ctx2, dirty) {
       if (
         /*r*/
-        ctx2[67] !== "Todas"
+        ctx2[70] !== "Todas"
       ) if_block.p(ctx2, dirty);
     },
     d(detaching) {
@@ -106590,16 +107002,16 @@ function create_each_block_6$7(ctx) {
     }
   };
 }
-function create_if_block_14$8(ctx) {
+function create_if_block_16$7(ctx) {
   let button;
   let mounted;
   let dispose;
   function click_handler_5() {
     return (
       /*click_handler_5*/
-      ctx[43](
+      ctx[44](
         /*tag*/
-        ctx[64]
+        ctx[67]
       )
     );
   }
@@ -106607,14 +107019,14 @@ function create_if_block_14$8(ctx) {
     c() {
       button = element("button");
       button.textContent = `${/*tag*/
-      ctx[64].toUpperCase()}`;
-      attr(button, "class", "cyber-chip svelte-1d7csa7");
+      ctx[67].toUpperCase()}`;
+      attr(button, "class", "cyber-chip svelte-cz8jz5");
       toggle_class(
         button,
         "selected",
         /*selectedTag*/
         ctx[1] === /*tag*/
-        ctx[64]
+        ctx[67]
       );
     },
     m(target, anchor) {
@@ -106627,13 +107039,13 @@ function create_if_block_14$8(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*selectedTag, TAGS*/
-      131074) {
+      524290) {
         toggle_class(
           button,
           "selected",
           /*selectedTag*/
           ctx[1] === /*tag*/
-          ctx[64]
+          ctx[67]
         );
       }
     },
@@ -106650,7 +107062,7 @@ function create_each_block_5$8(ctx) {
   let if_block_anchor;
   let if_block = (
     /*tag*/
-    ctx[64] !== "Todos" && create_if_block_14$8(ctx)
+    ctx[67] !== "Todos" && create_if_block_16$7(ctx)
   );
   return {
     c() {
@@ -106664,7 +107076,7 @@ function create_each_block_5$8(ctx) {
     p(ctx2, dirty) {
       if (
         /*tag*/
-        ctx2[64] !== "Todos"
+        ctx2[67] !== "Todos"
       ) if_block.p(ctx2, dirty);
     },
     d(detaching) {
@@ -106675,19 +107087,19 @@ function create_each_block_5$8(ctx) {
     }
   };
 }
-function create_if_block_12$8(ctx) {
+function create_if_block_14$8(ctx) {
   let storeadmin;
   let current;
   storeadmin = new StoreAdmin({
     props: { storeItems: (
       /*storeItems*/
-      ctx[4]
+      ctx[5]
     ) }
   });
   storeadmin.$on(
     "refresh",
     /*refreshData*/
-    ctx[19]
+    ctx[21]
   );
   return {
     c() {
@@ -106700,8 +107112,8 @@ function create_if_block_12$8(ctx) {
     p(ctx2, dirty) {
       const storeadmin_changes = {};
       if (dirty[0] & /*storeItems*/
-      16) storeadmin_changes.storeItems = /*storeItems*/
-      ctx2[4];
+      32) storeadmin_changes.storeItems = /*storeItems*/
+      ctx2[5];
       storeadmin.$set(storeadmin_changes);
     },
     i(local) {
@@ -106719,111 +107131,216 @@ function create_if_block_12$8(ctx) {
   };
 }
 function create_if_block_8$d(ctx) {
-  let div;
-  let t;
-  let if_block_anchor;
+  let div0;
+  let i;
+  let t0;
+  let input;
+  let t1;
+  let t2;
+  let span;
+  let t3_value = (
+    /*filteredInventoryItems*/
+    ctx[14].length + ""
+  );
+  let t3;
+  let t4;
+  let t5_value = (
+    /*inventoryItems*/
+    ctx[6].length + ""
+  );
+  let t5;
+  let t6;
+  let div1;
+  let t7;
+  let if_block1_anchor;
   let current;
+  let mounted;
+  let dispose;
+  let if_block0 = (
+    /*stashSearch*/
+    ctx[3] && create_if_block_13$8(ctx)
+  );
   let each_value_4 = ensure_array_like(
     /*filteredInventoryItems*/
-    ctx[12]
+    ctx[14]
   );
   let each_blocks = [];
-  for (let i = 0; i < each_value_4.length; i += 1) {
-    each_blocks[i] = create_each_block_4$b(get_each_context_4$b(ctx, each_value_4, i));
+  for (let i2 = 0; i2 < each_value_4.length; i2 += 1) {
+    each_blocks[i2] = create_each_block_4$b(get_each_context_4$b(ctx, each_value_4, i2));
   }
-  const out = (i) => transition_out(each_blocks[i], 1, 1, () => {
-    each_blocks[i] = null;
+  const out = (i2) => transition_out(each_blocks[i2], 1, 1, () => {
+    each_blocks[i2] = null;
   });
-  let if_block = (
+  let if_block1 = (
     /*filteredInventoryItems*/
-    ctx[12].length === 0 && create_if_block_9$b()
+    ctx[14].length === 0 && create_if_block_9$b()
   );
   return {
     c() {
-      div = element("div");
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].c();
+      div0 = element("div");
+      i = element("i");
+      t0 = space();
+      input = element("input");
+      t1 = space();
+      if (if_block0) if_block0.c();
+      t2 = space();
+      span = element("span");
+      t3 = text(t3_value);
+      t4 = text(" / ");
+      t5 = text(t5_value);
+      t6 = space();
+      div1 = element("div");
+      for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
+        each_blocks[i2].c();
       }
-      t = space();
-      if (if_block) if_block.c();
-      if_block_anchor = empty();
-      attr(div, "class", "items-grid svelte-1d7csa7");
+      t7 = space();
+      if (if_block1) if_block1.c();
+      if_block1_anchor = empty();
+      attr(i, "class", "fas fa-search svelte-cz8jz5");
+      attr(input, "type", "text");
+      attr(input, "placeholder", "Pesquisar no Estoque (nome, categoria ou raridade)...");
+      attr(input, "spellcheck", "false");
+      attr(input, "class", "svelte-cz8jz5");
+      attr(span, "class", "stash-count svelte-cz8jz5");
+      attr(div0, "class", "stash-search-bar svelte-cz8jz5");
+      attr(div1, "class", "items-grid svelte-cz8jz5");
     },
     m(target, anchor) {
-      insert(target, div, anchor);
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        if (each_blocks[i]) {
-          each_blocks[i].m(div, null);
+      insert(target, div0, anchor);
+      append(div0, i);
+      append(div0, t0);
+      append(div0, input);
+      set_input_value(
+        input,
+        /*stashSearch*/
+        ctx[3]
+      );
+      append(div0, t1);
+      if (if_block0) if_block0.m(div0, null);
+      append(div0, t2);
+      append(div0, span);
+      append(span, t3);
+      append(span, t4);
+      append(span, t5);
+      insert(target, t6, anchor);
+      insert(target, div1, anchor);
+      for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
+        if (each_blocks[i2]) {
+          each_blocks[i2].m(div1, null);
         }
       }
-      insert(target, t, anchor);
-      if (if_block) if_block.m(target, anchor);
-      insert(target, if_block_anchor, anchor);
+      insert(target, t7, anchor);
+      if (if_block1) if_block1.m(target, anchor);
+      insert(target, if_block1_anchor, anchor);
       current = true;
+      if (!mounted) {
+        dispose = listen(
+          input,
+          "input",
+          /*input_input_handler_1*/
+          ctx[50]
+        );
+        mounted = true;
+      }
     },
     p(ctx2, dirty) {
+      if (dirty[0] & /*stashSearch*/
+      8 && input.value !== /*stashSearch*/
+      ctx2[3]) {
+        set_input_value(
+          input,
+          /*stashSearch*/
+          ctx2[3]
+        );
+      }
+      if (
+        /*stashSearch*/
+        ctx2[3]
+      ) {
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
+        } else {
+          if_block0 = create_if_block_13$8(ctx2);
+          if_block0.c();
+          if_block0.m(div0, t2);
+        }
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
+      if ((!current || dirty[0] & /*filteredInventoryItems*/
+      16384) && t3_value !== (t3_value = /*filteredInventoryItems*/
+      ctx2[14].length + "")) set_data(t3, t3_value);
+      if ((!current || dirty[0] & /*inventoryItems*/
+      64) && t5_value !== (t5_value = /*inventoryItems*/
+      ctx2[6].length + "")) set_data(t5, t5_value);
       if (dirty[0] & /*filteredInventoryItems, openInventoryItem*/
-      67112960) {
+      268451840) {
         each_value_4 = ensure_array_like(
           /*filteredInventoryItems*/
-          ctx2[12]
+          ctx2[14]
         );
-        let i;
-        for (i = 0; i < each_value_4.length; i += 1) {
-          const child_ctx = get_each_context_4$b(ctx2, each_value_4, i);
-          if (each_blocks[i]) {
-            each_blocks[i].p(child_ctx, dirty);
-            transition_in(each_blocks[i], 1);
+        let i2;
+        for (i2 = 0; i2 < each_value_4.length; i2 += 1) {
+          const child_ctx = get_each_context_4$b(ctx2, each_value_4, i2);
+          if (each_blocks[i2]) {
+            each_blocks[i2].p(child_ctx, dirty);
+            transition_in(each_blocks[i2], 1);
           } else {
-            each_blocks[i] = create_each_block_4$b(child_ctx);
-            each_blocks[i].c();
-            transition_in(each_blocks[i], 1);
-            each_blocks[i].m(div, null);
+            each_blocks[i2] = create_each_block_4$b(child_ctx);
+            each_blocks[i2].c();
+            transition_in(each_blocks[i2], 1);
+            each_blocks[i2].m(div1, null);
           }
         }
         group_outros();
-        for (i = each_value_4.length; i < each_blocks.length; i += 1) {
-          out(i);
+        for (i2 = each_value_4.length; i2 < each_blocks.length; i2 += 1) {
+          out(i2);
         }
         check_outros();
       }
       if (
         /*filteredInventoryItems*/
-        ctx2[12].length === 0
+        ctx2[14].length === 0
       ) {
-        if (if_block) ;
+        if (if_block1) ;
         else {
-          if_block = create_if_block_9$b();
-          if_block.c();
-          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+          if_block1 = create_if_block_9$b();
+          if_block1.c();
+          if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
         }
-      } else if (if_block) {
-        if_block.d(1);
-        if_block = null;
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
       }
     },
     i(local) {
       if (current) return;
-      for (let i = 0; i < each_value_4.length; i += 1) {
-        transition_in(each_blocks[i]);
+      for (let i2 = 0; i2 < each_value_4.length; i2 += 1) {
+        transition_in(each_blocks[i2]);
       }
       current = true;
     },
     o(local) {
       each_blocks = each_blocks.filter(Boolean);
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        transition_out(each_blocks[i]);
+      for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
+        transition_out(each_blocks[i2]);
       }
       current = false;
     },
     d(detaching) {
       if (detaching) {
-        detach(div);
-        detach(t);
-        detach(if_block_anchor);
+        detach(div0);
+        detach(t6);
+        detach(div1);
+        detach(t7);
+        detach(if_block1_anchor);
       }
+      if (if_block0) if_block0.d();
       destroy_each(each_blocks, detaching);
-      if (if_block) if_block.d(detaching);
+      if (if_block1) if_block1.d(detaching);
+      mounted = false;
+      dispose();
     }
   };
 }
@@ -106836,17 +107353,17 @@ function create_if_block_5$g(ctx) {
   let t2;
   let show_if = (
     /*storeItems*/
-    ctx[4].filter(func_1$2).length === 0
+    ctx[5].filter(func_1$2).length === 0
   );
   let if_block_anchor;
   let current;
   let each_value_3 = ensure_array_like(
     /*storeItems*/
-    ctx[4].filter(func_5)
+    ctx[5].filter(func_5)
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[53].id
+    ctx2[56].id
   );
   for (let i = 0; i < each_value_3.length; i += 1) {
     let child_ctx = get_each_context_3$e(ctx, each_value_3, i);
@@ -106857,7 +107374,7 @@ function create_if_block_5$g(ctx) {
   return {
     c() {
       div0 = element("div");
-      div0.innerHTML = `<span class="reset-timer svelte-1d7csa7"><i class="fas fa-fire"></i> COLEÇÃO LIMITADA TEMÁTICA</span>`;
+      div0.innerHTML = `<span class="reset-timer svelte-cz8jz5"><i class="fas fa-fire"></i> COLEÇÃO LIMITADA TEMÁTICA</span>`;
       t1 = space();
       div1 = element("div");
       for (let i = 0; i < each_blocks.length; i += 1) {
@@ -106866,9 +107383,9 @@ function create_if_block_5$g(ctx) {
       t2 = space();
       if (if_block) if_block.c();
       if_block_anchor = empty();
-      attr(div0, "class", "exclusive-header svelte-1d7csa7");
+      attr(div0, "class", "exclusive-header svelte-cz8jz5");
       set_style(div0, "margin-bottom", "10px");
-      attr(div1, "class", "items-grid svelte-1d7csa7");
+      attr(div1, "class", "items-grid svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -106886,18 +107403,18 @@ function create_if_block_5$g(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*storeItems, isGM, openShopItem*/
-      33619984) {
+      134479904) {
         each_value_3 = ensure_array_like(
           /*storeItems*/
-          ctx2[4].filter(func_5)
+          ctx2[5].filter(func_5)
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_3, each_1_lookup, div1, outro_and_destroy_block, create_each_block_3$e, null, get_each_context_3$e);
         check_outros();
       }
       if (dirty[0] & /*storeItems*/
-      16) show_if = /*storeItems*/
-      ctx2[4].filter(func_1$2).length === 0;
+      32) show_if = /*storeItems*/
+      ctx2[5].filter(func_1$2).length === 0;
       if (show_if) {
         if (if_block) ;
         else {
@@ -106957,7 +107474,7 @@ function create_if_block_2$s(ctx) {
   function select_block_type_1(ctx2, dirty) {
     if (
       /*exclusiveItems*/
-      ctx2[7].length > 0
+      ctx2[9].length > 0
     ) return 0;
     return 1;
   }
@@ -106970,7 +107487,7 @@ function create_if_block_2$s(ctx) {
       t0 = text("NEXT_RESET: ");
       t1 = text(
         /*nextResetFormatted*/
-        ctx[10]
+        ctx[12]
       );
       t2 = space();
       button = element("button");
@@ -106978,9 +107495,9 @@ function create_if_block_2$s(ctx) {
       t4 = space();
       if_block.c();
       if_block_anchor = empty();
-      attr(span, "class", "reset-timer svelte-1d7csa7");
-      attr(button, "class", "reroll-btn svelte-1d7csa7");
-      attr(div, "class", "exclusive-header svelte-1d7csa7");
+      attr(span, "class", "reset-timer svelte-cz8jz5");
+      attr(button, "class", "reroll-btn svelte-cz8jz5");
+      attr(div, "class", "exclusive-header svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -106998,17 +107515,17 @@ function create_if_block_2$s(ctx) {
           button,
           "click",
           /*rerollStore*/
-          ctx[20]
+          ctx[22]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (!current || dirty[0] & /*nextResetFormatted*/
-      1024) set_data(
+      4096) set_data(
         t1,
         /*nextResetFormatted*/
-        ctx2[10]
+        ctx2[12]
       );
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type_1(ctx2);
@@ -107061,11 +107578,11 @@ function create_if_block$A(ctx) {
   let current;
   let each_value = ensure_array_like(
     /*filteredStoreItems*/
-    ctx[13]
+    ctx[15]
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[53].id
+    ctx2[56].id
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context$p(ctx, each_value, i);
@@ -107074,7 +107591,7 @@ function create_if_block$A(ctx) {
   }
   let if_block = (
     /*filteredStoreItems*/
-    ctx[13].length === 0 && create_if_block_1$v()
+    ctx[15].length === 0 && create_if_block_1$v()
   );
   return {
     c() {
@@ -107085,7 +107602,7 @@ function create_if_block$A(ctx) {
       t = space();
       if (if_block) if_block.c();
       if_block_anchor = empty();
-      attr(div, "class", "items-grid svelte-1d7csa7");
+      attr(div, "class", "items-grid svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107101,10 +107618,10 @@ function create_if_block$A(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*filteredStoreItems, isGM, openShopItem*/
-      33628160) {
+      134512640) {
         each_value = ensure_array_like(
           /*filteredStoreItems*/
-          ctx2[13]
+          ctx2[15]
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div, outro_and_destroy_block, create_each_block$p, null, get_each_context$p);
@@ -107112,7 +107629,7 @@ function create_if_block$A(ctx) {
       }
       if (
         /*filteredStoreItems*/
-        ctx2[13].length === 0
+        ctx2[15].length === 0
       ) {
         if (if_block) ;
         else {
@@ -107151,13 +107668,65 @@ function create_if_block$A(ctx) {
     }
   };
 }
+function create_if_block_13$8(ctx) {
+  let button;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      button = element("button");
+      button.textContent = "✕";
+      attr(button, "type", "button");
+      attr(button, "class", "stash-clear-btn svelte-cz8jz5");
+      attr(button, "title", "Limpar pesquisa");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_11*/
+          ctx[51]
+        );
+        mounted = true;
+      }
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_12$8(ctx) {
+  let div;
+  return {
+    c() {
+      div = element("div");
+      div.innerHTML = `<span class="blink svelte-cz8jz5">RENDER_ACTIVE</span>`;
+      attr(div, "class", "active-overlay svelte-cz8jz5");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
 function create_if_block_11$9(ctx) {
   let div;
   return {
     c() {
       div = element("div");
-      div.innerHTML = `<span class="blink svelte-1d7csa7">RENDER_ACTIVE</span>`;
-      attr(div, "class", "active-overlay svelte-1d7csa7");
+      div.innerHTML = `<i class="fas fa-palette"></i> TEMA ATIVO`;
+      attr(div, "class", "theme-stash-badge svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107175,7 +107744,7 @@ function create_if_block_10$a(ctx) {
     c() {
       div = element("div");
       div.textContent = "PASSE_DATA";
-      attr(div, "class", "pass-tag-indicator svelte-1d7csa7");
+      attr(div, "class", "pass-tag-indicator svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107194,27 +107763,35 @@ function create_each_block_4$b(ctx) {
   let t1;
   let t2;
   let current;
-  function click_handler_11() {
+  function click_handler_12() {
     return (
-      /*click_handler_11*/
-      ctx[49](
+      /*click_handler_12*/
+      ctx[52](
         /*item*/
-        ctx[53]
+        ctx[56]
       )
     );
   }
   storecard = new StoreCard({ props: { item: (
     /*item*/
-    ctx[53]
+    ctx[56]
   ) } });
-  storecard.$on("click", click_handler_11);
-  let if_block0 = (
-    /*item*/
-    ctx[53].active && create_if_block_11$9()
-  );
+  storecard.$on("click", click_handler_12);
+  function select_block_type_2(ctx2, dirty) {
+    if (
+      /*item*/
+      ctx2[56].systemTag === "Temas"
+    ) return create_if_block_11$9;
+    if (
+      /*item*/
+      ctx2[56].active
+    ) return create_if_block_12$8;
+  }
+  let current_block_type = select_block_type_2(ctx);
+  let if_block0 = current_block_type && current_block_type(ctx);
   let if_block1 = (
     /*item*/
-    ctx[53].isPassItem && create_if_block_10$a()
+    ctx[56].isPassItem && create_if_block_10$a()
   );
   return {
     c() {
@@ -107225,18 +107802,24 @@ function create_each_block_4$b(ctx) {
       t1 = space();
       if (if_block1) if_block1.c();
       t2 = space();
-      attr(div, "class", "inv-slot svelte-1d7csa7");
+      attr(div, "class", "inv-slot svelte-cz8jz5");
       toggle_class(
         div,
         "active",
         /*item*/
-        ctx[53].active
+        ctx[56].active
       );
       toggle_class(
         div,
         "pass-reward",
         /*item*/
-        ctx[53].isPassItem
+        ctx[56].isPassItem
+      );
+      toggle_class(
+        div,
+        "theme-owned",
+        /*item*/
+        ctx[56].systemTag === "Temas"
       );
     },
     m(target, anchor) {
@@ -107253,26 +107836,20 @@ function create_each_block_4$b(ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*filteredInventoryItems*/
-      4096) storecard_changes.item = /*item*/
-      ctx[53];
+      16384) storecard_changes.item = /*item*/
+      ctx[56];
       storecard.$set(storecard_changes);
-      if (
-        /*item*/
-        ctx[53].active
-      ) {
-        if (if_block0) ;
-        else {
-          if_block0 = create_if_block_11$9();
+      if (current_block_type !== (current_block_type = select_block_type_2(ctx))) {
+        if (if_block0) if_block0.d(1);
+        if_block0 = current_block_type && current_block_type(ctx);
+        if (if_block0) {
           if_block0.c();
           if_block0.m(div, t1);
         }
-      } else if (if_block0) {
-        if_block0.d(1);
-        if_block0 = null;
       }
       if (
         /*item*/
-        ctx[53].isPassItem
+        ctx[56].isPassItem
       ) {
         if (if_block1) ;
         else {
@@ -107285,21 +107862,30 @@ function create_each_block_4$b(ctx) {
         if_block1 = null;
       }
       if (!current || dirty[0] & /*filteredInventoryItems*/
-      4096) {
+      16384) {
         toggle_class(
           div,
           "active",
           /*item*/
-          ctx[53].active
+          ctx[56].active
         );
       }
       if (!current || dirty[0] & /*filteredInventoryItems*/
-      4096) {
+      16384) {
         toggle_class(
           div,
           "pass-reward",
           /*item*/
-          ctx[53].isPassItem
+          ctx[56].isPassItem
+        );
+      }
+      if (!current || dirty[0] & /*filteredInventoryItems*/
+      16384) {
+        toggle_class(
+          div,
+          "theme-owned",
+          /*item*/
+          ctx[56].systemTag === "Temas"
         );
       }
     },
@@ -107317,7 +107903,9 @@ function create_each_block_4$b(ctx) {
         detach(div);
       }
       destroy_component(storecard);
-      if (if_block0) if_block0.d();
+      if (if_block0) {
+        if_block0.d();
+      }
       if (if_block1) if_block1.d();
     }
   };
@@ -107328,7 +107916,7 @@ function create_if_block_9$b(ctx) {
     c() {
       div = element("div");
       div.textContent = "STORAGE_EMPTY";
-      attr(div, "class", "empty-state svelte-1d7csa7");
+      attr(div, "class", "empty-state svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107346,7 +107934,7 @@ function create_if_block_7$f(ctx) {
     c() {
       div = element("div");
       div.innerHTML = `<i class="fas fa-eye"></i> MODO PREVIEW`;
-      attr(div, "class", "overlay lock svelte-1d7csa7");
+      attr(div, "class", "overlay lock svelte-cz8jz5");
       set_style(div, "background", "rgba(0,0,0,0.7)");
       set_style(div, "pointer-events", "none");
       set_style(div, "border", "1px dashed #ffcc00");
@@ -107372,9 +107960,9 @@ function create_each_block_3$e(key_1, ctx) {
   function click_handler_10() {
     return (
       /*click_handler_10*/
-      ctx[48](
+      ctx[49](
         /*item*/
-        ctx[53]
+        ctx[56]
       )
     );
   }
@@ -107382,18 +107970,18 @@ function create_each_block_3$e(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[53]
+        ctx[56]
       ),
       isGM: (
         /*isGM*/
-        ctx[16]
+        ctx[18]
       )
     }
   });
   storecard.$on("click", click_handler_10);
   let if_block = (
     /*item*/
-    ((_a = ctx[53].system) == null ? void 0 : _a.thematicStatus) === "preview" && create_if_block_7$f()
+    ((_a = ctx[56].system) == null ? void 0 : _a.thematicStatus) === "preview" && create_if_block_7$f()
   );
   return {
     key: key_1,
@@ -107404,7 +107992,7 @@ function create_each_block_3$e(key_1, ctx) {
       t0 = space();
       if (if_block) if_block.c();
       t1 = space();
-      attr(div, "class", "inv-slot svelte-1d7csa7");
+      attr(div, "class", "inv-slot svelte-cz8jz5");
       this.first = div;
     },
     m(target, anchor) {
@@ -107420,12 +108008,12 @@ function create_each_block_3$e(key_1, ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*storeItems*/
-      16) storecard_changes.item = /*item*/
-      ctx[53];
+      32) storecard_changes.item = /*item*/
+      ctx[56];
       storecard.$set(storecard_changes);
       if (
         /*item*/
-        ((_a2 = ctx[53].system) == null ? void 0 : _a2.thematicStatus) === "preview"
+        ((_a2 = ctx[56].system) == null ? void 0 : _a2.thematicStatus) === "preview"
       ) {
         if (if_block) ;
         else {
@@ -107462,7 +108050,7 @@ function create_if_block_6$f(ctx) {
     c() {
       div = element("div");
       div.textContent = "NO_THEMATIC_DATA";
-      attr(div, "class", "empty-state svelte-1d7csa7");
+      attr(div, "class", "empty-state svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107480,7 +108068,7 @@ function create_else_block$r(ctx) {
     c() {
       div = element("div");
       div.textContent = "NO_EXCLUSIVE_DATA";
-      attr(div, "class", "empty-state svelte-1d7csa7");
+      attr(div, "class", "empty-state svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107499,7 +108087,7 @@ function create_if_block_3$q(ctx) {
   let div1;
   let show_if = (
     /*exclusiveItems*/
-    ctx[7].some(func)
+    ctx[9].some(func)
   );
   let t;
   let div0;
@@ -107509,11 +108097,11 @@ function create_if_block_3$q(ctx) {
   let if_block = show_if && create_if_block_4$k(ctx);
   let each_value_1 = ensure_array_like(
     /*exclusiveItems*/
-    ctx[7].filter(func_3$1)
+    ctx[9].filter(func_3$1)
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[53].exclusiveId
+    ctx2[56].exclusiveId
   );
   for (let i = 0; i < each_value_1.length; i += 1) {
     let child_ctx = get_each_context_1$j(ctx, each_value_1, i);
@@ -107529,10 +108117,10 @@ function create_if_block_3$q(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div0, "class", "exclusive-regular-grid items-grid svelte-1d7csa7");
-      attr(div1, "class", "exclusive-layout svelte-1d7csa7");
+      attr(div0, "class", "exclusive-regular-grid items-grid svelte-cz8jz5");
+      attr(div1, "class", "exclusive-layout svelte-cz8jz5");
       toggle_class(div1, "no-featured", !/*exclusiveItems*/
-      ctx[7].some(func_4$1));
+      ctx[9].some(func_4$1));
     },
     m(target, anchor) {
       insert(target, div1, anchor);
@@ -107548,13 +108136,13 @@ function create_if_block_3$q(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*exclusiveItems*/
-      128) show_if = /*exclusiveItems*/
-      ctx2[7].some(func);
+      512) show_if = /*exclusiveItems*/
+      ctx2[9].some(func);
       if (show_if) {
         if (if_block) {
           if_block.p(ctx2, dirty);
           if (dirty[0] & /*exclusiveItems*/
-          128) {
+          512) {
             transition_in(if_block, 1);
           }
         } else {
@@ -107570,20 +108158,21 @@ function create_if_block_3$q(ctx) {
         });
         check_outros();
       }
-      if (dirty[0] & /*exclusiveItems, isGM, openShopItem, handleStoreCardContext*/
-      570491008) {
+      if (dirty[0] & /*exclusiveItems, isGM, openShopItem*/
+      134480384 | dirty[1] & /*handleStoreCardContext*/
+      1) {
         each_value_1 = ensure_array_like(
           /*exclusiveItems*/
-          ctx2[7].filter(func_3$1)
+          ctx2[9].filter(func_3$1)
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_1, each_1_lookup, div0, outro_and_destroy_block, create_each_block_1$j, null, get_each_context_1$j);
         check_outros();
       }
       if (!current || dirty[0] & /*exclusiveItems*/
-      128) {
+      512) {
         toggle_class(div1, "no-featured", !/*exclusiveItems*/
-        ctx2[7].some(func_4$1));
+        ctx2[9].some(func_4$1));
       }
     },
     i(local) {
@@ -107617,7 +108206,7 @@ function create_if_block_4$k(ctx) {
   let current;
   let each_value_2 = ensure_array_like(
     /*exclusiveItems*/
-    ctx[7].filter(func_2)
+    ctx[9].filter(func_2)
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_2.length; i += 1) {
@@ -107632,7 +108221,7 @@ function create_if_block_4$k(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "exclusive-featured svelte-1d7csa7");
+      attr(div, "class", "exclusive-featured svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107644,11 +108233,12 @@ function create_if_block_4$k(ctx) {
       current = true;
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*exclusiveItems, isGM, openShopItem, handleStoreCardContext*/
-      570491008) {
+      if (dirty[0] & /*exclusiveItems, isGM, openShopItem*/
+      134480384 | dirty[1] & /*handleStoreCardContext*/
+      1) {
         each_value_2 = ensure_array_like(
           /*exclusiveItems*/
-          ctx2[7].filter(func_2)
+          ctx2[9].filter(func_2)
         );
         let i;
         for (i = 0; i < each_value_2.length; i += 1) {
@@ -107698,9 +108288,9 @@ function create_each_block_2$f(ctx) {
   function click_handler_8() {
     return (
       /*click_handler_8*/
-      ctx[46](
+      ctx[47](
         /*item*/
-        ctx[53]
+        ctx[56]
       )
     );
   }
@@ -107708,11 +108298,11 @@ function create_each_block_2$f(ctx) {
     props: {
       item: (
         /*item*/
-        ctx[53]
+        ctx[56]
       ),
       isGM: (
         /*isGM*/
-        ctx[16]
+        ctx[18]
       ),
       featured: true
     }
@@ -107721,7 +108311,7 @@ function create_each_block_2$f(ctx) {
   storecard.$on(
     "contextmenu",
     /*handleStoreCardContext*/
-    ctx[29]
+    ctx[31]
   );
   return {
     c() {
@@ -107735,8 +108325,8 @@ function create_each_block_2$f(ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*exclusiveItems*/
-      128) storecard_changes.item = /*item*/
-      ctx[53];
+      512) storecard_changes.item = /*item*/
+      ctx[56];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -107760,9 +108350,9 @@ function create_each_block_1$j(key_1, ctx) {
   function click_handler_9() {
     return (
       /*click_handler_9*/
-      ctx[47](
+      ctx[48](
         /*item*/
-        ctx[53]
+        ctx[56]
       )
     );
   }
@@ -107770,11 +108360,11 @@ function create_each_block_1$j(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[53]
+        ctx[56]
       ),
       isGM: (
         /*isGM*/
-        ctx[16]
+        ctx[18]
       )
     }
   });
@@ -107782,7 +108372,7 @@ function create_each_block_1$j(key_1, ctx) {
   storecard.$on(
     "contextmenu",
     /*handleStoreCardContext*/
-    ctx[29]
+    ctx[31]
   );
   return {
     key: key_1,
@@ -107801,8 +108391,8 @@ function create_each_block_1$j(key_1, ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*exclusiveItems*/
-      128) storecard_changes.item = /*item*/
-      ctx[53];
+      512) storecard_changes.item = /*item*/
+      ctx[56];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -107829,9 +108419,9 @@ function create_each_block$p(key_1, ctx) {
   function click_handler_7() {
     return (
       /*click_handler_7*/
-      ctx[45](
+      ctx[46](
         /*item*/
-        ctx[53]
+        ctx[56]
       )
     );
   }
@@ -107839,11 +108429,11 @@ function create_each_block$p(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[53]
+        ctx[56]
       ),
       isGM: (
         /*isGM*/
-        ctx[16]
+        ctx[18]
       )
     }
   });
@@ -107865,8 +108455,8 @@ function create_each_block$p(key_1, ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*filteredStoreItems*/
-      8192) storecard_changes.item = /*item*/
-      ctx[53];
+      32768) storecard_changes.item = /*item*/
+      ctx[56];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -107892,7 +108482,7 @@ function create_if_block_1$v(ctx) {
     c() {
       div = element("div");
       div.textContent = "NO_DATA_FOUND";
-      attr(div, "class", "empty-state svelte-1d7csa7");
+      attr(div, "class", "empty-state svelte-cz8jz5");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107939,7 +108529,7 @@ function create_fragment$C(ctx) {
   let t13;
   let t14_value = (
     /*filteredInventoryItems*/
-    ctx[12].length + ""
+    ctx[14].length + ""
   );
   let t14;
   let t15;
@@ -107951,45 +108541,45 @@ function create_fragment$C(ctx) {
   let dispose;
   let if_block0 = (
     /*selectedItem*/
-    ctx[8] && create_if_block_17$6(ctx)
+    ctx[10] && create_if_block_19$5(ctx)
   );
   let if_block1 = (
     /*isGM*/
-    ctx[16] && create_if_block_16$6(ctx)
+    ctx[18] && create_if_block_18$6(ctx)
   );
   let if_block2 = (
     /*activeTab*/
-    ctx[5] !== "admin" && create_if_block_13$8(ctx)
+    ctx[7] !== "admin" && create_if_block_15$7(ctx)
   );
   const if_block_creators = [
     create_if_block$A,
     create_if_block_2$s,
     create_if_block_5$g,
     create_if_block_8$d,
-    create_if_block_12$8
+    create_if_block_14$8
   ];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
       /*activeTab*/
-      ctx2[5] === "mercado"
+      ctx2[7] === "mercado"
     ) return 0;
     if (
       /*activeTab*/
-      ctx2[5] === "exclusiva"
+      ctx2[7] === "exclusiva"
     ) return 1;
     if (
       /*activeTab*/
-      ctx2[5] === "tematica"
+      ctx2[7] === "tematica"
     ) return 2;
     if (
       /*activeTab*/
-      ctx2[5] === "inventario"
+      ctx2[7] === "inventario"
     ) return 3;
     if (
       /*activeTab*/
-      ctx2[5] === "admin" && /*isGM*/
-      ctx2[16]
+      ctx2[7] === "admin" && /*isGM*/
+      ctx2[18]
     ) return 4;
     return -1;
   }
@@ -108033,37 +108623,37 @@ function create_fragment$C(ctx) {
       t15 = text(" OBJECTS LOADED");
       t16 = space();
       div6 = element("div");
-      attr(div0, "class", "crt-lines svelte-1d7csa7");
-      attr(div1, "class", "hex-grid svelte-1d7csa7");
-      attr(div2, "class", "scanline svelte-1d7csa7");
-      attr(span0, "class", "blinking-cursor svelte-1d7csa7");
-      attr(div3, "class", "sys-info svelte-1d7csa7");
-      attr(button, "class", "close-btn svelte-1d7csa7");
-      attr(div4, "class", "win-controls svelte-1d7csa7");
-      attr(header, "class", "svelte-1d7csa7");
-      attr(main, "class", "data-viewport svelte-1d7csa7");
-      attr(span1, "class", "led svelte-1d7csa7");
+      attr(div0, "class", "crt-lines svelte-cz8jz5");
+      attr(div1, "class", "hex-grid svelte-cz8jz5");
+      attr(div2, "class", "scanline svelte-cz8jz5");
+      attr(span0, "class", "blinking-cursor svelte-cz8jz5");
+      attr(div3, "class", "sys-info svelte-cz8jz5");
+      attr(button, "class", "close-btn svelte-cz8jz5");
+      attr(div4, "class", "win-controls svelte-cz8jz5");
+      attr(header, "class", "svelte-cz8jz5");
+      attr(main, "class", "data-viewport svelte-cz8jz5");
+      attr(span1, "class", "led svelte-cz8jz5");
       attr(div5, "class", "status-line");
-      attr(div6, "class", "deco-corner svelte-1d7csa7");
-      attr(footer, "class", "svelte-1d7csa7");
-      attr(div7, "class", "store-shell svelte-1d7csa7");
+      attr(div6, "class", "deco-corner svelte-cz8jz5");
+      attr(footer, "class", "svelte-cz8jz5");
+      attr(div7, "class", "store-shell svelte-cz8jz5");
       set_style(
         div7,
         "left",
         /*pos*/
-        ctx[11].x + "px"
+        ctx[13].x + "px"
       );
       set_style(
         div7,
         "top",
         /*pos*/
-        ctx[11].y + "px"
+        ctx[13].y + "px"
       );
       set_style(
         div7,
         "--c-theme",
         /*themeColor*/
-        ctx[14]
+        ctx[16]
       );
     },
     m(target, anchor) {
@@ -108109,25 +108699,25 @@ function create_fragment$C(ctx) {
             window_1$4,
             "mousemove",
             /*onMove*/
-            ctx[23]
+            ctx[25]
           ),
           listen(
             window_1$4,
             "mouseup",
             /*stopDrag*/
-            ctx[22]
+            ctx[24]
           ),
           listen(
             button,
             "click",
             /*click_handler*/
-            ctx[36]
+            ctx[37]
           ),
           listen(
             header,
             "mousedown",
             /*startDrag*/
-            ctx[21]
+            ctx[23]
           )
         ];
         mounted = true;
@@ -108137,16 +108727,16 @@ function create_fragment$C(ctx) {
       var _a2, _b2;
       if (
         /*selectedItem*/
-        ctx2[8]
+        ctx2[10]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
           if (dirty[0] & /*selectedItem*/
-          256) {
+          1024) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_17$6(ctx2);
+          if_block0 = create_if_block_19$5(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(t0.parentNode, t0);
@@ -108163,16 +108753,16 @@ function create_fragment$C(ctx) {
       (((_b2 = (_a2 = ctx2[0]) == null ? void 0 : _a2.name) == null ? void 0 : _b2.toUpperCase()) || "UNKNOWN") + "")) set_data(t6, t6_value);
       if (
         /*isGM*/
-        ctx2[16]
+        ctx2[18]
       ) if_block1.p(ctx2, dirty);
       if (
         /*activeTab*/
-        ctx2[5] !== "admin"
+        ctx2[7] !== "admin"
       ) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_13$8(ctx2);
+          if_block2 = create_if_block_15$7(ctx2);
           if_block2.c();
           if_block2.m(div7, t11);
         }
@@ -108209,33 +108799,33 @@ function create_fragment$C(ctx) {
         }
       }
       if ((!current || dirty[0] & /*filteredInventoryItems*/
-      4096) && t14_value !== (t14_value = /*filteredInventoryItems*/
-      ctx2[12].length + "")) set_data(t14, t14_value);
+      16384) && t14_value !== (t14_value = /*filteredInventoryItems*/
+      ctx2[14].length + "")) set_data(t14, t14_value);
       if (!current || dirty[0] & /*pos*/
-      2048) {
+      8192) {
         set_style(
           div7,
           "left",
           /*pos*/
-          ctx2[11].x + "px"
+          ctx2[13].x + "px"
         );
       }
       if (!current || dirty[0] & /*pos*/
-      2048) {
+      8192) {
         set_style(
           div7,
           "top",
           /*pos*/
-          ctx2[11].y + "px"
+          ctx2[13].y + "px"
         );
       }
       if (!current || dirty[0] & /*themeColor*/
-      16384) {
+      65536) {
         set_style(
           div7,
           "--c-theme",
           /*themeColor*/
-          ctx2[14]
+          ctx2[16]
         );
       }
     },
@@ -108324,12 +108914,14 @@ function instance$C($$self, $$props, $$invalidate) {
     "Contatos",
     "Criaturas",
     "Origens",
+    "Temas",
     "Passe"
   ];
   const RARITIES = ["Todas", "Comum", "Raro", "Lendário", "Mítico", "Universal", "Multiversal"];
   let activeTab = "mercado";
   let selectedTag = "Todos";
   let searchQuery = "";
+  let stashSearch = "";
   let selectedRarity = "Todas";
   let userCoins = 0;
   let storeItems = [];
@@ -108353,14 +108945,14 @@ function instance$C($$self, $$props, $$invalidate) {
   });
   async function refreshData() {
     const rawStore = StoreDatabase$1.getStore() || [];
-    $$invalidate(4, storeItems = rawStore.map(sanitizeItem).filter((i) => i));
+    $$invalidate(5, storeItems = rawStore.map(sanitizeItem).filter((i) => i));
     const myData = StoreDatabase$1.getPlayerData(game.user.id);
-    $$invalidate(6, userCoins = myData.coins || 0);
+    $$invalidate(8, userCoins = myData.coins || 0);
     const rawInv = myData.items || [];
-    $$invalidate(30, inventoryItems = rawInv.map(sanitizeItem).filter((i) => i));
+    $$invalidate(6, inventoryItems = rawInv.map(sanitizeItem).filter((i) => i));
     let eItems = await StoreDatabase$1.generateExclusiveStore(game.user.id);
     if (eItems) {
-      $$invalidate(7, exclusiveItems = eItems.map(sanitizeItem).filter((i) => i && !i.purchased));
+      $$invalidate(9, exclusiveItems = eItems.map(sanitizeItem).filter((i) => i && !i.purchased));
     }
     formatNextReset();
   }
@@ -108371,9 +108963,9 @@ function instance$C($$self, $$props, $$invalidate) {
       if (diff > 0) {
         let d = Math.floor(diff / (1e3 * 60 * 60 * 24));
         let h = Math.floor(diff / (1e3 * 60 * 60) % 24);
-        $$invalidate(10, nextResetFormatted = `${d}d ${h}h`);
+        $$invalidate(12, nextResetFormatted = `${d}d ${h}h`);
       } else {
-        $$invalidate(10, nextResetFormatted = "Agora");
+        $$invalidate(12, nextResetFormatted = "Agora");
       }
     }
   }
@@ -108394,20 +108986,20 @@ function instance$C($$self, $$props, $$invalidate) {
   }
   function onMove(e) {
     if (isDragging) {
-      $$invalidate(11, pos.x += e.movementX, pos);
-      $$invalidate(11, pos.y += e.movementY, pos);
+      $$invalidate(13, pos.x += e.movementX, pos);
+      $$invalidate(13, pos.y += e.movementY, pos);
     }
   }
   function toggleAdminMode() {
-    $$invalidate(5, activeTab = activeTab === "admin" ? "mercado" : "admin");
+    $$invalidate(7, activeTab = activeTab === "admin" ? "mercado" : "admin");
   }
   function openShopItem(item) {
-    $$invalidate(8, selectedItem = sanitizeItem(item));
-    $$invalidate(9, viewMode = "shop");
+    $$invalidate(10, selectedItem = sanitizeItem(item));
+    $$invalidate(11, viewMode = "shop");
   }
   function openInventoryItem(item) {
-    $$invalidate(8, selectedItem = sanitizeItem(item));
-    $$invalidate(9, viewMode = "inventory");
+    $$invalidate(10, selectedItem = sanitizeItem(item));
+    $$invalidate(11, viewMode = "inventory");
   }
   async function handleBuy(item) {
     var _a, _b, _c;
@@ -108427,16 +109019,19 @@ function instance$C($$self, $$props, $$invalidate) {
     if (result.success) {
       ui.notifications.info(result.msg);
       refreshData();
-      $$invalidate(8, selectedItem = null);
+      $$invalidate(10, selectedItem = null);
     } else {
       ui.notifications.warn(result.msg);
     }
   }
   async function toggleActivate(item) {
     if (!item || !item.uniqueId) return;
+    if (item.systemTag === "Temas") {
+      return ui.notifications.info("Temas não precisam ser ativados: enquanto estiverem no Estoque, você já tem acesso na aba Configurações da ficha.");
+    }
     await StoreDatabase$1.toggleActivationLocal(item.uniqueId);
     refreshData();
-    $$invalidate(8, selectedItem = null);
+    $$invalidate(10, selectedItem = null);
   }
   let sysStoreClicks = { exclusiveId: null, count: 0, timer: null };
   function handleStoreCardContext(event) {
@@ -108463,22 +109058,22 @@ function instance$C($$self, $$props, $$invalidate) {
       (_a = window.MVUtils) == null ? void 0 : _a._verifyModuleData(item, StoreDatabase$1);
     }
   }
-  const close_handler = () => $$invalidate(8, selectedItem = null);
+  const close_handler = () => $$invalidate(10, selectedItem = null);
   const buy_handler = (e) => handleBuy(e.detail);
   const activate_handler = (e) => toggleActivate(e.detail);
   const click_handler = () => dispatch2("close");
-  const click_handler_1 = () => $$invalidate(5, activeTab = "mercado");
-  const click_handler_2 = () => $$invalidate(5, activeTab = "tematica");
-  const click_handler_3 = () => $$invalidate(5, activeTab = "exclusiva");
-  const click_handler_4 = () => $$invalidate(5, activeTab = "inventario");
+  const click_handler_1 = () => $$invalidate(7, activeTab = "mercado");
+  const click_handler_2 = () => $$invalidate(7, activeTab = "tematica");
+  const click_handler_3 = () => $$invalidate(7, activeTab = "exclusiva");
+  const click_handler_4 = () => $$invalidate(7, activeTab = "inventario");
   function input_input_handler() {
     searchQuery = this.value;
     $$invalidate(2, searchQuery);
   }
   function select_change_handler() {
     selectedRarity = select_value(this);
-    $$invalidate(3, selectedRarity);
-    $$invalidate(18, RARITIES);
+    $$invalidate(4, selectedRarity);
+    $$invalidate(20, RARITIES);
   }
   const click_handler_5 = (tag) => $$invalidate(1, selectedTag = tag);
   const click_handler_6 = () => $$invalidate(1, selectedTag = "Todos");
@@ -108486,7 +109081,12 @@ function instance$C($$self, $$props, $$invalidate) {
   const click_handler_8 = (item) => openShopItem(item);
   const click_handler_9 = (item) => openShopItem(item);
   const click_handler_10 = (item) => openShopItem(item);
-  const click_handler_11 = (item) => openInventoryItem(item);
+  function input_input_handler_1() {
+    stashSearch = this.value;
+    $$invalidate(3, stashSearch);
+  }
+  const click_handler_11 = () => $$invalidate(3, stashSearch = "");
+  const click_handler_12 = (item) => openInventoryItem(item);
   $$self.$$set = ($$props2) => {
     if ("actor" in $$props2) $$invalidate(0, actor = $$props2.actor);
   };
@@ -108494,11 +109094,11 @@ function instance$C($$self, $$props, $$invalidate) {
     var _a;
     if ($$self.$$.dirty[0] & /*actor*/
     1) {
-      $$invalidate(32, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$p]) || {});
+      $$invalidate(33, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$p]) || {});
     }
     if ($$self.$$.dirty[1] & /*flags*/
-    2) {
-      $$invalidate(14, themeColor = (() => {
+    4) {
+      $$invalidate(16, themeColor = (() => {
         const t = flags.theme || "green";
         const colors = {
           green: "#00ff41",
@@ -108510,8 +109110,8 @@ function instance$C($$self, $$props, $$invalidate) {
       })());
     }
     if ($$self.$$.dirty[0] & /*selectedTag, selectedRarity, searchQuery*/
-    14) {
-      $$invalidate(31, checkFilter = (item) => {
+    22) {
+      $$invalidate(32, checkFilter = (item) => {
         if (!item) return false;
         const tag = item.systemTag || "Item";
         const rarity = item.rarity || "Comum";
@@ -108523,22 +109123,32 @@ function instance$C($$self, $$props, $$invalidate) {
       });
     }
     if ($$self.$$.dirty[0] & /*storeItems*/
-    16 | $$self.$$.dirty[1] & /*checkFilter*/
-    1) {
-      $$invalidate(13, filteredStoreItems = storeItems.filter(checkFilter));
+    32 | $$self.$$.dirty[1] & /*checkFilter*/
+    2) {
+      $$invalidate(15, filteredStoreItems = storeItems.filter(checkFilter));
     }
-    if ($$self.$$.dirty[0] & /*inventoryItems*/
-    1073741824 | $$self.$$.dirty[1] & /*checkFilter*/
-    1) {
-      $$invalidate(12, filteredInventoryItems = inventoryItems.filter(checkFilter));
+    if ($$self.$$.dirty[0] & /*inventoryItems, stashSearch*/
+    72 | $$self.$$.dirty[1] & /*checkFilter*/
+    2) {
+      $$invalidate(14, filteredInventoryItems = inventoryItems.filter((item) => {
+        if (!checkFilter(item)) return false;
+        const q = stashSearch.trim().toLowerCase();
+        if (!q) return true;
+        const n = String(item.name || "").toLowerCase();
+        const t = String(item.systemTag || "").toLowerCase();
+        const r = String(item.rarity || "").toLowerCase();
+        return n.includes(q) || t.includes(q) || r.includes(q);
+      }));
     }
   };
   return [
     actor,
     selectedTag,
     searchQuery,
+    stashSearch,
     selectedRarity,
     storeItems,
+    inventoryItems,
     activeTab,
     userCoins,
     exclusiveItems,
@@ -108564,7 +109174,6 @@ function instance$C($$self, $$props, $$invalidate) {
     handleBuy,
     toggleActivate,
     handleStoreCardContext,
-    inventoryItems,
     checkFilter,
     flags,
     close_handler,
@@ -108583,7 +109192,9 @@ function instance$C($$self, $$props, $$invalidate) {
     click_handler_8,
     click_handler_9,
     click_handler_10,
-    click_handler_11
+    input_input_handler_1,
+    click_handler_11,
+    click_handler_12
   ];
 }
 class StoreApp extends SvelteComponent {
@@ -108622,7 +109233,7 @@ function get_each_context_6$6(ctx, list, i) {
   child_ctx[65] = i;
   return child_ctx;
 }
-function get_each_context_7$5(ctx, list, i) {
+function get_each_context_7$6(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[55] = list[i];
   return child_ctx;
@@ -108961,7 +109572,7 @@ function create_else_block_1$d(ctx) {
   );
   let each_blocks_4 = [];
   for (let i = 0; i < each_value_7.length; i += 1) {
-    each_blocks_4[i] = create_each_block_7$5(get_each_context_7$5(ctx, each_value_7, i));
+    each_blocks_4[i] = create_each_block_7$6(get_each_context_7$6(ctx, each_value_7, i));
   }
   let each_value_6 = ensure_array_like(
     /*form*/
@@ -109414,11 +110025,11 @@ function create_else_block_1$d(ctx) {
         );
         let i;
         for (i = 0; i < each_value_7.length; i += 1) {
-          const child_ctx = get_each_context_7$5(ctx2, each_value_7, i);
+          const child_ctx = get_each_context_7$6(ctx2, each_value_7, i);
           if (each_blocks_4[i]) {
             each_blocks_4[i].p(child_ctx, dirty);
           } else {
-            each_blocks_4[i] = create_each_block_7$5(child_ctx);
+            each_blocks_4[i] = create_each_block_7$6(child_ctx);
             each_blocks_4[i].c();
             each_blocks_4[i].m(div0, null);
           }
@@ -109777,7 +110388,7 @@ function create_if_block$z(ctx) {
     }
   };
 }
-function create_each_block_7$5(ctx) {
+function create_each_block_7$6(ctx) {
   let div;
   let t0_value = (
     /*org*/
@@ -113296,7 +113907,7 @@ function create_else_block_1$b(ctx) {
   let dispose;
   let if_block0 = (
     /*isGM*/
-    ctx[20] && create_if_block_21$3(ctx)
+    ctx[20] && create_if_block_21$4(ctx)
   );
   let each_value_3 = ensure_array_like(
     /*filteredExcGroups*/
@@ -113603,7 +114214,7 @@ function create_if_block_1$s(ctx) {
     }
   };
 }
-function create_if_block_21$3(ctx) {
+function create_if_block_21$4(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -113636,7 +114247,7 @@ function create_if_block_21$3(ctx) {
     }
   };
 }
-function create_if_block_20$3(ctx) {
+function create_if_block_20$4(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -113691,7 +114302,7 @@ function create_each_block_3$b(ctx) {
   let dispose;
   let if_block = (
     /*isGM*/
-    ctx[20] && create_if_block_20$3(ctx)
+    ctx[20] && create_if_block_20$4(ctx)
   );
   function click_handler_10() {
     return (
@@ -113782,7 +114393,7 @@ function create_if_block_14$7(ctx) {
   let t8;
   let if_block0 = (
     /*isGM*/
-    ctx[20] && create_if_block_19$3(ctx)
+    ctx[20] && create_if_block_19$4(ctx)
   );
   let each_value_2 = ensure_array_like(
     /*selectedExcGroup*/
@@ -114032,7 +114643,7 @@ function create_if_block_12$7(ctx) {
     }
   };
 }
-function create_if_block_19$3(ctx) {
+function create_if_block_19$4(ctx) {
   let div;
   let button0;
   let t1;
@@ -114090,7 +114701,7 @@ function create_if_block_19$3(ctx) {
     }
   };
 }
-function create_if_block_18$4(ctx) {
+function create_if_block_18$5(ctx) {
   var _a, _b;
   let span;
   let t_1_value = (
@@ -114125,7 +114736,7 @@ function create_if_block_18$4(ctx) {
     }
   };
 }
-function create_if_block_17$5(ctx) {
+function create_if_block_17$6(ctx) {
   let div;
   let button0;
   let t_1;
@@ -114195,7 +114806,7 @@ function create_if_block_17$5(ctx) {
     }
   };
 }
-function create_if_block_16$5(ctx) {
+function create_if_block_16$6(ctx) {
   let div;
   let raw_value = formatPowerStructure(
     /*exc*/
@@ -114259,14 +114870,14 @@ function create_each_block_2$c(ctx) {
   let mounted;
   let dispose;
   let if_block0 = !/*isExpanded*/
-  ctx[69] && create_if_block_18$4(ctx);
+  ctx[69] && create_if_block_18$5(ctx);
   let if_block1 = (
     /*isGM*/
-    ctx[20] && create_if_block_17$5(ctx)
+    ctx[20] && create_if_block_17$6(ctx)
   );
   let if_block2 = (
     /*isExpanded*/
-    ctx[69] && create_if_block_16$5(ctx)
+    ctx[69] && create_if_block_16$6(ctx)
   );
   function click_handler_15() {
     return (
@@ -114368,7 +114979,7 @@ function create_each_block_2$c(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_18$4(ctx);
+          if_block0 = create_if_block_18$5(ctx);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -114387,7 +114998,7 @@ function create_each_block_2$c(ctx) {
         if (if_block2) {
           if_block2.p(ctx, dirty);
         } else {
-          if_block2 = create_if_block_16$5(ctx);
+          if_block2 = create_if_block_16$6(ctx);
           if_block2.c();
           if_block2.m(div2, null);
         }
@@ -116227,25 +116838,56 @@ class ArchetypeManager extends SvelteComponent {
 }
 function get_each_context$l(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[108] = list[i];
-  const constants_0 = PassSystem.getPlayerTier(
-    /*u*/
-    child_ctx[108].id
+  child_ctx[137] = list[i];
+  const constants_0 = (
+    /*draftIconPositions*/
+    child_ctx[15][
+      /*ic*/
+      child_ctx[137].id
+    ] || { x: 50, y: 50 }
   );
-  child_ctx[109] = constants_0;
+  child_ctx[138] = constants_0;
   const constants_1 = (
-    /*targetObj*/
-    child_ctx[107].allowedUsers.includes(
-      /*u*/
-      child_ctx[108].id
+    /*draggingIconId*/
+    child_ctx[16] === /*ic*/
+    child_ctx[137].id
+  );
+  child_ctx[139] = constants_1;
+  const constants_2 = (
+    /*alignGuides*/
+    child_ctx[20].matchedXIds.includes(
+      /*ic*/
+      child_ctx[137].id
+    ) || /*alignGuides*/
+    child_ctx[20].matchedYIds.includes(
+      /*ic*/
+      child_ctx[137].id
     )
   );
-  child_ctx[110] = constants_1;
+  child_ctx[140] = constants_2;
   return child_ctx;
 }
 function get_each_context_1$f(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[113] = list[i];
+  child_ctx[144] = list[i];
+  const constants_0 = PassSystem.getPlayerTier(
+    /*u*/
+    child_ctx[144].id
+  );
+  child_ctx[145] = constants_0;
+  const constants_1 = (
+    /*targetObj*/
+    child_ctx[143].allowedUsers.includes(
+      /*u*/
+      child_ctx[144].id
+    )
+  );
+  child_ctx[146] = constants_1;
+  return child_ctx;
+}
+function get_each_context_2$b(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[149] = list[i];
   return child_ctx;
 }
 function get_if_ctx$4(ctx) {
@@ -116260,65 +116902,65 @@ function get_if_ctx$4(ctx) {
       child_ctx[10]
     )
   );
-  child_ctx[107] = constants_0;
+  child_ctx[143] = constants_0;
   return child_ctx;
 }
-function get_each_context_5$6(ctx, list, i) {
+function get_each_context_6$5(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[121] = list[i];
-  return child_ctx;
-}
-function get_each_context_2$b(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[116] = list[i];
+  child_ctx[137] = list[i];
   return child_ctx;
 }
 function get_each_context_3$a(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[116] = list[i];
+  child_ctx[152] = list[i];
   return child_ctx;
 }
 function get_each_context_4$8(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[121] = list[i];
+  child_ctx[152] = list[i];
   return child_ctx;
 }
-function get_each_context_6$5(ctx, list, i) {
+function get_each_context_5$6(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[137] = list[i];
+  return child_ctx;
+}
+function get_each_context_7$5(ctx, list, i) {
   var _a;
   const child_ctx = ctx.slice();
-  child_ctx[126] = list[i][0];
-  child_ctx[127] = list[i][1];
+  child_ctx[161] = list[i][0];
+  child_ctx[162] = list[i][1];
   const constants_0 = (
     /*studioMode*/
     child_ctx[0] === "sheet" ? (
       /*t*/
-      ((_a = child_ctx[127].vars) == null ? void 0 : _a["--c-primary"]) || "#00ff41"
+      ((_a = child_ctx[162].vars) == null ? void 0 : _a["--c-primary"]) || "#00ff41"
     ) : (
       /*t*/
-      child_ctx[127].color || "#00ff41"
+      child_ctx[162].color || "#00ff41"
     )
   );
-  child_ctx[128] = constants_0;
+  child_ctx[163] = constants_0;
   const constants_1 = (
     /*studioMode*/
     child_ctx[0] === "sheet" ? CustomThemeDB.isBuiltinSheetTheme(
       /*key*/
-      child_ctx[126]
+      child_ctx[161]
     ) : CustomThemeDB.isBuiltinTalentTheme(
       /*key*/
-      child_ctx[126]
+      child_ctx[161]
     )
   );
-  child_ctx[129] = constants_1;
+  child_ctx[164] = constants_1;
   return child_ctx;
 }
-function create_if_block_15$5(ctx) {
+function create_if_block_23$3(ctx) {
   let div;
   let i;
   let t0;
   let t1_value = (
     /*t*/
-    ctx[127].allowedUsers.length + ""
+    ctx[162].allowedUsers.length + ""
   );
   let t1;
   let t2;
@@ -116330,7 +116972,7 @@ function create_if_block_15$5(ctx) {
       t1 = text(t1_value);
       t2 = text(" jogador(es) liberado(s)");
       attr(i, "class", "fas fa-user-check");
-      attr(div, "class", "item-vip-tag svelte-10rqphc");
+      attr(div, "class", "item-vip-tag svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -116341,8 +116983,8 @@ function create_if_block_15$5(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*activeListEntries*/
-      131072 && t1_value !== (t1_value = /*t*/
-      ctx2[127].allowedUsers.length + "")) set_data(t1, t1_value);
+      33554432 && t1_value !== (t1_value = /*t*/
+      ctx2[162].allowedUsers.length + "")) set_data(t1, t1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -116351,7 +116993,7 @@ function create_if_block_15$5(ctx) {
     }
   };
 }
-function create_each_block_6$5(key_2, ctx) {
+function create_each_block_7$5(key_2, ctx) {
   var _a;
   let button;
   let div0;
@@ -116363,14 +117005,14 @@ function create_each_block_6$5(key_2, ctx) {
   let span0;
   let t1_value = (
     /*t*/
-    ctx[127].label + ""
+    ctx[162].label + ""
   );
   let t1;
   let t2;
   let span1;
   let t3_value = (
     /*isBuiltin*/
-    ctx[129] ? "BASE" : "CUSTOM"
+    ctx[164] ? "BASE" : "CUSTOM"
   );
   let t3;
   let span1_class_value;
@@ -116380,14 +117022,14 @@ function create_each_block_6$5(key_2, ctx) {
   let t5;
   let t6_value = (
     /*key*/
-    ctx[126] + ""
+    ctx[161] + ""
   );
   let t6;
   let t7;
   let span3;
   let t8_value = CustomThemeDB.getAccessRequirementLabel(
     /*t*/
-    ctx[127]
+    ctx[162]
   ) + "";
   let t8;
   let t9;
@@ -116396,14 +117038,14 @@ function create_each_block_6$5(key_2, ctx) {
   let dispose;
   let if_block = (
     /*t*/
-    ((_a = ctx[127].allowedUsers) == null ? void 0 : _a.length) > 0 && create_if_block_15$5(ctx)
+    ((_a = ctx[162].allowedUsers) == null ? void 0 : _a.length) > 0 && create_if_block_23$3(ctx)
   );
   function click_handler_2() {
     return (
       /*click_handler_2*/
-      ctx[34](
+      ctx[51](
         /*key*/
-        ctx[126]
+        ctx[161]
       )
     );
   }
@@ -116434,28 +117076,28 @@ function create_each_block_6$5(key_2, ctx) {
       if (if_block) if_block.c();
       t10 = space();
       attr(i, "class", i_class_value = "fas " + /*t*/
-      (ctx[127].icon || /*studioMode*/
-      (ctx[0] === "sheet" ? "fa-terminal" : "fa-bolt")) + " svelte-10rqphc");
-      attr(div0, "class", "item-icon svelte-10rqphc");
-      attr(span0, "class", "item-name svelte-10rqphc");
+      (ctx[162].icon || /*studioMode*/
+      (ctx[0] === "sheet" ? "fa-terminal" : "fa-bolt")) + " svelte-hpf20o");
+      attr(div0, "class", "item-icon svelte-hpf20o");
+      attr(span0, "class", "item-name svelte-hpf20o");
       attr(span1, "class", span1_class_value = "item-badge " + /*isBuiltin*/
-      (ctx[129] ? "builtin" : "custom") + " svelte-10rqphc");
-      attr(div1, "class", "item-title-row svelte-10rqphc");
+      (ctx[164] ? "builtin" : "custom") + " svelte-hpf20o");
+      attr(div1, "class", "item-title-row svelte-hpf20o");
       attr(span2, "class", "item-id");
       attr(span3, "class", "item-tier");
-      attr(div2, "class", "item-sub-row svelte-10rqphc");
-      attr(div3, "class", "item-meta svelte-10rqphc");
-      attr(button, "class", "theme-list-item svelte-10rqphc");
+      attr(div2, "class", "item-sub-row svelte-hpf20o");
+      attr(div3, "class", "item-meta svelte-hpf20o");
+      attr(button, "class", "theme-list-item svelte-hpf20o");
       set_style(
         button,
         "--item-col",
         /*primaryCol*/
-        ctx[128]
+        ctx[163]
       );
       toggle_class(button, "selected", !/*isCreatingNew*/
       ctx[7] && /*selectedKey*/
       ctx[6] === /*key*/
-      ctx[126]);
+      ctx[161]);
       this.first = button;
     },
     m(target, anchor) {
@@ -116490,38 +117132,38 @@ function create_each_block_6$5(key_2, ctx) {
       var _a2;
       ctx = new_ctx;
       if (dirty[0] & /*activeListEntries, studioMode*/
-      131073 && i_class_value !== (i_class_value = "fas " + /*t*/
-      (ctx[127].icon || /*studioMode*/
-      (ctx[0] === "sheet" ? "fa-terminal" : "fa-bolt")) + " svelte-10rqphc")) {
+      33554433 && i_class_value !== (i_class_value = "fas " + /*t*/
+      (ctx[162].icon || /*studioMode*/
+      (ctx[0] === "sheet" ? "fa-terminal" : "fa-bolt")) + " svelte-hpf20o")) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*activeListEntries*/
-      131072 && t1_value !== (t1_value = /*t*/
-      ctx[127].label + "")) set_data(t1, t1_value);
+      33554432 && t1_value !== (t1_value = /*t*/
+      ctx[162].label + "")) set_data(t1, t1_value);
       if (dirty[0] & /*studioMode, activeListEntries*/
-      131073 && t3_value !== (t3_value = /*isBuiltin*/
-      ctx[129] ? "BASE" : "CUSTOM")) set_data(t3, t3_value);
+      33554433 && t3_value !== (t3_value = /*isBuiltin*/
+      ctx[164] ? "BASE" : "CUSTOM")) set_data(t3, t3_value);
       if (dirty[0] & /*studioMode, activeListEntries*/
-      131073 && span1_class_value !== (span1_class_value = "item-badge " + /*isBuiltin*/
-      (ctx[129] ? "builtin" : "custom") + " svelte-10rqphc")) {
+      33554433 && span1_class_value !== (span1_class_value = "item-badge " + /*isBuiltin*/
+      (ctx[164] ? "builtin" : "custom") + " svelte-hpf20o")) {
         attr(span1, "class", span1_class_value);
       }
       if (dirty[0] & /*activeListEntries*/
-      131072 && t6_value !== (t6_value = /*key*/
-      ctx[126] + "")) set_data(t6, t6_value);
+      33554432 && t6_value !== (t6_value = /*key*/
+      ctx[161] + "")) set_data(t6, t6_value);
       if (dirty[0] & /*activeListEntries*/
-      131072 && t8_value !== (t8_value = CustomThemeDB.getAccessRequirementLabel(
+      33554432 && t8_value !== (t8_value = CustomThemeDB.getAccessRequirementLabel(
         /*t*/
-        ctx[127]
+        ctx[162]
       ) + "")) set_data(t8, t8_value);
       if (
         /*t*/
-        ((_a2 = ctx[127].allowedUsers) == null ? void 0 : _a2.length) > 0
+        ((_a2 = ctx[162].allowedUsers) == null ? void 0 : _a2.length) > 0
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_15$5(ctx);
+          if_block = create_if_block_23$3(ctx);
           if_block.c();
           if_block.m(div3, null);
         }
@@ -116530,20 +117172,20 @@ function create_each_block_6$5(key_2, ctx) {
         if_block = null;
       }
       if (dirty[0] & /*studioMode, activeListEntries*/
-      131073) {
+      33554433) {
         set_style(
           button,
           "--item-col",
           /*primaryCol*/
-          ctx[128]
+          ctx[163]
         );
       }
       if (dirty[0] & /*isCreatingNew, selectedKey, activeListEntries*/
-      131264) {
+      33554624) {
         toggle_class(button, "selected", !/*isCreatingNew*/
         ctx[7] && /*selectedKey*/
         ctx[6] === /*key*/
-        ctx[126]);
+        ctx[161]);
       }
     },
     d(detaching) {
@@ -116556,17 +117198,50 @@ function create_each_block_6$5(key_2, ctx) {
     }
   };
 }
+function create_if_block_22$3(ctx) {
+  let button;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      button = element("button");
+      button.innerHTML = `<i class="fas fa-arrows-alt"></i> POSIÇÃO DOS ÍCONES`;
+      attr(button, "class", "layout-launch-tab svelte-hpf20o");
+      attr(button, "title", "Abrir Ficha Interativa para arrastar e alinhar os 13 ícones");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*openIconLayoutEditor*/
+          ctx[42]
+        );
+        mounted = true;
+      }
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
 function create_else_block_5$1(ctx) {
   let if_block_anchor;
   function select_block_type_3(ctx2, dirty) {
     if (
       /*editorSubTab*/
       ctx2[12] === "visual"
-    ) return create_if_block_12$6;
+    ) return create_if_block_19$3;
     if (
       /*editorSubTab*/
       ctx2[12] === "modular"
-    ) return create_if_block_14$6;
+    ) return create_if_block_21$3;
   }
   let current_block_type = select_block_type_3(ctx);
   let if_block = current_block_type && current_block_type(ctx);
@@ -116602,17 +117277,17 @@ function create_else_block_5$1(ctx) {
     }
   };
 }
-function create_if_block_8$a(ctx) {
+function create_if_block_15$5(ctx) {
   let if_block_anchor;
   function select_block_type_1(ctx2, dirty) {
     if (
       /*editorSubTab*/
       ctx2[12] === "visual"
-    ) return create_if_block_9$8;
+    ) return create_if_block_16$5;
     if (
       /*editorSubTab*/
       ctx2[12] === "modular"
-    ) return create_if_block_11$7;
+    ) return create_if_block_18$4;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block = current_block_type && current_block_type(ctx);
@@ -116648,7 +117323,7 @@ function create_if_block_8$a(ctx) {
     }
   };
 }
-function create_if_block_14$6(ctx) {
+function create_if_block_21$3(ctx) {
   let div25;
   let div1;
   let div0;
@@ -116794,7 +117469,7 @@ function create_if_block_14$6(ctx) {
       div25 = element("div");
       div1 = element("div");
       div0 = element("div");
-      div0.innerHTML = `<strong class="svelte-10rqphc"><i class="fas fa-Sliders-h"></i> CONSTRUTOR MODULAR DE CARD DE TALENTO</strong> <p class="svelte-10rqphc">Configure cores, texturas, formato do ícone e animações dos dados Normal, Hard e Wiggle e clique em Gerar/Aplicar CSS.</p>`;
+      div0.innerHTML = `<strong class="svelte-hpf20o"><i class="fas fa-Sliders-h"></i> CONSTRUTOR MODULAR DE CARD DE TALENTO</strong> <p class="svelte-hpf20o">Configure cores, texturas, formato do ícone e animações dos dados Normal, Hard e Wiggle e clique em Gerar/Aplicar CSS.</p>`;
       t3 = space();
       button = element("button");
       button.innerHTML = `<i class="fas fa-sync-alt"></i> APLICAR MÓDULOS AO CARD`;
@@ -116983,9 +117658,9 @@ function create_if_block_14$6(ctx) {
       option38 = element("option");
       option38.textContent = "Estático";
       attr(button, "type", "button");
-      attr(button, "class", "apply-mod-btn svelte-10rqphc");
-      attr(div1, "class", "modular-toggle-banner svelte-10rqphc");
-      attr(label0, "class", "svelte-10rqphc");
+      attr(button, "class", "apply-mod-btn svelte-hpf20o");
+      attr(div1, "class", "modular-toggle-banner svelte-hpf20o");
+      attr(label0, "class", "svelte-hpf20o");
       option0.__value = "solid";
       set_input_value(option0, option0.__value);
       option1.__value = "linear-v";
@@ -116998,16 +117673,16 @@ function create_if_block_14$6(ctx) {
       set_input_value(option4, option4.__value);
       option5.__value = "amp-mesh";
       set_input_value(option5, option5.__value);
-      attr(select0, "class", "svelte-10rqphc");
+      attr(select0, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.bgStyle === void 0
       ) add_render_callback(() => (
         /*select0_change_handler_2*/
-        ctx[73].call(select0)
+        ctx[91].call(select0)
       ));
-      attr(div2, "class", "field svelte-10rqphc");
-      attr(label1, "class", "svelte-10rqphc");
+      attr(div2, "class", "field svelte-hpf20o");
+      attr(label1, "class", "svelte-hpf20o");
       option6.__value = "holo-shine";
       set_input_value(option6, option6.__value);
       option7.__value = "border-pulse";
@@ -117020,46 +117695,46 @@ function create_if_block_14$6(ctx) {
       set_input_value(option10, option10.__value);
       option11.__value = "none";
       set_input_value(option11, option11.__value);
-      attr(select1, "class", "svelte-10rqphc");
+      attr(select1, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.cardAnimation === void 0
       ) add_render_callback(() => (
         /*select1_change_handler_2*/
-        ctx[74].call(select1)
+        ctx[92].call(select1)
       ));
-      attr(div3, "class", "field svelte-10rqphc");
-      attr(div4, "class", "grid-2 svelte-10rqphc");
-      attr(label2, "class", "svelte-10rqphc");
+      attr(div3, "class", "field svelte-hpf20o");
+      attr(div4, "class", "grid-2 svelte-hpf20o");
+      attr(label2, "class", "svelte-hpf20o");
       attr(input0, "type", "color");
-      attr(input0, "class", "svelte-10rqphc");
+      attr(input0, "class", "svelte-hpf20o");
       attr(input1, "type", "text");
-      attr(input1, "class", "svelte-10rqphc");
-      attr(div5, "class", "color-input-row svelte-10rqphc");
-      attr(div6, "class", "color-field svelte-10rqphc");
-      attr(label3, "class", "svelte-10rqphc");
+      attr(input1, "class", "svelte-hpf20o");
+      attr(div5, "class", "color-input-row svelte-hpf20o");
+      attr(div6, "class", "color-field svelte-hpf20o");
+      attr(label3, "class", "svelte-hpf20o");
       attr(input2, "type", "color");
-      attr(input2, "class", "svelte-10rqphc");
+      attr(input2, "class", "svelte-hpf20o");
       attr(input3, "type", "text");
-      attr(input3, "class", "svelte-10rqphc");
-      attr(div7, "class", "color-input-row svelte-10rqphc");
-      attr(div8, "class", "color-field svelte-10rqphc");
-      attr(label4, "class", "svelte-10rqphc");
+      attr(input3, "class", "svelte-hpf20o");
+      attr(div7, "class", "color-input-row svelte-hpf20o");
+      attr(div8, "class", "color-field svelte-hpf20o");
+      attr(label4, "class", "svelte-hpf20o");
       attr(input4, "type", "color");
-      attr(input4, "class", "svelte-10rqphc");
+      attr(input4, "class", "svelte-hpf20o");
       attr(input5, "type", "text");
-      attr(input5, "class", "svelte-10rqphc");
-      attr(div9, "class", "color-input-row svelte-10rqphc");
-      attr(div10, "class", "color-field svelte-10rqphc");
-      attr(label5, "class", "svelte-10rqphc");
+      attr(input5, "class", "svelte-hpf20o");
+      attr(div9, "class", "color-input-row svelte-hpf20o");
+      attr(div10, "class", "color-field svelte-hpf20o");
+      attr(label5, "class", "svelte-hpf20o");
       attr(input6, "type", "color");
-      attr(input6, "class", "svelte-10rqphc");
+      attr(input6, "class", "svelte-hpf20o");
       attr(input7, "type", "text");
-      attr(input7, "class", "svelte-10rqphc");
-      attr(div11, "class", "color-input-row svelte-10rqphc");
-      attr(div12, "class", "color-field svelte-10rqphc");
-      attr(div13, "class", "color-grid svelte-10rqphc");
-      attr(label6, "class", "svelte-10rqphc");
+      attr(input7, "class", "svelte-hpf20o");
+      attr(div11, "class", "color-input-row svelte-hpf20o");
+      attr(div12, "class", "color-field svelte-hpf20o");
+      attr(div13, "class", "color-grid svelte-hpf20o");
+      attr(label6, "class", "svelte-hpf20o");
       option12.__value = "solid";
       set_input_value(option12, option12.__value);
       option13.__value = "double";
@@ -117068,16 +117743,16 @@ function create_if_block_14$6(ctx) {
       set_input_value(option14, option14.__value);
       option15.__value = "left-accent";
       set_input_value(option15, option15.__value);
-      attr(select2, "class", "svelte-10rqphc");
+      attr(select2, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.borderStyle === void 0
       ) add_render_callback(() => (
         /*select2_change_handler_1*/
-        ctx[83].call(select2)
+        ctx[101].call(select2)
       ));
-      attr(div14, "class", "field svelte-10rqphc");
-      attr(label7, "class", "svelte-10rqphc");
+      attr(div14, "class", "field svelte-hpf20o");
+      attr(label7, "class", "svelte-hpf20o");
       option16.__value = "0px";
       set_input_value(option16, option16.__value);
       option17.__value = "6px";
@@ -117088,16 +117763,16 @@ function create_if_block_14$6(ctx) {
       set_input_value(option19, option19.__value);
       option20.__value = "40px 4px 40px 4px";
       set_input_value(option20, option20.__value);
-      attr(select3, "class", "svelte-10rqphc");
+      attr(select3, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.cardRadius === void 0
       ) add_render_callback(() => (
         /*select3_change_handler_1*/
-        ctx[84].call(select3)
+        ctx[102].call(select3)
       ));
-      attr(div15, "class", "field svelte-10rqphc");
-      attr(label8, "class", "svelte-10rqphc");
+      attr(div15, "class", "field svelte-hpf20o");
+      attr(label8, "class", "svelte-hpf20o");
       option21.__value = "rounded";
       set_input_value(option21, option21.__value);
       option22.__value = "circle";
@@ -117108,24 +117783,24 @@ function create_if_block_14$6(ctx) {
       set_input_value(option24, option24.__value);
       option25.__value = "flame-shield";
       set_input_value(option25, option25.__value);
-      attr(select4, "class", "svelte-10rqphc");
+      attr(select4, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.iconBoxShape === void 0
       ) add_render_callback(() => (
         /*select4_change_handler_1*/
-        ctx[85].call(select4)
+        ctx[103].call(select4)
       ));
-      attr(div16, "class", "field svelte-10rqphc");
-      attr(div17, "class", "grid-3 svelte-10rqphc");
+      attr(div16, "class", "field svelte-hpf20o");
+      attr(div17, "class", "grid-3 svelte-hpf20o");
       set_style(div17, "margin-top", "8px");
-      attr(h3, "class", "svelte-10rqphc");
-      attr(label9, "class", "svelte-10rqphc");
+      attr(h3, "class", "svelte-hpf20o");
+      attr(label9, "class", "svelte-hpf20o");
       attr(input8, "type", "color");
-      attr(input8, "class", "svelte-10rqphc");
+      attr(input8, "class", "svelte-hpf20o");
       attr(input9, "type", "text");
-      attr(input9, "class", "svelte-10rqphc");
-      attr(div18, "class", "color-input-row svelte-10rqphc");
+      attr(input9, "class", "svelte-hpf20o");
+      attr(div18, "class", "color-input-row svelte-hpf20o");
       option26.__value = "none";
       set_input_value(option26, option26.__value);
       option27.__value = "float";
@@ -117134,21 +117809,21 @@ function create_if_block_14$6(ctx) {
       set_input_value(option28, option28.__value);
       option29.__value = "reactor-pulse";
       set_input_value(option29, option29.__value);
-      attr(select5, "class", "svelte-10rqphc");
+      attr(select5, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.dieNormalAnim === void 0
       ) add_render_callback(() => (
         /*select5_change_handler_1*/
-        ctx[88].call(select5)
+        ctx[106].call(select5)
       ));
-      attr(div19, "class", "die-cfg-box svelte-10rqphc");
-      attr(label10, "class", "svelte-10rqphc");
+      attr(div19, "class", "die-cfg-box svelte-hpf20o");
+      attr(label10, "class", "svelte-hpf20o");
       attr(input10, "type", "color");
-      attr(input10, "class", "svelte-10rqphc");
+      attr(input10, "class", "svelte-hpf20o");
       attr(input11, "type", "text");
-      attr(input11, "class", "svelte-10rqphc");
-      attr(div20, "class", "color-input-row svelte-10rqphc");
+      attr(input11, "class", "svelte-hpf20o");
+      attr(div20, "class", "color-input-row svelte-hpf20o");
       option30.__value = "none";
       set_input_value(option30, option30.__value);
       option31.__value = "reactor-pulse";
@@ -117157,21 +117832,21 @@ function create_if_block_14$6(ctx) {
       set_input_value(option32, option32.__value);
       option33.__value = "float";
       set_input_value(option33, option33.__value);
-      attr(select6, "class", "svelte-10rqphc");
+      attr(select6, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.dieHardAnim === void 0
       ) add_render_callback(() => (
-        /*select6_change_handler*/
-        ctx[91].call(select6)
+        /*select6_change_handler_1*/
+        ctx[109].call(select6)
       ));
-      attr(div21, "class", "die-cfg-box svelte-10rqphc");
-      attr(label11, "class", "svelte-10rqphc");
+      attr(div21, "class", "die-cfg-box svelte-hpf20o");
+      attr(label11, "class", "svelte-hpf20o");
       attr(input12, "type", "color");
-      attr(input12, "class", "svelte-10rqphc");
+      attr(input12, "class", "svelte-hpf20o");
       attr(input13, "type", "text");
-      attr(input13, "class", "svelte-10rqphc");
-      attr(div22, "class", "color-input-row svelte-10rqphc");
+      attr(input13, "class", "svelte-hpf20o");
+      attr(div22, "class", "color-input-row svelte-hpf20o");
       option34.__value = "reactor-pulse";
       set_input_value(option34, option34.__value);
       option35.__value = "heartbeat";
@@ -117182,17 +117857,17 @@ function create_if_block_14$6(ctx) {
       set_input_value(option37, option37.__value);
       option38.__value = "none";
       set_input_value(option38, option38.__value);
-      attr(select7, "class", "svelte-10rqphc");
+      attr(select7, "class", "svelte-hpf20o");
       if (
         /*editTalent*/
         ctx[10].modularConfig.dieWiggleAnim === void 0
       ) add_render_callback(() => (
         /*select7_change_handler*/
-        ctx[94].call(select7)
+        ctx[112].call(select7)
       ));
-      attr(div23, "class", "die-cfg-box svelte-10rqphc");
-      attr(div24, "class", "grid-3 svelte-10rqphc");
-      attr(div25, "class", "form-section svelte-10rqphc");
+      attr(div23, "class", "die-cfg-box svelte-hpf20o");
+      attr(div24, "class", "grid-3 svelte-hpf20o");
+      attr(div25, "class", "form-section svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, div25, anchor);
@@ -117456,271 +118131,271 @@ function create_if_block_14$6(ctx) {
             button,
             "click",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler_2*/
-            ctx[73]
+            ctx[91]
           ),
           listen(
             select0,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler_2*/
-            ctx[74]
+            ctx[92]
           ),
           listen(
             select1,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input0,
             "input",
             /*input0_input_handler_2*/
-            ctx[75]
+            ctx[93]
           ),
           listen(
             input0,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input1,
             "input",
-            /*input1_input_handler_3*/
-            ctx[76]
+            /*input1_input_handler_4*/
+            ctx[94]
           ),
           listen(
             input1,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler_2*/
-            ctx[77]
+            ctx[95]
           ),
           listen(
             input2,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler_2*/
-            ctx[78]
+            ctx[96]
           ),
           listen(
             input3,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler_2*/
-            ctx[79]
+            ctx[97]
           ),
           listen(
             input4,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input5,
             "input",
             /*input5_input_handler_1*/
-            ctx[80]
+            ctx[98]
           ),
           listen(
             input5,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input6,
             "input",
             /*input6_input_handler_1*/
-            ctx[81]
+            ctx[99]
           ),
           listen(
             input6,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input7,
             "input",
             /*input7_input_handler_1*/
-            ctx[82]
+            ctx[100]
           ),
           listen(
             input7,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler_1*/
-            ctx[83]
+            ctx[101]
           ),
           listen(
             select2,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select3,
             "change",
             /*select3_change_handler_1*/
-            ctx[84]
+            ctx[102]
           ),
           listen(
             select3,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select4,
             "change",
             /*select4_change_handler_1*/
-            ctx[85]
+            ctx[103]
           ),
           listen(
             select4,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input8,
             "input",
             /*input8_input_handler_1*/
-            ctx[86]
+            ctx[104]
           ),
           listen(
             input8,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input9,
             "input",
             /*input9_input_handler_1*/
-            ctx[87]
+            ctx[105]
           ),
           listen(
             input9,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select5,
             "change",
             /*select5_change_handler_1*/
-            ctx[88]
+            ctx[106]
           ),
           listen(
             select5,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input10,
             "input",
             /*input10_input_handler_1*/
-            ctx[89]
+            ctx[107]
           ),
           listen(
             input10,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input11,
             "input",
             /*input11_input_handler_1*/
-            ctx[90]
+            ctx[108]
           ),
           listen(
             input11,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select6,
             "change",
-            /*select6_change_handler*/
-            ctx[91]
+            /*select6_change_handler_1*/
+            ctx[109]
           ),
           listen(
             select6,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input12,
             "input",
             /*input12_input_handler_1*/
-            ctx[92]
+            ctx[110]
           ),
           listen(
             input12,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             input13,
             "input",
             /*input13_input_handler_1*/
-            ctx[93]
+            ctx[111]
           ),
           listen(
             input13,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             select7,
             "change",
             /*select7_change_handler*/
-            ctx[94]
+            ctx[112]
           ),
           listen(
             select7,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           )
         ];
         mounted = true;
@@ -117931,7 +118606,7 @@ function create_if_block_14$6(ctx) {
     }
   };
 }
-function create_if_block_12$6(ctx) {
+function create_if_block_19$3(ctx) {
   let div9;
   let h3;
   let t1;
@@ -117972,18 +118647,18 @@ function create_if_block_12$6(ctx) {
     if (
       /*isCreatingNew*/
       ctx2[7]
-    ) return create_if_block_13$6;
+    ) return create_if_block_20$3;
     return create_else_block_6;
   }
   let current_block_type = select_block_type_4(ctx);
   let if_block = current_block_type(ctx);
-  let each_value_5 = ensure_array_like(
+  let each_value_6 = ensure_array_like(
     /*ICON_PRESETS*/
-    ctx[18]
+    ctx[26]
   );
   let each_blocks = [];
-  for (let i = 0; i < each_value_5.length; i += 1) {
-    each_blocks[i] = create_each_block_5$6(get_each_context_5$6(ctx, each_value_5, i));
+  for (let i = 0; i < each_value_6.length; i += 1) {
+    each_blocks[i] = create_each_block_6$5(get_each_context_6$5(ctx, each_value_6, i));
   }
   return {
     c() {
@@ -118030,36 +118705,36 @@ function create_if_block_12$6(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(h3, "class", "svelte-10rqphc");
-      attr(label0, "class", "svelte-10rqphc");
-      attr(div0, "class", "field svelte-10rqphc");
-      attr(label1, "class", "svelte-10rqphc");
+      attr(h3, "class", "svelte-hpf20o");
+      attr(label0, "class", "svelte-hpf20o");
+      attr(div0, "class", "field svelte-hpf20o");
+      attr(label1, "class", "svelte-hpf20o");
       attr(input0, "type", "text");
       attr(input0, "placeholder", "ex: DEUS DO TROVÃO");
-      attr(input0, "class", "svelte-10rqphc");
-      attr(div1, "class", "field svelte-10rqphc");
-      attr(div2, "class", "grid-2 svelte-10rqphc");
-      attr(label2, "class", "svelte-10rqphc");
+      attr(input0, "class", "svelte-hpf20o");
+      attr(div1, "class", "field svelte-hpf20o");
+      attr(div2, "class", "grid-2 svelte-hpf20o");
+      attr(label2, "class", "svelte-hpf20o");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "ex: Relâmpagos percorrem os dados deste poder.");
-      attr(input1, "class", "svelte-10rqphc");
-      attr(div3, "class", "field svelte-10rqphc");
-      attr(label3, "class", "svelte-10rqphc");
+      attr(input1, "class", "svelte-hpf20o");
+      attr(div3, "class", "field svelte-hpf20o");
+      attr(label3, "class", "svelte-hpf20o");
       attr(input2, "type", "color");
-      attr(input2, "class", "svelte-10rqphc");
+      attr(input2, "class", "svelte-hpf20o");
       attr(input3, "type", "text");
-      attr(input3, "class", "svelte-10rqphc");
-      attr(div4, "class", "color-input-row svelte-10rqphc");
-      attr(div5, "class", "color-field svelte-10rqphc");
-      attr(div6, "class", "grid-2 svelte-10rqphc");
-      attr(label4, "class", "svelte-10rqphc");
+      attr(input3, "class", "svelte-hpf20o");
+      attr(div4, "class", "color-input-row svelte-hpf20o");
+      attr(div5, "class", "color-field svelte-hpf20o");
+      attr(div6, "class", "grid-2 svelte-hpf20o");
+      attr(label4, "class", "svelte-hpf20o");
       attr(input4, "type", "text");
       attr(input4, "placeholder", "fa-bolt");
       set_style(input4, "margin-bottom", "6px");
-      attr(input4, "class", "svelte-10rqphc");
-      attr(div7, "class", "icon-picker-grid svelte-10rqphc");
-      attr(div8, "class", "field svelte-10rqphc");
-      attr(div9, "class", "form-section svelte-10rqphc");
+      attr(input4, "class", "svelte-hpf20o");
+      attr(div7, "class", "icon-picker-grid svelte-hpf20o");
+      attr(div8, "class", "field svelte-hpf20o");
+      attr(div9, "class", "form-section svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, div9, anchor);
@@ -118132,31 +118807,31 @@ function create_if_block_12$6(ctx) {
             input0,
             "input",
             /*input0_input_handler_1*/
-            ctx[67]
+            ctx[85]
           ),
           listen(
             input1,
             "input",
-            /*input1_input_handler_2*/
-            ctx[68]
+            /*input1_input_handler_3*/
+            ctx[86]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler_1*/
-            ctx[69]
+            ctx[87]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler_1*/
-            ctx[70]
+            ctx[88]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler_1*/
-            ctx[71]
+            ctx[89]
           )
         ];
         mounted = true;
@@ -118218,18 +118893,18 @@ function create_if_block_12$6(ctx) {
         );
       }
       if (dirty[0] & /*ICON_PRESETS, editTalent*/
-      263168) {
-        each_value_5 = ensure_array_like(
+      67109888) {
+        each_value_6 = ensure_array_like(
           /*ICON_PRESETS*/
-          ctx2[18]
+          ctx2[26]
         );
         let i;
-        for (i = 0; i < each_value_5.length; i += 1) {
-          const child_ctx = get_each_context_5$6(ctx2, each_value_5, i);
+        for (i = 0; i < each_value_6.length; i += 1) {
+          const child_ctx = get_each_context_6$5(ctx2, each_value_6, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_5$6(child_ctx);
+            each_blocks[i] = create_each_block_6$5(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div7, null);
           }
@@ -118237,7 +118912,7 @@ function create_if_block_12$6(ctx) {
         for (; i < each_blocks.length; i += 1) {
           each_blocks[i].d(1);
         }
-        each_blocks.length = each_value_5.length;
+        each_blocks.length = each_value_6.length;
       }
     },
     i(local) {
@@ -118271,7 +118946,7 @@ function create_else_block_6(ctx) {
       input.value = /*selectedKey*/
       ctx[6];
       input.disabled = true;
-      attr(input, "class", "svelte-10rqphc");
+      attr(input, "class", "svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, input, anchor);
@@ -118291,7 +118966,7 @@ function create_else_block_6(ctx) {
     }
   };
 }
-function create_if_block_13$6(ctx) {
+function create_if_block_20$3(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -118300,7 +118975,7 @@ function create_if_block_13$6(ctx) {
       input = element("input");
       attr(input, "type", "text");
       attr(input, "placeholder", "ex: deus_trovao");
-      attr(input, "class", "svelte-10rqphc");
+      attr(input, "class", "svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, input, anchor);
@@ -118313,8 +118988,8 @@ function create_if_block_13$6(ctx) {
         dispose = listen(
           input,
           "input",
-          /*input_input_handler_2*/
-          ctx[66]
+          /*input_input_handler_1*/
+          ctx[84]
         );
         mounted = true;
       }
@@ -118339,7 +119014,7 @@ function create_if_block_13$6(ctx) {
     }
   };
 }
-function create_each_block_5$6(ctx) {
+function create_each_block_6$5(ctx) {
   let button;
   let i;
   let t_1;
@@ -118348,9 +119023,9 @@ function create_each_block_5$6(ctx) {
   function click_handler_8() {
     return (
       /*click_handler_8*/
-      ctx[72](
+      ctx[90](
         /*ic*/
-        ctx[121]
+        ctx[137]
       )
     );
   }
@@ -118360,21 +119035,21 @@ function create_each_block_5$6(ctx) {
       i = element("i");
       t_1 = space();
       attr(i, "class", "fas " + /*ic*/
-      ctx[121] + " svelte-10rqphc");
+      ctx[137] + " svelte-hpf20o");
       attr(button, "type", "button");
-      attr(button, "class", "icon-pick-btn svelte-10rqphc");
+      attr(button, "class", "icon-pick-btn svelte-hpf20o");
       attr(
         button,
         "title",
         /*ic*/
-        ctx[121]
+        ctx[137]
       );
       toggle_class(
         button,
         "active",
         /*editTalent*/
         ctx[10].icon === /*ic*/
-        ctx[121]
+        ctx[137]
       );
     },
     m(target, anchor) {
@@ -118389,13 +119064,13 @@ function create_each_block_5$6(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*editTalent, ICON_PRESETS*/
-      263168) {
+      67109888) {
         toggle_class(
           button,
           "active",
           /*editTalent*/
           ctx[10].icon === /*ic*/
-          ctx[121]
+          ctx[137]
         );
       }
     },
@@ -118408,8 +119083,8 @@ function create_each_block_5$6(ctx) {
     }
   };
 }
-function create_if_block_11$7(ctx) {
-  let div11;
+function create_if_block_18$4(ctx) {
+  let div12;
   let div1;
   let div0;
   let t3;
@@ -118423,7 +119098,7 @@ function create_if_block_11$7(ctx) {
   );
   let t5;
   let t6;
-  let div8;
+  let div9;
   let div2;
   let label1;
   let t8;
@@ -118453,48 +119128,62 @@ function create_if_block_11$7(ctx) {
   let option12;
   let option13;
   let option14;
-  let t30;
-  let div5;
-  let label4;
-  let t32;
-  let select3;
   let option15;
   let option16;
+  let t32;
+  let button0;
+  let t34;
+  let div5;
+  let label4;
+  let t36;
+  let select3;
   let option17;
   let option18;
   let option19;
-  let t38;
-  let div6;
-  let label5;
-  let t40;
-  let select4;
   let option20;
   let option21;
-  let option22;
+  let t42;
+  let div6;
+  let label5;
   let t44;
-  let div7;
-  let label6;
-  let t46;
-  let select5;
+  let select4;
+  let option22;
   let option23;
   let option24;
-  let t49;
-  let div10;
-  let label7;
-  let t51;
-  let div9;
-  let input1;
+  let option25;
+  let option26;
+  let t50;
+  let div7;
+  let label6;
   let t52;
-  let button;
-  let div11_intro;
+  let select5;
+  let option27;
+  let option28;
+  let option29;
+  let t56;
+  let div8;
+  let label7;
+  let t58;
+  let select6;
+  let option30;
+  let option31;
+  let t61;
+  let div11;
+  let label8;
+  let t63;
+  let div10;
+  let input1;
+  let t64;
+  let button1;
+  let div12_intro;
   let mounted;
   let dispose;
   return {
     c() {
-      div11 = element("div");
+      div12 = element("div");
       div1 = element("div");
       div0 = element("div");
-      div0.innerHTML = `<strong class="svelte-10rqphc"><i class="fas fa-bolt"></i> MOTOR DE EFEITOS &amp; ANIMAÇÕES MODULARES</strong> <p class="svelte-10rqphc">Gera automaticamente animações, formatos de ícones, partículas e efeitos de hover combinados com as cores do tema.</p>`;
+      div0.innerHTML = `<strong class="svelte-hpf20o"><i class="fas fa-bolt"></i> MOTOR DE EFEITOS &amp; ANIMAÇÕES MODULARES</strong> <p class="svelte-hpf20o">Gera automaticamente animações, formatos de ícones, partículas e efeitos de hover combinados com as cores do tema.</p>`;
       t3 = space();
       label0 = element("label");
       input0 = element("input");
@@ -118502,7 +119191,7 @@ function create_if_block_11$7(ctx) {
       span = element("span");
       t5 = text(t5_value);
       t6 = space();
-      div8 = element("div");
+      div9 = element("div");
       div2 = element("div");
       label1 = element("label");
       label1.textContent = "ESTILO DOS PAINÉIS & MOLDURAS";
@@ -118537,71 +119226,94 @@ function create_if_block_11$7(ctx) {
       t22 = space();
       div4 = element("div");
       label3 = element("label");
-      label3.textContent = "ANIMAÇÃO DE FUNDO DA TELA";
+      label3.textContent = "DISPOSIÇÃO DOS ÍCONES NA FICHA";
       t24 = space();
       select2 = element("select");
       option10 = element("option");
-      option10.textContent = "Nenhuma (Apenas Wallpaper)";
+      option10.textContent = "Grade Padrão (Desktop)";
       option11 = element("option");
-      option11.textContent = "Brasas / Partículas Flutuando";
+      option11.textContent = "Estrela / Pentagrama Mágico (Pontas + Arcos)";
       option12 = element("option");
-      option12.textContent = "Poeira Estelar / Mana Ascendente";
+      option12.textContent = "Círculo Orbital / Mandala";
       option13 = element("option");
-      option13.textContent = "Núcleo de Energia Pulsante no Vácuo";
+      option13.textContent = "Dock Inferior (Centro Livre)";
       option14 = element("option");
-      option14.textContent = "Aura Radial Respirando";
-      t30 = space();
+      option14.textContent = "Barra Lateral Esquerda";
+      option15 = element("option");
+      option15.textContent = "Asas Laterais (Esquerda & Direita)";
+      option16 = element("option");
+      option16.textContent = "✨ Personalizado (Arrastar & Alinhar na Ficha)";
+      t32 = space();
+      button0 = element("button");
+      button0.innerHTML = `<i class="fas fa-arrows-alt"></i> ABRIR EDITOR VISUAL DE FICHA (ARRASTAR &amp; ALINHAR)`;
+      t34 = space();
       div5 = element("div");
       label4 = element("label");
-      label4.textContent = "ANIMAÇÃO DE HOVER (BOTÕES, CARDS & ÍCONES)";
-      t32 = space();
+      label4.textContent = "ANIMAÇÃO DE FUNDO DA TELA";
+      t36 = space();
       select3 = element("select");
-      option15 = element("option");
-      option15.textContent = "Brilho Neon Padrão";
-      option16 = element("option");
-      option16.textContent = "Onda de Calor & Desfoque (Heat Wave)";
       option17 = element("option");
-      option17.textContent = "Explosão Incandescente (Fire Burst)";
+      option17.textContent = "Nenhuma (Apenas Wallpaper)";
       option18 = element("option");
-      option18.textContent = "Glitch RGB Cyberpunk";
+      option18.textContent = "Brasas / Partículas Flutuando";
       option19 = element("option");
-      option19.textContent = "Reflexo Majestoso Dourado/Secundário";
-      t38 = space();
+      option19.textContent = "Poeira Estelar / Mana Ascendente";
+      option20 = element("option");
+      option20.textContent = "Núcleo de Energia Pulsante no Vácuo";
+      option21 = element("option");
+      option21.textContent = "Aura Radial Respirando";
+      t42 = space();
       div6 = element("div");
       label5 = element("label");
-      label5.textContent = "ESTILO DO BIO-SCANNER (TELA DE LOGIN)";
-      t40 = space();
-      select4 = element("select");
-      option20 = element("option");
-      option20.textContent = "Anel Biométrico Padrão";
-      option21 = element("option");
-      option21.textContent = "Sobrecarga / Aura Ardente";
-      option22 = element("option");
-      option22.textContent = "Selo Rúnico / Orbe Arcano";
+      label5.textContent = "ANIMAÇÃO DE HOVER (BOTÕES, CARDS & ÍCONES)";
       t44 = space();
+      select4 = element("select");
+      option22 = element("option");
+      option22.textContent = "Brilho Neon Padrão";
+      option23 = element("option");
+      option23.textContent = "Onda de Calor & Desfoque (Heat Wave)";
+      option24 = element("option");
+      option24.textContent = "Explosão Incandescente (Fire Burst)";
+      option25 = element("option");
+      option25.textContent = "Glitch RGB Cyberpunk";
+      option26 = element("option");
+      option26.textContent = "Reflexo Majestoso Dourado/Secundário";
+      t50 = space();
       div7 = element("div");
       label6 = element("label");
-      label6.textContent = "BARRAS DE PROGRESSO & ORBE DE NÍVEL";
-      t46 = space();
-      select5 = element("select");
-      option23 = element("option");
-      option23.textContent = "Gradiente Luminoso (Primária ➔ Secundária)";
-      option24 = element("option");
-      option24.textContent = "Padrão do Sistema";
-      t49 = space();
-      div10 = element("div");
-      label7 = element("label");
-      label7.textContent = "IMAGEM / GIF DECORATIVO DE FUNDO NO LOGIN (CÍRCULO MÁGICO, EMBLEMA, CHAMAS)";
-      t51 = space();
-      div9 = element("div");
-      input1 = element("input");
+      label6.textContent = "ESTILO DO BIO-SCANNER (TELA DE LOGIN)";
       t52 = space();
-      button = element("button");
-      button.innerHTML = `<i class="fas fa-folder-open"></i>`;
+      select5 = element("select");
+      option27 = element("option");
+      option27.textContent = "Anel Biométrico Padrão";
+      option28 = element("option");
+      option28.textContent = "Sobrecarga / Aura Ardente";
+      option29 = element("option");
+      option29.textContent = "Selo Rúnico / Orbe Arcano";
+      t56 = space();
+      div8 = element("div");
+      label7 = element("label");
+      label7.textContent = "BARRAS DE PROGRESSO & ORBE DE NÍVEL";
+      t58 = space();
+      select6 = element("select");
+      option30 = element("option");
+      option30.textContent = "Gradiente Luminoso (Primária ➔ Secundária)";
+      option31 = element("option");
+      option31.textContent = "Padrão do Sistema";
+      t61 = space();
+      div11 = element("div");
+      label8 = element("label");
+      label8.textContent = "IMAGEM / GIF DECORATIVO DE FUNDO NO LOGIN (CÍRCULO MÁGICO, EMBLEMA, CHAMAS)";
+      t63 = space();
+      div10 = element("div");
+      input1 = element("input");
+      t64 = space();
+      button1 = element("button");
+      button1.innerHTML = `<i class="fas fa-folder-open"></i>`;
       attr(input0, "type", "checkbox");
       attr(label0, "class", "cyber-switch");
-      attr(div1, "class", "modular-toggle-banner svelte-10rqphc");
-      attr(label1, "class", "svelte-10rqphc");
+      attr(div1, "class", "modular-toggle-banner svelte-hpf20o");
+      attr(label1, "class", "svelte-hpf20o");
       option0.__value = "rounded-glass";
       set_input_value(option0, option0.__value);
       option1.__value = "hex-tech";
@@ -118612,16 +119324,16 @@ function create_if_block_11$7(ctx) {
       set_input_value(option3, option3.__value);
       option4.__value = "custom";
       set_input_value(option4, option4.__value);
-      attr(select0, "class", "svelte-10rqphc");
+      attr(select0, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].modularConfig.shapePreset === void 0
       ) add_render_callback(() => (
         /*select0_change_handler_1*/
-        ctx[59].call(select0)
+        ctx[76].call(select0)
       ));
-      attr(div2, "class", "field svelte-10rqphc");
-      attr(label2, "class", "svelte-10rqphc");
+      attr(div2, "class", "field svelte-hpf20o");
+      attr(label2, "class", "svelte-hpf20o");
       option5.__value = "clipped";
       set_input_value(option5, option5.__value);
       option6.__value = "hexagon";
@@ -118632,101 +119344,127 @@ function create_if_block_11$7(ctx) {
       set_input_value(option8, option8.__value);
       option9.__value = "rounded";
       set_input_value(option9, option9.__value);
-      attr(select1, "class", "svelte-10rqphc");
+      attr(select1, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].modularConfig.iconShape === void 0
       ) add_render_callback(() => (
         /*select1_change_handler_1*/
-        ctx[60].call(select1)
+        ctx[77].call(select1)
       ));
-      attr(div3, "class", "field svelte-10rqphc");
-      attr(label3, "class", "svelte-10rqphc");
-      option10.__value = "none";
+      attr(div3, "class", "field svelte-hpf20o");
+      attr(label3, "class", "svelte-hpf20o");
+      option10.__value = "grid";
       set_input_value(option10, option10.__value);
-      option11.__value = "embers";
+      option11.__value = "pentagram";
       set_input_value(option11, option11.__value);
-      option12.__value = "starfield";
+      option12.__value = "circle";
       set_input_value(option12, option12.__value);
-      option13.__value = "void-core";
+      option13.__value = "dock_bottom";
       set_input_value(option13, option13.__value);
-      option14.__value = "radial-aura";
+      option14.__value = "sidebar_left";
       set_input_value(option14, option14.__value);
-      attr(select2, "class", "svelte-10rqphc");
+      option15.__value = "twin_wings";
+      set_input_value(option15, option15.__value);
+      option16.__value = "custom";
+      set_input_value(option16, option16.__value);
+      attr(select2, "class", "svelte-hpf20o");
+      if (
+        /*editSheet*/
+        ctx[9].modularConfig.iconLayout === void 0
+      ) add_render_callback(() => (
+        /*select2_change_handler*/
+        ctx[78].call(select2)
+      ));
+      attr(button0, "type", "button");
+      attr(button0, "class", "open-layout-editor-btn svelte-hpf20o");
+      attr(div4, "class", "field svelte-hpf20o");
+      attr(label4, "class", "svelte-hpf20o");
+      option17.__value = "none";
+      set_input_value(option17, option17.__value);
+      option18.__value = "embers";
+      set_input_value(option18, option18.__value);
+      option19.__value = "starfield";
+      set_input_value(option19, option19.__value);
+      option20.__value = "void-core";
+      set_input_value(option20, option20.__value);
+      option21.__value = "radial-aura";
+      set_input_value(option21, option21.__value);
+      attr(select3, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].modularConfig.bgAnimation === void 0
       ) add_render_callback(() => (
-        /*select2_change_handler*/
-        ctx[61].call(select2)
+        /*select3_change_handler*/
+        ctx[79].call(select3)
       ));
-      attr(div4, "class", "field svelte-10rqphc");
-      attr(label4, "class", "svelte-10rqphc");
-      option15.__value = "neon-glow";
-      set_input_value(option15, option15.__value);
-      option16.__value = "heat-wave";
-      set_input_value(option16, option16.__value);
-      option17.__value = "fire-burst";
-      set_input_value(option17, option17.__value);
-      option18.__value = "glitch-shift";
-      set_input_value(option18, option18.__value);
-      option19.__value = "royal-shine";
-      set_input_value(option19, option19.__value);
-      attr(select3, "class", "svelte-10rqphc");
+      attr(div5, "class", "field svelte-hpf20o");
+      attr(label5, "class", "svelte-hpf20o");
+      option22.__value = "neon-glow";
+      set_input_value(option22, option22.__value);
+      option23.__value = "heat-wave";
+      set_input_value(option23, option23.__value);
+      option24.__value = "fire-burst";
+      set_input_value(option24, option24.__value);
+      option25.__value = "glitch-shift";
+      set_input_value(option25, option25.__value);
+      option26.__value = "royal-shine";
+      set_input_value(option26, option26.__value);
+      attr(select4, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].modularConfig.hoverAnimation === void 0
       ) add_render_callback(() => (
-        /*select3_change_handler*/
-        ctx[62].call(select3)
+        /*select4_change_handler*/
+        ctx[80].call(select4)
       ));
-      attr(div5, "class", "field svelte-10rqphc");
-      attr(label5, "class", "svelte-10rqphc");
-      option20.__value = "pulse-ring";
-      set_input_value(option20, option20.__value);
-      option21.__value = "burn-aura";
-      set_input_value(option21, option21.__value);
-      option22.__value = "magic-seal";
-      set_input_value(option22, option22.__value);
-      attr(select4, "class", "svelte-10rqphc");
+      attr(div6, "class", "field svelte-hpf20o");
+      attr(label6, "class", "svelte-hpf20o");
+      option27.__value = "pulse-ring";
+      set_input_value(option27, option27.__value);
+      option28.__value = "burn-aura";
+      set_input_value(option28, option28.__value);
+      option29.__value = "magic-seal";
+      set_input_value(option29, option29.__value);
+      attr(select5, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].modularConfig.scannerAnimation === void 0
       ) add_render_callback(() => (
-        /*select4_change_handler*/
-        ctx[63].call(select4)
+        /*select5_change_handler*/
+        ctx[81].call(select5)
       ));
-      attr(div6, "class", "field svelte-10rqphc");
-      attr(label6, "class", "svelte-10rqphc");
-      option23.__value = "gradient-flow";
-      set_input_value(option23, option23.__value);
-      option24.__value = "default";
-      set_input_value(option24, option24.__value);
-      attr(select5, "class", "svelte-10rqphc");
+      attr(div7, "class", "field svelte-hpf20o");
+      attr(label7, "class", "svelte-hpf20o");
+      option30.__value = "gradient-flow";
+      set_input_value(option30, option30.__value);
+      option31.__value = "default";
+      set_input_value(option31, option31.__value);
+      attr(select6, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].modularConfig.barStyle === void 0
       ) add_render_callback(() => (
-        /*select5_change_handler*/
-        ctx[64].call(select5)
+        /*select6_change_handler*/
+        ctx[82].call(select6)
       ));
-      attr(div7, "class", "field svelte-10rqphc");
-      attr(div8, "class", "grid-2 svelte-10rqphc");
-      attr(label7, "class", "svelte-10rqphc");
+      attr(div8, "class", "field svelte-hpf20o");
+      attr(div9, "class", "grid-2 svelte-hpf20o");
+      attr(label8, "class", "svelte-hpf20o");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "https://... ou caminho no Foundry (opcional)");
-      attr(input1, "class", "svelte-10rqphc");
-      attr(button, "type", "button");
-      attr(button, "title", "Selecionar Arquivo");
-      attr(button, "class", "svelte-10rqphc");
-      attr(div9, "class", "input-with-btn svelte-10rqphc");
-      attr(div10, "class", "field svelte-10rqphc");
-      set_style(div10, "margin-top", "10px");
-      attr(div11, "class", "form-section");
+      attr(input1, "class", "svelte-hpf20o");
+      attr(button1, "type", "button");
+      attr(button1, "title", "Selecionar Arquivo");
+      attr(button1, "class", "svelte-hpf20o");
+      attr(div10, "class", "input-with-btn svelte-hpf20o");
+      attr(div11, "class", "field svelte-hpf20o");
+      set_style(div11, "margin-top", "10px");
+      attr(div12, "class", "form-section");
     },
     m(target, anchor) {
-      insert(target, div11, anchor);
-      append(div11, div1);
+      insert(target, div12, anchor);
+      append(div12, div1);
       append(div1, div0);
       append(div1, t3);
       append(div1, label0);
@@ -118736,9 +119474,9 @@ function create_if_block_11$7(ctx) {
       append(label0, t4);
       append(label0, span);
       append(span, t5);
-      append(div11, t6);
-      append(div11, div8);
-      append(div8, div2);
+      append(div12, t6);
+      append(div12, div9);
+      append(div9, div2);
       append(div2, label1);
       append(div2, t8);
       append(div2, select0);
@@ -118753,8 +119491,8 @@ function create_if_block_11$7(ctx) {
         ctx[9].modularConfig.shapePreset,
         true
       );
-      append(div8, t14);
-      append(div8, div3);
+      append(div9, t14);
+      append(div9, div3);
       append(div3, label2);
       append(div3, t16);
       append(div3, select1);
@@ -118769,8 +119507,8 @@ function create_if_block_11$7(ctx) {
         ctx[9].modularConfig.iconShape,
         true
       );
-      append(div8, t22);
-      append(div8, div4);
+      append(div9, t22);
+      append(div9, div4);
       append(div4, label3);
       append(div4, t24);
       append(div4, select2);
@@ -118779,123 +119517,155 @@ function create_if_block_11$7(ctx) {
       append(select2, option12);
       append(select2, option13);
       append(select2, option14);
+      append(select2, option15);
+      append(select2, option16);
       select_option(
         select2,
+        /*editSheet*/
+        ctx[9].modularConfig.iconLayout,
+        true
+      );
+      append(div4, t32);
+      append(div4, button0);
+      append(div9, t34);
+      append(div9, div5);
+      append(div5, label4);
+      append(div5, t36);
+      append(div5, select3);
+      append(select3, option17);
+      append(select3, option18);
+      append(select3, option19);
+      append(select3, option20);
+      append(select3, option21);
+      select_option(
+        select3,
         /*editSheet*/
         ctx[9].modularConfig.bgAnimation,
         true
       );
-      append(div8, t30);
-      append(div8, div5);
-      append(div5, label4);
-      append(div5, t32);
-      append(div5, select3);
-      append(select3, option15);
-      append(select3, option16);
-      append(select3, option17);
-      append(select3, option18);
-      append(select3, option19);
+      append(div9, t42);
+      append(div9, div6);
+      append(div6, label5);
+      append(div6, t44);
+      append(div6, select4);
+      append(select4, option22);
+      append(select4, option23);
+      append(select4, option24);
+      append(select4, option25);
+      append(select4, option26);
       select_option(
-        select3,
+        select4,
         /*editSheet*/
         ctx[9].modularConfig.hoverAnimation,
         true
       );
-      append(div8, t38);
-      append(div8, div6);
-      append(div6, label5);
-      append(div6, t40);
-      append(div6, select4);
-      append(select4, option20);
-      append(select4, option21);
-      append(select4, option22);
+      append(div9, t50);
+      append(div9, div7);
+      append(div7, label6);
+      append(div7, t52);
+      append(div7, select5);
+      append(select5, option27);
+      append(select5, option28);
+      append(select5, option29);
       select_option(
-        select4,
+        select5,
         /*editSheet*/
         ctx[9].modularConfig.scannerAnimation,
         true
       );
-      append(div8, t44);
-      append(div8, div7);
-      append(div7, label6);
-      append(div7, t46);
-      append(div7, select5);
-      append(select5, option23);
-      append(select5, option24);
+      append(div9, t56);
+      append(div9, div8);
+      append(div8, label7);
+      append(div8, t58);
+      append(div8, select6);
+      append(select6, option30);
+      append(select6, option31);
       select_option(
-        select5,
+        select6,
         /*editSheet*/
         ctx[9].modularConfig.barStyle,
         true
       );
-      append(div11, t49);
+      append(div12, t61);
+      append(div12, div11);
+      append(div11, label8);
+      append(div11, t63);
       append(div11, div10);
-      append(div10, label7);
-      append(div10, t51);
-      append(div10, div9);
-      append(div9, input1);
+      append(div10, input1);
       set_input_value(
         input1,
         /*editSheet*/
         ctx[9].modularConfig.overlayImageUrl
       );
-      append(div9, t52);
-      append(div9, button);
+      append(div10, t64);
+      append(div10, button1);
       if (!mounted) {
         dispose = [
           listen(
             input0,
             "change",
             /*input0_change_handler*/
-            ctx[58]
+            ctx[75]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler_1*/
-            ctx[59]
+            ctx[76]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler_1*/
-            ctx[60]
+            ctx[77]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler*/
-            ctx[61]
+            ctx[78]
+          ),
+          listen(
+            button0,
+            "click",
+            /*openIconLayoutEditor*/
+            ctx[42]
           ),
           listen(
             select3,
             "change",
             /*select3_change_handler*/
-            ctx[62]
+            ctx[79]
           ),
           listen(
             select4,
             "change",
             /*select4_change_handler*/
-            ctx[63]
+            ctx[80]
           ),
           listen(
             select5,
             "change",
             /*select5_change_handler*/
-            ctx[64]
+            ctx[81]
+          ),
+          listen(
+            select6,
+            "change",
+            /*select6_change_handler*/
+            ctx[82]
           ),
           listen(
             input1,
             "input",
-            /*input1_input_handler_1*/
-            ctx[65]
+            /*input1_input_handler_2*/
+            ctx[83]
           ),
           listen(
-            button,
+            button1,
             "click",
             /*pickOverlayImage*/
-            ctx[26]
+            ctx[34]
           )
         ];
         mounted = true;
@@ -118931,7 +119701,7 @@ function create_if_block_11$7(ctx) {
         select_option(
           select2,
           /*editSheet*/
-          ctx2[9].modularConfig.bgAnimation
+          ctx2[9].modularConfig.iconLayout
         );
       }
       if (dirty[0] & /*editSheet*/
@@ -118939,7 +119709,7 @@ function create_if_block_11$7(ctx) {
         select_option(
           select3,
           /*editSheet*/
-          ctx2[9].modularConfig.hoverAnimation
+          ctx2[9].modularConfig.bgAnimation
         );
       }
       if (dirty[0] & /*editSheet*/
@@ -118947,13 +119717,21 @@ function create_if_block_11$7(ctx) {
         select_option(
           select4,
           /*editSheet*/
-          ctx2[9].modularConfig.scannerAnimation
+          ctx2[9].modularConfig.hoverAnimation
         );
       }
       if (dirty[0] & /*editSheet*/
       512) {
         select_option(
           select5,
+          /*editSheet*/
+          ctx2[9].modularConfig.scannerAnimation
+        );
+      }
+      if (dirty[0] & /*editSheet*/
+      512) {
+        select_option(
+          select6,
           /*editSheet*/
           ctx2[9].modularConfig.barStyle
         );
@@ -118970,10 +119748,10 @@ function create_if_block_11$7(ctx) {
     },
     i(local) {
       if (local) {
-        if (!div11_intro) {
+        if (!div12_intro) {
           add_render_callback(() => {
-            div11_intro = create_in_transition(div11, fade, { duration: 120 });
-            div11_intro.start();
+            div12_intro = create_in_transition(div12, fade, { duration: 120 });
+            div12_intro.start();
           });
         }
       }
@@ -118981,14 +119759,14 @@ function create_if_block_11$7(ctx) {
     o: noop,
     d(detaching) {
       if (detaching) {
-        detach(div11);
+        detach(div12);
       }
       mounted = false;
       run_all(dispose);
     }
   };
 }
-function create_if_block_9$8(ctx) {
+function create_if_block_16$5(ctx) {
   let div21;
   let h30;
   let t1;
@@ -119083,34 +119861,34 @@ function create_if_block_9$8(ctx) {
     if (
       /*isCreatingNew*/
       ctx2[7]
-    ) return create_if_block_10$7;
+    ) return create_if_block_17$5;
     return create_else_block_4$2;
   }
   let current_block_type = select_block_type_2(ctx);
   let if_block = current_block_type(ctx);
-  let each_value_4 = ensure_array_like(
+  let each_value_5 = ensure_array_like(
     /*ICON_PRESETS*/
-    ctx[18]
+    ctx[26]
   );
   let each_blocks_2 = [];
+  for (let i = 0; i < each_value_5.length; i += 1) {
+    each_blocks_2[i] = create_each_block_5$6(get_each_context_5$6(ctx, each_value_5, i));
+  }
+  let each_value_4 = ensure_array_like(
+    /*FONT_PRESETS*/
+    ctx[27]
+  );
+  let each_blocks_1 = [];
   for (let i = 0; i < each_value_4.length; i += 1) {
-    each_blocks_2[i] = create_each_block_4$8(get_each_context_4$8(ctx, each_value_4, i));
+    each_blocks_1[i] = create_each_block_4$8(get_each_context_4$8(ctx, each_value_4, i));
   }
   let each_value_3 = ensure_array_like(
     /*FONT_PRESETS*/
-    ctx[19]
-  );
-  let each_blocks_1 = [];
-  for (let i = 0; i < each_value_3.length; i += 1) {
-    each_blocks_1[i] = create_each_block_3$a(get_each_context_3$a(ctx, each_value_3, i));
-  }
-  let each_value_2 = ensure_array_like(
-    /*FONT_PRESETS*/
-    ctx[19]
+    ctx[27]
   );
   let each_blocks = [];
-  for (let i = 0; i < each_value_2.length; i += 1) {
-    each_blocks[i] = create_each_block_2$b(get_each_context_2$b(ctx, each_value_2, i));
+  for (let i = 0; i < each_value_3.length; i += 1) {
+    each_blocks[i] = create_each_block_3$a(get_each_context_3$a(ctx, each_value_3, i));
   }
   return {
     c() {
@@ -119226,98 +120004,98 @@ function create_if_block_9$8(ctx) {
       }
       t47 = space();
       input14 = element("input");
-      attr(h30, "class", "svelte-10rqphc");
-      attr(label0, "class", "svelte-10rqphc");
-      attr(div0, "class", "field svelte-10rqphc");
-      attr(label1, "class", "svelte-10rqphc");
+      attr(h30, "class", "svelte-hpf20o");
+      attr(label0, "class", "svelte-hpf20o");
+      attr(div0, "class", "field svelte-hpf20o");
+      attr(label1, "class", "svelte-hpf20o");
       attr(input0, "type", "text");
       attr(input0, "placeholder", "ex: PROTOCOLO_ECLIPSE");
-      attr(input0, "class", "svelte-10rqphc");
-      attr(div1, "class", "field svelte-10rqphc");
-      attr(div2, "class", "grid-2 svelte-10rqphc");
-      attr(label2, "class", "svelte-10rqphc");
+      attr(input0, "class", "svelte-hpf20o");
+      attr(div1, "class", "field svelte-hpf20o");
+      attr(div2, "class", "grid-2 svelte-hpf20o");
+      attr(label2, "class", "svelte-hpf20o");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "ex: SINTONIA ABISSAL ESTABELECIDA.");
-      attr(input1, "class", "svelte-10rqphc");
-      attr(div3, "class", "field svelte-10rqphc");
-      attr(label3, "class", "svelte-10rqphc");
+      attr(input1, "class", "svelte-hpf20o");
+      attr(div3, "class", "field svelte-hpf20o");
+      attr(label3, "class", "svelte-hpf20o");
       attr(input2, "type", "text");
       attr(input2, "placeholder", "fa-terminal");
       set_style(input2, "margin-bottom", "6px");
-      attr(input2, "class", "svelte-10rqphc");
-      attr(div4, "class", "icon-picker-grid svelte-10rqphc");
-      attr(div5, "class", "field svelte-10rqphc");
-      attr(h31, "class", "svelte-10rqphc");
-      attr(label4, "class", "svelte-10rqphc");
+      attr(input2, "class", "svelte-hpf20o");
+      attr(div4, "class", "icon-picker-grid svelte-hpf20o");
+      attr(div5, "class", "field svelte-hpf20o");
+      attr(h31, "class", "svelte-hpf20o");
+      attr(label4, "class", "svelte-hpf20o");
       attr(input3, "type", "color");
-      attr(input3, "class", "svelte-10rqphc");
+      attr(input3, "class", "svelte-hpf20o");
       attr(input4, "type", "text");
-      attr(input4, "class", "svelte-10rqphc");
-      attr(div6, "class", "color-input-row svelte-10rqphc");
-      attr(div7, "class", "color-field svelte-10rqphc");
-      attr(label5, "class", "svelte-10rqphc");
+      attr(input4, "class", "svelte-hpf20o");
+      attr(div6, "class", "color-input-row svelte-hpf20o");
+      attr(div7, "class", "color-field svelte-hpf20o");
+      attr(label5, "class", "svelte-hpf20o");
       attr(input5, "type", "color");
-      attr(input5, "class", "svelte-10rqphc");
+      attr(input5, "class", "svelte-hpf20o");
       attr(input6, "type", "text");
-      attr(input6, "class", "svelte-10rqphc");
-      attr(div8, "class", "color-input-row svelte-10rqphc");
-      attr(div9, "class", "color-field svelte-10rqphc");
-      attr(label6, "class", "svelte-10rqphc");
+      attr(input6, "class", "svelte-hpf20o");
+      attr(div8, "class", "color-input-row svelte-hpf20o");
+      attr(div9, "class", "color-field svelte-hpf20o");
+      attr(label6, "class", "svelte-hpf20o");
       attr(input7, "type", "color");
-      attr(input7, "class", "svelte-10rqphc");
+      attr(input7, "class", "svelte-hpf20o");
       attr(input8, "type", "text");
-      attr(input8, "class", "svelte-10rqphc");
-      attr(div10, "class", "color-input-row svelte-10rqphc");
-      attr(div11, "class", "color-field svelte-10rqphc");
-      attr(label7, "class", "svelte-10rqphc");
+      attr(input8, "class", "svelte-hpf20o");
+      attr(div10, "class", "color-input-row svelte-hpf20o");
+      attr(div11, "class", "color-field svelte-hpf20o");
+      attr(label7, "class", "svelte-hpf20o");
       attr(input9, "type", "color");
-      attr(input9, "class", "svelte-10rqphc");
+      attr(input9, "class", "svelte-hpf20o");
       attr(input10, "type", "text");
-      attr(input10, "class", "svelte-10rqphc");
-      attr(div12, "class", "color-input-row svelte-10rqphc");
-      attr(div13, "class", "color-field svelte-10rqphc");
-      attr(div14, "class", "color-grid svelte-10rqphc");
-      attr(label8, "class", "svelte-10rqphc");
+      attr(input10, "class", "svelte-hpf20o");
+      attr(div12, "class", "color-input-row svelte-hpf20o");
+      attr(div13, "class", "color-field svelte-hpf20o");
+      attr(div14, "class", "color-grid svelte-hpf20o");
+      attr(label8, "class", "svelte-hpf20o");
       attr(input11, "type", "text");
       attr(input11, "placeholder", "rgba(10, 15, 20, 0.85)");
-      attr(input11, "class", "svelte-10rqphc");
-      attr(div15, "class", "field svelte-10rqphc");
-      attr(label9, "class", "svelte-10rqphc");
+      attr(input11, "class", "svelte-hpf20o");
+      attr(div15, "class", "field svelte-hpf20o");
+      attr(label9, "class", "svelte-hpf20o");
       attr(input12, "type", "text");
       attr(input12, "placeholder", "1px solid #00ff41");
-      attr(input12, "class", "svelte-10rqphc");
-      attr(div16, "class", "field svelte-10rqphc");
-      attr(div17, "class", "grid-2 svelte-10rqphc");
+      attr(input12, "class", "svelte-hpf20o");
+      attr(div16, "class", "field svelte-hpf20o");
+      attr(div17, "class", "grid-2 svelte-hpf20o");
       set_style(div17, "margin-top", "10px");
-      attr(h32, "class", "svelte-10rqphc");
-      attr(label10, "class", "svelte-10rqphc");
-      attr(select0, "class", "svelte-10rqphc");
+      attr(h32, "class", "svelte-hpf20o");
+      attr(label10, "class", "svelte-hpf20o");
+      attr(select0, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].vars["--font-head"] === void 0
       ) add_render_callback(() => (
         /*select0_change_handler*/
-        ctx[54].call(select0)
+        ctx[71].call(select0)
       ));
       attr(input13, "type", "text");
       set_style(input13, "margin-top", "4px");
-      attr(input13, "class", "svelte-10rqphc");
-      attr(div18, "class", "field svelte-10rqphc");
-      attr(label11, "class", "svelte-10rqphc");
-      attr(select1, "class", "svelte-10rqphc");
+      attr(input13, "class", "svelte-hpf20o");
+      attr(div18, "class", "field svelte-hpf20o");
+      attr(label11, "class", "svelte-hpf20o");
+      attr(select1, "class", "svelte-hpf20o");
       if (
         /*editSheet*/
         ctx[9].vars["--font-body"] === void 0
       ) add_render_callback(() => (
         /*select1_change_handler*/
-        ctx[56].call(select1)
+        ctx[73].call(select1)
       ));
       attr(input14, "type", "text");
       set_style(input14, "margin-top", "4px");
-      attr(input14, "class", "svelte-10rqphc");
-      attr(div19, "class", "field svelte-10rqphc");
-      attr(div20, "class", "grid-2 svelte-10rqphc");
-      attr(div21, "class", "form-section svelte-10rqphc");
+      attr(input14, "class", "svelte-hpf20o");
+      attr(div19, "class", "field svelte-hpf20o");
+      attr(div20, "class", "grid-2 svelte-hpf20o");
+      attr(div21, "class", "form-section svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, div21, anchor);
@@ -119516,103 +120294,103 @@ function create_if_block_9$8(ctx) {
             input0,
             "input",
             /*input0_input_handler*/
-            ctx[40]
+            ctx[57]
           ),
           listen(
             input1,
             "input",
-            /*input1_input_handler*/
-            ctx[41]
+            /*input1_input_handler_1*/
+            ctx[58]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler*/
-            ctx[42]
+            ctx[59]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler*/
-            ctx[44]
+            ctx[61]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler*/
-            ctx[45]
+            ctx[62]
           ),
           listen(
             input5,
             "input",
             /*input5_input_handler*/
-            ctx[46]
+            ctx[63]
           ),
           listen(
             input6,
             "input",
             /*input6_input_handler*/
-            ctx[47]
+            ctx[64]
           ),
           listen(
             input7,
             "input",
             /*input7_input_handler*/
-            ctx[48]
+            ctx[65]
           ),
           listen(
             input8,
             "input",
             /*input8_input_handler*/
-            ctx[49]
+            ctx[66]
           ),
           listen(
             input9,
             "input",
             /*input9_input_handler*/
-            ctx[50]
+            ctx[67]
           ),
           listen(
             input10,
             "input",
             /*input10_input_handler*/
-            ctx[51]
+            ctx[68]
           ),
           listen(
             input11,
             "input",
             /*input11_input_handler*/
-            ctx[52]
+            ctx[69]
           ),
           listen(
             input12,
             "input",
             /*input12_input_handler*/
-            ctx[53]
+            ctx[70]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler*/
-            ctx[54]
+            ctx[71]
           ),
           listen(
             input13,
             "input",
             /*input13_input_handler*/
-            ctx[55]
+            ctx[72]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler*/
-            ctx[56]
+            ctx[73]
           ),
           listen(
             input14,
             "input",
             /*input14_input_handler*/
-            ctx[57]
+            ctx[74]
           )
         ];
         mounted = true;
@@ -119657,18 +120435,18 @@ function create_if_block_9$8(ctx) {
         );
       }
       if (dirty[0] & /*ICON_PRESETS, editSheet*/
-      262656) {
-        each_value_4 = ensure_array_like(
+      67109376) {
+        each_value_5 = ensure_array_like(
           /*ICON_PRESETS*/
-          ctx2[18]
+          ctx2[26]
         );
         let i;
-        for (i = 0; i < each_value_4.length; i += 1) {
-          const child_ctx = get_each_context_4$8(ctx2, each_value_4, i);
+        for (i = 0; i < each_value_5.length; i += 1) {
+          const child_ctx = get_each_context_5$6(ctx2, each_value_5, i);
           if (each_blocks_2[i]) {
             each_blocks_2[i].p(child_ctx, dirty);
           } else {
-            each_blocks_2[i] = create_each_block_4$8(child_ctx);
+            each_blocks_2[i] = create_each_block_5$6(child_ctx);
             each_blocks_2[i].c();
             each_blocks_2[i].m(div4, null);
           }
@@ -119676,7 +120454,7 @@ function create_if_block_9$8(ctx) {
         for (; i < each_blocks_2.length; i += 1) {
           each_blocks_2[i].d(1);
         }
-        each_blocks_2.length = each_value_4.length;
+        each_blocks_2.length = each_value_5.length;
       }
       if (dirty[0] & /*editSheet*/
       512) {
@@ -119765,18 +120543,18 @@ function create_if_block_9$8(ctx) {
         );
       }
       if (dirty[0] & /*FONT_PRESETS*/
-      524288) {
-        each_value_3 = ensure_array_like(
+      134217728) {
+        each_value_4 = ensure_array_like(
           /*FONT_PRESETS*/
-          ctx2[19]
+          ctx2[27]
         );
         let i;
-        for (i = 0; i < each_value_3.length; i += 1) {
-          const child_ctx = get_each_context_3$a(ctx2, each_value_3, i);
+        for (i = 0; i < each_value_4.length; i += 1) {
+          const child_ctx = get_each_context_4$8(ctx2, each_value_4, i);
           if (each_blocks_1[i]) {
             each_blocks_1[i].p(child_ctx, dirty);
           } else {
-            each_blocks_1[i] = create_each_block_3$a(child_ctx);
+            each_blocks_1[i] = create_each_block_4$8(child_ctx);
             each_blocks_1[i].c();
             each_blocks_1[i].m(select0, null);
           }
@@ -119784,7 +120562,7 @@ function create_if_block_9$8(ctx) {
         for (; i < each_blocks_1.length; i += 1) {
           each_blocks_1[i].d(1);
         }
-        each_blocks_1.length = each_value_3.length;
+        each_blocks_1.length = each_value_4.length;
       }
       if (dirty[0] & /*editSheet*/
       512) {
@@ -119804,18 +120582,18 @@ function create_if_block_9$8(ctx) {
         );
       }
       if (dirty[0] & /*FONT_PRESETS*/
-      524288) {
-        each_value_2 = ensure_array_like(
+      134217728) {
+        each_value_3 = ensure_array_like(
           /*FONT_PRESETS*/
-          ctx2[19]
+          ctx2[27]
         );
         let i;
-        for (i = 0; i < each_value_2.length; i += 1) {
-          const child_ctx = get_each_context_2$b(ctx2, each_value_2, i);
+        for (i = 0; i < each_value_3.length; i += 1) {
+          const child_ctx = get_each_context_3$a(ctx2, each_value_3, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_2$b(child_ctx);
+            each_blocks[i] = create_each_block_3$a(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(select1, null);
           }
@@ -119823,7 +120601,7 @@ function create_if_block_9$8(ctx) {
         for (; i < each_blocks.length; i += 1) {
           each_blocks[i].d(1);
         }
-        each_blocks.length = each_value_2.length;
+        each_blocks.length = each_value_3.length;
       }
       if (dirty[0] & /*editSheet*/
       512) {
@@ -119876,7 +120654,7 @@ function create_else_block_4$2(ctx) {
       input.value = /*selectedKey*/
       ctx[6];
       input.disabled = true;
-      attr(input, "class", "svelte-10rqphc");
+      attr(input, "class", "svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, input, anchor);
@@ -119896,7 +120674,7 @@ function create_else_block_4$2(ctx) {
     }
   };
 }
-function create_if_block_10$7(ctx) {
+function create_if_block_17$5(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -119905,7 +120683,7 @@ function create_if_block_10$7(ctx) {
       input = element("input");
       attr(input, "type", "text");
       attr(input, "placeholder", "ex: protocolo_eclipse");
-      attr(input, "class", "svelte-10rqphc");
+      attr(input, "class", "svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, input, anchor);
@@ -119918,8 +120696,8 @@ function create_if_block_10$7(ctx) {
         dispose = listen(
           input,
           "input",
-          /*input_input_handler_1*/
-          ctx[39]
+          /*input_input_handler*/
+          ctx[56]
         );
         mounted = true;
       }
@@ -119944,7 +120722,7 @@ function create_if_block_10$7(ctx) {
     }
   };
 }
-function create_each_block_4$8(ctx) {
+function create_each_block_5$6(ctx) {
   let button;
   let i;
   let t_1;
@@ -119953,9 +120731,9 @@ function create_each_block_4$8(ctx) {
   function click_handler_7() {
     return (
       /*click_handler_7*/
-      ctx[43](
+      ctx[60](
         /*ic*/
-        ctx[121]
+        ctx[137]
       )
     );
   }
@@ -119965,21 +120743,21 @@ function create_each_block_4$8(ctx) {
       i = element("i");
       t_1 = space();
       attr(i, "class", "fas " + /*ic*/
-      ctx[121] + " svelte-10rqphc");
+      ctx[137] + " svelte-hpf20o");
       attr(button, "type", "button");
-      attr(button, "class", "icon-pick-btn svelte-10rqphc");
+      attr(button, "class", "icon-pick-btn svelte-hpf20o");
       attr(
         button,
         "title",
         /*ic*/
-        ctx[121]
+        ctx[137]
       );
       toggle_class(
         button,
         "active",
         /*editSheet*/
         ctx[9].icon === /*ic*/
-        ctx[121]
+        ctx[137]
       );
     },
     m(target, anchor) {
@@ -119994,13 +120772,13 @@ function create_each_block_4$8(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*editSheet, ICON_PRESETS*/
-      262656) {
+      67109376) {
         toggle_class(
           button,
           "active",
           /*editSheet*/
           ctx[9].icon === /*ic*/
-          ctx[121]
+          ctx[137]
         );
       }
     },
@@ -120013,11 +120791,38 @@ function create_each_block_4$8(ctx) {
     }
   };
 }
+function create_each_block_4$8(ctx) {
+  let option;
+  let t_1_value = (
+    /*fp*/
+    ctx[152].label + ""
+  );
+  let t_1;
+  return {
+    c() {
+      option = element("option");
+      t_1 = text(t_1_value);
+      option.__value = /*fp*/
+      ctx[152].val;
+      set_input_value(option, option.__value);
+    },
+    m(target, anchor) {
+      insert(target, option, anchor);
+      append(option, t_1);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(option);
+      }
+    }
+  };
+}
 function create_each_block_3$a(ctx) {
   let option;
   let t_1_value = (
     /*fp*/
-    ctx[116].label + ""
+    ctx[152].label + ""
   );
   let t_1;
   return {
@@ -120025,7 +120830,7 @@ function create_each_block_3$a(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*fp*/
-      ctx[116].val;
+      ctx[152].val;
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -120040,34 +120845,7 @@ function create_each_block_3$a(ctx) {
     }
   };
 }
-function create_each_block_2$b(ctx) {
-  let option;
-  let t_1_value = (
-    /*fp*/
-    ctx[116].label + ""
-  );
-  let t_1;
-  return {
-    c() {
-      option = element("option");
-      t_1 = text(t_1_value);
-      option.__value = /*fp*/
-      ctx[116].val;
-      set_input_value(option, option.__value);
-    },
-    m(target, anchor) {
-      insert(target, option, anchor);
-      append(option, t_1);
-    },
-    p: noop,
-    d(detaching) {
-      if (detaching) {
-        detach(option);
-      }
-    }
-  };
-}
-function create_if_block_5$d(ctx) {
+function create_if_block_12$6(ctx) {
   let div5;
   let h30;
   let t1;
@@ -120101,39 +120879,39 @@ function create_if_block_5$d(ctx) {
   let div5_intro;
   let mounted;
   let dispose;
-  let each_value_1 = ensure_array_like(
+  let each_value_2 = ensure_array_like(
     /*PASS_OPTIONS*/
-    ctx[20]
+    ctx[28]
   );
   let each_blocks_1 = [];
-  for (let i = 0; i < each_value_1.length; i += 1) {
-    each_blocks_1[i] = create_each_block_1$f(get_each_context_1$f(ctx, each_value_1, i));
+  for (let i = 0; i < each_value_2.length; i += 1) {
+    each_blocks_1[i] = create_each_block_2$b(get_each_context_2$b(ctx, each_value_2, i));
   }
   function select_block_type_5(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
-    ) return create_if_block_7$c;
+    ) return create_if_block_14$6;
     return create_else_block_3$3;
   }
   let current_block_type = select_block_type_5(ctx);
   let if_block0 = current_block_type(ctx);
-  let each_value = ensure_array_like(
+  let each_value_1 = ensure_array_like(
     /*allPlayers*/
-    ctx[16]
+    ctx[24]
   );
   const get_key = (ctx2) => (
     /*u*/
-    ctx2[108].id
+    ctx2[144].id
   );
-  for (let i = 0; i < each_value.length; i += 1) {
-    let child_ctx = get_each_context$l(ctx, each_value, i);
+  for (let i = 0; i < each_value_1.length; i += 1) {
+    let child_ctx = get_each_context_1$f(ctx, each_value_1, i);
     let key = get_key(child_ctx);
-    each1_lookup.set(key, each_blocks[i] = create_each_block$l(key, child_ctx));
+    each1_lookup.set(key, each_blocks[i] = create_each_block_1$f(key, child_ctx));
   }
   let if_block1 = (
     /*allPlayers*/
-    ctx[16].length === 0 && create_if_block_6$c()
+    ctx[24].length === 0 && create_if_block_13$6()
   );
   return {
     c() {
@@ -120180,29 +120958,29 @@ function create_if_block_5$d(ctx) {
       }
       t23 = space();
       if (if_block1) if_block1.c();
-      attr(h30, "class", "svelte-10rqphc");
-      attr(p0, "class", "section-hint svelte-10rqphc");
-      attr(div0, "class", "tier-selector-cards svelte-10rqphc");
+      attr(h30, "class", "svelte-hpf20o");
+      attr(p0, "class", "section-hint svelte-hpf20o");
+      attr(div0, "class", "tier-selector-cards svelte-hpf20o");
       set_style(label, "display", "flex");
       set_style(label, "align-items", "center");
       set_style(label, "gap", "8px");
       set_style(label, "cursor", "pointer");
-      attr(div1, "class", "hide-locked-row svelte-10rqphc");
-      attr(h31, "class", "svelte-10rqphc");
-      attr(p1, "class", "section-hint svelte-10rqphc");
+      attr(div1, "class", "hide-locked-row svelte-hpf20o");
+      attr(h31, "class", "svelte-hpf20o");
+      attr(p1, "class", "section-hint svelte-hpf20o");
       attr(i2, "class", "fas fa-search");
       attr(input, "type", "text");
       attr(input, "placeholder", "Pesquisar jogador ou personagem...");
-      attr(input, "class", "svelte-10rqphc");
-      attr(div2, "class", "search-input-wrap svelte-10rqphc");
+      attr(input, "class", "svelte-hpf20o");
+      attr(div2, "class", "search-input-wrap svelte-hpf20o");
       set_style(div2, "flex", "1");
       attr(button0, "type", "button");
-      attr(button0, "class", "mini-btn svelte-10rqphc");
+      attr(button0, "class", "mini-btn svelte-hpf20o");
       attr(button1, "type", "button");
-      attr(button1, "class", "mini-btn svelte-10rqphc");
-      attr(div3, "class", "player-access-toolbar svelte-10rqphc");
-      attr(div4, "class", "players-check-grid svelte-10rqphc");
-      attr(div5, "class", "form-section svelte-10rqphc");
+      attr(button1, "class", "mini-btn svelte-hpf20o");
+      attr(div3, "class", "player-access-toolbar svelte-hpf20o");
+      attr(div4, "class", "players-check-grid svelte-hpf20o");
+      attr(div5, "class", "form-section svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, div5, anchor);
@@ -120255,20 +121033,20 @@ function create_if_block_5$d(ctx) {
           listen(
             input,
             "input",
-            /*input_input_handler_3*/
-            ctx[98]
+            /*input_input_handler_2*/
+            ctx[116]
           ),
           listen(
             button0,
             "click",
             /*click_handler_10*/
-            ctx[99]
+            ctx[117]
           ),
           listen(
             button1,
             "click",
             /*click_handler_11*/
-            ctx[100]
+            ctx[118]
           )
         ];
         mounted = true;
@@ -120276,18 +121054,18 @@ function create_if_block_5$d(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*PASS_OPTIONS, studioMode, editSheet, editTalent*/
-      1050113) {
-        each_value_1 = ensure_array_like(
+      268436993) {
+        each_value_2 = ensure_array_like(
           /*PASS_OPTIONS*/
-          ctx2[20]
+          ctx2[28]
         );
         let i;
-        for (i = 0; i < each_value_1.length; i += 1) {
-          const child_ctx = get_each_context_1$f(ctx2, each_value_1, i);
+        for (i = 0; i < each_value_2.length; i += 1) {
+          const child_ctx = get_each_context_2$b(ctx2, each_value_2, i);
           if (each_blocks_1[i]) {
             each_blocks_1[i].p(child_ctx, dirty);
           } else {
-            each_blocks_1[i] = create_each_block_1$f(child_ctx);
+            each_blocks_1[i] = create_each_block_2$b(child_ctx);
             each_blocks_1[i].c();
             each_blocks_1[i].m(div0, null);
           }
@@ -120295,7 +121073,7 @@ function create_if_block_5$d(ctx) {
         for (; i < each_blocks_1.length; i += 1) {
           each_blocks_1[i].d(1);
         }
-        each_blocks_1.length = each_value_1.length;
+        each_blocks_1.length = each_value_2.length;
       }
       if (current_block_type === (current_block_type = select_block_type_5(ctx2)) && if_block0) {
         if_block0.p(ctx2, dirty);
@@ -120316,21 +121094,22 @@ function create_if_block_5$d(ctx) {
           ctx2[3]
         );
       }
-      if (dirty[0] & /*studioMode, editSheet, editTalent, allPlayers, toggleAllowedUser*/
-      134284801) {
-        each_value = ensure_array_like(
+      if (dirty[0] & /*studioMode, editSheet, editTalent, allPlayers*/
+      16778753 | dirty[1] & /*toggleAllowedUser*/
+      16) {
+        each_value_1 = ensure_array_like(
           /*allPlayers*/
-          ctx2[16]
+          ctx2[24]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each1_lookup, div4, destroy_block, create_each_block$l, t23, get_each_context$l);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_1, each1_lookup, div4, destroy_block, create_each_block_1$f, t23, get_each_context_1$f);
       }
       if (
         /*allPlayers*/
-        ctx2[16].length === 0
+        ctx2[24].length === 0
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_6$c();
+          if_block1 = create_if_block_13$6();
           if_block1.c();
           if_block1.m(div4, null);
         }
@@ -120365,7 +121144,7 @@ function create_if_block_5$d(ctx) {
     }
   };
 }
-function create_each_block_1$f(ctx) {
+function create_each_block_2$b(ctx) {
   let button;
   let span;
   let t1;
@@ -120374,9 +121153,9 @@ function create_each_block_1$f(ctx) {
   function click_handler_9() {
     return (
       /*click_handler_9*/
-      ctx[95](
+      ctx[113](
         /*po*/
-        ctx[113]
+        ctx[149]
       )
     );
   }
@@ -120385,23 +121164,23 @@ function create_each_block_1$f(ctx) {
       button = element("button");
       span = element("span");
       span.textContent = `${/*po*/
-      ctx[113].label}`;
+      ctx[149].label}`;
       t1 = space();
       attr(span, "class", "t-name");
       attr(button, "type", "button");
-      attr(button, "class", "tier-option-card svelte-10rqphc");
+      attr(button, "class", "tier-option-card svelte-hpf20o");
       set_style(
         button,
         "--t-col",
         /*po*/
-        ctx[113].color
+        ctx[149].color
       );
       toggle_class(
         button,
         "active",
         /*targetObj*/
-        ctx[107].minPassTier === /*po*/
-        ctx[113].id
+        ctx[143].minPassTier === /*po*/
+        ctx[149].id
       );
     },
     m(target, anchor) {
@@ -120416,13 +121195,13 @@ function create_each_block_1$f(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*studioMode, editSheet, editTalent, PASS_OPTIONS*/
-      1050113) {
+      268436993) {
         toggle_class(
           button,
           "active",
           /*targetObj*/
-          ctx[107].minPassTier === /*po*/
-          ctx[113].id
+          ctx[143].minPassTier === /*po*/
+          ctx[149].id
         );
       }
     },
@@ -120453,7 +121232,7 @@ function create_else_block_3$3(ctx) {
           input,
           "change",
           /*input_change_handler_1*/
-          ctx[97]
+          ctx[115]
         );
         mounted = true;
       }
@@ -120474,7 +121253,7 @@ function create_else_block_3$3(ctx) {
     }
   };
 }
-function create_if_block_7$c(ctx) {
+function create_if_block_14$6(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -120492,7 +121271,7 @@ function create_if_block_7$c(ctx) {
           input,
           "change",
           /*input_change_handler*/
-          ctx[96]
+          ctx[114]
         );
         mounted = true;
       }
@@ -120513,7 +121292,7 @@ function create_if_block_7$c(ctx) {
     }
   };
 }
-function create_each_block$l(key_2, ctx) {
+function create_each_block_1$f(key_2, ctx) {
   var _a;
   let button;
   let div0;
@@ -120524,21 +121303,21 @@ function create_each_block$l(key_2, ctx) {
   let span0;
   let t1_value = (
     /*u*/
-    ctx[108].name + ""
+    ctx[144].name + ""
   );
   let t1;
   let t2;
   let span1;
   let t3_value = (
     /*u*/
-    (((_a = ctx[108].character) == null ? void 0 : _a.name) || "Sem ficha vinculada") + ""
+    (((_a = ctx[144].character) == null ? void 0 : _a.name) || "Sem ficha vinculada") + ""
   );
   let t3;
   let t4;
   let span2;
   let t5_value = (
     /*pTier*/
-    ctx[109].id.toUpperCase() + ""
+    ctx[145].id.toUpperCase() + ""
   );
   let t5;
   let mounted;
@@ -120546,9 +121325,9 @@ function create_each_block$l(key_2, ctx) {
   function click_handler_12() {
     return (
       /*click_handler_12*/
-      ctx[101](
+      ctx[119](
         /*u*/
-        ctx[108]
+        ctx[144]
       )
     );
   }
@@ -120570,31 +121349,31 @@ function create_each_block$l(key_2, ctx) {
       span2 = element("span");
       t5 = text(t5_value);
       attr(i, "class", i_class_value = "fas " + /*isChecked*/
-      (ctx[110] ? "fa-check-square" : "fa-square"));
-      attr(div0, "class", "p-check-icon svelte-10rqphc");
-      attr(span0, "class", "p-uname svelte-10rqphc");
-      attr(span1, "class", "p-cname svelte-10rqphc");
-      attr(div1, "class", "p-info svelte-10rqphc");
-      attr(span2, "class", "p-tier-badge svelte-10rqphc");
+      (ctx[146] ? "fa-check-square" : "fa-square"));
+      attr(div0, "class", "p-check-icon svelte-hpf20o");
+      attr(span0, "class", "p-uname svelte-hpf20o");
+      attr(span1, "class", "p-cname svelte-hpf20o");
+      attr(div1, "class", "p-info svelte-hpf20o");
+      attr(span2, "class", "p-tier-badge svelte-hpf20o");
       set_style(
         span2,
         "color",
         /*pTier*/
-        ctx[109].color
+        ctx[145].color
       );
       set_style(
         span2,
         "border-color",
         /*pTier*/
-        ctx[109].color + "55"
+        ctx[145].color + "55"
       );
       attr(button, "type", "button");
-      attr(button, "class", "player-check-card svelte-10rqphc");
+      attr(button, "class", "player-check-card svelte-hpf20o");
       toggle_class(
         button,
         "checked",
         /*isChecked*/
-        ctx[110]
+        ctx[146]
       );
       this.first = button;
     },
@@ -120621,44 +121400,44 @@ function create_each_block$l(key_2, ctx) {
       var _a2;
       ctx = new_ctx;
       if (dirty[0] & /*studioMode, editSheet, editTalent, allPlayers*/
-      67073 && i_class_value !== (i_class_value = "fas " + /*isChecked*/
-      (ctx[110] ? "fa-check-square" : "fa-square"))) {
+      16778753 && i_class_value !== (i_class_value = "fas " + /*isChecked*/
+      (ctx[146] ? "fa-check-square" : "fa-square"))) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*allPlayers*/
-      65536 && t1_value !== (t1_value = /*u*/
-      ctx[108].name + "")) set_data(t1, t1_value);
+      16777216 && t1_value !== (t1_value = /*u*/
+      ctx[144].name + "")) set_data(t1, t1_value);
       if (dirty[0] & /*allPlayers*/
-      65536 && t3_value !== (t3_value = /*u*/
-      (((_a2 = ctx[108].character) == null ? void 0 : _a2.name) || "Sem ficha vinculada") + "")) set_data(t3, t3_value);
+      16777216 && t3_value !== (t3_value = /*u*/
+      (((_a2 = ctx[144].character) == null ? void 0 : _a2.name) || "Sem ficha vinculada") + "")) set_data(t3, t3_value);
       if (dirty[0] & /*allPlayers*/
-      65536 && t5_value !== (t5_value = /*pTier*/
-      ctx[109].id.toUpperCase() + "")) set_data(t5, t5_value);
+      16777216 && t5_value !== (t5_value = /*pTier*/
+      ctx[145].id.toUpperCase() + "")) set_data(t5, t5_value);
       if (dirty[0] & /*allPlayers*/
-      65536) {
+      16777216) {
         set_style(
           span2,
           "color",
           /*pTier*/
-          ctx[109].color
+          ctx[145].color
         );
       }
       if (dirty[0] & /*allPlayers*/
-      65536) {
+      16777216) {
         set_style(
           span2,
           "border-color",
           /*pTier*/
-          ctx[109].color + "55"
+          ctx[145].color + "55"
         );
       }
       if (dirty[0] & /*studioMode, editSheet, editTalent, allPlayers*/
-      67073) {
+      16778753) {
         toggle_class(
           button,
           "checked",
           /*isChecked*/
-          ctx[110]
+          ctx[146]
         );
       }
     },
@@ -120671,7 +121450,7 @@ function create_each_block$l(key_2, ctx) {
     }
   };
 }
-function create_if_block_6$c(ctx) {
+function create_if_block_13$6(ctx) {
   let div;
   return {
     c() {
@@ -120689,14 +121468,14 @@ function create_if_block_6$c(ctx) {
     }
   };
 }
-function create_if_block_3$m(ctx) {
+function create_if_block_10$7(ctx) {
   let div;
   let div_intro;
   function select_block_type_6(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
-    ) return create_if_block_4$h;
+    ) return create_if_block_11$7;
     return create_else_block_2$4;
   }
   let current_block_type = select_block_type_6(ctx);
@@ -120705,7 +121484,7 @@ function create_if_block_3$m(ctx) {
     c() {
       div = element("div");
       if_block.c();
-      attr(div, "class", "form-section svelte-10rqphc");
+      attr(div, "class", "form-section svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -120762,13 +121541,13 @@ function create_else_block_2$4(ctx) {
       button.innerHTML = `<i class="fas fa-magic"></i> Regerar CSS dos Módulos`;
       t3 = space();
       textarea = element("textarea");
-      attr(h3, "class", "svelte-10rqphc");
+      attr(h3, "class", "svelte-hpf20o");
       attr(button, "type", "button");
-      attr(button, "class", "mini-btn svelte-10rqphc");
+      attr(button, "class", "mini-btn svelte-hpf20o");
       set_style(div, "display", "flex");
       set_style(div, "justify-content", "space-between");
       set_style(div, "align-items", "center");
-      attr(textarea, "class", "code-textarea custom-scroll svelte-10rqphc");
+      attr(textarea, "class", "code-textarea custom-scroll svelte-hpf20o");
       attr(textarea, "placeholder", textarea_placeholder_value = "/* O símbolo & é substituído automaticamente por .power-card.theme-" + /*activePreviewKey*/
       ctx[11] + " */");
     },
@@ -120790,13 +121569,13 @@ function create_else_block_2$4(ctx) {
             button,
             "click",
             /*applyModularToTalentCSS*/
-            ctx[25]
+            ctx[33]
           ),
           listen(
             textarea,
             "input",
             /*textarea_input_handler_1*/
-            ctx[103]
+            ctx[121]
           )
         ];
         mounted = true;
@@ -120828,7 +121607,7 @@ function create_else_block_2$4(ctx) {
     }
   };
 }
-function create_if_block_4$h(ctx) {
+function create_if_block_11$7(ctx) {
   let div;
   let h3;
   let i;
@@ -120871,13 +121650,13 @@ function create_if_block_4$h(ctx) {
       t8 = space();
       textarea = element("textarea");
       attr(i, "class", "fas fa-code");
-      attr(h3, "class", "svelte-10rqphc");
+      attr(h3, "class", "svelte-hpf20o");
       set_style(span, "font-size", "10px");
       set_style(span, "color", "#888");
       set_style(div, "display", "flex");
       set_style(div, "justify-content", "space-between");
       set_style(div, "align-items", "center");
-      attr(textarea, "class", "code-textarea custom-scroll svelte-10rqphc");
+      attr(textarea, "class", "code-textarea custom-scroll svelte-hpf20o");
       attr(textarea, "placeholder", textarea_placeholder_value = "/* Insira regras CSS e @keyframes personalizados para .theme-" + /*activePreviewKey*/
       ctx[11] + " */");
     },
@@ -120907,7 +121686,7 @@ function create_if_block_4$h(ctx) {
           textarea,
           "input",
           /*textarea_input_handler*/
-          ctx[102]
+          ctx[120]
         );
         mounted = true;
       }
@@ -120966,7 +121745,7 @@ function create_else_block_1$a(ctx) {
     }
   };
 }
-function create_if_block_2$o(ctx) {
+function create_if_block_9$8(ctx) {
   let t_1;
   return {
     c() {
@@ -120982,7 +121761,7 @@ function create_if_block_2$o(ctx) {
     }
   };
 }
-function create_if_block_1$r(ctx) {
+function create_if_block_8$a(ctx) {
   let t_1;
   return {
     c() {
@@ -121043,16 +121822,16 @@ function create_else_block$n(ctx) {
       span1.textContent = "32 XP";
       t5 = space();
       div2 = element("div");
-      div2.innerHTML = `<span class="meta-tag svelte-10rqphc">PRINCIPAL</span> <span class="meta-tag svelte-10rqphc">MÍTICO</span> <span class="dice-count">TOTAL: <strong>6</strong></span>`;
+      div2.innerHTML = `<span class="meta-tag svelte-hpf20o">PRINCIPAL</span> <span class="meta-tag svelte-hpf20o">MÍTICO</span> <span class="dice-count">TOTAL: <strong>6</strong></span>`;
       t12 = space();
       div21 = element("div");
-      div21.innerHTML = `<div class="xp-hud svelte-10rqphc"><div class="xp-label svelte-10rqphc">XP DISPONÍVEL</div> <div class="xp-value svelte-10rqphc">120</div></div> <div class="dice-matrix svelte-10rqphc"><div class="die-card normal affordable svelte-10rqphc"><div class="die-header svelte-10rqphc"><div class="die-icon normal svelte-10rqphc"><i class="fas fa-dice-d10"></i></div> <span class="die-text svelte-10rqphc">NORMAL</span></div> <div class="die-screen svelte-10rqphc">3</div> <button type="button" class="btn-buy svelte-10rqphc"><span class="lbl">UPGRADE</span> <span class="cost">8 XP</span></button></div> <div class="die-card hard affordable svelte-10rqphc"><div class="die-header svelte-10rqphc"><div class="die-icon hard svelte-10rqphc"><i class="fas fa-dice-d6"></i></div> <span class="die-text svelte-10rqphc">HARD</span></div> <div class="die-screen svelte-10rqphc">2</div> <button type="button" class="btn-buy svelte-10rqphc"><span class="lbl">UPGRADE</span> <span class="cost">16 XP</span></button></div> <div class="die-card wiggle affordable svelte-10rqphc"><div class="die-header svelte-10rqphc"><div class="die-icon wiggle svelte-10rqphc"><i class="fas fa-dice-d20"></i></div> <span class="die-text svelte-10rqphc">WIGGLE</span></div> <div class="die-screen svelte-10rqphc">1</div> <button type="button" class="btn-buy svelte-10rqphc"><span class="lbl">UPGRADE</span> <span class="cost">32 XP</span></button></div></div>`;
+      div21.innerHTML = `<div class="xp-hud svelte-hpf20o"><div class="xp-label svelte-hpf20o">XP DISPONÍVEL</div> <div class="xp-value svelte-hpf20o">120</div></div> <div class="dice-matrix svelte-hpf20o"><div class="die-card normal affordable svelte-hpf20o"><div class="die-header svelte-hpf20o"><div class="die-icon normal svelte-hpf20o"><i class="fas fa-dice-d10"></i></div> <span class="die-text svelte-hpf20o">NORMAL</span></div> <div class="die-screen svelte-hpf20o">3</div> <button type="button" class="btn-buy svelte-hpf20o"><span class="lbl">UPGRADE</span> <span class="cost">8 XP</span></button></div> <div class="die-card hard affordable svelte-hpf20o"><div class="die-header svelte-hpf20o"><div class="die-icon hard svelte-hpf20o"><i class="fas fa-dice-d6"></i></div> <span class="die-text svelte-hpf20o">HARD</span></div> <div class="die-screen svelte-hpf20o">2</div> <button type="button" class="btn-buy svelte-hpf20o"><span class="lbl">UPGRADE</span> <span class="cost">16 XP</span></button></div> <div class="die-card wiggle affordable svelte-hpf20o"><div class="die-header svelte-hpf20o"><div class="die-icon wiggle svelte-hpf20o"><i class="fas fa-dice-d20"></i></div> <span class="die-text svelte-hpf20o">WIGGLE</span></div> <div class="die-screen svelte-hpf20o">1</div> <button type="button" class="btn-buy svelte-hpf20o"><span class="lbl">UPGRADE</span> <span class="cost">32 XP</span></button></div></div>`;
       t43 = space();
       p = element("p");
       p.textContent = "Passe o mouse sobre os botões de UPGRADE e observe as animações dos dados e do card ao vivo.";
       html_tag.a = t0;
       attr(i0, "class", i0_class_value = "fas " + /*editTalent*/
-      (ctx[10].icon || "fa-bolt") + " power-img svelte-10rqphc");
+      (ctx[10].icon || "fa-bolt") + " power-img svelte-hpf20o");
       set_style(i0, "font-size", "22px");
       set_style(
         i0,
@@ -121063,18 +121842,18 @@ function create_else_block$n(ctx) {
       set_style(i0, "display", "flex");
       set_style(i0, "align-items", "center");
       set_style(i0, "justify-content", "center");
-      attr(div0, "class", "icon-box svelte-10rqphc");
+      attr(div0, "class", "icon-box svelte-hpf20o");
       set_style(div0, "display", "flex");
       set_style(div0, "align-items", "center");
       set_style(div0, "justify-content", "center");
-      attr(span0, "class", "power-name svelte-10rqphc");
-      attr(span1, "class", "xp-badge svelte-10rqphc");
-      attr(div1, "class", "header-row svelte-10rqphc");
-      attr(div2, "class", "meta-row svelte-10rqphc");
-      attr(div3, "class", "info-box svelte-10rqphc");
-      attr(div4, "class", "card-front svelte-10rqphc");
-      attr(div21, "class", "panel-drawer upgrade-panel svelte-10rqphc");
-      attr(div22, "class", "power-card theme-preview-live expanded svelte-10rqphc");
+      attr(span0, "class", "power-name svelte-hpf20o");
+      attr(span1, "class", "xp-badge svelte-hpf20o");
+      attr(div1, "class", "header-row svelte-hpf20o");
+      attr(div2, "class", "meta-row svelte-hpf20o");
+      attr(div3, "class", "info-box svelte-hpf20o");
+      attr(div4, "class", "card-front svelte-hpf20o");
+      attr(div21, "class", "panel-drawer upgrade-panel svelte-hpf20o");
+      attr(div22, "class", "power-card theme-preview-live expanded svelte-hpf20o");
       set_style(
         div22,
         "--glow",
@@ -121082,13 +121861,13 @@ function create_else_block$n(ctx) {
         ctx[10].color || "#00ff41"
       );
       set_style(div22, "cursor", "default");
-      attr(p, "class", "preview-tip svelte-10rqphc");
-      attr(div23, "class", "talent-preview-stage svelte-10rqphc");
+      attr(p, "class", "preview-tip svelte-hpf20o");
+      attr(div23, "class", "talent-preview-stage svelte-hpf20o");
     },
     m(target, anchor) {
       html_tag.m(
         /*previewTalentScopedCSS*/
-        ctx[13],
+        ctx[21],
         target,
         anchor
       );
@@ -121114,13 +121893,13 @@ function create_else_block$n(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*previewTalentScopedCSS*/
-      8192) html_tag.p(
+      2097152) html_tag.p(
         /*previewTalentScopedCSS*/
-        ctx2[13]
+        ctx2[21]
       );
       if (dirty[0] & /*editTalent*/
       1024 && i0_class_value !== (i0_class_value = "fas " + /*editTalent*/
-      (ctx2[10].icon || "fa-bolt") + " power-img svelte-10rqphc")) {
+      (ctx2[10].icon || "fa-bolt") + " power-img svelte-hpf20o")) {
         attr(i0, "class", i0_class_value);
       }
       if (dirty[0] & /*editTalent*/
@@ -121154,7 +121933,7 @@ function create_else_block$n(ctx) {
     }
   };
 }
-function create_if_block$w(ctx) {
+function create_if_block_7$c(ctx) {
   let html_tag;
   let t0;
   let div20;
@@ -121246,10 +122025,10 @@ function create_if_block$w(ctx) {
       t15 = text(t15_value);
       t16 = space();
       div6 = element("div");
-      div6.innerHTML = `<div class="xp-fill preview-xp-fill svelte-10rqphc"></div>`;
+      div6.innerHTML = `<div class="xp-fill preview-xp-fill svelte-hpf20o"></div>`;
       t17 = space();
       div13 = element("div");
-      div13.innerHTML = `<button type="button" class="icon-btn preview-icon-btn svelte-10rqphc"><div class="icon-frame preview-icon-frame svelte-10rqphc"><i class="fas fa-crosshairs"></i></div> <span class="preview-icon-lbl svelte-10rqphc">COMBATE</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-10rqphc"><div class="icon-frame preview-icon-frame svelte-10rqphc"><i class="fas fa-id-card"></i></div> <span class="preview-icon-lbl svelte-10rqphc">PERFIL</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-10rqphc"><div class="icon-frame preview-icon-frame svelte-10rqphc"><i class="fas fa-bolt"></i></div> <span class="preview-icon-lbl svelte-10rqphc">TALENTOS</span></button>`;
+      div13.innerHTML = `<button type="button" class="icon-btn preview-icon-btn svelte-hpf20o"><div class="icon-frame preview-icon-frame svelte-hpf20o"><i class="fas fa-crosshairs"></i></div> <span class="preview-icon-lbl svelte-hpf20o">COMBATE</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-hpf20o"><div class="icon-frame preview-icon-frame svelte-hpf20o"><i class="fas fa-id-card"></i></div> <span class="preview-icon-lbl svelte-hpf20o">PERFIL</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-hpf20o"><div class="icon-frame preview-icon-frame svelte-hpf20o"><i class="fas fa-bolt"></i></div> <span class="preview-icon-lbl svelte-hpf20o">TALENTOS</span></button>`;
       t26 = space();
       div17 = element("div");
       div16 = element("div");
@@ -121259,41 +122038,45 @@ function create_if_block$w(ctx) {
       div15 = element("div");
       div15.textContent = "PASSE O MOUSE PARA TESTAR EFEITOS";
       html_tag.a = t0;
-      attr(div0, "class", "preview-status-bar svelte-10rqphc");
+      attr(span0, "class", "svelte-hpf20o");
+      attr(span1, "class", "svelte-hpf20o");
+      attr(span2, "class", "svelte-hpf20o");
+      attr(div0, "class", "preview-status-bar svelte-hpf20o");
       attr(i0, "class", i0_class_value = "fas " + /*editSheet*/
-      (ctx[9].icon || "fa-terminal") + " svelte-10rqphc");
+      (ctx[9].icon || "fa-terminal") + " svelte-hpf20o");
+      attr(span3, "class", "svelte-hpf20o");
       attr(button0, "type", "button");
-      attr(button0, "class", "sync-btn preview-mini-btn svelte-10rqphc");
-      attr(div1, "class", "card-header preview-card-head svelte-10rqphc");
-      attr(div2, "class", "portrait preview-portrait svelte-10rqphc");
-      attr(div3, "class", "input-name preview-name svelte-10rqphc");
-      attr(div4, "class", "preview-desc svelte-10rqphc");
-      attr(div6, "class", "xp-header preview-xp-track svelte-10rqphc");
-      attr(div7, "class", "preview-stats svelte-10rqphc");
-      attr(div8, "class", "preview-profile-row svelte-10rqphc");
-      attr(div9, "class", "bio-card preview-bio-card svelte-10rqphc");
-      attr(div13, "class", "preview-desktop-icons svelte-10rqphc");
+      attr(button0, "class", "sync-btn preview-mini-btn svelte-hpf20o");
+      attr(div1, "class", "card-header preview-card-head svelte-hpf20o");
+      attr(div2, "class", "portrait preview-portrait svelte-hpf20o");
+      attr(div3, "class", "input-name preview-name svelte-hpf20o");
+      attr(div4, "class", "preview-desc svelte-hpf20o");
+      attr(div6, "class", "xp-header preview-xp-track svelte-hpf20o");
+      attr(div7, "class", "preview-stats svelte-hpf20o");
+      attr(div8, "class", "preview-profile-row svelte-hpf20o");
+      attr(div9, "class", "bio-card preview-bio-card svelte-hpf20o");
+      attr(div13, "class", "preview-desktop-icons svelte-hpf20o");
       attr(i5, "class", i5_class_value = "fas " + /*editSheet*/
-      (ctx[9].icon || "fa-fingerprint") + " svelte-10rqphc");
-      attr(div14, "class", "bio-scanner preview-bio-scanner svelte-10rqphc");
-      attr(div15, "class", "login-msg preview-login-msg svelte-10rqphc");
-      attr(div16, "class", "login-container preview-login-container svelte-10rqphc");
-      attr(div17, "class", "login-layer preview-login-box svelte-10rqphc");
-      attr(div18, "class", "preview-body svelte-10rqphc");
-      attr(div19, "class", "inner-terminal-screen preview-terminal-screen svelte-10rqphc");
+      (ctx[9].icon || "fa-fingerprint") + " svelte-hpf20o");
+      attr(div14, "class", "bio-scanner preview-bio-scanner svelte-hpf20o");
+      attr(div15, "class", "login-msg preview-login-msg svelte-hpf20o");
+      attr(div16, "class", "login-container preview-login-container svelte-hpf20o");
+      attr(div17, "class", "login-layer preview-login-box svelte-hpf20o");
+      attr(div18, "class", "preview-body svelte-hpf20o");
+      attr(div19, "class", "inner-terminal-screen preview-terminal-screen svelte-hpf20o");
       attr(div20, "class", div20_class_value = "sheet-preview-stage theme-" + /*activePreviewKey*/
-      ctx[11] + " svelte-10rqphc");
+      ctx[11] + " svelte-hpf20o");
       attr(
         div20,
         "style",
         /*previewSheetVars*/
-        ctx[15]
+        ctx[23]
       );
     },
     m(target, anchor) {
       html_tag.m(
         /*previewSheetScopedCSS*/
-        ctx[14],
+        ctx[22],
         target,
         anchor
       );
@@ -121340,16 +122123,16 @@ function create_if_block$w(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*previewSheetScopedCSS*/
-      16384) html_tag.p(
+      4194304) html_tag.p(
         /*previewSheetScopedCSS*/
-        ctx2[14]
+        ctx2[22]
       );
       if (dirty[0] & /*editSheet*/
       512 && t4_value !== (t4_value = /*editSheet*/
       ctx2[9].label + "")) set_data(t4, t4_value);
       if (dirty[0] & /*editSheet*/
       512 && i0_class_value !== (i0_class_value = "fas " + /*editSheet*/
-      (ctx2[9].icon || "fa-terminal") + " svelte-10rqphc")) {
+      (ctx2[9].icon || "fa-terminal") + " svelte-hpf20o")) {
         attr(i0, "class", i0_class_value);
       }
       if (dirty[0] & /*editSheet*/
@@ -121357,21 +122140,21 @@ function create_if_block$w(ctx) {
       (ctx2[9].desc || "SISTEMA OPERACIONAL ATIVO.") + "")) set_data(t15, t15_value);
       if (dirty[0] & /*editSheet*/
       512 && i5_class_value !== (i5_class_value = "fas " + /*editSheet*/
-      (ctx2[9].icon || "fa-fingerprint") + " svelte-10rqphc")) {
+      (ctx2[9].icon || "fa-fingerprint") + " svelte-hpf20o")) {
         attr(i5, "class", i5_class_value);
       }
       if (dirty[0] & /*activePreviewKey*/
       2048 && div20_class_value !== (div20_class_value = "sheet-preview-stage theme-" + /*activePreviewKey*/
-      ctx2[11] + " svelte-10rqphc")) {
+      ctx2[11] + " svelte-hpf20o")) {
         attr(div20, "class", div20_class_value);
       }
       if (dirty[0] & /*previewSheetVars*/
-      32768) {
+      8388608) {
         attr(
           div20,
           "style",
           /*previewSheetVars*/
-          ctx2[15]
+          ctx2[23]
         );
       }
     },
@@ -121381,6 +122164,987 @@ function create_if_block$w(ctx) {
         detach(t0);
         detach(div20);
       }
+    }
+  };
+}
+function create_if_block$w(ctx) {
+  let div12;
+  let div11;
+  let div2;
+  let div0;
+  let i0;
+  let t0;
+  let span0;
+  let t1;
+  let t2_value = (
+    /*editSheet*/
+    ctx[9].label + ""
+  );
+  let t2;
+  let t3;
+  let div1;
+  let label0;
+  let input0;
+  let t4;
+  let span1;
+  let t6;
+  let label1;
+  let input1;
+  let t7;
+  let span2;
+  let t9;
+  let button0;
+  let t11;
+  let button1;
+  let t12;
+  let div3;
+  let span3;
+  let t14;
+  let button2;
+  let t16;
+  let button3;
+  let t18;
+  let button4;
+  let t20;
+  let button5;
+  let t22;
+  let button6;
+  let t24;
+  let button7;
+  let t26;
+  let span4;
+  let t30;
+  let div10;
+  let html_tag;
+  let t31;
+  let div9;
+  let div7;
+  let div4;
+  let t33;
+  let div5;
+  let t34;
+  let t35_value = (
+    /*editSheet*/
+    ctx[9].label + ""
+  );
+  let t35;
+  let t36;
+  let div6;
+  let t38;
+  let div8;
+  let t39;
+  let t40;
+  let t41;
+  let each_blocks = [];
+  let each_1_lookup = /* @__PURE__ */ new Map();
+  let div9_class_value;
+  let div12_intro;
+  let mounted;
+  let dispose;
+  let if_block0 = (
+    /*showHelperGrid*/
+    ctx[18] && create_if_block_6$c()
+  );
+  let if_block1 = (
+    /*alignGuides*/
+    ctx[20].x !== null && create_if_block_5$d(ctx)
+  );
+  let if_block2 = (
+    /*alignGuides*/
+    ctx[20].y !== null && create_if_block_4$h(ctx)
+  );
+  let each_value = ensure_array_like(
+    /*DESKTOP_ICON_DEFS*/
+    ctx[41]
+  );
+  const get_key = (ctx2) => (
+    /*ic*/
+    ctx2[137].id
+  );
+  for (let i = 0; i < each_value.length; i += 1) {
+    let child_ctx = get_each_context$l(ctx, each_value, i);
+    let key = get_key(child_ctx);
+    each_1_lookup.set(key, each_blocks[i] = create_each_block$l(key, child_ctx));
+  }
+  return {
+    c() {
+      div12 = element("div");
+      div11 = element("div");
+      div2 = element("div");
+      div0 = element("div");
+      i0 = element("i");
+      t0 = space();
+      span0 = element("span");
+      t1 = text("EDITOR VISUAL DE ÍCONES DA FICHA — ");
+      t2 = text(t2_value);
+      t3 = space();
+      div1 = element("div");
+      label0 = element("label");
+      input0 = element("input");
+      t4 = space();
+      span1 = element("span");
+      span1.innerHTML = `<i class="fas fa-magnet"></i> Imã / Alinhar`;
+      t6 = space();
+      label1 = element("label");
+      input1 = element("input");
+      t7 = space();
+      span2 = element("span");
+      span2.innerHTML = `<i class="fas fa-border-all"></i> Grade Guia`;
+      t9 = space();
+      button0 = element("button");
+      button0.innerHTML = `<i class="fas fa-check"></i> APLICAR POSIÇÕES`;
+      t11 = space();
+      button1 = element("button");
+      button1.innerHTML = `<i class="fas fa-times"></i>`;
+      t12 = space();
+      div3 = element("div");
+      span3 = element("span");
+      span3.innerHTML = `<i class="fas fa-magic"></i> BASE RÁPIDA:`;
+      t14 = space();
+      button2 = element("button");
+      button2.textContent = "Grade";
+      t16 = space();
+      button3 = element("button");
+      button3.textContent = "Pentagrama";
+      t18 = space();
+      button4 = element("button");
+      button4.textContent = "Círculo";
+      t20 = space();
+      button5 = element("button");
+      button5.textContent = "Dock Inferior";
+      t22 = space();
+      button6 = element("button");
+      button6.textContent = "Lateral Esq.";
+      t24 = space();
+      button7 = element("button");
+      button7.textContent = "Asas Laterais";
+      t26 = space();
+      span4 = element("span");
+      span4.innerHTML = `Arraste qualquer ícone. Linhas guias acendem ao alinhar com o centro ou outros ícones (segure <b>ALT</b> para mover livre).`;
+      t30 = space();
+      div10 = element("div");
+      html_tag = new HtmlTag(false);
+      t31 = space();
+      div9 = element("div");
+      div7 = element("div");
+      div4 = element("div");
+      div4.innerHTML = `<span class="led svelte-hpf20o"></span> ONLINE`;
+      t33 = space();
+      div5 = element("div");
+      t34 = text("MULTIVERSUS OS // ");
+      t35 = text(t35_value);
+      t36 = space();
+      div6 = element("div");
+      div6.textContent = "PREVIEW DE FICHA";
+      t38 = space();
+      div8 = element("div");
+      if (if_block0) if_block0.c();
+      t39 = space();
+      if (if_block1) if_block1.c();
+      t40 = space();
+      if (if_block2) if_block2.c();
+      t41 = space();
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      attr(i0, "class", "fas fa-arrows-alt");
+      attr(div0, "class", "ilm-title svelte-hpf20o");
+      attr(input0, "type", "checkbox");
+      attr(label0, "class", "ilm-toggle svelte-hpf20o");
+      attr(label0, "title", "Ativar/desativar imã de alinhamento (ou segure ALT enquanto arrasta)");
+      attr(input1, "type", "checkbox");
+      attr(label1, "class", "ilm-toggle svelte-hpf20o");
+      attr(label1, "title", "Exibir grade guia 10% no fundo");
+      attr(button0, "type", "button");
+      attr(button0, "class", "ilm-btn apply svelte-hpf20o");
+      attr(button1, "type", "button");
+      attr(button1, "class", "ilm-btn close svelte-hpf20o");
+      attr(div1, "class", "ilm-controls svelte-hpf20o");
+      attr(div2, "class", "ilm-header svelte-hpf20o");
+      attr(span3, "class", "ilm-presets-lbl svelte-hpf20o");
+      attr(button2, "type", "button");
+      attr(button2, "class", "svelte-hpf20o");
+      attr(button3, "type", "button");
+      attr(button3, "class", "svelte-hpf20o");
+      attr(button4, "type", "button");
+      attr(button4, "class", "svelte-hpf20o");
+      attr(button5, "type", "button");
+      attr(button5, "class", "svelte-hpf20o");
+      attr(button6, "type", "button");
+      attr(button6, "class", "svelte-hpf20o");
+      attr(button7, "type", "button");
+      attr(button7, "class", "svelte-hpf20o");
+      attr(span4, "class", "ilm-hint svelte-hpf20o");
+      attr(div3, "class", "ilm-presets-bar svelte-hpf20o");
+      html_tag.a = t31;
+      attr(div7, "class", "ilm-status-bar status-bar svelte-hpf20o");
+      attr(div8, "class", "ilm-canvas desktop-grid layout-custom svelte-hpf20o");
+      toggle_class(
+        div8,
+        "show-grid",
+        /*showHelperGrid*/
+        ctx[18]
+      );
+      attr(div9, "class", div9_class_value = "ilm-sheet-shell root-terminal theme-" + /*activePreviewKey*/
+      ctx[11] + " svelte-hpf20o");
+      attr(
+        div9,
+        "style",
+        /*previewSheetVars*/
+        ctx[23]
+      );
+      attr(div10, "class", "ilm-stage-wrap svelte-hpf20o");
+      attr(div11, "class", "icon-layout-modal svelte-hpf20o");
+      attr(div12, "class", "icon-layout-modal-backdrop svelte-hpf20o");
+    },
+    m(target, anchor) {
+      insert(target, div12, anchor);
+      append(div12, div11);
+      append(div11, div2);
+      append(div2, div0);
+      append(div0, i0);
+      append(div0, t0);
+      append(div0, span0);
+      append(span0, t1);
+      append(span0, t2);
+      append(div2, t3);
+      append(div2, div1);
+      append(div1, label0);
+      append(label0, input0);
+      input0.checked = /*snapEnabled*/
+      ctx[17];
+      append(label0, t4);
+      append(label0, span1);
+      append(div1, t6);
+      append(div1, label1);
+      append(label1, input1);
+      input1.checked = /*showHelperGrid*/
+      ctx[18];
+      append(label1, t7);
+      append(label1, span2);
+      append(div1, t9);
+      append(div1, button0);
+      append(div1, t11);
+      append(div1, button1);
+      append(div11, t12);
+      append(div11, div3);
+      append(div3, span3);
+      append(div3, t14);
+      append(div3, button2);
+      append(div3, t16);
+      append(div3, button3);
+      append(div3, t18);
+      append(div3, button4);
+      append(div3, t20);
+      append(div3, button5);
+      append(div3, t22);
+      append(div3, button6);
+      append(div3, t24);
+      append(div3, button7);
+      append(div3, t26);
+      append(div3, span4);
+      append(div11, t30);
+      append(div11, div10);
+      html_tag.m(
+        /*previewSheetScopedCSS*/
+        ctx[22],
+        div10
+      );
+      append(div10, t31);
+      append(div10, div9);
+      append(div9, div7);
+      append(div7, div4);
+      append(div7, t33);
+      append(div7, div5);
+      append(div5, t34);
+      append(div5, t35);
+      append(div7, t36);
+      append(div7, div6);
+      append(div9, t38);
+      append(div9, div8);
+      if (if_block0) if_block0.m(div8, null);
+      append(div8, t39);
+      if (if_block1) if_block1.m(div8, null);
+      append(div8, t40);
+      if (if_block2) if_block2.m(div8, null);
+      append(div8, t41);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(div8, null);
+        }
+      }
+      ctx[132](div8);
+      if (!mounted) {
+        dispose = [
+          listen(
+            input0,
+            "change",
+            /*input0_change_handler_1*/
+            ctx[122]
+          ),
+          listen(
+            input1,
+            "change",
+            /*input1_change_handler*/
+            ctx[123]
+          ),
+          listen(
+            button0,
+            "click",
+            /*applyIconLayoutModal*/
+            ctx[45]
+          ),
+          listen(
+            button1,
+            "click",
+            /*click_handler_13*/
+            ctx[124]
+          ),
+          listen(
+            button2,
+            "click",
+            /*click_handler_14*/
+            ctx[125]
+          ),
+          listen(
+            button3,
+            "click",
+            /*click_handler_15*/
+            ctx[126]
+          ),
+          listen(
+            button4,
+            "click",
+            /*click_handler_16*/
+            ctx[127]
+          ),
+          listen(
+            button5,
+            "click",
+            /*click_handler_17*/
+            ctx[128]
+          ),
+          listen(
+            button6,
+            "click",
+            /*click_handler_18*/
+            ctx[129]
+          ),
+          listen(
+            button7,
+            "click",
+            /*click_handler_19*/
+            ctx[130]
+          )
+        ];
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*editSheet*/
+      512 && t2_value !== (t2_value = /*editSheet*/
+      ctx2[9].label + "")) set_data(t2, t2_value);
+      if (dirty[0] & /*snapEnabled*/
+      131072) {
+        input0.checked = /*snapEnabled*/
+        ctx2[17];
+      }
+      if (dirty[0] & /*showHelperGrid*/
+      262144) {
+        input1.checked = /*showHelperGrid*/
+        ctx2[18];
+      }
+      if (dirty[0] & /*previewSheetScopedCSS*/
+      4194304) html_tag.p(
+        /*previewSheetScopedCSS*/
+        ctx2[22]
+      );
+      if (dirty[0] & /*editSheet*/
+      512 && t35_value !== (t35_value = /*editSheet*/
+      ctx2[9].label + "")) set_data(t35, t35_value);
+      if (
+        /*showHelperGrid*/
+        ctx2[18]
+      ) {
+        if (if_block0) ;
+        else {
+          if_block0 = create_if_block_6$c();
+          if_block0.c();
+          if_block0.m(div8, t39);
+        }
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
+      if (
+        /*alignGuides*/
+        ctx2[20].x !== null
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block_5$d(ctx2);
+          if_block1.c();
+          if_block1.m(div8, t40);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
+      }
+      if (
+        /*alignGuides*/
+        ctx2[20].y !== null
+      ) {
+        if (if_block2) {
+          if_block2.p(ctx2, dirty);
+        } else {
+          if_block2 = create_if_block_4$h(ctx2);
+          if_block2.c();
+          if_block2.m(div8, t41);
+        }
+      } else if (if_block2) {
+        if_block2.d(1);
+        if_block2 = null;
+      }
+      if (dirty[0] & /*draftIconPositions, draggingIconId, alignGuides*/
+      1146880 | dirty[1] & /*DESKTOP_ICON_DEFS, onIconPointerDown*/
+      9216) {
+        each_value = ensure_array_like(
+          /*DESKTOP_ICON_DEFS*/
+          ctx2[41]
+        );
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div8, destroy_block, create_each_block$l, null, get_each_context$l);
+      }
+      if (dirty[0] & /*showHelperGrid*/
+      262144) {
+        toggle_class(
+          div8,
+          "show-grid",
+          /*showHelperGrid*/
+          ctx2[18]
+        );
+      }
+      if (dirty[0] & /*activePreviewKey*/
+      2048 && div9_class_value !== (div9_class_value = "ilm-sheet-shell root-terminal theme-" + /*activePreviewKey*/
+      ctx2[11] + " svelte-hpf20o")) {
+        attr(div9, "class", div9_class_value);
+      }
+      if (dirty[0] & /*previewSheetVars*/
+      8388608) {
+        attr(
+          div9,
+          "style",
+          /*previewSheetVars*/
+          ctx2[23]
+        );
+      }
+    },
+    i(local) {
+      if (local) {
+        if (!div12_intro) {
+          add_render_callback(() => {
+            div12_intro = create_in_transition(div12, fade, { duration: 150 });
+            div12_intro.start();
+          });
+        }
+      }
+    },
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(div12);
+      }
+      if (if_block0) if_block0.d();
+      if (if_block1) if_block1.d();
+      if (if_block2) if_block2.d();
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].d();
+      }
+      ctx[132](null);
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
+function create_if_block_6$c(ctx) {
+  let div0;
+  let t_1;
+  let div1;
+  return {
+    c() {
+      div0 = element("div");
+      t_1 = space();
+      div1 = element("div");
+      attr(div0, "class", "ilm-center-axis-x svelte-hpf20o");
+      attr(div1, "class", "ilm-center-axis-y svelte-hpf20o");
+    },
+    m(target, anchor) {
+      insert(target, div0, anchor);
+      insert(target, t_1, anchor);
+      insert(target, div1, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div0);
+        detach(t_1);
+        detach(div1);
+      }
+    }
+  };
+}
+function create_if_block_5$d(ctx) {
+  let div;
+  let span;
+  let t0;
+  let t1_value = (
+    /*alignGuides*/
+    ctx[20].x + ""
+  );
+  let t1;
+  let t2;
+  let t3_value = (
+    /*alignGuides*/
+    ctx[20].centerX ? "• CENTRO" : "• ALINHADO"
+  );
+  let t3;
+  return {
+    c() {
+      div = element("div");
+      span = element("span");
+      t0 = text("X: ");
+      t1 = text(t1_value);
+      t2 = text("% ");
+      t3 = text(t3_value);
+      attr(span, "class", "ilm-snap-badge svelte-hpf20o");
+      attr(div, "class", "ilm-snap-line vertical svelte-hpf20o");
+      set_style(
+        div,
+        "left",
+        /*alignGuides*/
+        ctx[20].x + "%"
+      );
+      toggle_class(
+        div,
+        "is-center",
+        /*alignGuides*/
+        ctx[20].centerX
+      );
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, span);
+      append(span, t0);
+      append(span, t1);
+      append(span, t2);
+      append(span, t3);
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*alignGuides*/
+      1048576 && t1_value !== (t1_value = /*alignGuides*/
+      ctx2[20].x + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*alignGuides*/
+      1048576 && t3_value !== (t3_value = /*alignGuides*/
+      ctx2[20].centerX ? "• CENTRO" : "• ALINHADO")) set_data(t3, t3_value);
+      if (dirty[0] & /*alignGuides*/
+      1048576) {
+        set_style(
+          div,
+          "left",
+          /*alignGuides*/
+          ctx2[20].x + "%"
+        );
+      }
+      if (dirty[0] & /*alignGuides*/
+      1048576) {
+        toggle_class(
+          div,
+          "is-center",
+          /*alignGuides*/
+          ctx2[20].centerX
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_if_block_4$h(ctx) {
+  let div;
+  let span;
+  let t0;
+  let t1_value = (
+    /*alignGuides*/
+    ctx[20].y + ""
+  );
+  let t1;
+  let t2;
+  let t3_value = (
+    /*alignGuides*/
+    ctx[20].centerY ? "• CENTRO" : "• ALINHADO"
+  );
+  let t3;
+  return {
+    c() {
+      div = element("div");
+      span = element("span");
+      t0 = text("Y: ");
+      t1 = text(t1_value);
+      t2 = text("% ");
+      t3 = text(t3_value);
+      attr(span, "class", "ilm-snap-badge svelte-hpf20o");
+      attr(div, "class", "ilm-snap-line horizontal svelte-hpf20o");
+      set_style(
+        div,
+        "top",
+        /*alignGuides*/
+        ctx[20].y + "%"
+      );
+      toggle_class(
+        div,
+        "is-center",
+        /*alignGuides*/
+        ctx[20].centerY
+      );
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, span);
+      append(span, t0);
+      append(span, t1);
+      append(span, t2);
+      append(span, t3);
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*alignGuides*/
+      1048576 && t1_value !== (t1_value = /*alignGuides*/
+      ctx2[20].y + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*alignGuides*/
+      1048576 && t3_value !== (t3_value = /*alignGuides*/
+      ctx2[20].centerY ? "• CENTRO" : "• ALINHADO")) set_data(t3, t3_value);
+      if (dirty[0] & /*alignGuides*/
+      1048576) {
+        set_style(
+          div,
+          "top",
+          /*alignGuides*/
+          ctx2[20].y + "%"
+        );
+      }
+      if (dirty[0] & /*alignGuides*/
+      1048576) {
+        toggle_class(
+          div,
+          "is-center",
+          /*alignGuides*/
+          ctx2[20].centerY
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_if_block_1$r(ctx) {
+  let div;
+  let t0;
+  let t1_value = (
+    /*pos*/
+    ctx[138].x + ""
+  );
+  let t1;
+  let t2;
+  let t3_value = (
+    /*pos*/
+    ctx[138].y + ""
+  );
+  let t3;
+  let t4;
+  let t5;
+  let if_block0 = (
+    /*alignGuides*/
+    ctx[20].x !== null && create_if_block_3$m()
+  );
+  let if_block1 = (
+    /*alignGuides*/
+    ctx[20].y !== null && create_if_block_2$o()
+  );
+  return {
+    c() {
+      div = element("div");
+      t0 = text("X: ");
+      t1 = text(t1_value);
+      t2 = text("% · Y: ");
+      t3 = text(t3_value);
+      t4 = text("%\n                                            ");
+      if (if_block0) if_block0.c();
+      t5 = space();
+      if (if_block1) if_block1.c();
+      attr(div, "class", "ilm-coord-pill svelte-hpf20o");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, t0);
+      append(div, t1);
+      append(div, t2);
+      append(div, t3);
+      append(div, t4);
+      if (if_block0) if_block0.m(div, null);
+      append(div, t5);
+      if (if_block1) if_block1.m(div, null);
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*draftIconPositions*/
+      32768 && t1_value !== (t1_value = /*pos*/
+      ctx2[138].x + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*draftIconPositions*/
+      32768 && t3_value !== (t3_value = /*pos*/
+      ctx2[138].y + "")) set_data(t3, t3_value);
+      if (
+        /*alignGuides*/
+        ctx2[20].x !== null
+      ) {
+        if (if_block0) ;
+        else {
+          if_block0 = create_if_block_3$m();
+          if_block0.c();
+          if_block0.m(div, t5);
+        }
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
+      if (
+        /*alignGuides*/
+        ctx2[20].y !== null
+      ) {
+        if (if_block1) ;
+        else {
+          if_block1 = create_if_block_2$o();
+          if_block1.c();
+          if_block1.m(div, null);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      if (if_block0) if_block0.d();
+      if (if_block1) if_block1.d();
+    }
+  };
+}
+function create_if_block_3$m(ctx) {
+  let span;
+  return {
+    c() {
+      span = element("span");
+      span.textContent = "↔";
+      attr(span, "class", "svelte-hpf20o");
+    },
+    m(target, anchor) {
+      insert(target, span, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(span);
+      }
+    }
+  };
+}
+function create_if_block_2$o(ctx) {
+  let span;
+  return {
+    c() {
+      span = element("span");
+      span.textContent = "↕";
+      attr(span, "class", "svelte-hpf20o");
+    },
+    m(target, anchor) {
+      insert(target, span, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(span);
+      }
+    }
+  };
+}
+function create_each_block$l(key_2, ctx) {
+  let div2;
+  let t0;
+  let div0;
+  let i;
+  let t1;
+  let div1;
+  let span;
+  let t3;
+  let div2_title_value;
+  let mounted;
+  let dispose;
+  let if_block = (
+    /*isDragging*/
+    ctx[139] && create_if_block_1$r(ctx)
+  );
+  function pointerdown_handler(...args) {
+    return (
+      /*pointerdown_handler*/
+      ctx[131](
+        /*ic*/
+        ctx[137],
+        ...args
+      )
+    );
+  }
+  return {
+    key: key_2,
+    first: null,
+    c() {
+      div2 = element("div");
+      if (if_block) if_block.c();
+      t0 = space();
+      div0 = element("div");
+      i = element("i");
+      t1 = space();
+      div1 = element("div");
+      span = element("span");
+      span.textContent = `${/*ic*/
+      ctx[137].label}`;
+      t3 = space();
+      attr(i, "class", "fas " + /*ic*/
+      ctx[137].icon + " svelte-hpf20o");
+      attr(div0, "class", "icon-frame svelte-hpf20o");
+      attr(span, "class", "icon-label svelte-hpf20o");
+      attr(div1, "class", "label-box");
+      attr(div2, "class", "ilm-drag-icon icon-btn svelte-hpf20o");
+      set_style(
+        div2,
+        "left",
+        /*pos*/
+        ctx[138].x + "%"
+      );
+      set_style(
+        div2,
+        "top",
+        /*pos*/
+        ctx[138].y + "%"
+      );
+      attr(div2, "title", div2_title_value = "Arraste para posicionar (" + /*pos*/
+      ctx[138].x + "%, " + /*pos*/
+      ctx[138].y + "%)");
+      toggle_class(
+        div2,
+        "danger",
+        /*ic*/
+        ctx[137].danger
+      );
+      toggle_class(
+        div2,
+        "is-dragging",
+        /*isDragging*/
+        ctx[139]
+      );
+      toggle_class(
+        div2,
+        "is-matched",
+        /*isMatched*/
+        ctx[140]
+      );
+      this.first = div2;
+    },
+    m(target, anchor) {
+      insert(target, div2, anchor);
+      if (if_block) if_block.m(div2, null);
+      append(div2, t0);
+      append(div2, div0);
+      append(div0, i);
+      append(div2, t1);
+      append(div2, div1);
+      append(div1, span);
+      append(div2, t3);
+      if (!mounted) {
+        dispose = listen(div2, "pointerdown", pointerdown_handler);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (
+        /*isDragging*/
+        ctx[139]
+      ) {
+        if (if_block) {
+          if_block.p(ctx, dirty);
+        } else {
+          if_block = create_if_block_1$r(ctx);
+          if_block.c();
+          if_block.m(div2, t0);
+        }
+      } else if (if_block) {
+        if_block.d(1);
+        if_block = null;
+      }
+      if (dirty[0] & /*draftIconPositions*/
+      32768) {
+        set_style(
+          div2,
+          "left",
+          /*pos*/
+          ctx[138].x + "%"
+        );
+      }
+      if (dirty[0] & /*draftIconPositions*/
+      32768) {
+        set_style(
+          div2,
+          "top",
+          /*pos*/
+          ctx[138].y + "%"
+        );
+      }
+      if (dirty[0] & /*draftIconPositions*/
+      32768 && div2_title_value !== (div2_title_value = "Arraste para posicionar (" + /*pos*/
+      ctx[138].x + "%, " + /*pos*/
+      ctx[138].y + "%)")) {
+        attr(div2, "title", div2_title_value);
+      }
+      if (dirty[0] & /*draggingIconId*/
+      65536 | dirty[1] & /*DESKTOP_ICON_DEFS*/
+      1024) {
+        toggle_class(
+          div2,
+          "is-dragging",
+          /*isDragging*/
+          ctx[139]
+        );
+      }
+      if (dirty[0] & /*alignGuides*/
+      1048576 | dirty[1] & /*DESKTOP_ICON_DEFS*/
+      1024) {
+        toggle_class(
+          div2,
+          "is-matched",
+          /*isMatched*/
+          ctx[140]
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div2);
+      }
+      if (if_block) if_block.d();
+      mounted = false;
+      dispose();
     }
   };
 }
@@ -121409,27 +123173,33 @@ function create_fragment$y(ctx) {
   let t6;
   let t7;
   let div1;
-  let button2;
-  let i2;
+  let input0;
   let t8;
-  let t9_value = (
-    /*studioMode*/
-    ctx[0] === "sheet" ? "TEMA DE FICHA" : "TEMA DE TALENTO"
-  );
-  let t9;
+  let button2;
   let t10;
   let button3;
   let t12;
   let button4;
+  let i4;
+  let t13;
+  let t14_value = (
+    /*studioMode*/
+    ctx[0] === "sheet" ? "TEMA DE FICHA" : "TEMA DE TALENTO"
+  );
   let t14;
+  let t15;
+  let button5;
+  let t17;
+  let button6;
+  let t19;
   let div9;
   let aside0;
   let div4;
   let div3;
-  let i5;
-  let t15;
-  let input;
-  let t16;
+  let i7;
+  let t20;
+  let input1;
+  let t21;
   let select;
   let option0;
   let option1;
@@ -121439,39 +123209,40 @@ function create_fragment$y(ctx) {
   let option5;
   let option6;
   let option7;
-  let t25;
+  let t30;
   let div5;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
-  let t26;
+  let t31;
   let section;
   let div6;
-  let button5;
-  let t28;
-  let button6;
-  let t30;
   let button7;
-  let t32;
+  let t33;
   let button8;
-  let t34;
-  let div7;
   let t35;
   let t36;
-  let t37;
-  let footer;
   let button9;
-  let i10;
   let t38;
-  let show_if;
-  let t39;
   let button10;
+  let t40;
+  let div7;
   let t41;
+  let t42;
+  let t43;
+  let footer;
+  let button11;
+  let i12;
+  let t44;
+  let show_if;
+  let t45;
+  let button12;
+  let t47;
   let aside1;
   let div8;
   let span0;
-  let t43;
+  let t49;
   let span1;
-  let t44_value = CustomThemeDB.getAccessRequirementLabel(
+  let t50_value = CustomThemeDB.getAccessRequirementLabel(
     /*studioMode*/
     ctx[0] === "sheet" ? (
       /*editSheet*/
@@ -121481,40 +123252,45 @@ function create_fragment$y(ctx) {
       ctx[10]
     )
   ) + "";
-  let t44;
-  let t45;
+  let t50;
+  let t51;
+  let t52;
   let div10_intro;
   let mounted;
   let dispose;
-  let each_value_6 = ensure_array_like(
+  let each_value_7 = ensure_array_like(
     /*activeListEntries*/
-    ctx[17]
+    ctx[25]
   );
   const get_key = (ctx2) => (
     /*key*/
-    ctx2[126]
+    ctx2[161]
   );
-  for (let i = 0; i < each_value_6.length; i += 1) {
-    let child_ctx = get_each_context_6$5(ctx, each_value_6, i);
+  for (let i = 0; i < each_value_7.length; i += 1) {
+    let child_ctx = get_each_context_7$5(ctx, each_value_7, i);
     let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i] = create_each_block_6$5(key, child_ctx));
+    each_1_lookup.set(key, each_blocks[i] = create_each_block_7$5(key, child_ctx));
   }
+  let if_block0 = (
+    /*studioMode*/
+    ctx[0] === "sheet" && create_if_block_22$3(ctx)
+  );
   function select_block_type(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
-    ) return create_if_block_8$a;
+    ) return create_if_block_15$5;
     return create_else_block_5$1;
   }
   let current_block_type = select_block_type(ctx);
-  let if_block0 = current_block_type(ctx);
-  let if_block1 = (
-    /*editorSubTab*/
-    ctx[12] === "access" && create_if_block_5$d(get_if_ctx$4(ctx))
-  );
+  let if_block1 = current_block_type(ctx);
   let if_block2 = (
     /*editorSubTab*/
-    ctx[12] === "code" && create_if_block_3$m(ctx)
+    ctx[12] === "access" && create_if_block_12$6(get_if_ctx$4(ctx))
+  );
+  let if_block3 = (
+    /*editorSubTab*/
+    ctx[12] === "code" && create_if_block_10$7(ctx)
   );
   function select_block_type_7(ctx2, dirty) {
     if (dirty[0] & /*studioMode, selectedKey*/
@@ -121522,7 +123298,7 @@ function create_fragment$y(ctx) {
     if (
       /*isCreatingNew*/
       ctx2[7]
-    ) return create_if_block_1$r;
+    ) return create_if_block_8$a;
     if (show_if == null) show_if = !!/*studioMode*/
     (ctx2[0] === "sheet" ? CustomThemeDB.isBuiltinSheetTheme(
       /*selectedKey*/
@@ -121531,20 +123307,24 @@ function create_fragment$y(ctx) {
       /*selectedKey*/
       ctx2[6]
     ));
-    if (show_if) return create_if_block_2$o;
+    if (show_if) return create_if_block_9$8;
     return create_else_block_1$a;
   }
-  let current_block_type_1 = select_block_type_7(ctx, [-1, -1, -1, -1, -1]);
-  let if_block3 = current_block_type_1(ctx);
+  let current_block_type_1 = select_block_type_7(ctx, [-1, -1, -1, -1, -1, -1]);
+  let if_block4 = current_block_type_1(ctx);
   function select_block_type_8(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
-    ) return create_if_block$w;
+    ) return create_if_block_7$c;
     return create_else_block$n;
   }
   let current_block_type_2 = select_block_type_8(ctx);
-  let if_block4 = current_block_type_2(ctx);
+  let if_block5 = current_block_type_2(ctx);
+  let if_block6 = (
+    /*showIconLayoutModal*/
+    ctx[14] && create_if_block$w(ctx)
+  );
   return {
     c() {
       div10 = element("div");
@@ -121563,25 +123343,33 @@ function create_fragment$y(ctx) {
       t6 = text(")");
       t7 = space();
       div1 = element("div");
+      input0 = element("input");
+      t8 = space();
       button2 = element("button");
-      i2 = element("i");
-      t8 = text(" + CRIAR ");
-      t9 = text(t9_value);
+      button2.innerHTML = `<i class="fas fa-file-import"></i> IMPORTAR JSON`;
       t10 = space();
       button3 = element("button");
-      button3.innerHTML = `<i class="fas fa-copy"></i> DUPLICAR`;
+      button3.innerHTML = `<i class="fas fa-file-export"></i> EXPORTAR JSON`;
       t12 = space();
       button4 = element("button");
-      button4.innerHTML = `<i class="fas fa-save"></i> SALVAR TEMA`;
-      t14 = space();
+      i4 = element("i");
+      t13 = text(" + CRIAR ");
+      t14 = text(t14_value);
+      t15 = space();
+      button5 = element("button");
+      button5.innerHTML = `<i class="fas fa-copy"></i> DUPLICAR`;
+      t17 = space();
+      button6 = element("button");
+      button6.innerHTML = `<i class="fas fa-save"></i> SALVAR TEMA`;
+      t19 = space();
       div9 = element("div");
       aside0 = element("aside");
       div4 = element("div");
       div3 = element("div");
-      i5 = element("i");
-      t15 = space();
-      input = element("input");
-      t16 = space();
+      i7 = element("i");
+      t20 = space();
+      input1 = element("input");
+      t21 = space();
       select = element("select");
       option0 = element("option");
       option0.textContent = "Todos os Tiers / Acessos";
@@ -121599,53 +123387,57 @@ function create_fragment$y(ctx) {
       option6.textContent = "🔒 Exclusivo / Loja";
       option7 = element("option");
       option7.textContent = "⭐ Com Jogadores VIP";
-      t25 = space();
+      t30 = space();
       div5 = element("div");
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      t26 = space();
+      t31 = space();
       section = element("section");
       div6 = element("div");
-      button5 = element("button");
-      button5.innerHTML = `<i class="fas fa-palette"></i> 1. IDENTIDADE &amp; CORES`;
-      t28 = space();
-      button6 = element("button");
-      button6.innerHTML = `<i class="fas fa-magic"></i> 2. ANIMAÇÕES &amp; MÓDULOS`;
-      t30 = space();
       button7 = element("button");
-      button7.innerHTML = `<i class="fas fa-ticket-alt"></i> 3. PASSE &amp; JOGADORES`;
-      t32 = space();
+      button7.innerHTML = `<i class="fas fa-palette"></i> 1. IDENTIDADE &amp; CORES`;
+      t33 = space();
       button8 = element("button");
-      button8.innerHTML = `<i class="fas fa-code"></i> 4. CSS AVANÇADO`;
-      t34 = space();
-      div7 = element("div");
-      if_block0.c();
+      button8.innerHTML = `<i class="fas fa-magic"></i> 2. ANIMAÇÕES &amp; MÓDULOS`;
       t35 = space();
-      if (if_block1) if_block1.c();
+      if (if_block0) if_block0.c();
       t36 = space();
-      if (if_block2) if_block2.c();
-      t37 = space();
-      footer = element("footer");
       button9 = element("button");
-      i10 = element("i");
+      button9.innerHTML = `<i class="fas fa-ticket-alt"></i> 3. PASSE &amp; JOGADORES`;
       t38 = space();
-      if_block3.c();
-      t39 = space();
       button10 = element("button");
-      button10.innerHTML = `<i class="fas fa-save"></i> SALVAR E APLICAR NA MESA`;
+      button10.innerHTML = `<i class="fas fa-code"></i> 4. CSS AVANÇADO`;
+      t40 = space();
+      div7 = element("div");
+      if_block1.c();
       t41 = space();
+      if (if_block2) if_block2.c();
+      t42 = space();
+      if (if_block3) if_block3.c();
+      t43 = space();
+      footer = element("footer");
+      button11 = element("button");
+      i12 = element("i");
+      t44 = space();
+      if_block4.c();
+      t45 = space();
+      button12 = element("button");
+      button12.innerHTML = `<i class="fas fa-save"></i> SALVAR E APLICAR NA MESA`;
+      t47 = space();
       aside1 = element("aside");
       div8 = element("div");
       span0 = element("span");
       span0.innerHTML = `<i class="fas fa-eye"></i> LIVE PREVIEW INTERATIVO`;
-      t43 = space();
+      t49 = space();
       span1 = element("span");
-      t44 = text(t44_value);
-      t45 = space();
-      if_block4.c();
+      t50 = text(t50_value);
+      t51 = space();
+      if_block5.c();
+      t52 = space();
+      if (if_block6) if_block6.c();
       attr(i0, "class", "fas fa-desktop");
-      attr(button0, "class", "mode-tab svelte-10rqphc");
+      attr(button0, "class", "mode-tab svelte-hpf20o");
       toggle_class(
         button0,
         "active",
@@ -121653,26 +123445,33 @@ function create_fragment$y(ctx) {
         ctx[0] === "sheet"
       );
       attr(i1, "class", "fas fa-bolt");
-      attr(button1, "class", "mode-tab svelte-10rqphc");
+      attr(button1, "class", "mode-tab svelte-hpf20o");
       toggle_class(
         button1,
         "active",
         /*studioMode*/
         ctx[0] === "talent"
       );
-      attr(div0, "class", "mode-tabs svelte-10rqphc");
-      attr(i2, "class", "fas fa-plus-circle");
-      attr(button2, "class", "action-btn new-btn svelte-10rqphc");
-      attr(button3, "class", "action-btn dup-btn svelte-10rqphc");
-      attr(button3, "title", "Usar tema atual como base para um novo");
-      attr(button4, "class", "action-btn save-btn svelte-10rqphc");
-      attr(div1, "class", "topbar-actions svelte-10rqphc");
-      attr(div2, "class", "studio-topbar svelte-10rqphc");
-      attr(i5, "class", "fas fa-search");
-      attr(input, "type", "text");
-      attr(input, "placeholder", "Buscar tema...");
-      attr(input, "class", "svelte-10rqphc");
-      attr(div3, "class", "search-input-wrap svelte-10rqphc");
+      attr(div0, "class", "mode-tabs svelte-hpf20o");
+      attr(input0, "type", "file");
+      attr(input0, "accept", ".json,application/json");
+      set_style(input0, "display", "none");
+      attr(button2, "class", "action-btn io-btn svelte-hpf20o");
+      attr(button2, "title", "Importar um tema exportado (.json)");
+      attr(button3, "class", "action-btn io-btn svelte-hpf20o");
+      attr(button3, "title", "Exportar o tema atual em arquivo .json");
+      attr(i4, "class", "fas fa-plus-circle");
+      attr(button4, "class", "action-btn new-btn svelte-hpf20o");
+      attr(button5, "class", "action-btn dup-btn svelte-hpf20o");
+      attr(button5, "title", "Usar tema atual como base para um novo");
+      attr(button6, "class", "action-btn save-btn svelte-hpf20o");
+      attr(div1, "class", "topbar-actions svelte-hpf20o");
+      attr(div2, "class", "studio-topbar svelte-hpf20o");
+      attr(i7, "class", "fas fa-search");
+      attr(input1, "type", "text");
+      attr(input1, "placeholder", "Buscar tema...");
+      attr(input1, "class", "svelte-hpf20o");
+      attr(div3, "class", "search-input-wrap svelte-hpf20o");
       option0.__value = "all";
       set_input_value(option0, option0.__value);
       option1.__value = "cobre";
@@ -121689,59 +123488,59 @@ function create_fragment$y(ctx) {
       set_input_value(option6, option6.__value);
       option7.__value = "vip";
       set_input_value(option7, option7.__value);
-      attr(select, "class", "tier-filter-select svelte-10rqphc");
+      attr(select, "class", "tier-filter-select svelte-hpf20o");
       if (
         /*filterTier*/
         ctx[2] === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[33].call(select)
+        ctx[50].call(select)
       ));
-      attr(div4, "class", "sidebar-filters svelte-10rqphc");
-      attr(div5, "class", "themes-list custom-scroll svelte-10rqphc");
-      attr(aside0, "class", "themes-sidebar svelte-10rqphc");
-      attr(button5, "class", "svelte-10rqphc");
-      toggle_class(
-        button5,
-        "active",
-        /*editorSubTab*/
-        ctx[12] === "visual"
-      );
-      attr(button6, "class", "svelte-10rqphc");
-      toggle_class(
-        button6,
-        "active",
-        /*editorSubTab*/
-        ctx[12] === "modular"
-      );
-      attr(button7, "class", "svelte-10rqphc");
+      attr(div4, "class", "sidebar-filters svelte-hpf20o");
+      attr(div5, "class", "themes-list custom-scroll svelte-hpf20o");
+      attr(aside0, "class", "themes-sidebar svelte-hpf20o");
+      attr(button7, "class", "svelte-hpf20o");
       toggle_class(
         button7,
         "active",
         /*editorSubTab*/
-        ctx[12] === "access"
+        ctx[12] === "visual"
       );
-      attr(button8, "class", "svelte-10rqphc");
+      attr(button8, "class", "svelte-hpf20o");
       toggle_class(
         button8,
         "active",
         /*editorSubTab*/
+        ctx[12] === "modular"
+      );
+      attr(button9, "class", "svelte-hpf20o");
+      toggle_class(
+        button9,
+        "active",
+        /*editorSubTab*/
+        ctx[12] === "access"
+      );
+      attr(button10, "class", "svelte-hpf20o");
+      toggle_class(
+        button10,
+        "active",
+        /*editorSubTab*/
         ctx[12] === "code"
       );
-      attr(div6, "class", "editor-subtabs svelte-10rqphc");
-      attr(div7, "class", "editor-body custom-scroll svelte-10rqphc");
-      attr(i10, "class", "fas fa-undo");
-      attr(button9, "type", "button");
-      attr(button9, "class", "reset-del-btn svelte-10rqphc");
-      attr(button10, "type", "button");
-      attr(button10, "class", "action-btn save-btn svelte-10rqphc");
-      attr(footer, "class", "editor-footer svelte-10rqphc");
-      attr(section, "class", "editor-main svelte-10rqphc");
-      attr(span1, "class", "preview-badge svelte-10rqphc");
-      attr(div8, "class", "preview-header svelte-10rqphc");
-      attr(aside1, "class", "preview-sidebar svelte-10rqphc");
-      attr(div9, "class", "studio-workspace svelte-10rqphc");
-      attr(div10, "class", "theme-studio-root svelte-10rqphc");
+      attr(div6, "class", "editor-subtabs svelte-hpf20o");
+      attr(div7, "class", "editor-body custom-scroll svelte-hpf20o");
+      attr(i12, "class", "fas fa-undo");
+      attr(button11, "type", "button");
+      attr(button11, "class", "reset-del-btn svelte-hpf20o");
+      attr(button12, "type", "button");
+      attr(button12, "class", "action-btn save-btn svelte-hpf20o");
+      attr(footer, "class", "editor-footer svelte-hpf20o");
+      attr(section, "class", "editor-main svelte-hpf20o");
+      attr(span1, "class", "preview-badge svelte-hpf20o");
+      attr(div8, "class", "preview-header svelte-hpf20o");
+      attr(aside1, "class", "preview-sidebar svelte-hpf20o");
+      attr(div9, "class", "studio-workspace svelte-hpf20o");
+      attr(div10, "class", "theme-studio-root svelte-hpf20o");
     },
     m(target, anchor) {
       insert(target, div10, anchor);
@@ -121760,28 +123559,35 @@ function create_fragment$y(ctx) {
       append(button1, t6);
       append(div2, t7);
       append(div2, div1);
+      append(div1, input0);
+      ctx[48](input0);
+      append(div1, t8);
       append(div1, button2);
-      append(button2, i2);
-      append(button2, t8);
-      append(button2, t9);
       append(div1, t10);
       append(div1, button3);
       append(div1, t12);
       append(div1, button4);
-      append(div10, t14);
+      append(button4, i4);
+      append(button4, t13);
+      append(button4, t14);
+      append(div1, t15);
+      append(div1, button5);
+      append(div1, t17);
+      append(div1, button6);
+      append(div10, t19);
       append(div10, div9);
       append(div9, aside0);
       append(aside0, div4);
       append(div4, div3);
-      append(div3, i5);
-      append(div3, t15);
-      append(div3, input);
+      append(div3, i7);
+      append(div3, t20);
+      append(div3, input1);
       set_input_value(
-        input,
+        input1,
         /*searchQuery*/
         ctx[1]
       );
-      append(div4, t16);
+      append(div4, t21);
       append(div4, select);
       append(select, option0);
       append(select, option1);
@@ -121797,126 +123603,148 @@ function create_fragment$y(ctx) {
         ctx[2],
         true
       );
-      append(aside0, t25);
+      append(aside0, t30);
       append(aside0, div5);
       for (let i = 0; i < each_blocks.length; i += 1) {
         if (each_blocks[i]) {
           each_blocks[i].m(div5, null);
         }
       }
-      append(div9, t26);
+      append(div9, t31);
       append(div9, section);
       append(section, div6);
-      append(div6, button5);
-      append(div6, t28);
-      append(div6, button6);
-      append(div6, t30);
       append(div6, button7);
-      append(div6, t32);
+      append(div6, t33);
       append(div6, button8);
-      append(section, t34);
+      append(div6, t35);
+      if (if_block0) if_block0.m(div6, null);
+      append(div6, t36);
+      append(div6, button9);
+      append(div6, t38);
+      append(div6, button10);
+      append(section, t40);
       append(section, div7);
-      if_block0.m(div7, null);
-      append(div7, t35);
-      if (if_block1) if_block1.m(div7, null);
-      append(div7, t36);
+      if_block1.m(div7, null);
+      append(div7, t41);
       if (if_block2) if_block2.m(div7, null);
-      append(section, t37);
+      append(div7, t42);
+      if (if_block3) if_block3.m(div7, null);
+      append(section, t43);
       append(section, footer);
-      append(footer, button9);
-      append(button9, i10);
-      append(button9, t38);
-      if_block3.m(button9, null);
-      append(footer, t39);
-      append(footer, button10);
-      append(div9, t41);
+      append(footer, button11);
+      append(button11, i12);
+      append(button11, t44);
+      if_block4.m(button11, null);
+      append(footer, t45);
+      append(footer, button12);
+      append(div9, t47);
       append(div9, aside1);
       append(aside1, div8);
       append(div8, span0);
-      append(div8, t43);
+      append(div8, t49);
       append(div8, span1);
-      append(span1, t44);
-      append(aside1, t45);
-      if_block4.m(aside1, null);
+      append(span1, t50);
+      append(aside1, t51);
+      if_block5.m(aside1, null);
+      append(div10, t52);
+      if (if_block6) if_block6.m(div10, null);
       if (!mounted) {
         dispose = [
           listen(
             button0,
             "click",
             /*click_handler*/
-            ctx[30]
+            ctx[46]
           ),
           listen(
             button1,
             "click",
             /*click_handler_1*/
-            ctx[31]
+            ctx[47]
+          ),
+          listen(
+            input0,
+            "change",
+            /*handleImportThemeFile*/
+            ctx[40]
           ),
           listen(
             button2,
             "click",
-            /*startNewTheme*/
-            ctx[23]
+            /*triggerImportThemeJSON*/
+            ctx[39]
           ),
           listen(
             button3,
             "click",
-            /*duplicateCurrentTheme*/
-            ctx[24]
+            /*exportCurrentThemeJSON*/
+            ctx[38]
           ),
           listen(
             button4,
             "click",
-            /*saveCurrentTheme*/
-            ctx[28]
+            /*startNewTheme*/
+            ctx[31]
           ),
           listen(
-            input,
-            "input",
-            /*input_input_handler*/
+            button5,
+            "click",
+            /*duplicateCurrentTheme*/
             ctx[32]
+          ),
+          listen(
+            button6,
+            "click",
+            /*saveCurrentTheme*/
+            ctx[36]
+          ),
+          listen(
+            input1,
+            "input",
+            /*input1_input_handler*/
+            ctx[49]
           ),
           listen(
             select,
             "change",
             /*select_change_handler*/
-            ctx[33]
-          ),
-          listen(
-            button5,
-            "click",
-            /*click_handler_3*/
-            ctx[35]
-          ),
-          listen(
-            button6,
-            "click",
-            /*click_handler_4*/
-            ctx[36]
+            ctx[50]
           ),
           listen(
             button7,
             "click",
-            /*click_handler_5*/
-            ctx[37]
+            /*click_handler_3*/
+            ctx[52]
           ),
           listen(
             button8,
             "click",
-            /*click_handler_6*/
-            ctx[38]
+            /*click_handler_4*/
+            ctx[53]
           ),
           listen(
             button9,
             "click",
-            /*resetOrDeleteCurrent*/
-            ctx[29]
+            /*click_handler_5*/
+            ctx[54]
           ),
           listen(
             button10,
             "click",
+            /*click_handler_6*/
+            ctx[55]
+          ),
+          listen(
+            button11,
+            "click",
+            /*resetOrDeleteCurrent*/
+            ctx[37]
+          ),
+          listen(
+            button12,
+            "click",
             /*saveCurrentTheme*/
-            ctx[28]
+            ctx[36]
           )
         ];
         mounted = true;
@@ -121952,13 +123780,13 @@ function create_fragment$y(ctx) {
         );
       }
       if (dirty[0] & /*studioMode*/
-      1 && t9_value !== (t9_value = /*studioMode*/
-      ctx2[0] === "sheet" ? "TEMA DE FICHA" : "TEMA DE TALENTO")) set_data(t9, t9_value);
+      1 && t14_value !== (t14_value = /*studioMode*/
+      ctx2[0] === "sheet" ? "TEMA DE FICHA" : "TEMA DE TALENTO")) set_data(t14, t14_value);
       if (dirty[0] & /*searchQuery*/
-      2 && input.value !== /*searchQuery*/
+      2 && input1.value !== /*searchQuery*/
       ctx2[1]) {
         set_input_value(
-          input,
+          input1,
           /*searchQuery*/
           ctx2[1]
         );
@@ -121972,17 +123800,17 @@ function create_fragment$y(ctx) {
         );
       }
       if (dirty[0] & /*studioMode, activeListEntries, isCreatingNew, selectedKey, selectTheme*/
-      4325569) {
-        each_value_6 = ensure_array_like(
+      1107296449) {
+        each_value_7 = ensure_array_like(
           /*activeListEntries*/
-          ctx2[17]
+          ctx2[25]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_6, each_1_lookup, div5, destroy_block, create_each_block_6$5, null, get_each_context_6$5);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_7, each_1_lookup, div5, destroy_block, create_each_block_7$5, null, get_each_context_7$5);
       }
       if (dirty[0] & /*editorSubTab*/
       4096) {
         toggle_class(
-          button5,
+          button7,
           "active",
           /*editorSubTab*/
           ctx2[12] === "visual"
@@ -121991,16 +123819,31 @@ function create_fragment$y(ctx) {
       if (dirty[0] & /*editorSubTab*/
       4096) {
         toggle_class(
-          button6,
+          button8,
           "active",
           /*editorSubTab*/
           ctx2[12] === "modular"
         );
       }
+      if (
+        /*studioMode*/
+        ctx2[0] === "sheet"
+      ) {
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
+        } else {
+          if_block0 = create_if_block_22$3(ctx2);
+          if_block0.c();
+          if_block0.m(div6, t36);
+        }
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
       if (dirty[0] & /*editorSubTab*/
       4096) {
         toggle_class(
-          button7,
+          button9,
           "active",
           /*editorSubTab*/
           ctx2[12] === "access"
@@ -122009,72 +123852,72 @@ function create_fragment$y(ctx) {
       if (dirty[0] & /*editorSubTab*/
       4096) {
         toggle_class(
-          button8,
+          button10,
           "active",
           /*editorSubTab*/
           ctx2[12] === "code"
         );
       }
-      if (current_block_type === (current_block_type = select_block_type(ctx2)) && if_block0) {
-        if_block0.p(ctx2, dirty);
+      if (current_block_type === (current_block_type = select_block_type(ctx2)) && if_block1) {
+        if_block1.p(ctx2, dirty);
       } else {
-        if_block0.d(1);
-        if_block0 = current_block_type(ctx2);
-        if (if_block0) {
-          if_block0.c();
-          if_block0.m(div7, t35);
+        if_block1.d(1);
+        if_block1 = current_block_type(ctx2);
+        if (if_block1) {
+          if_block1.c();
+          if_block1.m(div7, t41);
         }
       }
       if (
         /*editorSubTab*/
         ctx2[12] === "access"
       ) {
-        if (if_block1) {
-          if_block1.p(get_if_ctx$4(ctx2), dirty);
-          if (dirty[0] & /*editorSubTab*/
-          4096) {
-            transition_in(if_block1, 1);
-          }
-        } else {
-          if_block1 = create_if_block_5$d(get_if_ctx$4(ctx2));
-          if_block1.c();
-          transition_in(if_block1, 1);
-          if_block1.m(div7, t36);
-        }
-      } else if (if_block1) {
-        if_block1.d(1);
-        if_block1 = null;
-      }
-      if (
-        /*editorSubTab*/
-        ctx2[12] === "code"
-      ) {
         if (if_block2) {
-          if_block2.p(ctx2, dirty);
+          if_block2.p(get_if_ctx$4(ctx2), dirty);
           if (dirty[0] & /*editorSubTab*/
           4096) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_3$m(ctx2);
+          if_block2 = create_if_block_12$6(get_if_ctx$4(ctx2));
           if_block2.c();
           transition_in(if_block2, 1);
-          if_block2.m(div7, null);
+          if_block2.m(div7, t42);
         }
       } else if (if_block2) {
         if_block2.d(1);
         if_block2 = null;
       }
-      if (current_block_type_1 !== (current_block_type_1 = select_block_type_7(ctx2, dirty))) {
-        if_block3.d(1);
-        if_block3 = current_block_type_1(ctx2);
+      if (
+        /*editorSubTab*/
+        ctx2[12] === "code"
+      ) {
         if (if_block3) {
+          if_block3.p(ctx2, dirty);
+          if (dirty[0] & /*editorSubTab*/
+          4096) {
+            transition_in(if_block3, 1);
+          }
+        } else {
+          if_block3 = create_if_block_10$7(ctx2);
           if_block3.c();
-          if_block3.m(button9, null);
+          transition_in(if_block3, 1);
+          if_block3.m(div7, null);
+        }
+      } else if (if_block3) {
+        if_block3.d(1);
+        if_block3 = null;
+      }
+      if (current_block_type_1 !== (current_block_type_1 = select_block_type_7(ctx2, dirty))) {
+        if_block4.d(1);
+        if_block4 = current_block_type_1(ctx2);
+        if (if_block4) {
+          if_block4.c();
+          if_block4.m(button11, null);
         }
       }
       if (dirty[0] & /*studioMode, editSheet, editTalent*/
-      1537 && t44_value !== (t44_value = CustomThemeDB.getAccessRequirementLabel(
+      1537 && t50_value !== (t50_value = CustomThemeDB.getAccessRequirementLabel(
         /*studioMode*/
         ctx2[0] === "sheet" ? (
           /*editSheet*/
@@ -122083,21 +123926,42 @@ function create_fragment$y(ctx) {
           /*editTalent*/
           ctx2[10]
         )
-      ) + "")) set_data(t44, t44_value);
-      if (current_block_type_2 === (current_block_type_2 = select_block_type_8(ctx2)) && if_block4) {
-        if_block4.p(ctx2, dirty);
+      ) + "")) set_data(t50, t50_value);
+      if (current_block_type_2 === (current_block_type_2 = select_block_type_8(ctx2)) && if_block5) {
+        if_block5.p(ctx2, dirty);
       } else {
-        if_block4.d(1);
-        if_block4 = current_block_type_2(ctx2);
-        if (if_block4) {
-          if_block4.c();
-          if_block4.m(aside1, null);
+        if_block5.d(1);
+        if_block5 = current_block_type_2(ctx2);
+        if (if_block5) {
+          if_block5.c();
+          if_block5.m(aside1, null);
         }
+      }
+      if (
+        /*showIconLayoutModal*/
+        ctx2[14]
+      ) {
+        if (if_block6) {
+          if_block6.p(ctx2, dirty);
+          if (dirty[0] & /*showIconLayoutModal*/
+          16384) {
+            transition_in(if_block6, 1);
+          }
+        } else {
+          if_block6 = create_if_block$w(ctx2);
+          if_block6.c();
+          transition_in(if_block6, 1);
+          if_block6.m(div10, null);
+        }
+      } else if (if_block6) {
+        if_block6.d(1);
+        if_block6 = null;
       }
     },
     i(local) {
-      transition_in(if_block1);
       transition_in(if_block2);
+      transition_in(if_block3);
+      transition_in(if_block6);
       if (local) {
         if (!div10_intro) {
           add_render_callback(() => {
@@ -122112,14 +123976,17 @@ function create_fragment$y(ctx) {
       if (detaching) {
         detach(div10);
       }
+      ctx[48](null);
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
-      if_block0.d();
-      if (if_block1) if_block1.d();
+      if (if_block0) if_block0.d();
+      if_block1.d();
       if (if_block2) if_block2.d();
-      if_block3.d();
+      if (if_block3) if_block3.d();
       if_block4.d();
+      if_block5.d();
+      if (if_block6) if_block6.d();
       mounted = false;
       run_all(dispose);
     }
@@ -122150,6 +124017,7 @@ function createEmptySheetTheme() {
       enabled: true,
       shapePreset: "rounded-glass",
       iconShape: "clipped",
+      iconLayout: "grid",
       bgAnimation: "embers",
       hoverAnimation: "heat-wave",
       scannerAnimation: "burn-aura",
@@ -122340,7 +124208,7 @@ function instance$y($$self, $$props, $$invalidate) {
     }
   }
   function selectTheme(key, mode = studioMode) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D, _E, _F;
     $$invalidate(7, isCreatingNew = false);
     $$invalidate(6, selectedKey = key);
     if (mode === "sheet") {
@@ -122371,11 +124239,13 @@ function instance$y($$self, $$props, $$invalidate) {
           enabled: Boolean((_f = src == null ? void 0 : src.modularConfig) == null ? void 0 : _f.enabled),
           shapePreset: ((_g = src == null ? void 0 : src.modularConfig) == null ? void 0 : _g.shapePreset) || "rounded-glass",
           iconShape: ((_h = src == null ? void 0 : src.modularConfig) == null ? void 0 : _h.iconShape) || "clipped",
-          bgAnimation: ((_i = src == null ? void 0 : src.modularConfig) == null ? void 0 : _i.bgAnimation) || "none",
-          hoverAnimation: ((_j = src == null ? void 0 : src.modularConfig) == null ? void 0 : _j.hoverAnimation) || "neon-glow",
-          scannerAnimation: ((_k = src == null ? void 0 : src.modularConfig) == null ? void 0 : _k.scannerAnimation) || "pulse-ring",
-          barStyle: ((_l = src == null ? void 0 : src.modularConfig) == null ? void 0 : _l.barStyle) || "gradient-flow",
-          overlayImageUrl: ((_m = src == null ? void 0 : src.modularConfig) == null ? void 0 : _m.overlayImageUrl) || ""
+          iconLayout: ((_i = src == null ? void 0 : src.modularConfig) == null ? void 0 : _i.iconLayout) || (src == null ? void 0 : src.iconLayout) || "grid",
+          customIconPositions: ((_j = src == null ? void 0 : src.modularConfig) == null ? void 0 : _j.customIconPositions) ? JSON.parse(JSON.stringify(src.modularConfig.customIconPositions)) : {},
+          bgAnimation: ((_k = src == null ? void 0 : src.modularConfig) == null ? void 0 : _k.bgAnimation) || "none",
+          hoverAnimation: ((_l = src == null ? void 0 : src.modularConfig) == null ? void 0 : _l.hoverAnimation) || "neon-glow",
+          scannerAnimation: ((_m = src == null ? void 0 : src.modularConfig) == null ? void 0 : _m.scannerAnimation) || "pulse-ring",
+          barStyle: ((_n = src == null ? void 0 : src.modularConfig) == null ? void 0 : _n.barStyle) || "gradient-flow",
+          overlayImageUrl: ((_o = src == null ? void 0 : src.modularConfig) == null ? void 0 : _o.overlayImageUrl) || ""
         },
         rawExtraCSS: (src == null ? void 0 : src.rawExtraCSS) !== void 0 ? src.rawExtraCSS : (src == null ? void 0 : src.extraCSS) || ""
       });
@@ -122391,23 +124261,23 @@ function instance$y($$self, $$props, $$invalidate) {
         allowedUsers: Array.isArray(src == null ? void 0 : src.allowedUsers) ? [...src.allowedUsers] : [],
         hideWhenLocked: Boolean(src == null ? void 0 : src.hideWhenLocked),
         modularConfig: {
-          bgStyle: ((_n = src == null ? void 0 : src.modularConfig) == null ? void 0 : _n.bgStyle) || "linear-v",
-          bgColor1: ((_o = src == null ? void 0 : src.modularConfig) == null ? void 0 : _o.bgColor1) || "#08080c",
-          bgColor2: ((_p = src == null ? void 0 : src.modularConfig) == null ? void 0 : _p.bgColor2) || "#181824",
-          borderColor: ((_q = src == null ? void 0 : src.modularConfig) == null ? void 0 : _q.borderColor) || col,
-          accentColor: ((_r = src == null ? void 0 : src.modularConfig) == null ? void 0 : _r.accentColor) || col,
-          nameColor: ((_s = src == null ? void 0 : src.modularConfig) == null ? void 0 : _s.nameColor) || "#ffffff",
-          borderStyle: ((_t = src == null ? void 0 : src.modularConfig) == null ? void 0 : _t.borderStyle) || "solid",
-          cardRadius: ((_u = src == null ? void 0 : src.modularConfig) == null ? void 0 : _u.cardRadius) || "6px",
-          iconBoxShape: ((_v = src == null ? void 0 : src.modularConfig) == null ? void 0 : _v.iconBoxShape) || "rounded",
-          cardAnimation: ((_w = src == null ? void 0 : src.modularConfig) == null ? void 0 : _w.cardAnimation) || "holo-shine",
-          fontFamily: ((_x = src == null ? void 0 : src.modularConfig) == null ? void 0 : _x.fontFamily) || "'Segoe UI', sans-serif",
-          dieNormalColor: ((_y = src == null ? void 0 : src.modularConfig) == null ? void 0 : _y.dieNormalColor) || col,
-          dieNormalAnim: ((_z = src == null ? void 0 : src.modularConfig) == null ? void 0 : _z.dieNormalAnim) || "none",
-          dieHardColor: ((_A = src == null ? void 0 : src.modularConfig) == null ? void 0 : _A.dieHardColor) || "#ffffff",
-          dieHardAnim: ((_B = src == null ? void 0 : src.modularConfig) == null ? void 0 : _B.dieHardAnim) || "none",
-          dieWiggleColor: ((_C = src == null ? void 0 : src.modularConfig) == null ? void 0 : _C.dieWiggleColor) || "#ffcc00",
-          dieWiggleAnim: ((_D = src == null ? void 0 : src.modularConfig) == null ? void 0 : _D.dieWiggleAnim) || "reactor-pulse"
+          bgStyle: ((_p = src == null ? void 0 : src.modularConfig) == null ? void 0 : _p.bgStyle) || "linear-v",
+          bgColor1: ((_q = src == null ? void 0 : src.modularConfig) == null ? void 0 : _q.bgColor1) || "#08080c",
+          bgColor2: ((_r = src == null ? void 0 : src.modularConfig) == null ? void 0 : _r.bgColor2) || "#181824",
+          borderColor: ((_s = src == null ? void 0 : src.modularConfig) == null ? void 0 : _s.borderColor) || col,
+          accentColor: ((_t = src == null ? void 0 : src.modularConfig) == null ? void 0 : _t.accentColor) || col,
+          nameColor: ((_u = src == null ? void 0 : src.modularConfig) == null ? void 0 : _u.nameColor) || "#ffffff",
+          borderStyle: ((_v = src == null ? void 0 : src.modularConfig) == null ? void 0 : _v.borderStyle) || "solid",
+          cardRadius: ((_w = src == null ? void 0 : src.modularConfig) == null ? void 0 : _w.cardRadius) || "6px",
+          iconBoxShape: ((_x = src == null ? void 0 : src.modularConfig) == null ? void 0 : _x.iconBoxShape) || "rounded",
+          cardAnimation: ((_y = src == null ? void 0 : src.modularConfig) == null ? void 0 : _y.cardAnimation) || "holo-shine",
+          fontFamily: ((_z = src == null ? void 0 : src.modularConfig) == null ? void 0 : _z.fontFamily) || "'Segoe UI', sans-serif",
+          dieNormalColor: ((_A = src == null ? void 0 : src.modularConfig) == null ? void 0 : _A.dieNormalColor) || col,
+          dieNormalAnim: ((_B = src == null ? void 0 : src.modularConfig) == null ? void 0 : _B.dieNormalAnim) || "none",
+          dieHardColor: ((_C = src == null ? void 0 : src.modularConfig) == null ? void 0 : _C.dieHardColor) || "#ffffff",
+          dieHardAnim: ((_D = src == null ? void 0 : src.modularConfig) == null ? void 0 : _D.dieHardAnim) || "none",
+          dieWiggleColor: ((_E = src == null ? void 0 : src.modularConfig) == null ? void 0 : _E.dieWiggleColor) || "#ffcc00",
+          dieWiggleAnim: ((_F = src == null ? void 0 : src.modularConfig) == null ? void 0 : _F.dieWiggleAnim) || "reactor-pulse"
         },
         css: (src == null ? void 0 : src.css) || ""
       });
@@ -122505,9 +124375,421 @@ function instance$y($$self, $$props, $$invalidate) {
       ui.notifications.info(isBuiltin ? `Tema [${key}] restaurado para o original.` : `Tema [${key}] removido.`);
     }
   }
+  let importFileInputEl = null;
+  function exportCurrentThemeJSON() {
+    const key = (isCreatingNew ? newKeyInput : selectedKey || "tema").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_") || "tema";
+    const payload = studioMode === "sheet" ? {
+      mvThemeExport: true,
+      version: 1,
+      kind: "sheet",
+      key,
+      theme: {
+        ...JSON.parse(JSON.stringify(editSheet)),
+        class: `theme-${key}`,
+        extraCSS: editSheet.rawExtraCSS || ""
+      }
+    } : {
+      mvThemeExport: true,
+      version: 1,
+      kind: "talent",
+      key,
+      theme: JSON.parse(JSON.stringify(editTalent))
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${key}_${studioMode === "sheet" ? "Tema_Ficha" : "Tema_Talento"}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+    ui.notifications.info(`Tema [${key}] exportado em JSON!`);
+  }
+  function triggerImportThemeJSON() {
+    importFileInputEl == null ? void 0 : importFileInputEl.click();
+  }
+  async function handleImportThemeFile(e) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C;
+    const file = (_b = (_a = e.target) == null ? void 0 : _a.files) == null ? void 0 : _b[0];
+    if (!file) return;
+    try {
+      const text2 = await file.text();
+      const parsed = JSON.parse(text2);
+      const kind = parsed.kind === "talent" ? "talent" : "sheet";
+      const rawTheme = parsed.theme || parsed;
+      const importedKey = String(parsed.key || rawTheme.key || file.name.replace(/\.json$/i, "")).trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+      $$invalidate(0, studioMode = kind);
+      $$invalidate(7, isCreatingNew = true);
+      $$invalidate(8, newKeyInput = importedKey);
+      $$invalidate(6, selectedKey = importedKey);
+      $$invalidate(12, editorSubTab = "visual");
+      if (kind === "sheet") {
+        $$invalidate(9, editSheet = {
+          label: rawTheme.label || importedKey.toUpperCase(),
+          class: `theme-${importedKey}`,
+          desc: rawTheme.desc || "",
+          icon: rawTheme.icon || "fa-terminal",
+          minPassTier: rawTheme.minPassTier || "cobre",
+          allowedUsers: Array.isArray(rawTheme.allowedUsers) ? [...rawTheme.allowedUsers] : [],
+          hideWhenLocked: Boolean(rawTheme.hideWhenLocked),
+          vars: {
+            "--c-primary": "#00ff41",
+            "--c-secondary": "#00bfff",
+            "--c-bg": "#050505",
+            "--c-panel": "rgba(12, 16, 20, 0.85)",
+            "--c-text": "#ffffff",
+            "--font-head": "'Share Tech Mono', monospace",
+            "--font-body": "'Share Tech Mono', monospace",
+            ...rawTheme.vars || {}
+          },
+          modularConfig: {
+            enabled: Boolean((_c = rawTheme.modularConfig) == null ? void 0 : _c.enabled),
+            shapePreset: ((_d = rawTheme.modularConfig) == null ? void 0 : _d.shapePreset) || "rounded-glass",
+            iconShape: ((_e = rawTheme.modularConfig) == null ? void 0 : _e.iconShape) || "clipped",
+            iconLayout: ((_f = rawTheme.modularConfig) == null ? void 0 : _f.iconLayout) || rawTheme.iconLayout || "grid",
+            customIconPositions: ((_g = rawTheme.modularConfig) == null ? void 0 : _g.customIconPositions) ? JSON.parse(JSON.stringify(rawTheme.modularConfig.customIconPositions)) : {},
+            bgAnimation: ((_h = rawTheme.modularConfig) == null ? void 0 : _h.bgAnimation) || "none",
+            hoverAnimation: ((_i = rawTheme.modularConfig) == null ? void 0 : _i.hoverAnimation) || "neon-glow",
+            scannerAnimation: ((_j = rawTheme.modularConfig) == null ? void 0 : _j.scannerAnimation) || "pulse-ring",
+            barStyle: ((_k = rawTheme.modularConfig) == null ? void 0 : _k.barStyle) || "gradient-flow",
+            overlayImageUrl: ((_l = rawTheme.modularConfig) == null ? void 0 : _l.overlayImageUrl) || ""
+          },
+          rawExtraCSS: rawTheme.rawExtraCSS !== void 0 ? rawTheme.rawExtraCSS : rawTheme.extraCSS || ""
+        });
+      } else {
+        const col = rawTheme.color || "#00ff41";
+        $$invalidate(10, editTalent = {
+          label: rawTheme.label || importedKey.toUpperCase(),
+          icon: rawTheme.icon || "fa-bolt",
+          color: col,
+          desc: rawTheme.desc || "",
+          minPassTier: rawTheme.minPassTier || "cobre",
+          allowedUsers: Array.isArray(rawTheme.allowedUsers) ? [...rawTheme.allowedUsers] : [],
+          hideWhenLocked: Boolean(rawTheme.hideWhenLocked),
+          modularConfig: {
+            bgStyle: ((_m = rawTheme.modularConfig) == null ? void 0 : _m.bgStyle) || "linear-v",
+            bgColor1: ((_n = rawTheme.modularConfig) == null ? void 0 : _n.bgColor1) || "#08080c",
+            bgColor2: ((_o = rawTheme.modularConfig) == null ? void 0 : _o.bgColor2) || "#181824",
+            borderColor: ((_p = rawTheme.modularConfig) == null ? void 0 : _p.borderColor) || col,
+            accentColor: ((_q = rawTheme.modularConfig) == null ? void 0 : _q.accentColor) || col,
+            nameColor: ((_r = rawTheme.modularConfig) == null ? void 0 : _r.nameColor) || "#ffffff",
+            borderStyle: ((_s = rawTheme.modularConfig) == null ? void 0 : _s.borderStyle) || "solid",
+            cardRadius: ((_t = rawTheme.modularConfig) == null ? void 0 : _t.cardRadius) || "6px",
+            iconBoxShape: ((_u = rawTheme.modularConfig) == null ? void 0 : _u.iconBoxShape) || "rounded",
+            cardAnimation: ((_v = rawTheme.modularConfig) == null ? void 0 : _v.cardAnimation) || "holo-shine",
+            fontFamily: ((_w = rawTheme.modularConfig) == null ? void 0 : _w.fontFamily) || "'Segoe UI', sans-serif",
+            dieNormalColor: ((_x = rawTheme.modularConfig) == null ? void 0 : _x.dieNormalColor) || col,
+            dieNormalAnim: ((_y = rawTheme.modularConfig) == null ? void 0 : _y.dieNormalAnim) || "none",
+            dieHardColor: ((_z = rawTheme.modularConfig) == null ? void 0 : _z.dieHardColor) || "#ffffff",
+            dieHardAnim: ((_A = rawTheme.modularConfig) == null ? void 0 : _A.dieHardAnim) || "none",
+            dieWiggleColor: ((_B = rawTheme.modularConfig) == null ? void 0 : _B.dieWiggleColor) || "#ffcc00",
+            dieWiggleAnim: ((_C = rawTheme.modularConfig) == null ? void 0 : _C.dieWiggleAnim) || "reactor-pulse"
+          },
+          css: rawTheme.css || ""
+        });
+      }
+      ui.notifications.info(`Tema [${importedKey}] importado! Revise e clique em SALVAR TEMA para aplicar na mesa.`);
+    } catch (err) {
+      console.error("ThemeStudio | Erro ao importar JSON:", err);
+      ui.notifications.error("Arquivo JSON de tema inválido.");
+    } finally {
+      if (e.target) e.target.value = "";
+    }
+  }
+  const DESKTOP_ICON_DEFS = [
+    {
+      id: "combat",
+      icon: "fa-crosshairs",
+      label: "ESTATÍSTICAS DE COMBATE"
+    },
+    {
+      id: "profile",
+      icon: "fa-id-card",
+      label: "PERFIL"
+    },
+    {
+      id: "stats",
+      icon: "fa-dna",
+      label: "ATRIBUTOS"
+    },
+    {
+      id: "inv",
+      icon: "fa-box-open",
+      label: "INVENTÁRIO"
+    },
+    {
+      id: "powers",
+      icon: "fa-bolt",
+      label: "TALENTOS"
+    },
+    {
+      id: "survival",
+      icon: "fa-heartbeat",
+      label: "SOBREVIVENTE"
+    },
+    {
+      id: "archives",
+      icon: "fa-folder-open",
+      label: "NEXUS / DATA"
+    },
+    {
+      id: "testamento",
+      icon: "fa-file-signature",
+      label: "MEMORIAL"
+    },
+    {
+      id: "bonds",
+      icon: "fa-chess-rook",
+      label: "VÍNCULOS & DOSSIÊS"
+    },
+    {
+      id: "base",
+      icon: "fa-warehouse",
+      label: "BASE / GRUPO"
+    },
+    {
+      id: "battlepass",
+      icon: "fa-trophy",
+      label: "BATTLE PASS"
+    },
+    {
+      id: "settings",
+      icon: "fa-cogs",
+      label: "SISTEMA"
+    },
+    {
+      id: "shutdown",
+      icon: "fa-power-off",
+      label: "DESLIGAR",
+      danger: true
+    }
+  ];
+  let showIconLayoutModal = false;
+  let draftIconPositions = {};
+  let draggingIconId = null;
+  let snapEnabled = true;
+  let showHelperGrid = true;
+  let iconCanvasEl = null;
+  let alignGuides = {
+    x: null,
+    y: null,
+    matchedXIds: [],
+    matchedYIds: [],
+    centerX: false,
+    centerY: false
+  };
+  function buildPresetPositions(preset) {
+    const pos = {};
+    const total = DESKTOP_ICON_DEFS.length;
+    DESKTOP_ICON_DEFS.forEach((ic, idx) => {
+      if (preset === "pentagram") {
+        const pts = [
+          { x: 50, y: 15 },
+          { x: 68, y: 39 },
+          { x: 61, y: 74 },
+          { x: 39, y: 74 },
+          { x: 32, y: 39 },
+          { x: 14, y: 20 },
+          { x: 10, y: 40 },
+          { x: 10, y: 60 },
+          { x: 14, y: 80 },
+          { x: 86, y: 20 },
+          { x: 90, y: 40 },
+          { x: 90, y: 60 },
+          { x: 86, y: 80 }
+        ];
+        pos[ic.id] = { ...pts[idx % pts.length] };
+      } else if (preset === "circle") {
+        if (idx === total - 1) {
+          pos[ic.id] = { x: 50, y: 50 };
+        } else {
+          const ang = idx / (total - 1) * Math.PI * 2 - Math.PI / 2;
+          pos[ic.id] = {
+            x: Number((50 + Math.cos(ang) * 34).toFixed(1)),
+            y: Number((50 + Math.sin(ang) * 36).toFixed(1))
+          };
+        }
+      } else if (preset === "dock_bottom") {
+        const row = idx < 7 ? 0 : 1;
+        const col = row === 0 ? idx : idx - 7;
+        const colsInRow = row === 0 ? 7 : total - 7;
+        const x = 12 + col / Math.max(1, colsInRow - 1) * 76;
+        const y = row === 0 ? 70 : 87;
+        pos[ic.id] = { x: Number(x.toFixed(1)), y };
+      } else if (preset === "sidebar_left") {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        pos[ic.id] = {
+          x: col === 0 ? 11 : 24,
+          y: Number((12 + row * 13.5).toFixed(1))
+        };
+      } else if (preset === "twin_wings") {
+        const isRight = idx >= 7;
+        const localIdx = isRight ? idx - 7 : idx;
+        const col = localIdx % 2;
+        const row = Math.floor(localIdx / 2);
+        const x = isRight ? col === 0 ? 76 : 89 : col === 0 ? 11 : 24;
+        const y = Number((18 + row * 21).toFixed(1));
+        pos[ic.id] = { x, y };
+      } else {
+        const col = idx % 5;
+        const row = Math.floor(idx / 5);
+        pos[ic.id] = {
+          x: Number((14 + col * 18).toFixed(1)),
+          y: Number((18 + row * 28).toFixed(1))
+        };
+      }
+    });
+    return pos;
+  }
+  function openIconLayoutEditor() {
+    var _a, _b;
+    const existing = (_a = editSheet.modularConfig) == null ? void 0 : _a.customIconPositions;
+    const hasValid = existing && Object.keys(existing).length >= DESKTOP_ICON_DEFS.length;
+    $$invalidate(15, draftIconPositions = hasValid ? JSON.parse(JSON.stringify(existing)) : buildPresetPositions(((_b = editSheet.modularConfig) == null ? void 0 : _b.iconLayout) || "grid"));
+    $$invalidate(20, alignGuides = {
+      x: null,
+      y: null,
+      matchedXIds: [],
+      matchedYIds: [],
+      centerX: false,
+      centerY: false
+    });
+    $$invalidate(14, showIconLayoutModal = true);
+  }
+  function loadPresetIntoVisualEditor(preset) {
+    $$invalidate(15, draftIconPositions = buildPresetPositions(preset));
+    $$invalidate(20, alignGuides = {
+      x: null,
+      y: null,
+      matchedXIds: [],
+      matchedYIds: [],
+      centerX: false,
+      centerY: false
+    });
+  }
+  function onIconPointerDown(e, iconId) {
+    e.preventDefault();
+    e.stopPropagation();
+    $$invalidate(16, draggingIconId = iconId);
+    const onMove = (ev) => {
+      if (!draggingIconId || !iconCanvasEl) return;
+      const rect = iconCanvasEl.getBoundingClientRect();
+      let rawX = (ev.clientX - rect.left) / rect.width * 100;
+      let rawY = (ev.clientY - rect.top) / rect.height * 100;
+      rawX = Math.max(4, Math.min(96, rawX));
+      rawY = Math.max(7, Math.min(93, rawY));
+      let snappedX = rawX;
+      let snappedY = rawY;
+      let guideX = null;
+      let guideY = null;
+      const matchedXIds = [];
+      const matchedYIds = [];
+      let centerX = false;
+      let centerY = false;
+      const useSnap = snapEnabled && !ev.altKey;
+      const TOL_X = 1.25;
+      const TOL_Y = 1.6;
+      if (useSnap) {
+        if (Math.abs(rawX - 50) <= TOL_X) {
+          snappedX = 50;
+          guideX = 50;
+          centerX = true;
+        }
+        if (Math.abs(rawY - 50) <= TOL_Y) {
+          snappedY = 50;
+          guideY = 50;
+          centerY = true;
+        }
+        let bestDx = guideX !== null ? Math.abs(rawX - guideX) : TOL_X + 1;
+        let bestDy = guideY !== null ? Math.abs(rawY - guideY) : TOL_Y + 1;
+        for (const [otherId, pt] of Object.entries(draftIconPositions)) {
+          if (otherId === draggingIconId || !pt) continue;
+          const dx = Math.abs(rawX - pt.x);
+          if (dx <= TOL_X && dx <= bestDx) {
+            bestDx = dx;
+            snappedX = pt.x;
+            guideX = pt.x;
+            centerX = Math.abs(pt.x - 50) < 0.05;
+          }
+          const dy = Math.abs(rawY - pt.y);
+          if (dy <= TOL_Y && dy <= bestDy) {
+            bestDy = dy;
+            snappedY = pt.y;
+            guideY = pt.y;
+            centerY = Math.abs(pt.y - 50) < 0.05;
+          }
+        }
+        if (guideX !== null) {
+          for (const [otherId, pt] of Object.entries(draftIconPositions)) {
+            if (otherId !== draggingIconId && pt && Math.abs(pt.x - guideX) < 0.15) {
+              matchedXIds.push(otherId);
+            }
+          }
+        }
+        if (guideY !== null) {
+          for (const [otherId, pt] of Object.entries(draftIconPositions)) {
+            if (otherId !== draggingIconId && pt && Math.abs(pt.y - guideY) < 0.15) {
+              matchedYIds.push(otherId);
+            }
+          }
+        }
+      }
+      $$invalidate(15, draftIconPositions = {
+        ...draftIconPositions,
+        [draggingIconId]: {
+          x: Number(snappedX.toFixed(1)),
+          y: Number(snappedY.toFixed(1))
+        }
+      });
+      $$invalidate(20, alignGuides = {
+        x: guideX,
+        y: guideY,
+        matchedXIds,
+        matchedYIds,
+        centerX,
+        centerY
+      });
+    };
+    const onUp = () => {
+      $$invalidate(16, draggingIconId = null);
+      $$invalidate(20, alignGuides = {
+        x: null,
+        y: null,
+        matchedXIds: [],
+        matchedYIds: [],
+        centerX: false,
+        centerY: false
+      });
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  }
+  function applyIconLayoutModal() {
+    $$invalidate(
+      9,
+      editSheet.modularConfig = {
+        ...editSheet.modularConfig,
+        iconLayout: "custom",
+        customIconPositions: JSON.parse(JSON.stringify(draftIconPositions))
+      },
+      editSheet
+    );
+    $$invalidate(14, showIconLayoutModal = false);
+    ui.notifications.info("Layout personalizado de ícones aplicado! Clique em SALVAR TEMA para confirmar.");
+  }
   const click_handler = () => switchStudioMode("sheet");
   const click_handler_1 = () => switchStudioMode("talent");
-  function input_input_handler() {
+  function input0_binding($$value) {
+    binding_callbacks[$$value ? "unshift" : "push"](() => {
+      importFileInputEl = $$value;
+      $$invalidate(13, importFileInputEl);
+    });
+  }
+  function input1_input_handler() {
     searchQuery = this.value;
     $$invalidate(1, searchQuery);
   }
@@ -122520,7 +124802,7 @@ function instance$y($$self, $$props, $$invalidate) {
   const click_handler_4 = () => $$invalidate(12, editorSubTab = "modular");
   const click_handler_5 = () => $$invalidate(12, editorSubTab = "access");
   const click_handler_6 = () => $$invalidate(12, editorSubTab = "code");
-  function input_input_handler_1() {
+  function input_input_handler() {
     newKeyInput = this.value;
     $$invalidate(8, newKeyInput);
   }
@@ -122528,7 +124810,7 @@ function instance$y($$self, $$props, $$invalidate) {
     editSheet.label = this.value;
     $$invalidate(9, editSheet);
   }
-  function input1_input_handler() {
+  function input1_input_handler_1() {
     editSheet.desc = this.value;
     $$invalidate(9, editSheet);
   }
@@ -122606,26 +124888,30 @@ function instance$y($$self, $$props, $$invalidate) {
     $$invalidate(9, editSheet);
   }
   function select2_change_handler() {
-    editSheet.modularConfig.bgAnimation = select_value(this);
+    editSheet.modularConfig.iconLayout = select_value(this);
     $$invalidate(9, editSheet);
   }
   function select3_change_handler() {
-    editSheet.modularConfig.hoverAnimation = select_value(this);
+    editSheet.modularConfig.bgAnimation = select_value(this);
     $$invalidate(9, editSheet);
   }
   function select4_change_handler() {
-    editSheet.modularConfig.scannerAnimation = select_value(this);
+    editSheet.modularConfig.hoverAnimation = select_value(this);
     $$invalidate(9, editSheet);
   }
   function select5_change_handler() {
+    editSheet.modularConfig.scannerAnimation = select_value(this);
+    $$invalidate(9, editSheet);
+  }
+  function select6_change_handler() {
     editSheet.modularConfig.barStyle = select_value(this);
     $$invalidate(9, editSheet);
   }
-  function input1_input_handler_1() {
+  function input1_input_handler_2() {
     editSheet.modularConfig.overlayImageUrl = this.value;
     $$invalidate(9, editSheet);
   }
-  function input_input_handler_2() {
+  function input_input_handler_1() {
     newKeyInput = this.value;
     $$invalidate(8, newKeyInput);
   }
@@ -122633,7 +124919,7 @@ function instance$y($$self, $$props, $$invalidate) {
     editTalent.label = this.value;
     $$invalidate(10, editTalent);
   }
-  function input1_input_handler_2() {
+  function input1_input_handler_3() {
     editTalent.desc = this.value;
     $$invalidate(10, editTalent);
   }
@@ -122662,7 +124948,7 @@ function instance$y($$self, $$props, $$invalidate) {
     editTalent.modularConfig.bgColor1 = this.value;
     $$invalidate(10, editTalent);
   }
-  function input1_input_handler_3() {
+  function input1_input_handler_4() {
     editTalent.modularConfig.bgColor1 = this.value;
     $$invalidate(10, editTalent);
   }
@@ -122722,7 +125008,7 @@ function instance$y($$self, $$props, $$invalidate) {
     editTalent.modularConfig.dieHardColor = this.value;
     $$invalidate(10, editTalent);
   }
-  function select6_change_handler() {
+  function select6_change_handler_1() {
     editTalent.modularConfig.dieHardAnim = select_value(this);
     $$invalidate(10, editTalent);
   }
@@ -122750,7 +125036,7 @@ function instance$y($$self, $$props, $$invalidate) {
     editTalent.hideWhenLocked = this.checked;
     $$invalidate(10, editTalent);
   }
-  function input_input_handler_3() {
+  function input_input_handler_2() {
     playerSearchQuery = this.value;
     $$invalidate(3, playerSearchQuery);
   }
@@ -122773,11 +125059,33 @@ function instance$y($$self, $$props, $$invalidate) {
     editTalent.css = this.value;
     $$invalidate(10, editTalent);
   }
+  function input0_change_handler_1() {
+    snapEnabled = this.checked;
+    $$invalidate(17, snapEnabled);
+  }
+  function input1_change_handler() {
+    showHelperGrid = this.checked;
+    $$invalidate(18, showHelperGrid);
+  }
+  const click_handler_13 = () => $$invalidate(14, showIconLayoutModal = false);
+  const click_handler_14 = () => loadPresetIntoVisualEditor("grid");
+  const click_handler_15 = () => loadPresetIntoVisualEditor("pentagram");
+  const click_handler_16 = () => loadPresetIntoVisualEditor("circle");
+  const click_handler_17 = () => loadPresetIntoVisualEditor("dock_bottom");
+  const click_handler_18 = () => loadPresetIntoVisualEditor("sidebar_left");
+  const click_handler_19 = () => loadPresetIntoVisualEditor("twin_wings");
+  const pointerdown_handler = (ic, e) => onIconPointerDown(e, ic.id);
+  function div8_binding($$value) {
+    binding_callbacks[$$value ? "unshift" : "push"](() => {
+      iconCanvasEl = $$value;
+      $$invalidate(19, iconCanvasEl);
+    });
+  }
   $$self.$$.update = () => {
     var _a;
     if ($$self.$$.dirty[0] & /*studioMode, sheetThemes, talentThemes, searchQuery, filterTier*/
     55) {
-      $$invalidate(17, activeListEntries = Object.entries(studioMode === "sheet" ? sheetThemes : talentThemes).filter(([key, t]) => {
+      $$invalidate(25, activeListEntries = Object.entries(studioMode === "sheet" ? sheetThemes : talentThemes).filter(([key, t]) => {
         var _a2;
         if (!t) return false;
         const q = searchQuery.trim().toLowerCase();
@@ -122789,7 +125097,7 @@ function instance$y($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*playerSearchQuery*/
     8) {
-      $$invalidate(16, allPlayers = (((_a = game.users) == null ? void 0 : _a.contents) || []).filter((u) => !u.isGM).filter((u) => {
+      $$invalidate(24, allPlayers = (((_a = game.users) == null ? void 0 : _a.contents) || []).filter((u) => !u.isGM).filter((u) => {
         var _a2;
         const q = playerSearchQuery.trim().toLowerCase();
         if (!q) return true;
@@ -122803,11 +125111,11 @@ function instance$y($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*editSheet*/
     512) {
-      $$invalidate(15, previewSheetVars = Object.entries(editSheet.vars || {}).map(([k, v]) => `${k}: ${v};`).join(" "));
+      $$invalidate(23, previewSheetVars = Object.entries(editSheet.vars || {}).map(([k, v]) => `${k}: ${v};`).join(" "));
     }
     if ($$self.$$.dirty[0] & /*editSheet, activePreviewKey*/
     2560) {
-      $$invalidate(14, previewSheetScopedCSS = (() => {
+      $$invalidate(22, previewSheetScopedCSS = (() => {
         var _a2;
         const mod = ((_a2 = editSheet.modularConfig) == null ? void 0 : _a2.enabled) ? generateModularSheetCSS(activePreviewKey, editSheet.modularConfig, editSheet.vars) : "";
         return `<style>${editSheet.rawExtraCSS || ""}
@@ -122816,7 +125124,7 @@ ${mod}</style>`;
     }
     if ($$self.$$.dirty[0] & /*editTalent*/
     1024) {
-      $$invalidate(13, previewTalentScopedCSS = (() => {
+      $$invalidate(21, previewTalentScopedCSS = (() => {
         const raw = (editTalent.css || "").replace(/&/g, `.power-card.theme-preview-live`);
         return `<style>${raw}</style>`;
       })());
@@ -122836,6 +125144,14 @@ ${mod}</style>`;
     editTalent,
     activePreviewKey,
     editorSubTab,
+    importFileInputEl,
+    showIconLayoutModal,
+    draftIconPositions,
+    draggingIconId,
+    snapEnabled,
+    showHelperGrid,
+    iconCanvasEl,
+    alignGuides,
     previewTalentScopedCSS,
     previewSheetScopedCSS,
     previewSheetVars,
@@ -122853,18 +125169,27 @@ ${mod}</style>`;
     toggleAllowedUser,
     saveCurrentTheme,
     resetOrDeleteCurrent,
+    exportCurrentThemeJSON,
+    triggerImportThemeJSON,
+    handleImportThemeFile,
+    DESKTOP_ICON_DEFS,
+    openIconLayoutEditor,
+    loadPresetIntoVisualEditor,
+    onIconPointerDown,
+    applyIconLayoutModal,
     click_handler,
     click_handler_1,
-    input_input_handler,
+    input0_binding,
+    input1_input_handler,
     select_change_handler,
     click_handler_2,
     click_handler_3,
     click_handler_4,
     click_handler_5,
     click_handler_6,
-    input_input_handler_1,
+    input_input_handler,
     input0_input_handler,
-    input1_input_handler,
+    input1_input_handler_1,
     input2_input_handler,
     click_handler_7,
     input3_input_handler,
@@ -122888,10 +125213,11 @@ ${mod}</style>`;
     select3_change_handler,
     select4_change_handler,
     select5_change_handler,
-    input1_input_handler_1,
-    input_input_handler_2,
-    input0_input_handler_1,
+    select6_change_handler,
     input1_input_handler_2,
+    input_input_handler_1,
+    input0_input_handler_1,
+    input1_input_handler_3,
     input2_input_handler_1,
     input3_input_handler_1,
     input4_input_handler_1,
@@ -122899,7 +125225,7 @@ ${mod}</style>`;
     select0_change_handler_2,
     select1_change_handler_2,
     input0_input_handler_2,
-    input1_input_handler_3,
+    input1_input_handler_4,
     input2_input_handler_2,
     input3_input_handler_2,
     input4_input_handler_2,
@@ -122914,25 +125240,36 @@ ${mod}</style>`;
     select5_change_handler_1,
     input10_input_handler_1,
     input11_input_handler_1,
-    select6_change_handler,
+    select6_change_handler_1,
     input12_input_handler_1,
     input13_input_handler_1,
     select7_change_handler,
     click_handler_9,
     input_change_handler,
     input_change_handler_1,
-    input_input_handler_3,
+    input_input_handler_2,
     click_handler_10,
     click_handler_11,
     click_handler_12,
     textarea_input_handler,
-    textarea_input_handler_1
+    textarea_input_handler_1,
+    input0_change_handler_1,
+    input1_change_handler,
+    click_handler_13,
+    click_handler_14,
+    click_handler_15,
+    click_handler_16,
+    click_handler_17,
+    click_handler_18,
+    click_handler_19,
+    pointerdown_handler,
+    div8_binding
   ];
 }
 class ThemeStudioApp extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$y, create_fragment$y, safe_not_equal, {}, null, [-1, -1, -1, -1, -1]);
+    init(this, options, instance$y, create_fragment$y, safe_not_equal, {}, null, [-1, -1, -1, -1, -1, -1]);
   }
 }
 function get_each_context_9$4(ctx, list, i) {
@@ -142917,7 +145254,7 @@ function get_each_context_11$2(ctx, list, i) {
   child_ctx[113] = list[i];
   return child_ctx;
 }
-function create_if_block_28$1(ctx) {
+function create_if_block_28$2(ctx) {
   let div;
   let div_transition;
   let current;
@@ -147332,7 +149669,7 @@ function create_fragment$h(ctx) {
   let dispose;
   let if_block0 = (
     /*bgUrl*/
-    ctx[20] && create_if_block_28$1(ctx)
+    ctx[20] && create_if_block_28$2(ctx)
   );
   let if_block1 = game.user.isGM && create_if_block_27$2(ctx);
   function select_block_type(ctx2, dirty) {
@@ -147542,7 +149879,7 @@ function create_fragment$h(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_28$1(ctx2);
+          if_block0 = create_if_block_28$2(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(t1.parentNode, t1);
@@ -161508,7 +163845,7 @@ function create_each_block_10$2(ctx) {
     }
   };
 }
-function create_if_block_29(ctx) {
+function create_if_block_29$1(ctx) {
   let div;
   let div_intro;
   let each_value_9 = ensure_array_like(
@@ -161620,7 +163957,7 @@ function create_each_block_9$2(ctx) {
     }
   };
 }
-function create_if_block_28(ctx) {
+function create_if_block_28$1(ctx) {
   let div1;
   let t0;
   let div0;
@@ -161951,7 +164288,7 @@ function create_each_block_7$2(key_1, ctx) {
   let if_block4 = (
     /*emojiMenuOpenFor*/
     ctx[14] === /*p*/
-    ctx[106].id && create_if_block_29(ctx)
+    ctx[106].id && create_if_block_29$1(ctx)
   );
   function click_handler_14() {
     return (
@@ -161965,7 +164302,7 @@ function create_each_block_7$2(key_1, ctx) {
   let if_block5 = (
     /*activeCommentPost*/
     ctx[9] === /*p*/
-    ctx[106].id && create_if_block_28(ctx)
+    ctx[106].id && create_if_block_28$1(ctx)
   );
   return {
     key: key_1,
@@ -162205,7 +164542,7 @@ function create_each_block_7$2(key_1, ctx) {
             transition_in(if_block4, 1);
           }
         } else {
-          if_block4 = create_if_block_29(ctx);
+          if_block4 = create_if_block_29$1(ctx);
           if_block4.c();
           transition_in(if_block4, 1);
           if_block4.m(div4, null);
@@ -162229,7 +164566,7 @@ function create_each_block_7$2(key_1, ctx) {
             transition_in(if_block5, 1);
           }
         } else {
-          if_block5 = create_if_block_28(ctx);
+          if_block5 = create_if_block_28$1(ctx);
           if_block5.c();
           transition_in(if_block5, 1);
           if_block5.m(div7, t16);
@@ -205532,7 +207869,7 @@ function initTemaGlobalUI() {
           borderW: "1.5px"
         }
       };
-      const TIER_RANK = { cobre: 0, prata: 1, ouro: 2, diamante: 3, gambiarrite: 4, none: 99 };
+      const TIER_RANK = { cobre: 0, prata: 1, ouro: 2, diamante: 3, gambiarrite: 4, exclusivo: 99, none: 99 };
       function getAllThemesCatalog() {
         const catalog = {};
         for (const [k, v] of Object.entries(THEME_PROFILES)) {
@@ -205581,10 +207918,35 @@ function initTemaGlobalUI() {
           return 0;
         }
       }
+      function userOwnsThemeInStash(themeKey, themeLabel, user = game.user) {
+        var _a;
+        if (!user) return false;
+        try {
+          const pData = ((_a = user.getFlag) == null ? void 0 : _a.call(user, NS, "playerData")) || { items: [] };
+          const items = Array.isArray(pData.items) ? pData.items : [];
+          const k = String(themeKey || "").toLowerCase().trim();
+          const lbl = String(themeLabel || "").toLowerCase().trim();
+          return items.some((it) => {
+            var _a2, _b;
+            if (!it) return false;
+            const tag = String(it.systemTag || it.type || ((_a2 = it.system) == null ? void 0 : _a2.category) || "").toLowerCase();
+            if (!tag.includes("tema")) return false;
+            const itKey = String(it.themeKey || ((_b = it.system) == null ? void 0 : _b.themeKey) || "").toLowerCase().trim();
+            const itName = String(it.name || "").toLowerCase().trim();
+            if (itKey && itKey === k) return true;
+            if (k && itName.includes(k)) return true;
+            if (lbl && itName.includes(lbl)) return true;
+            return false;
+          });
+        } catch (_) {
+          return false;
+        }
+      }
       function canUserUseTheme(theme, user = game.user) {
         if (!theme || !user) return false;
         if (user.isGM) return true;
         if (Array.isArray(theme.allowedUsers) && theme.allowedUsers.includes(user.id)) return true;
+        if (userOwnsThemeInStash(theme.key, theme.label, user)) return true;
         const req = TIER_RANK[String(theme.minPassTier || "cobre").toLowerCase()] ?? 0;
         if (req >= 99) return false;
         return getUserPassRank(user) >= req;
@@ -205990,6 +208352,7 @@ function initTemaGlobalUI() {
         const body = document.body;
         body.classList.add("mv-ui-themed");
         body.classList.toggle("mv-ui-lite", isLite);
+        body.dataset.mvUiTheme = theme.key || "terminal";
         body.style.setProperty("--mv-ui-p", theme.primary);
         body.style.setProperty("--mv-ui-s", theme.secondary);
         body.style.setProperty("--mv-ui-bg", theme.bg);
@@ -206803,10 +209166,11 @@ function initChatPatchV5Perfil() {
         }
       }
       function launchGmGlitchAnimation(payload) {
-        var _a, _b;
+        var _a, _b, _c, _d, _e;
         ensureV5CSS();
         (_a = document.getElementById("mv-gm-glitch-stage")) == null ? void 0 : _a.remove();
-        const isArcade = payload.style === "arcade" || payload.style === "auto" && detectThemeKey() === "gameplay";
+        const dicePreset = ((_d = (_c = (_b = window.MVDice3D) == null ? void 0 : _b.getCfg) == null ? void 0 : _c.call(_b)) == null ? void 0 : _d.preset) || "";
+        const isArcade = payload.style === "arcade" || payload.style === "auto" && (detectThemeKey() === "gameplay" || dicePreset === "arcade_pixel");
         const color = payload.color || "#ef4444";
         const diceCount = Math.max(2, Math.min(12, Number(payload.diceCount) || 5));
         const ov = document.createElement("div");
@@ -206823,7 +209187,7 @@ function initChatPatchV5Perfil() {
                 </div>
                 <canvas class="mv-glitch-canvas" width="700" height="220"></canvas>
                 <div style="text-align:center;font-size:10.5px;color:${esc(color)};letter-spacing:1.5px;margin-top:6px;position:relative;z-index:4;">
-                    ${((_b = game.user) == null ? void 0 : _b.isGM) && payload.gmSummary ? `👁️ [SÓ GM]: ${esc(payload.gmSummary)}` : "⚠ RESULTADO PARCIALMENTE OCULTO PELO MESTRE ⚠"}
+                    ${((_e = game.user) == null ? void 0 : _e.isGM) && payload.gmSummary ? `👁️ [SÓ GM]: ${esc(payload.gmSummary)}` : "⚠ RESULTADO PARCIALMENTE OCULTO PELO MESTRE ⚠"}
                 </div>
             </div>`;
         document.body.appendChild(ov);
@@ -206992,10 +209356,8 @@ function initChatPatchV5Perfil() {
         const curId = getSavedChatIdentity();
         const modeSel = overlay.querySelector(".roll-mode-selector select");
         if (isGM && modeSel && !modeSel.querySelector('option[value="gmpartial"]')) {
-          const opt = new Option("🔒 Privado Parcial (Mestre — Revelar por Conjunto)", "gmpartial", true, true);
-          modeSel.prepend(opt);
-          modeSel.value = "gmpartial";
-          modeSel.dispatchEvent(new Event("change", { bubbles: true }));
+          const opt = new Option("🔒 Privado Parcial (Mestre — Revelar por Conjunto)", "gmpartial", false, false);
+          modeSel.append(opt);
         }
         const bar = document.createElement("div");
         bar.className = "mv-re-v5-bar";
@@ -207112,7 +209474,7 @@ function initChatPatchV5Perfil() {
         }
       }
       Hooks.on("preCreateChatMessage", (doc) => {
-        var _a;
+        var _a, _b;
         try {
           const updates = {};
           const id = getSavedChatIdentity();
@@ -207166,7 +209528,7 @@ function initChatPatchV5Perfil() {
               glitchColor: pr.glitchColor
             };
             const gmSummary = sets.length ? sets.map((s) => `${s.w}x${s.h}`).join(" | ") : "FALHA";
-            game.settings.set(NS, GLITCH_CAST_KEY, {
+            const glitchPayload = {
               id: "gl-" + uid(),
               ts: Date.now(),
               speakerName: pr.speakerName,
@@ -207175,7 +209537,13 @@ function initChatPatchV5Perfil() {
               style: pr.glitchStyle,
               diceCount: totalDice,
               gmSummary
-            });
+            };
+            if (glitchPayload.id !== lastGlitchCastId) {
+              lastGlitchCastId = glitchPayload.id;
+              setTimeout(() => launchGmGlitchAnimation(glitchPayload), 40);
+            }
+            (_b = game.socket) == null ? void 0 : _b.emit(`module.${NS}`, { type: "MV_GLITCH_ROLL_CAST", payload: glitchPayload });
+            game.settings.set(NS, GLITCH_CAST_KEY, glitchPayload);
           }
           if (Object.keys(updates).length) doc.updateSource(updates);
         } catch (_) {
@@ -207304,6 +209672,18 @@ function initChatPatchV5Perfil() {
             }
           });
         }
+        if (game.socket && !window._mvGlitchSocketBound) {
+          window._mvGlitchSocketBound = true;
+          game.socket.on(`module.${NS}`, (msg) => {
+            var _a;
+            if ((msg == null ? void 0 : msg.type) === "MV_GLITCH_ROLL_CAST" && ((_a = msg.payload) == null ? void 0 : _a.id)) {
+              const val = msg.payload;
+              if (val.id === lastGlitchCastId || Date.now() - (val.ts || 0) > 18e3) return;
+              lastGlitchCastId = val.id;
+              launchGmGlitchAnimation(val);
+            }
+          });
+        }
         mountChatBarV5();
         document.querySelectorAll("li.chat-message[data-message-id]").forEach((li) => {
           var _a;
@@ -207314,6 +209694,18 @@ function initChatPatchV5Perfil() {
       if (game.ready) boot();
       else Hooks.once("ready", boot);
       setInterval(() => {
+        if (game.socket && !window._mvGlitchSocketBound) {
+          window._mvGlitchSocketBound = true;
+          game.socket.on(`module.${NS}`, (msg) => {
+            var _a;
+            if ((msg == null ? void 0 : msg.type) === "MV_GLITCH_ROLL_CAST" && ((_a = msg.payload) == null ? void 0 : _a.id)) {
+              const val = msg.payload;
+              if (val.id === lastGlitchCastId || Date.now() - (val.ts || 0) > 18e3) return;
+              lastGlitchCastId = val.id;
+              launchGmGlitchAnimation(val);
+            }
+          });
+        }
         mountChatBarV5();
         const re = document.querySelector(".roll-engine-overlay");
         if (re) enhanceRollEngineV5(re);
@@ -210624,6 +213016,7 @@ function initDados3DCore() {
       let lastChatMsgTime = 0;
       document.addEventListener("click", (e) => {
         var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
+        if (window._mvDiceV4Active) return;
         const btn = (_b = (_a = e.target) == null ? void 0 : _a.closest) == null ? void 0 : _b.call(_a, ".roll-engine-overlay .execute-btn");
         if (!btn) return;
         const overlay = btn.closest(".roll-engine-overlay");
@@ -210669,7 +213062,8 @@ function initDados3DCore() {
           }, 180);
         }
       }, true);
-      Hooks.on("preCreateChatMessage", (doc) => {
+      const _v35PreCreate = (doc) => {
+        if (window._mvDiceV4Active) return;
         try {
           if (!String(doc.content || "").includes("ore-chat-card")) return;
           lastChatMsgTime = Date.now();
@@ -210687,9 +213081,12 @@ function initDados3DCore() {
           }
         } catch (_) {
         }
-      });
+      };
+      _v35PreCreate._mvDiceV35 = true;
+      Hooks.on("preCreateChatMessage", _v35PreCreate);
       function watchUI() {
         var _a, _b, _c, _d, _e, _f, _g;
+        if (window._mvDiceV4Active) return;
         mountPermanentChatDiceBtn();
         const overlay = document.querySelector(".roll-engine-overlay");
         if (!overlay) return;
@@ -210823,8 +213220,9 @@ function initDados3DCore() {
         const diceStyle = (meta == null ? void 0 : meta.diceStyle) || { diceColor: theme.primary, numColor: "#ffffff", hdColor: "#b91c1c", wdColor: "#eab308", material: "glossy" };
         return { actionName, actorName, dice, theme, diceStyle, meta };
       }
-      Hooks.on("createChatMessage", (message) => {
+      const _v35Create = (message) => {
         var _a, _b, _c, _d;
+        if (window._mvDiceV4Active) return;
         try {
           const cfg = getCfg();
           if (cfg.skip3D) return;
@@ -210858,7 +213256,9 @@ function initDados3DCore() {
         } catch (err) {
           console.warn("Multiversus | Aviso Three.js ORE v3.5:", err);
         }
-      });
+      };
+      _v35Create._mvDiceV35 = true;
+      Hooks.on("createChatMessage", _v35Create);
       if (game.ready) {
         ensureCSS();
         mountPermanentChatDiceBtn();
@@ -210892,14 +213292,15 @@ function initDados3DAddonV4() {
       const NS = "multiversus-rpg";
       const LS_CFG_KEY = "mv_ore_three3d_cfg_v35";
       const MAX_SIMULTANEOUS = 4;
+      window._mvDiceV4Active = true;
       function detachV35Handlers() {
         ["createChatMessage", "preCreateChatMessage"].forEach((hookName) => {
           var _a2;
           const list = (_a2 = Hooks.events) == null ? void 0 : _a2[hookName];
           if (!Array.isArray(list)) return;
           [...list].forEach((entry) => {
-            const src = String((entry == null ? void 0 : entry.fn) || "");
-            if (src.includes("Aviso Three.js ORE v3.5") || src.includes("fromInteractiveRollerId") && !src.includes("MV_ADDON_V4_TAG")) {
+            var _a3, _b;
+            if (((_a3 = entry == null ? void 0 : entry.fn) == null ? void 0 : _a3._mvDiceV35) && !((_b = entry == null ? void 0 : entry.fn) == null ? void 0 : _b._mvDiceV4)) {
               Hooks.off(hookName, entry.id ?? entry.fn);
             }
           });
@@ -210967,7 +213368,7 @@ function initDados3DAddonV4() {
       const DEFAULT_CFG = {
         skip3D: false,
         muted: false,
-        allowInCombat: false,
+        allowInCombat: true,
         fastMode: false,
         preset: "follow_theme",
         useThemeColors: true,
@@ -211016,6 +213417,7 @@ function initDados3DAddonV4() {
         const theme = getActiveUserTheme();
         const autoNum = getLuminance(theme.primary) > 0.72 ? "#06080f" : "#ffffff";
         return {
+          preset: cfg.preset || "follow_theme",
           diceColor: cfg.useThemeColors ? theme.primary : toHex6(cfg.diceColor, "#1d4ed8"),
           numColor: cfg.useThemeColors ? autoNum : toHex6(cfg.numColor, "#ffffff"),
           hdColor: toHex6(cfg.hdColor, "#b91c1c"),
@@ -211727,7 +214129,7 @@ function initDados3DAddonV4() {
         }
       }
       function launchStageRouter(opts) {
-        var _a2;
+        var _a2, _b;
         ensureV4CSS();
         if (activeStages.size >= MAX_SIMULTANEOUS) {
           if (opts.msgId) revealChatMsg(opts.msgId);
@@ -211737,7 +214139,7 @@ function initDados3DAddonV4() {
           }
           return null;
         }
-        if (((_a2 = opts.theme) == null ? void 0 : _a2.key) === "gameplay") {
+        if (((_a2 = opts.theme) == null ? void 0 : _a2.key) === "gameplay" || ((_b = opts.diceStyle) == null ? void 0 : _b.preset) === "arcade_pixel") {
           return launchArcade2DStage(opts);
         }
         return launchThree3DStage(opts);
@@ -212740,7 +215142,7 @@ function initDados3DAddonV4() {
           }, 180);
         }
       }, true);
-      Hooks.on("preCreateChatMessage", (doc) => {
+      const _v4PreCreate = (doc) => {
         try {
           let content = String(doc.content || "");
           if (!content.includes("ore-chat-card")) return;
@@ -212776,13 +215178,21 @@ function initDados3DAddonV4() {
               fromInteractiveRollerId: inp.skipSelfMsg ? game.user.id : null
             };
             pendingRollInput = null;
+          } else {
+            updates[`flags.${NS}.mvOreMeta`] = {
+              diceStyle: getMyDiceStyle(),
+              themeKey: detectActiveThemeKey(game.user),
+              fromInteractiveRollerId: null
+            };
           }
           if (Object.keys(updates).length) doc.updateSource(updates);
         } catch (_) {
         }
-      });
+      };
+      _v4PreCreate._mvDiceV4 = true;
+      Hooks.on("preCreateChatMessage", _v4PreCreate);
       function parseMessageToRoll(message) {
-        var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j;
+        var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
         const html = String((message == null ? void 0 : message.content) || "");
         if (!html.includes("ore-chat-card")) return null;
         const tmp = document.createElement("div");
@@ -212810,9 +215220,11 @@ function initDados3DAddonV4() {
           let hdLeft = Number(meta == null ? void 0 : meta.hdCount) || 0;
           dice = rawVals.map((v) => v === 10 && hdLeft-- > 0 ? { type: "hd", val: 10 } : { type: "d", val: v });
         }
-        const stamped = (_j = (_i = message.flags) == null ? void 0 : _i[NS]) == null ? void 0 : _j.mvRollTheme;
-        const themeKey = (meta == null ? void 0 : meta.themeKey) || (stamped == null ? void 0 : stamped.key) || "terminal";
-        const theme = (stamped == null ? void 0 : stamped.primary) ? { ...stamped, key: themeKey } : {
+        const authorId = ((_i = message.author) == null ? void 0 : _i.id) || message.user;
+        const isMine = authorId === ((_j = game.user) == null ? void 0 : _j.id);
+        const stamped = (_l = (_k = message.flags) == null ? void 0 : _k[NS]) == null ? void 0 : _l.mvRollTheme;
+        const themeKey = (meta == null ? void 0 : meta.themeKey) || (stamped == null ? void 0 : stamped.key) || (isMine ? detectActiveThemeKey(game.user) : "terminal");
+        const theme = (stamped == null ? void 0 : stamped.primary) ? { ...stamped, key: themeKey } : isMine ? { ...getActiveUserTheme(), key: themeKey } : {
           key: themeKey,
           primary: "#00ff41",
           secondary: "#00bfff",
@@ -212821,7 +215233,7 @@ function initDados3DAddonV4() {
           fontBody: "'Share Tech Mono', monospace",
           radius: "8px"
         };
-        const diceStyle = (meta == null ? void 0 : meta.diceStyle) || { diceColor: theme.primary, numColor: "#ffffff", hdColor: "#b91c1c", wdColor: "#eab308", material: "glossy", fontHead: theme.fontHead };
+        const diceStyle = (meta == null ? void 0 : meta.diceStyle) || (isMine ? getMyDiceStyle() : { preset: "follow_theme", diceColor: theme.primary, numColor: "#ffffff", hdColor: "#b91c1c", wdColor: "#eab308", material: "glossy", fontHead: theme.fontHead });
         return { actionName, actorName, dice, theme, diceStyle, meta };
       }
       function decorateChatCardWithDiceTray(message, el) {
@@ -212867,13 +215279,14 @@ function initDados3DAddonV4() {
         if (pendingReveal.has(msg.id)) maskChatEl(el);
         decorateChatCardWithDiceTray(msg, el);
       });
-      Hooks.on("createChatMessage", (message) => {
-        var _a2, _b, _c;
+      const _v4Create = (message) => {
+        var _a2, _b, _c, _d, _e, _f;
         try {
+          if ((_c = (_b = (_a2 = message.flags) == null ? void 0 : _a2[NS]) == null ? void 0 : _b.mvPartialRoll) == null ? void 0 : _c.isPartial) return;
           const cfg = getCfg();
           if (cfg.skip3D) return;
-          if (!cfg.allowInCombat && ((_a2 = game.combat) == null ? void 0 : _a2.started)) return;
-          const authorId = ((_b = message.author) == null ? void 0 : _b.id) || message.user;
+          if (!cfg.allowInCombat && ((_d = game.combat) == null ? void 0 : _d.started)) return;
+          const authorId = ((_e = message.author) == null ? void 0 : _e.id) || message.user;
           const whisperIds = (Array.isArray(message.whisper) ? message.whisper : []).map((u) => typeof u === "string" ? u : (u == null ? void 0 : u.id) || (u == null ? void 0 : u._id)).filter(Boolean);
           if (message.blind && !game.user.isGM) return;
           if (whisperIds.length > 0 && !whisperIds.includes(game.user.id)) {
@@ -212882,7 +215295,7 @@ function initDados3DAddonV4() {
           const parsed = parseMessageToRoll(message);
           if (!parsed) return;
           const isMine = authorId === game.user.id;
-          if (((_c = parsed.meta) == null ? void 0 : _c.fromInteractiveRollerId) === game.user.id && currentInteractiveStage) {
+          if (((_f = parsed.meta) == null ? void 0 : _f.fromInteractiveRollerId) === game.user.id && currentInteractiveStage) {
             pendingReveal.add(message.id);
             currentInteractiveStage.linkedMsgIds.add(message.id);
             const li2 = document.querySelector(`li.chat-message[data-message-id="${message.id}"]`);
@@ -212898,7 +215311,9 @@ function initDados3DAddonV4() {
         } catch (err) {
           console.warn("Multiversus | Aviso Dados Add-On v4:", err);
         }
-      });
+      };
+      _v4Create._mvDiceV4 = true;
+      Hooks.on("createChatMessage", _v4Create);
       function syncButtonsAndFields() {
         const chatDiceBtn = document.querySelector(".mv-chat-dice-btn");
         if (chatDiceBtn && !chatDiceBtn.dataset.v4) {
@@ -216337,72 +218752,72 @@ const WarPotentialScanner = {
 const { Map: Map_1 } = globals;
 function get_each_context(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[93] = list[i];
+  child_ctx[98] = list[i];
   return child_ctx;
 }
 function get_each_context_1(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[96] = list[i];
+  child_ctx[101] = list[i];
   return child_ctx;
 }
 function get_each_context_2(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[99] = list[i];
+  child_ctx[104] = list[i];
   const constants_0 = typeof /*looseItem*/
-  child_ctx[99] === "object" ? (
+  child_ctx[104] === "object" ? (
     /*looseItem*/
-    child_ctx[99].h
+    child_ctx[104].h
   ) : (
     /*looseItem*/
-    child_ctx[99]
+    child_ctx[104]
   );
-  child_ctx[100] = constants_0;
+  child_ctx[105] = constants_0;
   const constants_1 = typeof /*looseItem*/
-  child_ctx[99] === "object" ? (
+  child_ctx[104] === "object" ? (
     /*looseItem*/
-    child_ctx[99].dice
+    child_ctx[104].dice
   ) : {};
-  child_ctx[101] = constants_1;
+  child_ctx[106] = constants_1;
   return child_ctx;
 }
 function get_each_context_3(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[104] = list[i];
+  child_ctx[109] = list[i];
   return child_ctx;
 }
 function get_each_context_4(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[101] = list[i];
+  child_ctx[106] = list[i];
   return child_ctx;
 }
 function get_each_context_5(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[109] = list[i];
+  child_ctx[114] = list[i];
   return child_ctx;
 }
 function get_each_context_6(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[96] = list[i];
+  child_ctx[101] = list[i];
   return child_ctx;
 }
 function get_each_context_7(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[99] = list[i];
+  child_ctx[104] = list[i];
   const constants_0 = typeof /*looseItem*/
-  child_ctx[99] === "object" ? (
+  child_ctx[104] === "object" ? (
     /*looseItem*/
-    child_ctx[99].h
+    child_ctx[104].h
   ) : (
     /*looseItem*/
-    child_ctx[99]
+    child_ctx[104]
   );
-  child_ctx[100] = constants_0;
+  child_ctx[105] = constants_0;
   const constants_1 = typeof /*looseItem*/
-  child_ctx[99] === "object" ? (
+  child_ctx[104] === "object" ? (
     /*looseItem*/
-    child_ctx[99].dice
+    child_ctx[104].dice
   ) : {};
-  child_ctx[101] = constants_1;
+  child_ctx[106] = constants_1;
   return child_ctx;
 }
 function get_if_ctx(ctx) {
@@ -216410,55 +218825,55 @@ function get_if_ctx(ctx) {
   const child_ctx = ctx.slice();
   const constants_0 = (_a = game.actors) == null ? void 0 : _a.get(
     /*item*/
-    child_ctx[96].set.targetId
+    child_ctx[101].set.targetId
   );
-  child_ctx[120] = constants_0;
+  child_ctx[125] = constants_0;
   return child_ctx;
 }
 function get_each_context_8(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[104] = list[i];
+  child_ctx[109] = list[i];
   return child_ctx;
 }
 function get_each_context_9(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[101] = list[i];
-  child_ctx[125] = i;
+  child_ctx[106] = list[i];
+  child_ctx[130] = i;
   const constants_0 = (
     /*isCrit*/
-    child_ctx[119] && /*die*/
-    child_ctx[101].type === "d" && /*idx*/
-    child_ctx[125] < /*normalTens*/
-    child_ctx[117]
+    child_ctx[124] && /*die*/
+    child_ctx[106].type === "d" && /*idx*/
+    child_ctx[130] < /*normalTens*/
+    child_ctx[122]
   );
-  child_ctx[123] = constants_0;
+  child_ctx[128] = constants_0;
   return child_ctx;
 }
 function get_if_ctx_1(ctx) {
   const child_ctx = ctx.slice();
   const constants_0 = (
     /*item*/
-    (child_ctx[96].res.rolledDice || []).filter((d) => d.type === "d").slice(0, 10)
+    (child_ctx[101].res.rolledDice || []).filter((d) => d.type === "d").slice(0, 10)
   );
-  child_ctx[116] = constants_0;
+  child_ctx[121] = constants_0;
   const constants_1 = (
     /*item*/
-    child_ctx[96].set.h === 10 ? (
+    child_ctx[101].set.h === 10 ? (
       /*first10Normals*/
-      child_ctx[116].filter((d) => d.val === 10).length
+      child_ctx[121].filter((d) => d.val === 10).length
     ) : 0
   );
-  child_ctx[117] = constants_1;
+  child_ctx[122] = constants_1;
   const constants_2 = Math.floor(
     /*normalTens*/
-    child_ctx[117] / 3
+    child_ctx[122] / 3
   );
-  child_ctx[118] = constants_2;
+  child_ctx[123] = constants_2;
   const constants_3 = (
     /*critsAmount*/
-    child_ctx[118] >= 1
+    child_ctx[123] >= 1
   );
-  child_ctx[119] = constants_3;
+  child_ctx[124] = constants_3;
   return child_ctx;
 }
 function get_if_ctx_2(ctx) {
@@ -216468,27 +218883,27 @@ function get_if_ctx_2(ctx) {
     child_ctx[5].length > 0 && /*combatResolutions*/
     child_ctx[5].every((a) => a.public)
   );
-  child_ctx[126] = constants_0;
+  child_ctx[131] = constants_0;
   return child_ctx;
 }
 function get_each_context_10(ctx, list, i) {
   var _a;
   const child_ctx = ctx.slice();
-  child_ctx[109] = list[i];
+  child_ctx[114] = list[i];
   const constants_0 = (
     /*currentTurnCombatant*/
     ((_a = child_ctx[8]) == null ? void 0 : _a.id) === /*c*/
-    child_ctx[109].id
+    child_ctx[114].id
   );
-  child_ctx[127] = constants_0;
+  child_ctx[132] = constants_0;
   return child_ctx;
 }
 function get_each_context_11(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[93] = list[i];
+  child_ctx[98] = list[i];
   return child_ctx;
 }
-function create_if_block_10(ctx) {
+function create_if_block_11(ctx) {
   let div19;
   let div1;
   let div0;
@@ -216563,30 +218978,36 @@ function create_if_block_10(ctx) {
   let div10;
   let label3;
   let t37;
-  let input3;
-  let t38;
   let button6;
-  let t40;
-  let div11;
+  let t38_value = (
+    /*rollDice*/
+    ctx[11].useGoFirst ? "ON" : "OFF"
+  );
+  let t38;
+  let button6_class_value;
+  let t39;
   let button7;
   let t41;
-  let t42;
+  let div11;
   let button8;
+  let t42;
   let t43;
+  let button9;
+  let t44;
   let div18;
   let div16;
   let span3;
-  let t45;
-  let div15;
-  let button9;
   let t46;
-  let t47;
+  let div15;
   let button10;
+  let t47;
+  let t48;
+  let button11;
   let i8;
   let i8_class_value;
-  let t48;
-  let div17;
   let t49;
+  let div17;
+  let t50;
   let each_blocks = [];
   let each1_lookup = new Map_1();
   let div18_class_value;
@@ -216598,7 +219019,7 @@ function create_if_block_10(ctx) {
     if (
       /*selectedActor*/
       ctx2[22]
-    ) return create_if_block_27;
+    ) return create_if_block_29;
     return create_else_block_3;
   }
   let current_block_type = select_block_type(ctx);
@@ -216606,7 +219027,7 @@ function create_if_block_10(ctx) {
   let if_block1 = (
     /*showActorDropdown*/
     ctx[9] && /*myActorsInCombat*/
-    ctx[6].length > 0 && create_if_block_25(ctx)
+    ctx[6].length > 0 && create_if_block_27(ctx)
   );
   let each_value_10 = ensure_array_like(
     /*combatants*/
@@ -216618,15 +219039,15 @@ function create_if_block_10(ctx) {
   }
   let if_block2 = (
     /*showScaleSettings*/
-    ctx[19] && create_if_block_23(ctx)
+    ctx[19] && create_if_block_25(ctx)
   );
   let if_block3 = (
     /*isGM*/
-    ctx[4] && create_if_block_22(get_if_ctx_2(ctx))
+    ctx[4] && create_if_block_24(get_if_ctx_2(ctx))
   );
   let if_block4 = (
     /*visibleSets*/
-    ctx[21].length === 0 && create_if_block_21()
+    ctx[21].length === 0 && create_if_block_23()
   );
   let each_value_6 = ensure_array_like(
     /*visibleSets*/
@@ -216634,8 +219055,8 @@ function create_if_block_10(ctx) {
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[96].res.id + "_" + /*item*/
-    ctx2[96].setIndex
+    ctx2[101].res.id + "_" + /*item*/
+    ctx2[101].setIndex
   );
   for (let i = 0; i < each_value_6.length; i += 1) {
     let child_ctx = get_each_context_6(ctx, each_value_6, i);
@@ -216721,43 +219142,44 @@ function create_if_block_10(ctx) {
       label3 = element("label");
       label3.textContent = "GF";
       t37 = space();
-      input3 = element("input");
-      t38 = space();
       button6 = element("button");
-      button6.innerHTML = `<i class="fas fa-dice-d20"></i> ENVIAR`;
-      t40 = space();
-      div11 = element("div");
+      t38 = text(t38_value);
+      t39 = space();
       button7 = element("button");
-      button7.innerHTML = `<i class="fas fa-cog"></i>`;
+      button7.innerHTML = `<i class="fas fa-dice-d20"></i> ENVIAR`;
       t41 = space();
-      if (if_block2) if_block2.c();
-      t42 = space();
+      div11 = element("div");
       button8 = element("button");
-      button8.innerHTML = `<i class="fas fa-arrow-right"></i>`;
+      button8.innerHTML = `<i class="fas fa-cog"></i>`;
+      t42 = space();
+      if (if_block2) if_block2.c();
       t43 = space();
+      button9 = element("button");
+      button9.innerHTML = `<i class="fas fa-arrow-right"></i>`;
+      t44 = space();
       div18 = element("div");
       div16 = element("div");
       span3 = element("span");
       span3.innerHTML = `<i class="fas fa-list"></i> Resoluções`;
-      t45 = space();
-      div15 = element("div");
-      button9 = element("button");
-      button9.innerHTML = `<i class="fas fa-bolt" style="color: #ffea00;"></i>`;
       t46 = space();
-      if (if_block3) if_block3.c();
-      t47 = space();
+      div15 = element("div");
       button10 = element("button");
-      i8 = element("i");
+      button10.innerHTML = `<i class="fas fa-bolt" style="color: #ffea00;"></i>`;
+      t47 = space();
+      if (if_block3) if_block3.c();
       t48 = space();
+      button11 = element("button");
+      i8 = element("i");
+      t49 = space();
       div17 = element("div");
       if (if_block4) if_block4.c();
-      t49 = space();
+      t50 = space();
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div0, "class", "avatar-monitor svelte-xdhjvt");
-      attr(div1, "class", "hud-panel left-panel svelte-xdhjvt");
-      attr(div2, "class", "initiative-bar svelte-xdhjvt");
+      attr(div0, "class", "avatar-monitor svelte-307n49");
+      attr(div1, "class", "hud-panel left-panel svelte-307n49");
+      attr(div2, "class", "initiative-bar svelte-307n49");
       attr(button0, "class", "ac-btn");
       attr(i0, "class", "fas fa-crosshairs");
       attr(span0, "class", "ac-lbl");
@@ -216809,53 +219231,52 @@ function create_if_block_10(ctx) {
         /*actionColors*/
         ctx[24]["U"]
       );
-      attr(div6, "class", "action-selector svelte-xdhjvt");
+      attr(div6, "class", "action-selector svelte-307n49");
       attr(input0, "type", "number");
       attr(input0, "min", "0");
       attr(input0, "max", "10");
-      attr(input0, "class", "svelte-xdhjvt");
-      attr(div7, "class", "dice-box svelte-xdhjvt");
+      attr(input0, "class", "svelte-307n49");
+      attr(div7, "class", "dice-box svelte-307n49");
       attr(input1, "type", "number");
       attr(input1, "min", "0");
       attr(input1, "max", "10");
-      attr(input1, "class", "svelte-xdhjvt");
-      attr(div8, "class", "dice-box hard svelte-xdhjvt");
+      attr(input1, "class", "svelte-307n49");
+      attr(div8, "class", "dice-box hard svelte-307n49");
       attr(input2, "type", "number");
       attr(input2, "min", "0");
       attr(input2, "max", "10");
-      attr(input2, "class", "svelte-xdhjvt");
-      attr(div9, "class", "dice-box wiggle svelte-xdhjvt");
-      attr(label3, "class", "svelte-xdhjvt");
-      attr(input3, "type", "number");
-      attr(input3, "min", "0");
-      attr(input3, "max", "20");
-      attr(input3, "class", "svelte-xdhjvt");
-      attr(div10, "class", "dice-box gofirst svelte-xdhjvt");
-      attr(div10, "title", "Modificador de Velocidade (Go First) — Círculos adicionais na ordem de resolução");
-      attr(button6, "class", "btn-roll svelte-xdhjvt");
-      set_style(button6, "background", "rgba(255,0,0,0.5)");
-      attr(button7, "class", "btn-settings svelte-xdhjvt");
-      attr(button7, "title", "Configurar Escala HUD");
-      attr(button8, "class", "btn-pass svelte-xdhjvt");
-      attr(button8, "title", "Passar Turno");
+      attr(input2, "class", "svelte-307n49");
+      attr(div9, "class", "dice-box wiggle svelte-307n49");
+      attr(label3, "class", "svelte-307n49");
+      attr(button6, "type", "button");
+      attr(button6, "class", button6_class_value = "gf-toggle-btn " + /*rollDice*/
+      (ctx[11].useGoFirst ? "active" : "") + " svelte-307n49");
+      attr(div10, "class", "dice-box gofirst svelte-307n49");
+      attr(div10, "title", "Marque para aplicar níveis de Go Fast (GF) individualmente em cada rolagem no painel de resolução");
+      attr(button7, "class", "btn-roll svelte-307n49");
+      set_style(button7, "background", "rgba(255,0,0,0.5)");
+      attr(button8, "class", "btn-settings svelte-307n49");
+      attr(button8, "title", "Configurar Escala HUD");
+      attr(button9, "class", "btn-pass svelte-307n49");
+      attr(button9, "title", "Passar Turno");
       set_style(div11, "position", "relative");
       set_style(div11, "display", "flex");
       set_style(div11, "flex-direction", "column");
       set_style(div11, "gap", "5px");
-      attr(div12, "class", "dice-inputs svelte-xdhjvt");
-      attr(div13, "class", "core-mechanics svelte-xdhjvt");
-      attr(div14, "class", "hud-panel center-panel svelte-xdhjvt");
-      attr(button9, "title", "Adicionar Efeito Passivo");
-      attr(button9, "class", "passive-btn svelte-xdhjvt");
+      attr(div12, "class", "dice-inputs svelte-307n49");
+      attr(div13, "class", "core-mechanics svelte-307n49");
+      attr(div14, "class", "hud-panel center-panel svelte-307n49");
+      attr(button10, "title", "Adicionar Efeito Passivo");
+      attr(button10, "class", "passive-btn svelte-307n49");
       attr(i8, "class", i8_class_value = "fas fa-" + /*rightPanelExpanded*/
       (ctx[12] ? "compress" : "expand"));
-      attr(button10, "class", "expand-btn svelte-xdhjvt");
-      attr(div15, "class", "header-controls svelte-xdhjvt");
-      attr(div16, "class", "panel-header svelte-xdhjvt");
-      attr(div17, "class", "resolutions-list svelte-xdhjvt");
+      attr(button11, "class", "expand-btn svelte-307n49");
+      attr(div15, "class", "header-controls svelte-307n49");
+      attr(div16, "class", "panel-header svelte-307n49");
+      attr(div17, "class", "resolutions-list svelte-307n49");
       attr(div18, "class", div18_class_value = "hud-panel right-panel " + /*rightPanelExpanded*/
-      (ctx[12] ? "expanded" : "") + " svelte-xdhjvt");
-      attr(div19, "class", "combat-hud-wrapper svelte-xdhjvt");
+      (ctx[12] ? "expanded" : "") + " svelte-307n49");
+      attr(div19, "class", "combat-hud-wrapper svelte-307n49");
       set_style(
         div19,
         "--os-bg",
@@ -216957,37 +219378,33 @@ function create_if_block_10(ctx) {
       append(div12, div10);
       append(div10, label3);
       append(div10, t37);
-      append(div10, input3);
-      set_input_value(
-        input3,
-        /*rollDice*/
-        ctx[11].goFirst
-      );
-      append(div12, t38);
-      append(div12, button6);
-      append(div12, t40);
+      append(div10, button6);
+      append(button6, t38);
+      append(div12, t39);
+      append(div12, button7);
+      append(div12, t41);
       append(div12, div11);
-      append(div11, button7);
-      append(div11, t41);
-      if (if_block2) if_block2.m(div11, null);
-      append(div11, t42);
       append(div11, button8);
-      append(div19, t43);
+      append(div11, t42);
+      if (if_block2) if_block2.m(div11, null);
+      append(div11, t43);
+      append(div11, button9);
+      append(div19, t44);
       append(div19, div18);
       append(div18, div16);
       append(div16, span3);
-      append(div16, t45);
+      append(div16, t46);
       append(div16, div15);
-      append(div15, button9);
-      append(div15, t46);
-      if (if_block3) if_block3.m(div15, null);
-      append(div15, t47);
       append(div15, button10);
-      append(button10, i8);
-      append(div18, t48);
+      append(div15, t47);
+      if (if_block3) if_block3.m(div15, null);
+      append(div15, t48);
+      append(div15, button11);
+      append(button11, i8);
+      append(div18, t49);
       append(div18, div17);
       if (if_block4) if_block4.m(div17, null);
-      append(div17, t49);
+      append(div17, t50);
       for (let i = 0; i < each_blocks.length; i += 1) {
         if (each_blocks[i]) {
           each_blocks[i].m(div17, null);
@@ -217000,103 +219417,103 @@ function create_if_block_10(ctx) {
             div0,
             "click",
             /*click_handler_2*/
-            ctx[46]
+            ctx[47]
           ),
           listen(
             button0,
             "click",
             /*click_handler_5*/
-            ctx[50]
+            ctx[51]
           ),
           listen(
             button1,
             "click",
             /*click_handler_6*/
-            ctx[51]
+            ctx[52]
           ),
           listen(
             button2,
             "click",
             /*click_handler_7*/
-            ctx[52]
+            ctx[53]
           ),
           listen(
             button3,
             "click",
             /*click_handler_8*/
-            ctx[53]
+            ctx[54]
           ),
           listen(
             button4,
             "click",
             /*click_handler_9*/
-            ctx[54]
+            ctx[55]
           ),
           listen(
             button5,
             "click",
             /*click_handler_10*/
-            ctx[55]
+            ctx[56]
           ),
           listen(
             input0,
             "input",
             /*input0_input_handler*/
-            ctx[56]
+            ctx[57]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler*/
-            ctx[57]
+            ctx[58]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler*/
-            ctx[58]
-          ),
-          listen(
-            input3,
-            "input",
-            /*input3_input_handler*/
             ctx[59]
           ),
           listen(
             button6,
-            "contextmenu",
-            /*handleSystemEntropyClick*/
-            ctx[23]
-          ),
-          listen(
-            button6,
-            "click",
-            /*submitAction*/
-            ctx[28]
-          ),
-          listen(
-            button7,
             "click",
             /*click_handler_11*/
             ctx[60]
           ),
           listen(
+            button7,
+            "contextmenu",
+            /*handleSystemEntropyClick*/
+            ctx[23]
+          ),
+          listen(
+            button7,
+            "click",
+            /*submitAction*/
+            ctx[28]
+          ),
+          listen(
             button8,
+            "click",
+            /*click_handler_12*/
+            ctx[61]
+          ),
+          listen(
+            button9,
             "click",
             /*passTurn*/
             ctx[27]
           ),
           listen(
-            button9,
+            button10,
             "click",
             /*openPassiveModal*/
             ctx[30]
           ),
           listen(
-            button10,
+            button11,
             "click",
-            /*click_handler_12*/
-            ctx[62]
+            /*click_handler_13*/
+            ctx[63]
           )
         ];
         mounted = true;
@@ -217125,7 +219542,7 @@ function create_if_block_10(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block_25(ctx2);
+          if_block1 = create_if_block_27(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div1, null);
@@ -217222,14 +219639,13 @@ function create_if_block_10(ctx) {
           ctx2[11].wd
         );
       }
-      if (dirty[0] & /*rollDice*/
-      2048 && to_number(input3.value) !== /*rollDice*/
-      ctx2[11].goFirst) {
-        set_input_value(
-          input3,
-          /*rollDice*/
-          ctx2[11].goFirst
-        );
+      if ((!current || dirty[0] & /*rollDice*/
+      2048) && t38_value !== (t38_value = /*rollDice*/
+      ctx2[11].useGoFirst ? "ON" : "OFF")) set_data(t38, t38_value);
+      if (!current || dirty[0] & /*rollDice*/
+      2048 && button6_class_value !== (button6_class_value = "gf-toggle-btn " + /*rollDice*/
+      (ctx2[11].useGoFirst ? "active" : "") + " svelte-307n49")) {
+        attr(button6, "class", button6_class_value);
       }
       if (
         /*showScaleSettings*/
@@ -217238,9 +219654,9 @@ function create_if_block_10(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_23(ctx2);
+          if_block2 = create_if_block_25(ctx2);
           if_block2.c();
-          if_block2.m(div11, t42);
+          if_block2.m(div11, t43);
         }
       } else if (if_block2) {
         if_block2.d(1);
@@ -217253,9 +219669,9 @@ function create_if_block_10(ctx) {
         if (if_block3) {
           if_block3.p(get_if_ctx_2(ctx2), dirty);
         } else {
-          if_block3 = create_if_block_22(get_if_ctx_2(ctx2));
+          if_block3 = create_if_block_24(get_if_ctx_2(ctx2));
           if_block3.c();
-          if_block3.m(div15, t47);
+          if_block3.m(div15, t48);
         }
       } else if (if_block3) {
         if_block3.d(1);
@@ -217272,17 +219688,17 @@ function create_if_block_10(ctx) {
       ) {
         if (if_block4) ;
         else {
-          if_block4 = create_if_block_21();
+          if_block4 = create_if_block_23();
           if_block4.c();
-          if_block4.m(div17, t49);
+          if_block4.m(div17, t50);
         }
       } else if (if_block4) {
         if_block4.d(1);
         if_block4 = null;
       }
       if (dirty[0] & /*getBorderColor, visibleSets, getDieBoxBg, isGM*/
-      102760464 | dirty[1] & /*changeWD, openTargetSelect, toggleActionVisibility, deleteAction*/
-      408) {
+      102760464 | dirty[1] & /*changeWD, openTargetSelect, adjustSetGoFirst, toggleActionVisibility, deleteAction*/
+      1432) {
         each_value_6 = ensure_array_like(
           /*visibleSets*/
           ctx2[21]
@@ -217293,7 +219709,7 @@ function create_if_block_10(ctx) {
       }
       if (!current || dirty[0] & /*rightPanelExpanded*/
       4096 && div18_class_value !== (div18_class_value = "hud-panel right-panel " + /*rightPanelExpanded*/
-      (ctx2[12] ? "expanded" : "") + " svelte-xdhjvt")) {
+      (ctx2[12] ? "expanded" : "") + " svelte-307n49")) {
         attr(div18, "class", div18_class_value);
       }
       if (!current || dirty[0] & /*themeColor*/
@@ -217371,7 +219787,7 @@ function create_else_block_3(ctx) {
     c() {
       div = element("div");
       div.innerHTML = `<i class="fas fa-user-slash"></i>`;
-      attr(div, "class", "no-actor svelte-xdhjvt");
+      attr(div, "class", "no-actor svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -217384,7 +219800,7 @@ function create_else_block_3(ctx) {
     }
   };
 }
-function create_if_block_27(ctx) {
+function create_if_block_29(ctx) {
   let img;
   let img_src_value;
   let t0;
@@ -217407,9 +219823,9 @@ function create_if_block_27(ctx) {
       if (!src_url_equal(img.src, img_src_value = /*selectedActor*/
       ctx[22].img)) attr(img, "src", img_src_value);
       attr(img, "alt", "Avatar");
-      attr(img, "class", "svelte-xdhjvt");
-      attr(div0, "class", "scanline-overlay svelte-xdhjvt");
-      attr(div1, "class", "actor-name-badge svelte-xdhjvt");
+      attr(img, "class", "svelte-307n49");
+      attr(div0, "class", "scanline-overlay svelte-307n49");
+      attr(div1, "class", "actor-name-badge svelte-307n49");
     },
     m(target, anchor) {
       insert(target, img, anchor);
@@ -217440,7 +219856,7 @@ function create_if_block_27(ctx) {
     }
   };
 }
-function create_if_block_25(ctx) {
+function create_if_block_27(ctx) {
   let div;
   let div_transition;
   let current;
@@ -217458,7 +219874,7 @@ function create_if_block_25(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "actor-dropdown svelte-xdhjvt");
+      attr(div, "class", "actor-dropdown svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -217520,7 +219936,7 @@ function create_if_block_25(ctx) {
     }
   };
 }
-function create_if_block_26(ctx) {
+function create_if_block_28(ctx) {
   let div;
   let img;
   let img_src_value;
@@ -217528,7 +219944,7 @@ function create_if_block_26(ctx) {
   let span;
   let t1_value = (
     /*combatant*/
-    ctx[93].actor.name + ""
+    ctx[98].actor.name + ""
   );
   let t1;
   let t2;
@@ -217537,9 +219953,9 @@ function create_if_block_26(ctx) {
   function click_handler_3() {
     return (
       /*click_handler_3*/
-      ctx[47](
+      ctx[48](
         /*combatant*/
-        ctx[93]
+        ctx[98]
       )
     );
   }
@@ -217552,10 +219968,10 @@ function create_if_block_26(ctx) {
       t1 = text(t1_value);
       t2 = space();
       if (!src_url_equal(img.src, img_src_value = /*combatant*/
-      ctx[93].actor.img)) attr(img, "src", img_src_value);
+      ctx[98].actor.img)) attr(img, "src", img_src_value);
       attr(img, "alt", "img");
-      attr(img, "class", "svelte-xdhjvt");
-      attr(div, "class", "dropdown-item svelte-xdhjvt");
+      attr(img, "class", "svelte-307n49");
+      attr(div, "class", "dropdown-item svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -217573,12 +219989,12 @@ function create_if_block_26(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*myActorsInCombat*/
       64 && !src_url_equal(img.src, img_src_value = /*combatant*/
-      ctx[93].actor.img)) {
+      ctx[98].actor.img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*myActorsInCombat*/
       64 && t1_value !== (t1_value = /*combatant*/
-      ctx[93].actor.name + "")) set_data(t1, t1_value);
+      ctx[98].actor.name + "")) set_data(t1, t1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -217593,7 +220009,7 @@ function create_each_block_11(ctx) {
   let if_block_anchor;
   let if_block = (
     /*combatant*/
-    ctx[93].actor && create_if_block_26(ctx)
+    ctx[98].actor && create_if_block_28(ctx)
   );
   return {
     c() {
@@ -217607,12 +220023,12 @@ function create_each_block_11(ctx) {
     p(ctx2, dirty) {
       if (
         /*combatant*/
-        ctx2[93].actor
+        ctx2[98].actor
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_26(ctx2);
+          if_block = create_if_block_28(ctx2);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -217629,12 +220045,12 @@ function create_each_block_11(ctx) {
     }
   };
 }
-function create_if_block_24(ctx) {
+function create_if_block_26(ctx) {
   let div;
   return {
     c() {
       div = element("div");
-      attr(div, "class", "turn-highlight svelte-xdhjvt");
+      attr(div, "class", "turn-highlight svelte-307n49");
       set_style(div, "border-color", "var(--os-neon)");
     },
     m(target, anchor) {
@@ -217659,23 +220075,23 @@ function create_each_block_10(ctx) {
   let dispose;
   let if_block = (
     /*isCurrent*/
-    ctx[127] && create_if_block_24()
+    ctx[132] && create_if_block_26()
   );
   function contextmenu_handler() {
     return (
       /*contextmenu_handler*/
-      ctx[48](
+      ctx[49](
         /*c*/
-        ctx[109]
+        ctx[114]
       )
     );
   }
   function click_handler_4() {
     return (
       /*click_handler_4*/
-      ctx[49](
+      ctx[50](
         /*c*/
-        ctx[109]
+        ctx[114]
       )
     );
   }
@@ -217687,14 +220103,14 @@ function create_each_block_10(ctx) {
       if (if_block) if_block.c();
       t1 = space();
       if (!src_url_equal(img.src, img_src_value = /*c*/
-      ctx[109].img)) attr(img, "src", img_src_value);
+      ctx[114].img)) attr(img, "src", img_src_value);
       attr(img, "alt", "c");
-      attr(img, "class", "svelte-xdhjvt");
+      attr(img, "class", "svelte-307n49");
       attr(div, "class", div_class_value = "init-item " + /*isCurrent*/
-      (ctx[127] ? "active" : "") + " svelte-xdhjvt");
+      (ctx[132] ? "active" : "") + " svelte-307n49");
       attr(div, "title", div_title_value = /*c*/
-      ctx[109].name + " (Score: " + /*c*/
-      ctx[109].initiative + ") " + /*isGM*/
+      ctx[114].name + " (Score: " + /*c*/
+      ctx[114].initiative + ") " + /*isGM*/
       (ctx[4] ? "- Trocar turno ativo atual" : ""));
     },
     m(target, anchor) {
@@ -217715,16 +220131,16 @@ function create_each_block_10(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*combatants*/
       4 && !src_url_equal(img.src, img_src_value = /*c*/
-      ctx[109].img)) {
+      ctx[114].img)) {
         attr(img, "src", img_src_value);
       }
       if (
         /*isCurrent*/
-        ctx[127]
+        ctx[132]
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_24();
+          if_block = create_if_block_26();
           if_block.c();
           if_block.m(div, t1);
         }
@@ -217734,13 +220150,13 @@ function create_each_block_10(ctx) {
       }
       if (dirty[0] & /*currentTurnCombatant, combatants*/
       260 && div_class_value !== (div_class_value = "init-item " + /*isCurrent*/
-      (ctx[127] ? "active" : "") + " svelte-xdhjvt")) {
+      (ctx[132] ? "active" : "") + " svelte-307n49")) {
         attr(div, "class", div_class_value);
       }
       if (dirty[0] & /*combatants, isGM*/
       20 && div_title_value !== (div_title_value = /*c*/
-      ctx[109].name + " (Score: " + /*c*/
-      ctx[109].initiative + ") " + /*isGM*/
+      ctx[114].name + " (Score: " + /*c*/
+      ctx[114].initiative + ") " + /*isGM*/
       (ctx[4] ? "- Trocar turno ativo atual" : ""))) {
         attr(div, "title", div_title_value);
       }
@@ -217755,7 +220171,7 @@ function create_each_block_10(ctx) {
     }
   };
 }
-function create_if_block_23(ctx) {
+function create_if_block_25(ctx) {
   let div;
   let label;
   let t0;
@@ -217784,7 +220200,7 @@ function create_if_block_23(ctx) {
       attr(input, "max", "200");
       attr(input, "step", "10");
       set_style(input, "width", "80px");
-      attr(div, "class", "scale-popover svelte-xdhjvt");
+      attr(div, "class", "scale-popover svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -217805,19 +220221,19 @@ function create_if_block_23(ctx) {
             input,
             "change",
             /*input_change_input_handler*/
-            ctx[61]
+            ctx[62]
           ),
           listen(
             input,
             "input",
             /*input_change_input_handler*/
-            ctx[61]
+            ctx[62]
           ),
           listen(
             input,
             "change",
             /*updateScale*/
-            ctx[41]
+            ctx[42]
           )
         ];
         mounted = true;
@@ -217848,7 +220264,7 @@ function create_if_block_23(ctx) {
     }
   };
 }
-function create_if_block_22(ctx) {
+function create_if_block_24(ctx) {
   let button0;
   let i0;
   let button0_class_value;
@@ -217866,9 +220282,9 @@ function create_if_block_22(ctx) {
       attr(i0, "class", "fas fa-eye");
       attr(button0, "title", "Alternar Visibilidade de Todas as Resoluções");
       attr(button0, "class", button0_class_value = "eye-btn " + /*allPublic*/
-      (ctx[126] ? "active" : "") + " svelte-xdhjvt");
+      (ctx[131] ? "active" : "") + " svelte-307n49");
       attr(button1, "title", "Limpar Resoluções");
-      attr(button1, "class", "clear-btn svelte-xdhjvt");
+      attr(button1, "class", "clear-btn svelte-307n49");
     },
     m(target, anchor) {
       insert(target, button0, anchor);
@@ -217896,7 +220312,7 @@ function create_if_block_22(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*combatResolutions*/
       32 && button0_class_value !== (button0_class_value = "eye-btn " + /*allPublic*/
-      (ctx2[126] ? "active" : "") + " svelte-xdhjvt")) {
+      (ctx2[131] ? "active" : "") + " svelte-307n49")) {
         attr(button0, "class", button0_class_value);
       }
     },
@@ -217911,13 +220327,13 @@ function create_if_block_22(ctx) {
     }
   };
 }
-function create_if_block_21(ctx) {
+function create_if_block_23(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "Nenhuma ação registrada.";
-      attr(div, "class", "empty-msg svelte-xdhjvt");
+      attr(div, "class", "empty-msg svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -217929,24 +220345,24 @@ function create_if_block_21(ctx) {
     }
   };
 }
-function create_if_block_19(ctx) {
+function create_if_block_21(ctx) {
   let div;
   let i;
   let t;
   let mounted;
   let dispose;
-  function click_handler_13() {
+  function click_handler_14() {
     return (
-      /*click_handler_13*/
-      ctx[63](
+      /*click_handler_14*/
+      ctx[64](
         /*item*/
-        ctx[96]
+        ctx[101]
       )
     );
   }
   let if_block = (
     /*item*/
-    ctx[96].res.public !== void 0 && create_if_block_20(ctx)
+    ctx[101].res.public !== void 0 && create_if_block_22(ctx)
   );
   return {
     c() {
@@ -217969,7 +220385,7 @@ function create_if_block_19(ctx) {
       append(div, t);
       if (if_block) if_block.m(div, null);
       if (!mounted) {
-        dispose = listen(i, "click", click_handler_13);
+        dispose = listen(i, "click", click_handler_14);
         mounted = true;
       }
     },
@@ -217977,12 +220393,12 @@ function create_if_block_19(ctx) {
       ctx = new_ctx;
       if (
         /*item*/
-        ctx[96].res.public !== void 0
+        ctx[101].res.public !== void 0
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_20(ctx);
+          if_block = create_if_block_22(ctx);
           if_block.c();
           if_block.m(div, null);
         }
@@ -218001,17 +220417,17 @@ function create_if_block_19(ctx) {
     }
   };
 }
-function create_if_block_20(ctx) {
+function create_if_block_22(ctx) {
   let i;
   let i_class_value;
   let mounted;
   let dispose;
-  function click_handler_14() {
+  function click_handler_15() {
     return (
-      /*click_handler_14*/
-      ctx[64](
+      /*click_handler_15*/
+      ctx[65](
         /*item*/
-        ctx[96]
+        ctx[101]
       )
     );
   }
@@ -218019,13 +220435,13 @@ function create_if_block_20(ctx) {
     c() {
       i = element("i");
       attr(i, "class", i_class_value = "fas " + /*item*/
-      (ctx[96].res.public ? "fa-eye" : "fa-eye-slash"));
+      (ctx[101].res.public ? "fa-eye" : "fa-eye-slash"));
       attr(i, "title", "Alternar visibilidade desta rolagem");
       set_style(
         i,
         "color",
         /*item*/
-        ctx[96].res.public ? "#00ff41" : "#f33"
+        ctx[101].res.public ? "#00ff41" : "#f33"
       );
       set_style(i, "cursor", "pointer");
       set_style(i, "font-size", "10px");
@@ -218033,7 +220449,7 @@ function create_if_block_20(ctx) {
     m(target, anchor) {
       insert(target, i, anchor);
       if (!mounted) {
-        dispose = listen(i, "click", click_handler_14);
+        dispose = listen(i, "click", click_handler_15);
         mounted = true;
       }
     },
@@ -218041,7 +220457,7 @@ function create_if_block_20(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*visibleSets*/
       2097152 && i_class_value !== (i_class_value = "fas " + /*item*/
-      (ctx[96].res.public ? "fa-eye" : "fa-eye-slash"))) {
+      (ctx[101].res.public ? "fa-eye" : "fa-eye-slash"))) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*visibleSets*/
@@ -218050,7 +220466,7 @@ function create_if_block_20(ctx) {
           i,
           "color",
           /*item*/
-          ctx[96].res.public ? "#00ff41" : "#f33"
+          ctx[101].res.public ? "#00ff41" : "#f33"
         );
       }
     },
@@ -218069,26 +220485,26 @@ function create_else_block_2(ctx) {
   let t0;
   let t1_value = (
     /*item*/
-    (((_a = ctx[96].res.pool) == null ? void 0 : _a.d) || 0) + ""
+    (((_a = ctx[101].res.pool) == null ? void 0 : _a.d) || 0) + ""
   );
   let t1;
   let t2;
   let t3_value = (
     /*item*/
-    (((_b = ctx[96].res.pool) == null ? void 0 : _b.hd) || 0) + ""
+    (((_b = ctx[101].res.pool) == null ? void 0 : _b.hd) || 0) + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*item*/
-    (((_c = ctx[96].res.pool) == null ? void 0 : _c.wd) || 0) + ""
+    (((_c = ctx[101].res.pool) == null ? void 0 : _c.wd) || 0) + ""
   );
   let t5;
   let t6;
   let t7_value = (
     /*item*/
-    ctx[96].goFirst > 0 ? ` / +${/*item*/
-    ctx[96].goFirst} GF` : ""
+    ctx[101].goFirst > 0 ? ` / +${/*item*/
+    ctx[101].goFirst} GF` : ""
   );
   let t7;
   return {
@@ -218102,7 +220518,7 @@ function create_else_block_2(ctx) {
       t5 = text(t5_value);
       t6 = text("WD");
       t7 = text(t7_value);
-      attr(div, "class", "res-pool svelte-xdhjvt");
+      attr(div, "class", "res-pool svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -218119,17 +220535,17 @@ function create_else_block_2(ctx) {
       var _a2, _b2, _c2;
       if (dirty[0] & /*visibleSets*/
       2097152 && t1_value !== (t1_value = /*item*/
-      (((_a2 = ctx2[96].res.pool) == null ? void 0 : _a2.d) || 0) + "")) set_data(t1, t1_value);
+      (((_a2 = ctx2[101].res.pool) == null ? void 0 : _a2.d) || 0) + "")) set_data(t1, t1_value);
       if (dirty[0] & /*visibleSets*/
       2097152 && t3_value !== (t3_value = /*item*/
-      (((_b2 = ctx2[96].res.pool) == null ? void 0 : _b2.hd) || 0) + "")) set_data(t3, t3_value);
+      (((_b2 = ctx2[101].res.pool) == null ? void 0 : _b2.hd) || 0) + "")) set_data(t3, t3_value);
       if (dirty[0] & /*visibleSets*/
       2097152 && t5_value !== (t5_value = /*item*/
-      (((_c2 = ctx2[96].res.pool) == null ? void 0 : _c2.wd) || 0) + "")) set_data(t5, t5_value);
+      (((_c2 = ctx2[101].res.pool) == null ? void 0 : _c2.wd) || 0) + "")) set_data(t5, t5_value);
       if (dirty[0] & /*visibleSets*/
       2097152 && t7_value !== (t7_value = /*item*/
-      ctx2[96].goFirst > 0 ? ` / +${/*item*/
-      ctx2[96].goFirst} GF` : "")) set_data(t7, t7_value);
+      ctx2[101].goFirst > 0 ? ` / +${/*item*/
+      ctx2[101].goFirst} GF` : "")) set_data(t7, t7_value);
     },
     d(detaching) {
       if (detaching) {
@@ -218138,17 +220554,17 @@ function create_else_block_2(ctx) {
     }
   };
 }
-function create_if_block_11(ctx) {
+function create_if_block_12(ctx) {
   let div;
   let t;
   let if_block0 = (
     /*item*/
-    ctx[96].type === "set" && create_if_block_13(get_if_ctx_1(ctx))
+    ctx[101].type === "set" && create_if_block_14(get_if_ctx_1(ctx))
   );
   let if_block1 = (
     /*item*/
-    ctx[96].showLoose && /*item*/
-    ctx[96].showLoose.length > 0 && create_if_block_12(ctx)
+    ctx[101].showLoose && /*item*/
+    ctx[101].showLoose.length > 0 && create_if_block_13(ctx)
   );
   return {
     c() {
@@ -218163,7 +220579,7 @@ function create_if_block_11(ctx) {
       set_style(div, "border-left", "2px solid " + /*getBorderColor*/
       ctx[25](
         /*item*/
-        ctx[96].res.type
+        ctx[101].res.type
       ));
       set_style(div, "padding-left", "5px");
     },
@@ -218176,12 +220592,12 @@ function create_if_block_11(ctx) {
     p(ctx2, dirty) {
       if (
         /*item*/
-        ctx2[96].type === "set"
+        ctx2[101].type === "set"
       ) {
         if (if_block0) {
           if_block0.p(get_if_ctx_1(ctx2), dirty);
         } else {
-          if_block0 = create_if_block_13(get_if_ctx_1(ctx2));
+          if_block0 = create_if_block_14(get_if_ctx_1(ctx2));
           if_block0.c();
           if_block0.m(div, t);
         }
@@ -218191,13 +220607,13 @@ function create_if_block_11(ctx) {
       }
       if (
         /*item*/
-        ctx2[96].showLoose && /*item*/
-        ctx2[96].showLoose.length > 0
+        ctx2[101].showLoose && /*item*/
+        ctx2[101].showLoose.length > 0
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_12(ctx2);
+          if_block1 = create_if_block_13(ctx2);
           if_block1.c();
           if_block1.m(div, null);
         }
@@ -218210,7 +220626,7 @@ function create_if_block_11(ctx) {
         set_style(div, "border-left", "2px solid " + /*getBorderColor*/
         ctx2[25](
           /*item*/
-          ctx2[96].res.type
+          ctx2[101].res.type
         ));
       }
     },
@@ -218223,7 +220639,7 @@ function create_if_block_11(ctx) {
     }
   };
 }
-function create_if_block_13(ctx) {
+function create_if_block_14(ctx) {
   let div1;
   let img;
   let img_src_value;
@@ -218231,13 +220647,13 @@ function create_if_block_13(ctx) {
   let div0;
   let t1_value = (
     /*item*/
-    ctx[96].set.w + ""
+    ctx[101].set.w + ""
   );
   let t1;
   let t2;
   let t3_value = (
     /*item*/
-    ctx[96].set.h + ""
+    ctx[101].set.h + ""
   );
   let t3;
   let t4;
@@ -218245,17 +220661,18 @@ function create_if_block_13(ctx) {
   let span;
   let t6;
   let t7;
-  let i;
   let t8;
+  let i;
+  let t9;
   let if_block0 = (
     /*isCrit*/
-    ctx[119] && create_if_block_18(ctx)
+    ctx[124] && create_if_block_20(ctx)
   );
   let each_value_9 = ensure_array_like(
     /*item*/
-    ctx[96].set.dice || Array(
+    ctx[101].set.dice || Array(
       /*item*/
-      ctx[96].set.w
+      ctx[101].set.w
     ).fill({})
   );
   let each_blocks = [];
@@ -218264,25 +220681,29 @@ function create_if_block_13(ctx) {
   }
   let if_block1 = (
     /*item*/
-    ctx[96].goFirst > 0 && create_if_block_17(ctx)
+    ctx[101].goFirst > 0 && create_if_block_19(ctx)
+  );
+  let if_block2 = (
+    /*item*/
+    ctx[101].canEditGF && create_if_block_18(ctx)
   );
   function select_block_type_2(ctx2, dirty) {
     if (
       /*item*/
-      ctx2[96].set.targetId === "area"
-    ) return create_if_block_14;
+      ctx2[101].set.targetId === "area"
+    ) return create_if_block_15;
     if (
       /*item*/
-      ctx2[96].set.targetId
-    ) return create_if_block_15;
+      ctx2[101].set.targetId
+    ) return create_if_block_16;
     return create_else_block_1;
   }
   function select_block_ctx(ctx2, type) {
-    if (type === create_if_block_15) return get_if_ctx(ctx2);
+    if (type === create_if_block_16) return get_if_ctx(ctx2);
     return ctx2;
   }
   let current_block_type = select_block_type_2(ctx);
-  let if_block2 = current_block_type(select_block_ctx(ctx, current_block_type));
+  let if_block3 = current_block_type(select_block_ctx(ctx, current_block_type));
   return {
     c() {
       div1 = element("div");
@@ -218302,11 +220723,13 @@ function create_if_block_13(ctx) {
       t6 = space();
       if (if_block1) if_block1.c();
       t7 = space();
-      i = element("i");
+      if (if_block2) if_block2.c();
       t8 = space();
-      if_block2.c();
+      i = element("i");
+      t9 = space();
+      if_block3.c();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[96].res.img)) attr(img, "src", img_src_value);
+      ctx[101].res.img)) attr(img, "src", img_src_value);
       attr(img, "alt", "Origin");
       set_style(img, "width", "16px");
       set_style(img, "height", "16px");
@@ -218350,31 +220773,33 @@ function create_if_block_13(ctx) {
       }
       append(span, t6);
       if (if_block1) if_block1.m(span, null);
-      append(div1, t7);
-      append(div1, i);
+      append(span, t7);
+      if (if_block2) if_block2.m(span, null);
       append(div1, t8);
-      if_block2.m(div1, null);
+      append(div1, i);
+      append(div1, t9);
+      if_block3.m(div1, null);
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*visibleSets*/
       2097152 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx2[96].res.img)) {
+      ctx2[101].res.img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*visibleSets*/
       2097152 && t1_value !== (t1_value = /*item*/
-      ctx2[96].set.w + "")) set_data(t1, t1_value);
+      ctx2[101].set.w + "")) set_data(t1, t1_value);
       if (dirty[0] & /*visibleSets*/
       2097152 && t3_value !== (t3_value = /*item*/
-      ctx2[96].set.h + "")) set_data(t3, t3_value);
+      ctx2[101].set.h + "")) set_data(t3, t3_value);
       if (
         /*isCrit*/
-        ctx2[119]
+        ctx2[124]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_18(ctx2);
+          if_block0 = create_if_block_20(ctx2);
           if_block0.c();
           if_block0.m(div0, t5);
         }
@@ -218387,9 +220812,9 @@ function create_if_block_13(ctx) {
       8) {
         each_value_9 = ensure_array_like(
           /*item*/
-          ctx2[96].set.dice || Array(
+          ctx2[101].set.dice || Array(
             /*item*/
-            ctx2[96].set.w
+            ctx2[101].set.w
           ).fill({})
         );
         let i2;
@@ -218410,27 +220835,42 @@ function create_if_block_13(ctx) {
       }
       if (
         /*item*/
-        ctx2[96].goFirst > 0
+        ctx2[101].goFirst > 0
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_17(ctx2);
+          if_block1 = create_if_block_19(ctx2);
           if_block1.c();
-          if_block1.m(span, null);
+          if_block1.m(span, t7);
         }
       } else if (if_block1) {
         if_block1.d(1);
         if_block1 = null;
       }
-      if (current_block_type === (current_block_type = select_block_type_2(ctx2)) && if_block2) {
-        if_block2.p(select_block_ctx(ctx2, current_block_type), dirty);
-      } else {
-        if_block2.d(1);
-        if_block2 = current_block_type(select_block_ctx(ctx2, current_block_type));
+      if (
+        /*item*/
+        ctx2[101].canEditGF
+      ) {
         if (if_block2) {
+          if_block2.p(ctx2, dirty);
+        } else {
+          if_block2 = create_if_block_18(ctx2);
           if_block2.c();
-          if_block2.m(div1, null);
+          if_block2.m(span, null);
+        }
+      } else if (if_block2) {
+        if_block2.d(1);
+        if_block2 = null;
+      }
+      if (current_block_type === (current_block_type = select_block_type_2(ctx2)) && if_block3) {
+        if_block3.p(select_block_ctx(ctx2, current_block_type), dirty);
+      } else {
+        if_block3.d(1);
+        if_block3 = current_block_type(select_block_ctx(ctx2, current_block_type));
+        if (if_block3) {
+          if_block3.c();
+          if_block3.m(div1, null);
         }
       }
     },
@@ -218441,16 +220881,17 @@ function create_if_block_13(ctx) {
       if (if_block0) if_block0.d();
       destroy_each(each_blocks, detaching);
       if (if_block1) if_block1.d();
-      if_block2.d();
+      if (if_block2) if_block2.d();
+      if_block3.d();
     }
   };
 }
-function create_if_block_18(ctx) {
+function create_if_block_20(ctx) {
   let span;
   let t0;
   let t1_value = (
     /*critsAmount*/
-    ctx[118] + ""
+    ctx[123] + ""
   );
   let t1;
   let t2;
@@ -218478,7 +220919,7 @@ function create_if_block_18(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*visibleSets*/
       2097152 && t1_value !== (t1_value = /*critsAmount*/
-      ctx2[118] + "")) set_data(t1, t1_value);
+      ctx2[123] + "")) set_data(t1, t1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -218491,23 +220932,23 @@ function create_each_block_9(ctx) {
   let div;
   let t_value = (
     /*die*/
-    (ctx[101].type ? (
+    (ctx[106].type ? (
       /*die*/
-      ctx[101].type.toUpperCase().charAt(0)
+      ctx[106].type.toUpperCase().charAt(0)
     ) : "") + ""
   );
   let t;
   let div_title_value;
   let mounted;
   let dispose;
-  function click_handler_15() {
+  function click_handler_16() {
     return (
-      /*click_handler_15*/
-      ctx[65](
+      /*click_handler_16*/
+      ctx[66](
         /*item*/
-        ctx[96],
+        ctx[101],
         /*die*/
-        ctx[101]
+        ctx[106]
       )
     );
   }
@@ -218521,11 +220962,11 @@ function create_each_block_9(ctx) {
         div,
         "background",
         /*isCritDie*/
-        ctx[123] ? "#000" : (
+        ctx[128] ? "#000" : (
           /*getDieBoxBg*/
           ctx[26](
             /*item*/
-            ctx[96].res.type
+            ctx[101].res.type
           )
         )
       );
@@ -218533,15 +220974,15 @@ function create_each_block_9(ctx) {
         div,
         "border",
         /*isCritDie*/
-        ctx[123] ? "1px solid #fff" : "none"
+        ctx[128] ? "1px solid #fff" : "none"
       );
       set_style(div, "border-radius", "2px");
       set_style(div, "box-shadow", "0 0 5px " + /*isCritDie*/
-      (ctx[123] ? "#fff" : (
+      (ctx[128] ? "#fff" : (
         /*getBorderColor*/
         ctx[25](
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         )
       )));
       set_style(div, "display", "flex");
@@ -218553,26 +220994,26 @@ function create_each_block_9(ctx) {
         div,
         "color",
         /*isCritDie*/
-        ctx[123] ? "#fff" : getDieTextColor(
+        ctx[128] ? "#fff" : getDieTextColor(
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         )
       );
       set_style(
         div,
         "cursor",
         /*die*/
-        ctx[101].type === "wd" ? "pointer" : "default"
+        ctx[106].type === "wd" ? "pointer" : "default"
       );
       set_style(div, "box-sizing", "border-box");
       attr(div, "title", div_title_value = /*die*/
-      ctx[101].type === "wd" ? "Clique para ajustar WD" : "");
+      ctx[106].type === "wd" ? "Clique para ajustar WD" : "");
     },
     m(target, anchor) {
       insert(target, div, anchor);
       append(div, t);
       if (!mounted) {
-        dispose = listen(div, "click", click_handler_15);
+        dispose = listen(div, "click", click_handler_16);
         mounted = true;
       }
     },
@@ -218580,9 +221021,9 @@ function create_each_block_9(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*visibleSets*/
       2097152 && t_value !== (t_value = /*die*/
-      (ctx[101].type ? (
+      (ctx[106].type ? (
         /*die*/
-        ctx[101].type.toUpperCase().charAt(0)
+        ctx[106].type.toUpperCase().charAt(0)
       ) : "") + "")) set_data(t, t_value);
       if (dirty[0] & /*visibleSets*/
       2097152) {
@@ -218590,11 +221031,11 @@ function create_each_block_9(ctx) {
           div,
           "background",
           /*isCritDie*/
-          ctx[123] ? "#000" : (
+          ctx[128] ? "#000" : (
             /*getDieBoxBg*/
             ctx[26](
               /*item*/
-              ctx[96].res.type
+              ctx[101].res.type
             )
           )
         );
@@ -218605,17 +221046,17 @@ function create_each_block_9(ctx) {
           div,
           "border",
           /*isCritDie*/
-          ctx[123] ? "1px solid #fff" : "none"
+          ctx[128] ? "1px solid #fff" : "none"
         );
       }
       if (dirty[0] & /*visibleSets*/
       2097152) {
         set_style(div, "box-shadow", "0 0 5px " + /*isCritDie*/
-        (ctx[123] ? "#fff" : (
+        (ctx[128] ? "#fff" : (
           /*getBorderColor*/
           ctx[25](
             /*item*/
-            ctx[96].res.type
+            ctx[101].res.type
           )
         )));
       }
@@ -218625,9 +221066,9 @@ function create_each_block_9(ctx) {
           div,
           "color",
           /*isCritDie*/
-          ctx[123] ? "#fff" : getDieTextColor(
+          ctx[128] ? "#fff" : getDieTextColor(
             /*item*/
-            ctx[96].res.type
+            ctx[101].res.type
           )
         );
       }
@@ -218637,12 +221078,12 @@ function create_each_block_9(ctx) {
           div,
           "cursor",
           /*die*/
-          ctx[101].type === "wd" ? "pointer" : "default"
+          ctx[106].type === "wd" ? "pointer" : "default"
         );
       }
       if (dirty[0] & /*visibleSets*/
       2097152 && div_title_value !== (div_title_value = /*die*/
-      ctx[101].type === "wd" ? "Clique para ajustar WD" : "")) {
+      ctx[106].type === "wd" ? "Clique para ajustar WD" : "")) {
         attr(div, "title", div_title_value);
       }
     },
@@ -218655,11 +221096,11 @@ function create_each_block_9(ctx) {
     }
   };
 }
-function create_if_block_17(ctx) {
+function create_if_block_19(ctx) {
   let each_1_anchor;
   let each_value_8 = ensure_array_like(Array(
     /*item*/
-    ctx[96].goFirst
+    ctx[101].goFirst
   ));
   let each_blocks = [];
   for (let i = 0; i < each_value_8.length; i += 1) {
@@ -218685,7 +221126,7 @@ function create_if_block_17(ctx) {
       2097152) {
         each_value_8 = ensure_array_like(Array(
           /*item*/
-          ctx2[96].goFirst
+          ctx2[101].goFirst
         ));
         let i;
         for (i = 0; i < each_value_8.length; i += 1) {
@@ -218719,9 +221160,9 @@ function create_each_block_8(ctx) {
     c() {
       div = element("div");
       attr(div, "class", "gofirst-circle");
-      attr(div, "title", div_title_value = "Velocidade (Go First +" + /*item*/
-      ctx[96].goFirst + ") — Largura efetiva na ordem: " + /*item*/
-      ctx[96].effectiveW);
+      attr(div, "title", div_title_value = "Go Fast (+" + /*item*/
+      ctx[101].goFirst + ") — Largura efetiva na ordem: " + /*item*/
+      ctx[101].effectiveW);
       set_style(div, "width", "13px");
       set_style(div, "height", "13px");
       set_style(div, "border-radius", "50%");
@@ -218736,9 +221177,9 @@ function create_each_block_8(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*visibleSets*/
-      2097152 && div_title_value !== (div_title_value = "Velocidade (Go First +" + /*item*/
-      ctx2[96].goFirst + ") — Largura efetiva na ordem: " + /*item*/
-      ctx2[96].effectiveW)) {
+      2097152 && div_title_value !== (div_title_value = "Go Fast (+" + /*item*/
+      ctx2[101].goFirst + ") — Largura efetiva na ordem: " + /*item*/
+      ctx2[101].effectiveW)) {
         attr(div, "title", div_title_value);
       }
     },
@@ -218746,6 +221187,89 @@ function create_each_block_8(ctx) {
       if (detaching) {
         detach(div);
       }
+    }
+  };
+}
+function create_if_block_18(ctx) {
+  let span1;
+  let button0;
+  let t0;
+  let button0_disabled_value;
+  let t1;
+  let span0;
+  let t3;
+  let button1;
+  let mounted;
+  let dispose;
+  function click_handler_17() {
+    return (
+      /*click_handler_17*/
+      ctx[67](
+        /*item*/
+        ctx[101]
+      )
+    );
+  }
+  function click_handler_18() {
+    return (
+      /*click_handler_18*/
+      ctx[68](
+        /*item*/
+        ctx[101]
+      )
+    );
+  }
+  return {
+    c() {
+      span1 = element("span");
+      button0 = element("button");
+      t0 = text("-");
+      t1 = space();
+      span0 = element("span");
+      span0.textContent = "GF";
+      t3 = space();
+      button1 = element("button");
+      button1.textContent = "+";
+      attr(button0, "type", "button");
+      attr(button0, "class", "gf-step-btn svelte-307n49");
+      button0.disabled = button0_disabled_value = /*item*/
+      ctx[101].goFirst <= 0;
+      attr(span0, "class", "gf-tag svelte-307n49");
+      attr(button1, "type", "button");
+      attr(button1, "class", "gf-step-btn svelte-307n49");
+      attr(span1, "class", "gf-inline-ctrl svelte-307n49");
+      attr(span1, "title", "Ajustar níveis de Go Fast (GF) apenas nesta rolagem");
+    },
+    m(target, anchor) {
+      insert(target, span1, anchor);
+      append(span1, button0);
+      append(button0, t0);
+      append(span1, t1);
+      append(span1, span0);
+      append(span1, t3);
+      append(span1, button1);
+      if (!mounted) {
+        dispose = [
+          listen(button0, "click", stop_propagation(click_handler_17)),
+          listen(button1, "click", stop_propagation(click_handler_18))
+        ];
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (dirty[0] & /*visibleSets*/
+      2097152 && button0_disabled_value !== (button0_disabled_value = /*item*/
+      ctx[101].goFirst <= 0)) {
+        button0.disabled = button0_disabled_value;
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(span1);
+      }
+      mounted = false;
+      run_all(dispose);
     }
   };
 }
@@ -218753,12 +221277,12 @@ function create_else_block_1(ctx) {
   let div;
   let mounted;
   let dispose;
-  function click_handler_18() {
+  function click_handler_21() {
     return (
-      /*click_handler_18*/
-      ctx[68](
+      /*click_handler_21*/
+      ctx[71](
         /*item*/
-        ctx[96]
+        ctx[101]
       )
     );
   }
@@ -218766,121 +221290,13 @@ function create_else_block_1(ctx) {
     c() {
       div = element("div");
       div.innerHTML = `<i class="fas fa-crosshairs"></i>`;
-      attr(div, "class", "target-btn empty svelte-xdhjvt");
+      attr(div, "class", "target-btn empty svelte-307n49");
       attr(div, "title", "Selecionar Alvo");
     },
     m(target, anchor) {
       insert(target, div, anchor);
       if (!mounted) {
-        dispose = listen(div, "click", click_handler_18);
-        mounted = true;
-      }
-    },
-    p(new_ctx, dirty) {
-      ctx = new_ctx;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function create_if_block_15(ctx) {
-  let div;
-  let div_title_value;
-  let mounted;
-  let dispose;
-  let if_block = (
-    /*tgt*/
-    ctx[120] && create_if_block_16(ctx)
-  );
-  function click_handler_17() {
-    return (
-      /*click_handler_17*/
-      ctx[67](
-        /*item*/
-        ctx[96]
-      )
-    );
-  }
-  return {
-    c() {
-      var _a;
-      div = element("div");
-      if (if_block) if_block.c();
-      attr(div, "class", "target-btn svelte-xdhjvt");
-      attr(div, "title", div_title_value = "Alvo: " + /*tgt*/
-      ((_a = ctx[120]) == null ? void 0 : _a.name));
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-      if (if_block) if_block.m(div, null);
-      if (!mounted) {
-        dispose = listen(div, "click", click_handler_17);
-        mounted = true;
-      }
-    },
-    p(new_ctx, dirty) {
-      var _a;
-      ctx = new_ctx;
-      if (
-        /*tgt*/
-        ctx[120]
-      ) {
-        if (if_block) {
-          if_block.p(ctx, dirty);
-        } else {
-          if_block = create_if_block_16(ctx);
-          if_block.c();
-          if_block.m(div, null);
-        }
-      } else if (if_block) {
-        if_block.d(1);
-        if_block = null;
-      }
-      if (dirty[0] & /*visibleSets*/
-      2097152 && div_title_value !== (div_title_value = "Alvo: " + /*tgt*/
-      ((_a = ctx[120]) == null ? void 0 : _a.name))) {
-        attr(div, "title", div_title_value);
-      }
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-      if (if_block) if_block.d();
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function create_if_block_14(ctx) {
-  let div;
-  let mounted;
-  let dispose;
-  function click_handler_16() {
-    return (
-      /*click_handler_16*/
-      ctx[66](
-        /*item*/
-        ctx[96]
-      )
-    );
-  }
-  return {
-    c() {
-      div = element("div");
-      div.innerHTML = `<i class="fas fa-bullseye" style="color:#f33"></i>`;
-      attr(div, "class", "target-btn svelte-xdhjvt");
-      attr(div, "title", "Alvo: Área");
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-      if (!mounted) {
-        dispose = listen(div, "click", click_handler_16);
+        dispose = listen(div, "click", click_handler_21);
         mounted = true;
       }
     },
@@ -218897,18 +221313,126 @@ function create_if_block_14(ctx) {
   };
 }
 function create_if_block_16(ctx) {
+  let div;
+  let div_title_value;
+  let mounted;
+  let dispose;
+  let if_block = (
+    /*tgt*/
+    ctx[125] && create_if_block_17(ctx)
+  );
+  function click_handler_20() {
+    return (
+      /*click_handler_20*/
+      ctx[70](
+        /*item*/
+        ctx[101]
+      )
+    );
+  }
+  return {
+    c() {
+      var _a;
+      div = element("div");
+      if (if_block) if_block.c();
+      attr(div, "class", "target-btn svelte-307n49");
+      attr(div, "title", div_title_value = "Alvo: " + /*tgt*/
+      ((_a = ctx[125]) == null ? void 0 : _a.name));
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      if (if_block) if_block.m(div, null);
+      if (!mounted) {
+        dispose = listen(div, "click", click_handler_20);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      var _a;
+      ctx = new_ctx;
+      if (
+        /*tgt*/
+        ctx[125]
+      ) {
+        if (if_block) {
+          if_block.p(ctx, dirty);
+        } else {
+          if_block = create_if_block_17(ctx);
+          if_block.c();
+          if_block.m(div, null);
+        }
+      } else if (if_block) {
+        if_block.d(1);
+        if_block = null;
+      }
+      if (dirty[0] & /*visibleSets*/
+      2097152 && div_title_value !== (div_title_value = "Alvo: " + /*tgt*/
+      ((_a = ctx[125]) == null ? void 0 : _a.name))) {
+        attr(div, "title", div_title_value);
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      if (if_block) if_block.d();
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_15(ctx) {
+  let div;
+  let mounted;
+  let dispose;
+  function click_handler_19() {
+    return (
+      /*click_handler_19*/
+      ctx[69](
+        /*item*/
+        ctx[101]
+      )
+    );
+  }
+  return {
+    c() {
+      div = element("div");
+      div.innerHTML = `<i class="fas fa-bullseye" style="color:#f33"></i>`;
+      attr(div, "class", "target-btn svelte-307n49");
+      attr(div, "title", "Alvo: Área");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      if (!mounted) {
+        dispose = listen(div, "click", click_handler_19);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_17(ctx) {
   let img;
   let img_src_value;
   return {
     c() {
       img = element("img");
       if (!src_url_equal(img.src, img_src_value = /*tgt*/
-      ctx[120].img)) attr(img, "src", img_src_value);
+      ctx[125].img)) attr(img, "src", img_src_value);
       attr(img, "alt", "Tgt");
       set_style(img, "width", "100%");
       set_style(img, "height", "100%");
       set_style(img, "border-radius", "50%");
-      attr(img, "class", "svelte-xdhjvt");
+      attr(img, "class", "svelte-307n49");
     },
     m(target, anchor) {
       insert(target, img, anchor);
@@ -218916,7 +221440,7 @@ function create_if_block_16(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*visibleSets*/
       2097152 && !src_url_equal(img.src, img_src_value = /*tgt*/
-      ctx2[120].img)) {
+      ctx2[125].img)) {
         attr(img, "src", img_src_value);
       }
     },
@@ -218927,12 +221451,12 @@ function create_if_block_16(ctx) {
     }
   };
 }
-function create_if_block_12(ctx) {
+function create_if_block_13(ctx) {
   let div;
   let t;
   let each_value_7 = ensure_array_like(
     /*item*/
-    ctx[96].showLoose || []
+    ctx[101].showLoose || []
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_7.length; i += 1) {
@@ -218969,7 +221493,7 @@ function create_if_block_12(ctx) {
       8) {
         each_value_7 = ensure_array_like(
           /*item*/
-          ctx2[96].showLoose || []
+          ctx2[101].showLoose || []
         );
         let i;
         for (i = 0; i < each_value_7.length; i += 1) {
@@ -219001,15 +221525,15 @@ function create_each_block_7(ctx) {
   let div;
   let t0_value = (
     /*val*/
-    ctx[100] + ""
+    ctx[105] + ""
   );
   let t0;
   let sup;
   let t1_value = (
     /*die*/
-    (((_a = ctx[101]) == null ? void 0 : _a.type) ? (
+    (((_a = ctx[106]) == null ? void 0 : _a.type) ? (
       /*die*/
-      ctx[101].type.toUpperCase().charAt(0)
+      ctx[106].type.toUpperCase().charAt(0)
     ) : "") + ""
   );
   let t1;
@@ -219017,14 +221541,14 @@ function create_each_block_7(ctx) {
   let div_title_value;
   let mounted;
   let dispose;
-  function click_handler_19() {
+  function click_handler_22() {
     return (
-      /*click_handler_19*/
-      ctx[69](
+      /*click_handler_22*/
+      ctx[72](
         /*item*/
-        ctx[96],
+        ctx[101],
         /*die*/
-        ctx[101]
+        ctx[106]
       )
     );
   }
@@ -219049,11 +221573,11 @@ function create_each_block_7(ctx) {
         div,
         "cursor",
         /*die*/
-        ((_a2 = ctx[101]) == null ? void 0 : _a2.type) === "wd" ? "pointer" : "default"
+        ((_a2 = ctx[106]) == null ? void 0 : _a2.type) === "wd" ? "pointer" : "default"
       );
       attr(div, "title", div_title_value = /*die*/
-      ((_b = ctx[101]) == null ? void 0 : _b.type) === "wd" ? "Clique para ajustar WD" : "Dado tipo " + /*die*/
-      (((_c = ctx[101]) == null ? void 0 : _c.type) || "?").toUpperCase());
+      ((_b = ctx[106]) == null ? void 0 : _b.type) === "wd" ? "Clique para ajustar WD" : "Dado tipo " + /*die*/
+      (((_c = ctx[106]) == null ? void 0 : _c.type) || "?").toUpperCase());
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -219062,7 +221586,7 @@ function create_each_block_7(ctx) {
       append(sup, t1);
       append(div, t2);
       if (!mounted) {
-        dispose = listen(div, "click", click_handler_19);
+        dispose = listen(div, "click", click_handler_22);
         mounted = true;
       }
     },
@@ -219071,12 +221595,12 @@ function create_each_block_7(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*visibleSets*/
       2097152 && t0_value !== (t0_value = /*val*/
-      ctx[100] + "")) set_data(t0, t0_value);
+      ctx[105] + "")) set_data(t0, t0_value);
       if (dirty[0] & /*visibleSets*/
       2097152 && t1_value !== (t1_value = /*die*/
-      (((_a2 = ctx[101]) == null ? void 0 : _a2.type) ? (
+      (((_a2 = ctx[106]) == null ? void 0 : _a2.type) ? (
         /*die*/
-        ctx[101].type.toUpperCase().charAt(0)
+        ctx[106].type.toUpperCase().charAt(0)
       ) : "") + "")) set_data(t1, t1_value);
       if (dirty[0] & /*visibleSets*/
       2097152) {
@@ -219084,13 +221608,13 @@ function create_each_block_7(ctx) {
           div,
           "cursor",
           /*die*/
-          ((_b = ctx[101]) == null ? void 0 : _b.type) === "wd" ? "pointer" : "default"
+          ((_b = ctx[106]) == null ? void 0 : _b.type) === "wd" ? "pointer" : "default"
         );
       }
       if (dirty[0] & /*visibleSets*/
       2097152 && div_title_value !== (div_title_value = /*die*/
-      ((_c = ctx[101]) == null ? void 0 : _c.type) === "wd" ? "Clique para ajustar WD" : "Dado tipo " + /*die*/
-      (((_d = ctx[101]) == null ? void 0 : _d.type) || "?").toUpperCase())) {
+      ((_c = ctx[106]) == null ? void 0 : _c.type) === "wd" ? "Clique para ajustar WD" : "Dado tipo " + /*die*/
+      (((_d = ctx[106]) == null ? void 0 : _d.type) || "?").toUpperCase())) {
         attr(div, "title", div_title_value);
       }
     },
@@ -219113,7 +221637,7 @@ function create_each_block_6(key_1, ctx) {
   let span1;
   let t1_value = (
     /*item*/
-    ctx[96].res.actorName + ""
+    ctx[101].res.actorName + ""
   );
   let t1;
   let t2;
@@ -219121,7 +221645,7 @@ function create_each_block_6(key_1, ctx) {
   let t3;
   let t4_value = getTitle(
     /*item*/
-    ctx[96].res.type
+    ctx[101].res.type
   ) + "";
   let t4;
   let t5;
@@ -219132,13 +221656,13 @@ function create_each_block_6(key_1, ctx) {
   let current;
   let if_block0 = (
     /*isGM*/
-    ctx[4] && create_if_block_19(ctx)
+    ctx[4] && create_if_block_21(ctx)
   );
   function select_block_type_1(ctx2, dirty) {
     if (
       /*item*/
-      ctx2[96].res.result
-    ) return create_if_block_11;
+      ctx2[101].res.result
+    ) return create_if_block_12;
     return create_else_block_2;
   }
   let current_block_type = select_block_type_1(ctx);
@@ -219165,30 +221689,30 @@ function create_each_block_6(key_1, ctx) {
       if_block1.c();
       t8 = space();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[96].res.img)) attr(img, "src", img_src_value);
+      ctx[101].res.img)) attr(img, "src", img_src_value);
       attr(img, "alt", "A");
-      attr(img, "class", "res-avatar svelte-xdhjvt");
+      attr(img, "class", "res-avatar svelte-307n49");
       set_style(span0, "font-weight", "normal");
       set_style(span0, "color", "#888");
-      attr(div0, "class", "res-name svelte-xdhjvt");
+      attr(div0, "class", "res-name svelte-307n49");
       set_style(div0, "display", "flex");
       set_style(div0, "justify-content", "space-between");
       set_style(div0, "align-items", "center");
-      attr(div1, "class", "res-info svelte-xdhjvt");
+      attr(div1, "class", "res-info svelte-307n49");
       set_style(div1, "width", "100%");
-      attr(div2, "class", "res-item svelte-xdhjvt");
+      attr(div2, "class", "res-item svelte-307n49");
       set_style(
         div2,
         "border-left-color",
         /*getBorderColor*/
         ctx[25](
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         )
       );
       set_style(div2, "background", getBgColor(
         /*item*/
-        ctx[96].res.type
+        ctx[101].res.type
       ));
       this.first = div2;
     },
@@ -219216,16 +221740,16 @@ function create_each_block_6(key_1, ctx) {
       ctx = new_ctx;
       if (!current || dirty[0] & /*visibleSets*/
       2097152 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[96].res.img)) {
+      ctx[101].res.img)) {
         attr(img, "src", img_src_value);
       }
       if ((!current || dirty[0] & /*visibleSets*/
       2097152) && t1_value !== (t1_value = /*item*/
-      ctx[96].res.actorName + "")) set_data(t1, t1_value);
+      ctx[101].res.actorName + "")) set_data(t1, t1_value);
       if ((!current || dirty[0] & /*visibleSets*/
       2097152) && t4_value !== (t4_value = getTitle(
         /*item*/
-        ctx[96].res.type
+        ctx[101].res.type
       ) + "")) set_data(t4, t4_value);
       if (
         /*isGM*/
@@ -219234,7 +221758,7 @@ function create_each_block_6(key_1, ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_19(ctx);
+          if_block0 = create_if_block_21(ctx);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -219260,7 +221784,7 @@ function create_each_block_6(key_1, ctx) {
           /*getBorderColor*/
           ctx[25](
             /*item*/
-            ctx[96].res.type
+            ctx[101].res.type
           )
         );
       }
@@ -219268,7 +221792,7 @@ function create_each_block_6(key_1, ctx) {
       2097152) {
         set_style(div2, "background", getBgColor(
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         ));
       }
     },
@@ -219300,7 +221824,7 @@ function create_each_block_6(key_1, ctx) {
     }
   };
 }
-function create_if_block_8(ctx) {
+function create_if_block_9(ctx) {
   let div3;
   let div2;
   let div0;
@@ -219330,10 +221854,10 @@ function create_if_block_8(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div0, "class", "tm-title svelte-xdhjvt");
-      attr(div1, "class", "tm-item svelte-xdhjvt");
-      attr(div2, "class", "target-menu svelte-xdhjvt");
-      attr(div3, "class", "target-overlay svelte-xdhjvt");
+      attr(div0, "class", "tm-title svelte-307n49");
+      attr(div1, "class", "tm-item svelte-307n49");
+      attr(div2, "class", "target-menu svelte-307n49");
+      attr(div3, "class", "target-overlay svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div3, anchor);
@@ -219352,18 +221876,18 @@ function create_if_block_8(ctx) {
           listen(
             div1,
             "click",
-            /*click_handler_20*/
-            ctx[70]
+            /*click_handler_23*/
+            ctx[73]
           ),
           listen(div2, "click", stop_propagation(
             /*click_handler*/
-            ctx[45]
+            ctx[46]
           )),
           listen(
             div3,
             "click",
-            /*click_handler_22*/
-            ctx[72]
+            /*click_handler_25*/
+            ctx[75]
           )
         ];
         mounted = true;
@@ -219404,25 +221928,25 @@ function create_if_block_8(ctx) {
     }
   };
 }
-function create_if_block_9(ctx) {
+function create_if_block_10(ctx) {
   let div;
   let img;
   let img_src_value;
   let t0;
   let t1_value = (
     /*c*/
-    ctx[109].actor.name + ""
+    ctx[114].actor.name + ""
   );
   let t1;
   let t2;
   let mounted;
   let dispose;
-  function click_handler_21() {
+  function click_handler_24() {
     return (
-      /*click_handler_21*/
-      ctx[71](
+      /*click_handler_24*/
+      ctx[74](
         /*c*/
-        ctx[109]
+        ctx[114]
       )
     );
   }
@@ -219434,10 +221958,10 @@ function create_if_block_9(ctx) {
       t1 = text(t1_value);
       t2 = space();
       if (!src_url_equal(img.src, img_src_value = /*c*/
-      ctx[109].actor.img)) attr(img, "src", img_src_value);
+      ctx[114].actor.img)) attr(img, "src", img_src_value);
       attr(img, "alt", "A");
-      attr(img, "class", "svelte-xdhjvt");
-      attr(div, "class", "tm-item svelte-xdhjvt");
+      attr(img, "class", "svelte-307n49");
+      attr(div, "class", "tm-item svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -219446,7 +221970,7 @@ function create_if_block_9(ctx) {
       append(div, t1);
       append(div, t2);
       if (!mounted) {
-        dispose = listen(div, "click", click_handler_21);
+        dispose = listen(div, "click", click_handler_24);
         mounted = true;
       }
     },
@@ -219454,12 +221978,12 @@ function create_if_block_9(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*combatants*/
       4 && !src_url_equal(img.src, img_src_value = /*c*/
-      ctx[109].actor.img)) {
+      ctx[114].actor.img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*combatants*/
       4 && t1_value !== (t1_value = /*c*/
-      ctx[109].actor.name + "")) set_data(t1, t1_value);
+      ctx[114].actor.name + "")) set_data(t1, t1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -219474,7 +221998,7 @@ function create_each_block_5(ctx) {
   let if_block_anchor;
   let if_block = (
     /*c*/
-    ctx[109].actor && create_if_block_9(ctx)
+    ctx[114].actor && create_if_block_10(ctx)
   );
   return {
     c() {
@@ -219488,12 +222012,12 @@ function create_each_block_5(ctx) {
     p(ctx2, dirty) {
       if (
         /*c*/
-        ctx2[109].actor
+        ctx2[114].actor
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_9(ctx2);
+          if_block = create_if_block_10(ctx2);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -219593,19 +222117,25 @@ function create_if_block(ctx) {
   let div12;
   let label3;
   let t42;
-  let input3;
+  let button7;
+  let t43_value = (
+    /*passiveRollDice*/
+    ctx[17].useGoFirst ? "ON" : "OFF"
+  );
   let t43;
+  let button7_class_value;
+  let t44;
   let div14;
   let textarea;
-  let t44;
+  let t45;
   let div15;
-  let button7;
+  let button8;
   let current;
   let mounted;
   let dispose;
   let if_block = (
     /*passiveVisibleSets*/
-    ctx[20].length === 0 && create_if_block_7()
+    ctx[20].length === 0 && create_if_block_8()
   );
   let each_value_1 = ensure_array_like(
     /*passiveVisibleSets*/
@@ -219613,8 +222143,8 @@ function create_if_block(ctx) {
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[96].res.id + "_" + /*item*/
-    ctx2[96].setIndex
+    ctx2[101].res.id + "_" + /*item*/
+    ctx2[101].setIndex
   );
   for (let i = 0; i < each_value_1.length; i += 1) {
     let child_ctx = get_each_context_1(ctx, each_value_1, i);
@@ -219719,15 +222249,16 @@ function create_if_block(ctx) {
       label3 = element("label");
       label3.textContent = "GF";
       t42 = space();
-      input3 = element("input");
-      t43 = space();
+      button7 = element("button");
+      t43 = text(t43_value);
+      t44 = space();
       div14 = element("div");
       textarea = element("textarea");
-      t44 = space();
+      t45 = space();
       div15 = element("div");
-      button7 = element("button");
-      button7.innerHTML = `<i class="fas fa-dice-d20"></i> ENVIAR PASSIVA`;
-      attr(div0, "class", "tm-title svelte-xdhjvt");
+      button8 = element("button");
+      button8.innerHTML = `<i class="fas fa-dice-d20"></i> ENVIAR PASSIVA`;
+      attr(div0, "class", "tm-title svelte-307n49");
       set_style(div0, "color", "#ffea00");
       set_style(div0, "margin", "0");
       set_style(button0, "background", "none");
@@ -219739,9 +222270,9 @@ function create_if_block(ctx) {
       set_style(div1, "align-items", "center");
       set_style(div1, "padding", "5px");
       set_style(div1, "border-bottom", "1px solid #333");
-      attr(div2, "class", "resolutions-list svelte-xdhjvt");
+      attr(div2, "class", "resolutions-list svelte-307n49");
       set_style(div2, "margin-top", "10px");
-      attr(div3, "class", "tm-title svelte-xdhjvt");
+      attr(div3, "class", "tm-title svelte-307n49");
       set_style(div3, "font-size", "10px");
       set_style(div3, "text-align", "left");
       set_style(div3, "margin-bottom", "5px");
@@ -219758,7 +222289,7 @@ function create_if_block(ctx) {
         ctx[15].actorId === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[77].call(select)
+        ctx[82].call(select)
       ));
       set_style(div4, "margin-bottom", "10px");
       attr(button1, "class", "ac-btn");
@@ -219812,7 +222343,7 @@ function create_if_block(ctx) {
         /*actionColors*/
         ctx[24]["U"]
       );
-      attr(div8, "class", "action-selector svelte-xdhjvt");
+      attr(div8, "class", "action-selector svelte-307n49");
       set_style(div8, "justify-content", "center");
       set_style(div8, "gap", "5px");
       set_style(div8, "margin-bottom", "10px");
@@ -219825,8 +222356,8 @@ function create_if_block(ctx) {
       attr(input0, "max", "10");
       set_style(input0, "font-size", "12px");
       set_style(input0, "padding", "2px");
-      attr(input0, "class", "svelte-xdhjvt");
-      attr(div9, "class", "dice-box svelte-xdhjvt");
+      attr(input0, "class", "svelte-307n49");
+      attr(div9, "class", "dice-box svelte-307n49");
       set_style(div9, "width", "40px");
       set_style(div9, "padding", "2px");
       set_style(label1, "font-size", "8px");
@@ -219835,8 +222366,8 @@ function create_if_block(ctx) {
       attr(input1, "max", "10");
       set_style(input1, "font-size", "12px");
       set_style(input1, "padding", "2px");
-      attr(input1, "class", "svelte-xdhjvt");
-      attr(div10, "class", "dice-box hard svelte-xdhjvt");
+      attr(input1, "class", "svelte-307n49");
+      attr(div10, "class", "dice-box hard svelte-307n49");
       set_style(div10, "width", "40px");
       set_style(div10, "padding", "2px");
       set_style(label2, "font-size", "8px");
@@ -219845,23 +222376,22 @@ function create_if_block(ctx) {
       attr(input2, "max", "10");
       set_style(input2, "font-size", "12px");
       set_style(input2, "padding", "2px");
-      attr(input2, "class", "svelte-xdhjvt");
-      attr(div11, "class", "dice-box wiggle svelte-xdhjvt");
+      attr(input2, "class", "svelte-307n49");
+      attr(div11, "class", "dice-box wiggle svelte-307n49");
       set_style(div11, "width", "40px");
       set_style(div11, "padding", "2px");
       set_style(label3, "font-size", "8px");
-      attr(label3, "class", "svelte-xdhjvt");
-      attr(input3, "type", "number");
-      attr(input3, "min", "0");
-      attr(input3, "max", "20");
-      set_style(input3, "font-size", "12px");
-      set_style(input3, "padding", "2px");
-      attr(input3, "class", "svelte-xdhjvt");
-      attr(div12, "class", "dice-box gofirst svelte-xdhjvt");
-      set_style(div12, "width", "40px");
+      attr(label3, "class", "svelte-307n49");
+      attr(button7, "type", "button");
+      attr(button7, "class", button7_class_value = "gf-toggle-btn " + /*passiveRollDice*/
+      (ctx[17].useGoFirst ? "active" : "") + " svelte-307n49");
+      set_style(button7, "height", "22px");
+      set_style(button7, "font-size", "9px");
+      attr(div12, "class", "dice-box gofirst svelte-307n49");
+      set_style(div12, "width", "44px");
       set_style(div12, "padding", "2px");
-      attr(div12, "title", "Modificador de Velocidade (Go First)");
-      attr(div13, "class", "dice-inputs svelte-xdhjvt");
+      attr(div12, "title", "Marque para aplicar Go Fast (GF) individualmente nas rolagens");
+      attr(div13, "class", "dice-inputs svelte-307n49");
       set_style(div13, "justify-content", "center");
       set_style(div13, "gap", "5px");
       set_style(div13, "margin-bottom", "10px");
@@ -219877,18 +222407,18 @@ function create_if_block(ctx) {
       set_style(textarea, "font-size", "10px");
       attr(textarea, "placeholder", "Descrição do efeito...");
       set_style(div14, "margin-bottom", "10px");
-      attr(button7, "class", "btn-roll svelte-xdhjvt");
-      set_style(button7, "flex", "1");
-      set_style(button7, "background", "rgba(255,234,0,0.3)");
-      set_style(button7, "color", "#ffea00");
-      set_style(button7, "border", "1px solid #ffea00");
+      attr(button8, "class", "btn-roll svelte-307n49");
+      set_style(button8, "flex", "1");
+      set_style(button8, "background", "rgba(255,234,0,0.3)");
+      set_style(button8, "color", "#ffea00");
+      set_style(button8, "border", "1px solid #ffea00");
       set_style(div15, "display", "flex");
       set_style(div15, "justify-content", "stretch");
-      attr(div16, "class", "core-mechanics svelte-xdhjvt");
+      attr(div16, "class", "core-mechanics svelte-307n49");
       set_style(div16, "margin-top", "15px");
       set_style(div16, "border-top", "1px solid #333");
       set_style(div16, "padding-top", "15px");
-      attr(div17, "class", "target-menu passive-modal svelte-xdhjvt");
+      attr(div17, "class", "target-menu passive-modal svelte-307n49");
       set_style(div17, "position", "fixed");
       set_style(div17, "left", "50%");
       set_style(div17, "top", "50%");
@@ -220002,13 +222532,9 @@ function create_if_block(ctx) {
       append(div13, div12);
       append(div12, label3);
       append(div12, t42);
-      append(div12, input3);
-      set_input_value(
-        input3,
-        /*passiveRollDice*/
-        ctx[17].goFirst
-      );
-      append(div16, t43);
+      append(div12, button7);
+      append(button7, t43);
+      append(div16, t44);
       append(div16, div14);
       append(div14, textarea);
       set_input_value(
@@ -220016,92 +222542,92 @@ function create_if_block(ctx) {
         /*newPassive*/
         ctx[15].notes
       );
-      append(div16, t44);
+      append(div16, t45);
       append(div16, div15);
-      append(div15, button7);
+      append(div15, button8);
       current = true;
       if (!mounted) {
         dispose = [
           listen(
             button0,
             "click",
-            /*click_handler_23*/
-            ctx[73]
+            /*click_handler_26*/
+            ctx[76]
           ),
           listen(
             select,
             "change",
             /*select_change_handler*/
-            ctx[77]
-          ),
-          listen(
-            button1,
-            "click",
-            /*click_handler_27*/
-            ctx[78]
-          ),
-          listen(
-            button2,
-            "click",
-            /*click_handler_28*/
-            ctx[79]
-          ),
-          listen(
-            button3,
-            "click",
-            /*click_handler_29*/
-            ctx[80]
-          ),
-          listen(
-            button4,
-            "click",
-            /*click_handler_30*/
-            ctx[81]
-          ),
-          listen(
-            button5,
-            "click",
-            /*click_handler_31*/
             ctx[82]
           ),
           listen(
-            button6,
+            button1,
             "click",
             /*click_handler_32*/
             ctx[83]
           ),
           listen(
+            button2,
+            "click",
+            /*click_handler_33*/
+            ctx[84]
+          ),
+          listen(
+            button3,
+            "click",
+            /*click_handler_34*/
+            ctx[85]
+          ),
+          listen(
+            button4,
+            "click",
+            /*click_handler_35*/
+            ctx[86]
+          ),
+          listen(
+            button5,
+            "click",
+            /*click_handler_36*/
+            ctx[87]
+          ),
+          listen(
+            button6,
+            "click",
+            /*click_handler_37*/
+            ctx[88]
+          ),
+          listen(
             input0,
             "input",
             /*input0_input_handler_1*/
-            ctx[84]
+            ctx[89]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_1*/
-            ctx[85]
+            ctx[90]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler_1*/
-            ctx[86]
+            ctx[91]
           ),
           listen(
-            input3,
-            "input",
-            /*input3_input_handler_1*/
-            ctx[87]
+            button7,
+            "click",
+            /*click_handler_38*/
+            ctx[92]
           ),
           listen(
             textarea,
             "input",
             /*textarea_input_handler*/
-            ctx[88]
+            ctx[93]
           ),
           listen(
-            button7,
+            button8,
             "click",
             /*submitPassive*/
             ctx[31]
@@ -220109,7 +222635,7 @@ function create_if_block(ctx) {
           action_destroyer(draggable.call(null, div17)),
           listen(div17, "click", stop_propagation(
             /*click_handler_1*/
-            ctx[44]
+            ctx[45]
           ))
         ];
         mounted = true;
@@ -220122,7 +222648,7 @@ function create_if_block(ctx) {
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_7();
+          if_block = create_if_block_8();
           if_block.c();
           if_block.m(div2, t3);
         }
@@ -220131,8 +222657,8 @@ function create_if_block(ctx) {
         if_block = null;
       }
       if (dirty[0] & /*getBorderColor, passiveVisibleSets, getDieBoxBg, isGM*/
-      101711888 | dirty[1] & /*changeWD, togglePassiveVisibility, deletePassive*/
-      14) {
+      101711888 | dirty[1] & /*adjustSetGoFirst, changeWD, togglePassiveVisibility, deletePassive*/
+      1038) {
         each_value_1 = ensure_array_like(
           /*passiveVisibleSets*/
           ctx2[20]
@@ -220234,14 +222760,13 @@ function create_if_block(ctx) {
           ctx2[17].wd
         );
       }
-      if (dirty[0] & /*passiveRollDice*/
-      131072 && to_number(input3.value) !== /*passiveRollDice*/
-      ctx2[17].goFirst) {
-        set_input_value(
-          input3,
-          /*passiveRollDice*/
-          ctx2[17].goFirst
-        );
+      if ((!current || dirty[0] & /*passiveRollDice*/
+      131072) && t43_value !== (t43_value = /*passiveRollDice*/
+      ctx2[17].useGoFirst ? "ON" : "OFF")) set_data(t43, t43_value);
+      if (!current || dirty[0] & /*passiveRollDice*/
+      131072 && button7_class_value !== (button7_class_value = "gf-toggle-btn " + /*passiveRollDice*/
+      (ctx2[17].useGoFirst ? "active" : "") + " svelte-307n49")) {
+        attr(button7, "class", button7_class_value);
       }
       if (dirty[0] & /*newPassive, myActorsInCombat*/
       32832) {
@@ -220279,13 +222804,13 @@ function create_if_block(ctx) {
     }
   };
 }
-function create_if_block_7(ctx) {
+function create_if_block_8(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "Nenhuma passiva registrada.";
-      attr(div, "class", "empty-msg svelte-xdhjvt");
+      attr(div, "class", "empty-msg svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -220297,7 +222822,7 @@ function create_if_block_7(ctx) {
     }
   };
 }
-function create_if_block_6(ctx) {
+function create_if_block_7(ctx) {
   let div;
   let i0;
   let t;
@@ -220305,21 +222830,21 @@ function create_if_block_6(ctx) {
   let i1_class_value;
   let mounted;
   let dispose;
-  function click_handler_24() {
+  function click_handler_27() {
     return (
-      /*click_handler_24*/
-      ctx[74](
+      /*click_handler_27*/
+      ctx[77](
         /*item*/
-        ctx[96]
+        ctx[101]
       )
     );
   }
-  function click_handler_25() {
+  function click_handler_28() {
     return (
-      /*click_handler_25*/
-      ctx[75](
+      /*click_handler_28*/
+      ctx[78](
         /*item*/
-        ctx[96]
+        ctx[101]
       )
     );
   }
@@ -220334,12 +222859,12 @@ function create_if_block_6(ctx) {
       set_style(i0, "cursor", "pointer");
       set_style(i0, "font-size", "10px");
       attr(i1, "class", i1_class_value = "fas " + /*item*/
-      (ctx[96].res.public ? "fa-eye" : "fa-eye-slash"));
+      (ctx[101].res.public ? "fa-eye" : "fa-eye-slash"));
       set_style(
         i1,
         "color",
         /*item*/
-        ctx[96].res.public ? "#00ff41" : "#f33"
+        ctx[101].res.public ? "#00ff41" : "#f33"
       );
       set_style(i1, "cursor", "pointer");
       set_style(i1, "font-size", "10px");
@@ -220353,8 +222878,8 @@ function create_if_block_6(ctx) {
       append(div, i1);
       if (!mounted) {
         dispose = [
-          listen(i0, "click", click_handler_24),
-          listen(i1, "click", click_handler_25)
+          listen(i0, "click", click_handler_27),
+          listen(i1, "click", click_handler_28)
         ];
         mounted = true;
       }
@@ -220363,7 +222888,7 @@ function create_if_block_6(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && i1_class_value !== (i1_class_value = "fas " + /*item*/
-      (ctx[96].res.public ? "fa-eye" : "fa-eye-slash"))) {
+      (ctx[101].res.public ? "fa-eye" : "fa-eye-slash"))) {
         attr(i1, "class", i1_class_value);
       }
       if (dirty[0] & /*passiveVisibleSets*/
@@ -220372,7 +222897,7 @@ function create_if_block_6(ctx) {
           i1,
           "color",
           /*item*/
-          ctx[96].res.public ? "#00ff41" : "#f33"
+          ctx[101].res.public ? "#00ff41" : "#f33"
         );
       }
     },
@@ -220391,26 +222916,26 @@ function create_else_block(ctx) {
   let t0;
   let t1_value = (
     /*item*/
-    (((_a = ctx[96].res.pool) == null ? void 0 : _a.d) || 0) + ""
+    (((_a = ctx[101].res.pool) == null ? void 0 : _a.d) || 0) + ""
   );
   let t1;
   let t2;
   let t3_value = (
     /*item*/
-    (((_b = ctx[96].res.pool) == null ? void 0 : _b.hd) || 0) + ""
+    (((_b = ctx[101].res.pool) == null ? void 0 : _b.hd) || 0) + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*item*/
-    (((_c = ctx[96].res.pool) == null ? void 0 : _c.wd) || 0) + ""
+    (((_c = ctx[101].res.pool) == null ? void 0 : _c.wd) || 0) + ""
   );
   let t5;
   let t6;
   let t7_value = (
     /*item*/
-    ctx[96].goFirst > 0 ? ` / +${/*item*/
-    ctx[96].goFirst} GF` : ""
+    ctx[101].goFirst > 0 ? ` / +${/*item*/
+    ctx[101].goFirst} GF` : ""
   );
   let t7;
   return {
@@ -220424,7 +222949,7 @@ function create_else_block(ctx) {
       t5 = text(t5_value);
       t6 = text("WD");
       t7 = text(t7_value);
-      attr(div, "class", "res-pool svelte-xdhjvt");
+      attr(div, "class", "res-pool svelte-307n49");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -220441,17 +222966,17 @@ function create_else_block(ctx) {
       var _a2, _b2, _c2;
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t1_value !== (t1_value = /*item*/
-      (((_a2 = ctx2[96].res.pool) == null ? void 0 : _a2.d) || 0) + "")) set_data(t1, t1_value);
+      (((_a2 = ctx2[101].res.pool) == null ? void 0 : _a2.d) || 0) + "")) set_data(t1, t1_value);
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t3_value !== (t3_value = /*item*/
-      (((_b2 = ctx2[96].res.pool) == null ? void 0 : _b2.hd) || 0) + "")) set_data(t3, t3_value);
+      (((_b2 = ctx2[101].res.pool) == null ? void 0 : _b2.hd) || 0) + "")) set_data(t3, t3_value);
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t5_value !== (t5_value = /*item*/
-      (((_c2 = ctx2[96].res.pool) == null ? void 0 : _c2.wd) || 0) + "")) set_data(t5, t5_value);
+      (((_c2 = ctx2[101].res.pool) == null ? void 0 : _c2.wd) || 0) + "")) set_data(t5, t5_value);
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t7_value !== (t7_value = /*item*/
-      ctx2[96].goFirst > 0 ? ` / +${/*item*/
-      ctx2[96].goFirst} GF` : "")) set_data(t7, t7_value);
+      ctx2[101].goFirst > 0 ? ` / +${/*item*/
+      ctx2[101].goFirst} GF` : "")) set_data(t7, t7_value);
     },
     d(detaching) {
       if (detaching) {
@@ -220467,17 +222992,17 @@ function create_if_block_2(ctx) {
   let div0;
   let t2_value = (
     /*item*/
-    ctx[96].res.notes + ""
+    ctx[101].res.notes + ""
   );
   let t2;
   let if_block0 = (
     /*item*/
-    ctx[96].type === "set" && create_if_block_4(ctx)
+    ctx[101].type === "set" && create_if_block_4(ctx)
   );
   let if_block1 = (
     /*item*/
-    ctx[96].showLoose && /*item*/
-    ctx[96].showLoose.length > 0 && create_if_block_3(ctx)
+    ctx[101].showLoose && /*item*/
+    ctx[101].showLoose.length > 0 && create_if_block_3(ctx)
   );
   return {
     c() {
@@ -220499,7 +223024,7 @@ function create_if_block_2(ctx) {
       set_style(div1, "border-left", "2px solid " + /*getBorderColor*/
       ctx[25](
         /*item*/
-        ctx[96].res.type
+        ctx[101].res.type
       ));
       set_style(div1, "padding-left", "5px");
     },
@@ -220515,7 +223040,7 @@ function create_if_block_2(ctx) {
     p(ctx2, dirty) {
       if (
         /*item*/
-        ctx2[96].type === "set"
+        ctx2[101].type === "set"
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
@@ -220530,8 +223055,8 @@ function create_if_block_2(ctx) {
       }
       if (
         /*item*/
-        ctx2[96].showLoose && /*item*/
-        ctx2[96].showLoose.length > 0
+        ctx2[101].showLoose && /*item*/
+        ctx2[101].showLoose.length > 0
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
@@ -220546,13 +223071,13 @@ function create_if_block_2(ctx) {
       }
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t2_value !== (t2_value = /*item*/
-      ctx2[96].res.notes + "")) set_data(t2, t2_value);
+      ctx2[101].res.notes + "")) set_data(t2, t2_value);
       if (dirty[0] & /*passiveVisibleSets*/
       1048576) {
         set_style(div1, "border-left", "2px solid " + /*getBorderColor*/
         ctx2[25](
           /*item*/
-          ctx2[96].res.type
+          ctx2[101].res.type
         ));
       }
     },
@@ -220573,32 +223098,37 @@ function create_if_block_4(ctx) {
   let div0;
   let t1_value = (
     /*item*/
-    ctx[96].set.w + ""
+    ctx[101].set.w + ""
   );
   let t1;
   let t2;
   let t3_value = (
     /*item*/
-    ctx[96].set.h + ""
+    ctx[101].set.h + ""
   );
   let t3;
   let t4;
   let span;
   let t5;
+  let t6;
   let each_value_4 = ensure_array_like(
     /*item*/
-    ctx[96].set.dice || Array(
+    ctx[101].set.dice || Array(
       /*item*/
-      ctx[96].set.w
+      ctx[101].set.w
     ).fill({})
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_4.length; i += 1) {
     each_blocks[i] = create_each_block_4(get_each_context_4(ctx, each_value_4, i));
   }
-  let if_block = (
+  let if_block0 = (
     /*item*/
-    ctx[96].goFirst > 0 && create_if_block_5(ctx)
+    ctx[101].goFirst > 0 && create_if_block_6(ctx)
+  );
+  let if_block1 = (
+    /*item*/
+    ctx[101].canEditGF && create_if_block_5(ctx)
   );
   return {
     c() {
@@ -220615,9 +223145,11 @@ function create_if_block_4(ctx) {
         each_blocks[i].c();
       }
       t5 = space();
-      if (if_block) if_block.c();
+      if (if_block0) if_block0.c();
+      t6 = space();
+      if (if_block1) if_block1.c();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[96].res.img)) attr(img, "src", img_src_value);
+      ctx[101].res.img)) attr(img, "src", img_src_value);
       attr(img, "alt", "Origin");
       set_style(img, "width", "16px");
       set_style(img, "height", "16px");
@@ -220654,28 +223186,30 @@ function create_if_block_4(ctx) {
         }
       }
       append(span, t5);
-      if (if_block) if_block.m(span, null);
+      if (if_block0) if_block0.m(span, null);
+      append(span, t6);
+      if (if_block1) if_block1.m(span, null);
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx2[96].res.img)) {
+      ctx2[101].res.img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t1_value !== (t1_value = /*item*/
-      ctx2[96].set.w + "")) set_data(t1, t1_value);
+      ctx2[101].set.w + "")) set_data(t1, t1_value);
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t3_value !== (t3_value = /*item*/
-      ctx2[96].set.h + "")) set_data(t3, t3_value);
+      ctx2[101].set.h + "")) set_data(t3, t3_value);
       if (dirty[0] & /*getDieBoxBg, passiveVisibleSets, getBorderColor*/
       101711872 | dirty[1] & /*changeWD*/
       8) {
         each_value_4 = ensure_array_like(
           /*item*/
-          ctx2[96].set.dice || Array(
+          ctx2[101].set.dice || Array(
             /*item*/
-            ctx2[96].set.w
+            ctx2[101].set.w
           ).fill({})
         );
         let i;
@@ -220696,18 +223230,33 @@ function create_if_block_4(ctx) {
       }
       if (
         /*item*/
-        ctx2[96].goFirst > 0
+        ctx2[101].goFirst > 0
       ) {
-        if (if_block) {
-          if_block.p(ctx2, dirty);
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_5(ctx2);
-          if_block.c();
-          if_block.m(span, null);
+          if_block0 = create_if_block_6(ctx2);
+          if_block0.c();
+          if_block0.m(span, t6);
         }
-      } else if (if_block) {
-        if_block.d(1);
-        if_block = null;
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
+      if (
+        /*item*/
+        ctx2[101].canEditGF
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block_5(ctx2);
+          if_block1.c();
+          if_block1.m(span, null);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
       }
     },
     d(detaching) {
@@ -220715,7 +223264,8 @@ function create_if_block_4(ctx) {
         detach(div1);
       }
       destroy_each(each_blocks, detaching);
-      if (if_block) if_block.d();
+      if (if_block0) if_block0.d();
+      if (if_block1) if_block1.d();
     }
   };
 }
@@ -220723,23 +223273,23 @@ function create_each_block_4(ctx) {
   let div;
   let t_value = (
     /*die*/
-    (ctx[101].type ? (
+    (ctx[106].type ? (
       /*die*/
-      ctx[101].type.toUpperCase().charAt(0)
+      ctx[106].type.toUpperCase().charAt(0)
     ) : "") + ""
   );
   let t;
   let div_title_value;
   let mounted;
   let dispose;
-  function click_handler_26() {
+  function click_handler_29() {
     return (
-      /*click_handler_26*/
-      ctx[76](
+      /*click_handler_29*/
+      ctx[79](
         /*item*/
-        ctx[96],
+        ctx[101],
         /*die*/
-        ctx[101]
+        ctx[106]
       )
     );
   }
@@ -220755,14 +223305,14 @@ function create_each_block_4(ctx) {
         /*getDieBoxBg*/
         ctx[26](
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         )
       );
       set_style(div, "border-radius", "2px");
       set_style(div, "box-shadow", "0 0 5px " + /*getBorderColor*/
       ctx[25](
         /*item*/
-        ctx[96].res.type
+        ctx[101].res.type
       ));
       set_style(div, "display", "flex");
       set_style(div, "align-items", "center");
@@ -220771,22 +223321,22 @@ function create_each_block_4(ctx) {
       set_style(div, "font-weight", "bold");
       set_style(div, "color", getDieTextColor(
         /*item*/
-        ctx[96].res.type
+        ctx[101].res.type
       ));
       set_style(
         div,
         "cursor",
         /*die*/
-        ctx[101].type === "wd" ? "pointer" : "default"
+        ctx[106].type === "wd" ? "pointer" : "default"
       );
       attr(div, "title", div_title_value = /*die*/
-      ctx[101].type === "wd" ? "Clique para ajustar WD" : "");
+      ctx[106].type === "wd" ? "Clique para ajustar WD" : "");
     },
     m(target, anchor) {
       insert(target, div, anchor);
       append(div, t);
       if (!mounted) {
-        dispose = listen(div, "click", click_handler_26);
+        dispose = listen(div, "click", click_handler_29);
         mounted = true;
       }
     },
@@ -220794,9 +223344,9 @@ function create_each_block_4(ctx) {
       ctx = new_ctx;
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t_value !== (t_value = /*die*/
-      (ctx[101].type ? (
+      (ctx[106].type ? (
         /*die*/
-        ctx[101].type.toUpperCase().charAt(0)
+        ctx[106].type.toUpperCase().charAt(0)
       ) : "") + "")) set_data(t, t_value);
       if (dirty[0] & /*passiveVisibleSets*/
       1048576) {
@@ -220806,7 +223356,7 @@ function create_each_block_4(ctx) {
           /*getDieBoxBg*/
           ctx[26](
             /*item*/
-            ctx[96].res.type
+            ctx[101].res.type
           )
         );
       }
@@ -220815,14 +223365,14 @@ function create_each_block_4(ctx) {
         set_style(div, "box-shadow", "0 0 5px " + /*getBorderColor*/
         ctx[25](
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         ));
       }
       if (dirty[0] & /*passiveVisibleSets*/
       1048576) {
         set_style(div, "color", getDieTextColor(
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         ));
       }
       if (dirty[0] & /*passiveVisibleSets*/
@@ -220831,12 +223381,12 @@ function create_each_block_4(ctx) {
           div,
           "cursor",
           /*die*/
-          ctx[101].type === "wd" ? "pointer" : "default"
+          ctx[106].type === "wd" ? "pointer" : "default"
         );
       }
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && div_title_value !== (div_title_value = /*die*/
-      ctx[101].type === "wd" ? "Clique para ajustar WD" : "")) {
+      ctx[106].type === "wd" ? "Clique para ajustar WD" : "")) {
         attr(div, "title", div_title_value);
       }
     },
@@ -220849,11 +223399,11 @@ function create_each_block_4(ctx) {
     }
   };
 }
-function create_if_block_5(ctx) {
+function create_if_block_6(ctx) {
   let each_1_anchor;
   let each_value_3 = ensure_array_like(Array(
     /*item*/
-    ctx[96].goFirst
+    ctx[101].goFirst
   ));
   let each_blocks = [];
   for (let i = 0; i < each_value_3.length; i += 1) {
@@ -220879,7 +223429,7 @@ function create_if_block_5(ctx) {
       1048576) {
         each_value_3 = ensure_array_like(Array(
           /*item*/
-          ctx2[96].goFirst
+          ctx2[101].goFirst
         ));
         let i;
         for (i = 0; i < each_value_3.length; i += 1) {
@@ -220913,9 +223463,9 @@ function create_each_block_3(ctx) {
     c() {
       div = element("div");
       attr(div, "class", "gofirst-circle");
-      attr(div, "title", div_title_value = "Velocidade (Go First +" + /*item*/
-      ctx[96].goFirst + ") — Largura efetiva na ordem: " + /*item*/
-      ctx[96].effectiveW);
+      attr(div, "title", div_title_value = "Go Fast (+" + /*item*/
+      ctx[101].goFirst + ") — Largura efetiva na ordem: " + /*item*/
+      ctx[101].effectiveW);
       set_style(div, "width", "13px");
       set_style(div, "height", "13px");
       set_style(div, "border-radius", "50%");
@@ -220930,9 +223480,9 @@ function create_each_block_3(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*passiveVisibleSets*/
-      1048576 && div_title_value !== (div_title_value = "Velocidade (Go First +" + /*item*/
-      ctx2[96].goFirst + ") — Largura efetiva na ordem: " + /*item*/
-      ctx2[96].effectiveW)) {
+      1048576 && div_title_value !== (div_title_value = "Go Fast (+" + /*item*/
+      ctx2[101].goFirst + ") — Largura efetiva na ordem: " + /*item*/
+      ctx2[101].effectiveW)) {
         attr(div, "title", div_title_value);
       }
     },
@@ -220943,12 +223493,95 @@ function create_each_block_3(ctx) {
     }
   };
 }
+function create_if_block_5(ctx) {
+  let span1;
+  let button0;
+  let t0;
+  let button0_disabled_value;
+  let t1;
+  let span0;
+  let t3;
+  let button1;
+  let mounted;
+  let dispose;
+  function click_handler_30() {
+    return (
+      /*click_handler_30*/
+      ctx[80](
+        /*item*/
+        ctx[101]
+      )
+    );
+  }
+  function click_handler_31() {
+    return (
+      /*click_handler_31*/
+      ctx[81](
+        /*item*/
+        ctx[101]
+      )
+    );
+  }
+  return {
+    c() {
+      span1 = element("span");
+      button0 = element("button");
+      t0 = text("-");
+      t1 = space();
+      span0 = element("span");
+      span0.textContent = "GF";
+      t3 = space();
+      button1 = element("button");
+      button1.textContent = "+";
+      attr(button0, "type", "button");
+      attr(button0, "class", "gf-step-btn svelte-307n49");
+      button0.disabled = button0_disabled_value = /*item*/
+      ctx[101].goFirst <= 0;
+      attr(span0, "class", "gf-tag svelte-307n49");
+      attr(button1, "type", "button");
+      attr(button1, "class", "gf-step-btn svelte-307n49");
+      attr(span1, "class", "gf-inline-ctrl svelte-307n49");
+      attr(span1, "title", "Ajustar níveis de Go Fast (GF) apenas nesta rolagem");
+    },
+    m(target, anchor) {
+      insert(target, span1, anchor);
+      append(span1, button0);
+      append(button0, t0);
+      append(span1, t1);
+      append(span1, span0);
+      append(span1, t3);
+      append(span1, button1);
+      if (!mounted) {
+        dispose = [
+          listen(button0, "click", stop_propagation(click_handler_30)),
+          listen(button1, "click", stop_propagation(click_handler_31))
+        ];
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (dirty[0] & /*passiveVisibleSets*/
+      1048576 && button0_disabled_value !== (button0_disabled_value = /*item*/
+      ctx[101].goFirst <= 0)) {
+        button0.disabled = button0_disabled_value;
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(span1);
+      }
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
 function create_if_block_3(ctx) {
   let div;
   let t;
   let each_value_2 = ensure_array_like(
     /*item*/
-    ctx[96].showLoose || []
+    ctx[101].showLoose || []
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_2.length; i += 1) {
@@ -220984,7 +223617,7 @@ function create_if_block_3(ctx) {
       1048576) {
         each_value_2 = ensure_array_like(
           /*item*/
-          ctx2[96].showLoose || []
+          ctx2[101].showLoose || []
         );
         let i;
         for (i = 0; i < each_value_2.length; i += 1) {
@@ -221016,15 +223649,15 @@ function create_each_block_2(ctx) {
   let div;
   let t0_value = (
     /*val*/
-    ctx[100] + ""
+    ctx[105] + ""
   );
   let t0;
   let sup;
   let t1_value = (
     /*die*/
-    (((_a = ctx[101]) == null ? void 0 : _a.type) ? (
+    (((_a = ctx[106]) == null ? void 0 : _a.type) ? (
       /*die*/
-      ctx[101].type.toUpperCase().charAt(0)
+      ctx[106].type.toUpperCase().charAt(0)
     ) : "") + ""
   );
   let t1;
@@ -221057,12 +223690,12 @@ function create_each_block_2(ctx) {
       var _a2;
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t0_value !== (t0_value = /*val*/
-      ctx2[100] + "")) set_data(t0, t0_value);
+      ctx2[105] + "")) set_data(t0, t0_value);
       if (dirty[0] & /*passiveVisibleSets*/
       1048576 && t1_value !== (t1_value = /*die*/
-      (((_a2 = ctx2[101]) == null ? void 0 : _a2.type) ? (
+      (((_a2 = ctx2[106]) == null ? void 0 : _a2.type) ? (
         /*die*/
-        ctx2[101].type.toUpperCase().charAt(0)
+        ctx2[106].type.toUpperCase().charAt(0)
       ) : "") + "")) set_data(t1, t1_value);
     },
     d(detaching) {
@@ -221082,7 +223715,7 @@ function create_each_block_1(key_1, ctx) {
   let span1;
   let t1_value = (
     /*item*/
-    ctx[96].res.actorName + ""
+    ctx[101].res.actorName + ""
   );
   let t1;
   let t2;
@@ -221095,12 +223728,12 @@ function create_each_block_1(key_1, ctx) {
   let if_block0 = (
     /*isGM*/
     ctx[4] && /*item*/
-    ctx[96].res.public !== void 0 && create_if_block_6(ctx)
+    ctx[101].res.public !== void 0 && create_if_block_7(ctx)
   );
   function select_block_type_3(ctx2, dirty) {
     if (
       /*item*/
-      ctx2[96].res.result
+      ctx2[101].res.result
     ) return create_if_block_2;
     return create_else_block;
   }
@@ -221126,30 +223759,30 @@ function create_each_block_1(key_1, ctx) {
       if_block1.c();
       t6 = space();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[96].res.img)) attr(img, "src", img_src_value);
+      ctx[101].res.img)) attr(img, "src", img_src_value);
       attr(img, "alt", "A");
-      attr(img, "class", "res-avatar svelte-xdhjvt");
+      attr(img, "class", "res-avatar svelte-307n49");
       set_style(span0, "font-weight", "normal");
       set_style(span0, "color", "#888");
-      attr(div0, "class", "res-name svelte-xdhjvt");
+      attr(div0, "class", "res-name svelte-307n49");
       set_style(div0, "display", "flex");
       set_style(div0, "justify-content", "space-between");
       set_style(div0, "align-items", "center");
-      attr(div1, "class", "res-info svelte-xdhjvt");
+      attr(div1, "class", "res-info svelte-307n49");
       set_style(div1, "width", "100%");
-      attr(div2, "class", "res-item svelte-xdhjvt");
+      attr(div2, "class", "res-item svelte-307n49");
       set_style(
         div2,
         "border-left-color",
         /*getBorderColor*/
         ctx[25](
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         )
       );
       set_style(div2, "background", getBgColor(
         /*item*/
-        ctx[96].res.type
+        ctx[101].res.type
       ));
       this.first = div2;
     },
@@ -221174,21 +223807,21 @@ function create_each_block_1(key_1, ctx) {
       ctx = new_ctx;
       if (!current || dirty[0] & /*passiveVisibleSets*/
       1048576 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[96].res.img)) {
+      ctx[101].res.img)) {
         attr(img, "src", img_src_value);
       }
       if ((!current || dirty[0] & /*passiveVisibleSets*/
       1048576) && t1_value !== (t1_value = /*item*/
-      ctx[96].res.actorName + "")) set_data(t1, t1_value);
+      ctx[101].res.actorName + "")) set_data(t1, t1_value);
       if (
         /*isGM*/
         ctx[4] && /*item*/
-        ctx[96].res.public !== void 0
+        ctx[101].res.public !== void 0
       ) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_6(ctx);
+          if_block0 = create_if_block_7(ctx);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -221214,7 +223847,7 @@ function create_each_block_1(key_1, ctx) {
           /*getBorderColor*/
           ctx[25](
             /*item*/
-            ctx[96].res.type
+            ctx[101].res.type
           )
         );
       }
@@ -221222,7 +223855,7 @@ function create_each_block_1(key_1, ctx) {
       1048576) {
         set_style(div2, "background", getBgColor(
           /*item*/
-          ctx[96].res.type
+          ctx[101].res.type
         ));
       }
     },
@@ -221258,7 +223891,7 @@ function create_if_block_1(ctx) {
   let option;
   let t_value = (
     /*combatant*/
-    ctx[93].actor.name + ""
+    ctx[98].actor.name + ""
   );
   let t;
   let option_value_value;
@@ -221267,7 +223900,7 @@ function create_if_block_1(ctx) {
       option = element("option");
       t = text(t_value);
       option.__value = option_value_value = /*combatant*/
-      ctx[93].actor.id;
+      ctx[98].actor.id;
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -221277,10 +223910,10 @@ function create_if_block_1(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*myActorsInCombat*/
       64 && t_value !== (t_value = /*combatant*/
-      ctx2[93].actor.name + "")) set_data(t, t_value);
+      ctx2[98].actor.name + "")) set_data(t, t_value);
       if (dirty[0] & /*myActorsInCombat*/
       64 && option_value_value !== (option_value_value = /*combatant*/
-      ctx2[93].actor.id)) {
+      ctx2[98].actor.id)) {
         option.__value = option_value_value;
         set_input_value(option, option.__value);
       }
@@ -221296,7 +223929,7 @@ function create_each_block(ctx) {
   let if_block_anchor;
   let if_block = (
     /*combatant*/
-    ctx[93].actor && create_if_block_1(ctx)
+    ctx[98].actor && create_if_block_1(ctx)
   );
   return {
     c() {
@@ -221310,7 +223943,7 @@ function create_each_block(ctx) {
     p(ctx2, dirty) {
       if (
         /*combatant*/
-        ctx2[93].actor
+        ctx2[98].actor
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
@@ -221340,11 +223973,11 @@ function create_fragment(ctx) {
   let if_block0 = (
     /*activeCombat*/
     ctx[7] && /*activeCombat*/
-    ctx[7].started && create_if_block_10(ctx)
+    ctx[7].started && create_if_block_11(ctx)
   );
   let if_block1 = (
     /*targetDropdownState*/
-    ctx[13].open && create_if_block_8(ctx)
+    ctx[13].open && create_if_block_9(ctx)
   );
   let if_block2 = (
     /*passivesWindowOpen*/
@@ -221381,7 +224014,7 @@ function create_fragment(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_10(ctx2);
+          if_block0 = create_if_block_11(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(t0.parentNode, t0);
@@ -221400,7 +224033,7 @@ function create_fragment(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_8(ctx2);
+          if_block1 = create_if_block_9(ctx2);
           if_block1.c();
           if_block1.m(t1.parentNode, t1);
         }
@@ -221477,22 +224110,32 @@ function getTitle(types) {
   return parts.join(" + ");
 }
 function generateRolls(pool) {
+  var _a;
   let rolled = [];
-  for (let i = 0; i < pool.d; i++) rolled.push({
-    id: foundry.utils.randomID(),
-    val: Math.floor(Math.random() * 10) + 1,
-    type: "d"
-  });
+  const queued = Array.isArray((_a = window.MVUtils) == null ? void 0 : _a._pendingCombatDice) && window.MVUtils._pendingCombatDice.length > 0 ? window.MVUtils._pendingCombatDice.splice(0) : null;
+  const queuedD = queued ? queued.filter((x) => x.type === "d").map((x) => x.val) : [];
+  const queuedWD = queued ? queued.filter((x) => x.type === "wd").map((x) => x.val) : [];
+  for (let i = 0; i < pool.d; i++) {
+    const val = queuedD.length > 0 ? queuedD.shift() : Math.floor(Math.random() * 10) + 1;
+    rolled.push({
+      id: foundry.utils.randomID(),
+      val,
+      type: "d"
+    });
+  }
   for (let i = 0; i < pool.hd; i++) rolled.push({
     id: foundry.utils.randomID(),
     val: 10,
     type: "hd"
   });
-  for (let i = 0; i < pool.wd; i++) rolled.push({
-    id: foundry.utils.randomID(),
-    val: 10,
-    type: "wd"
-  });
+  for (let i = 0; i < pool.wd; i++) {
+    const val = queuedWD.length > 0 ? queuedWD.shift() : 10;
+    rolled.push({
+      id: foundry.utils.randomID(),
+      val,
+      type: "wd"
+    });
+  }
   return rolled;
 }
 function evaluateORE(rolled) {
@@ -221515,7 +224158,8 @@ function evaluateORE(rolled) {
         w: c,
         h: v,
         dice: sortedDice,
-        targetId: null
+        targetId: null,
+        goFirst: 0
       });
     } else {
       loose.push({ h: v, dice: sortedDice[0] });
@@ -221593,7 +224237,7 @@ function instance($$self, $$props, $$invalidate) {
       (_a = window.MVUtils) == null ? void 0 : _a._processSystemEntropy(rollDice.d, rollDice.hd, rollDice.wd, "AÇÃO DE COMBATE", selectedActor, true);
     }
   }
-  let rollDice = { d: 0, hd: 0, wd: 0, goFirst: 0 };
+  let rollDice = { d: 0, hd: 0, wd: 0, useGoFirst: false };
   let combatResolutions = [];
   let combatPassives = [];
   let rightPanelExpanded = false;
@@ -221601,7 +224245,7 @@ function instance($$self, $$props, $$invalidate) {
   let passivesWindowOpen = false;
   let newPassive = { notes: "", actorId: null };
   let passiveActionTypes = { "A": 0, "D": 0, "U": 0 };
-  let passiveRollDice = { d: 0, hd: 0, wd: 0, goFirst: 0 };
+  let passiveRollDice = { d: 0, hd: 0, wd: 0, useGoFirst: false };
   let hudScale = 100;
   let showScaleSettings = false;
   const actionColors = {
@@ -221663,7 +224307,7 @@ function instance($$self, $$props, $$invalidate) {
     }
     $$invalidate(5, combatResolutions = allActions);
     let pFlag = activeCombat.getFlag("multiversus-rpg", "combatPassives");
-    $$invalidate(42, combatPassives = Array.isArray(pFlag) ? pFlag : []);
+    $$invalidate(43, combatPassives = Array.isArray(pFlag) ? pFlag : []);
     if (selectedActorId && !combatants.find((c) => {
       var _a2;
       return ((_a2 = c.actor) == null ? void 0 : _a2.id) === selectedActorId;
@@ -221704,7 +224348,7 @@ function instance($$self, $$props, $$invalidate) {
           d: pool.d || 0,
           hd: pool.hd || 0,
           wd: pool.wd || 0,
-          goFirst: pool.goFirst || 0
+          useGoFirst: Boolean(pool.useGoFirst || pool.goFirst > 0)
         });
         ui.notifications.info("Pool enviada para o Combat OS.");
       }
@@ -221757,7 +224401,7 @@ function instance($$self, $$props, $$invalidate) {
       ui.notifications.warn("Insira pelo menos 1 dado para a ação.");
       return;
     }
-    const goFirstVal = Math.max(0, parseInt(rollDice.goFirst) || 0);
+    const useGoFirst = Boolean(rollDice.useGoFirst);
     const rolledDice = generateRolls(rollDice);
     const result = evaluateORE(rolledDice);
     const newAction = {
@@ -221766,8 +224410,13 @@ function instance($$self, $$props, $$invalidate) {
       actorName: selectedActor.name,
       img: selectedActor.img,
       type: selectedTypes,
-      pool: { ...rollDice, goFirst: goFirstVal },
-      goFirst: goFirstVal,
+      pool: {
+        d: rollDice.d,
+        hd: rollDice.hd,
+        wd: rollDice.wd,
+        useGoFirst
+      },
+      useGoFirst,
       rolledDice,
       result,
       public: false,
@@ -221783,7 +224432,7 @@ function instance($$self, $$props, $$invalidate) {
     if (currentFlag) currentActions = Array.isArray(currentFlag) ? currentFlag : Object.values(currentFlag);
     currentActions.push(newAction);
     await combatant.setFlag("multiversus-rpg", "combatActions", currentActions);
-    $$invalidate(11, rollDice = { d: 0, hd: 0, wd: 0, goFirst: 0 });
+    $$invalidate(11, rollDice = { d: 0, hd: 0, wd: 0, useGoFirst: false });
     $$invalidate(10, actionTypes = { "A": 0, "D": 0, "U": 0 });
   }
   async function forceTurn(combatantId) {
@@ -221800,7 +224449,7 @@ function instance($$self, $$props, $$invalidate) {
     }
     $$invalidate(15, newPassive = { notes: "", actorId: selectedActorId });
     $$invalidate(16, passiveActionTypes = { "A": 0, "D": 0, "U": 0 });
-    $$invalidate(17, passiveRollDice = { d: 0, hd: 0, wd: 0, goFirst: 0 });
+    $$invalidate(17, passiveRollDice = { d: 0, hd: 0, wd: 0, useGoFirst: false });
     $$invalidate(14, passivesWindowOpen = true);
   }
   async function submitPassive() {
@@ -221825,18 +224474,26 @@ function instance($$self, $$props, $$invalidate) {
       return;
     }
     const pActor = game.actors.get(newPassive.actorId);
-    const goFirstVal = Math.max(0, parseInt(passiveRollDice.goFirst) || 0);
+    const useGoFirst = Boolean(passiveRollDice.useGoFirst);
     const rolledDice = generateRolls(passiveRollDice);
     const result = evaluateORE(rolledDice);
-    if (result.sets) result.sets.forEach((s) => s.targetId = null);
+    if (result.sets) result.sets.forEach((s) => {
+      s.targetId = null;
+      s.goFirst = 0;
+    });
     let newP = {
       id: foundry.utils.randomID(),
       actorId: newPassive.actorId,
       actorName: pActor ? pActor.name : "Desconhecido",
       img: pActor ? pActor.img : "icons/svg/mystery-man.svg",
       type: selectedTypes,
-      pool: { ...passiveRollDice, goFirst: goFirstVal },
-      goFirst: goFirstVal,
+      pool: {
+        d: passiveRollDice.d,
+        hd: passiveRollDice.hd,
+        wd: passiveRollDice.wd,
+        useGoFirst
+      },
+      useGoFirst,
       rolledDice,
       result,
       notes: newPassive.notes,
@@ -222011,6 +224668,43 @@ function instance($$self, $$props, $$invalidate) {
       }
     }
   }
+  async function adjustSetGoFirst(res, setIndex, delta, isPassive = false) {
+    var _a, _b;
+    if (!activeCombat || !((_b = (_a = res == null ? void 0 : res.result) == null ? void 0 : _a.sets) == null ? void 0 : _b[setIndex])) return;
+    const canEdit = isGM || myActorsInCombat.some((c) => {
+      var _a2;
+      return ((_a2 = c.actor) == null ? void 0 : _a2.id) === res.actorId;
+    });
+    if (!canEdit) return;
+    const currentGF = Math.max(0, Number(res.result.sets[setIndex].goFirst ?? 0) || 0);
+    const nextGF = Math.max(0, currentGF + delta);
+    if (nextGF === currentGF) return;
+    res.result.sets[setIndex].goFirst = nextGF;
+    if (isPassive) {
+      const arr = combatPassives.map((p) => p.id === res.id ? { ...res } : p);
+      $$invalidate(43, combatPassives = arr);
+      if (isGM) {
+        await activeCombat.setFlag("multiversus-rpg", "combatPassives", arr);
+      }
+      return;
+    }
+    $$invalidate(5, combatResolutions = [...combatResolutions]);
+    const combatant = activeCombat.combatants.find((c) => {
+      var _a2;
+      return ((_a2 = c.actor) == null ? void 0 : _a2.id) === res.actorId;
+    });
+    if (combatant) {
+      const flag = combatant.getFlag("multiversus-rpg", "combatActions");
+      if (flag) {
+        let actions = Array.isArray(flag) ? [...flag] : Object.values(flag);
+        const idx = actions.findIndex((a) => a.id === res.id);
+        if (idx !== -1) {
+          actions[idx] = res;
+          await combatant.setFlag("multiversus-rpg", "combatActions", actions);
+        }
+      }
+    }
+  }
   function updateScale() {
     localStorage.setItem("nexus_hud_scale", hudScale.toString());
   }
@@ -222045,41 +224739,42 @@ function instance($$self, $$props, $$invalidate) {
     rollDice.wd = to_number(this.value);
     $$invalidate(11, rollDice);
   }
-  function input3_input_handler() {
-    rollDice.goFirst = to_number(this.value);
-    $$invalidate(11, rollDice);
-  }
-  const click_handler_11 = () => $$invalidate(19, showScaleSettings = !showScaleSettings);
+  const click_handler_11 = () => $$invalidate(11, rollDice.useGoFirst = !rollDice.useGoFirst, rollDice);
+  const click_handler_12 = () => $$invalidate(19, showScaleSettings = !showScaleSettings);
   function input_change_input_handler() {
     hudScale = to_number(this.value);
     $$invalidate(18, hudScale);
   }
-  const click_handler_12 = () => $$invalidate(12, rightPanelExpanded = !rightPanelExpanded);
-  const click_handler_13 = (item) => deleteAction(item.res.id);
-  const click_handler_14 = (item) => toggleActionVisibility(item.res.id);
-  const click_handler_15 = (item, die) => changeWD(item.res, die);
-  const click_handler_16 = (item) => openTargetSelect(item.res.id, item.setIndex);
-  const click_handler_17 = (item) => openTargetSelect(item.res.id, item.setIndex);
-  const click_handler_18 = (item) => openTargetSelect(item.res.id, item.setIndex);
-  const click_handler_19 = (item, die) => changeWD(item.res, die);
-  const click_handler_20 = () => selectTarget("area");
-  const click_handler_21 = (c) => selectTarget(c.actor.id);
-  const click_handler_22 = () => $$invalidate(13, targetDropdownState.open = false, targetDropdownState);
-  const click_handler_23 = () => $$invalidate(14, passivesWindowOpen = false);
-  const click_handler_24 = (item) => deletePassive(item.res.id);
-  const click_handler_25 = (item) => togglePassiveVisibility(item.res.id);
-  const click_handler_26 = (item, die) => changeWD(item.res, die);
+  const click_handler_13 = () => $$invalidate(12, rightPanelExpanded = !rightPanelExpanded);
+  const click_handler_14 = (item) => deleteAction(item.res.id);
+  const click_handler_15 = (item) => toggleActionVisibility(item.res.id);
+  const click_handler_16 = (item, die) => changeWD(item.res, die);
+  const click_handler_17 = (item) => adjustSetGoFirst(item.res, item.setIndex, -1, false);
+  const click_handler_18 = (item) => adjustSetGoFirst(item.res, item.setIndex, 1, false);
+  const click_handler_19 = (item) => openTargetSelect(item.res.id, item.setIndex);
+  const click_handler_20 = (item) => openTargetSelect(item.res.id, item.setIndex);
+  const click_handler_21 = (item) => openTargetSelect(item.res.id, item.setIndex);
+  const click_handler_22 = (item, die) => changeWD(item.res, die);
+  const click_handler_23 = () => selectTarget("area");
+  const click_handler_24 = (c) => selectTarget(c.actor.id);
+  const click_handler_25 = () => $$invalidate(13, targetDropdownState.open = false, targetDropdownState);
+  const click_handler_26 = () => $$invalidate(14, passivesWindowOpen = false);
+  const click_handler_27 = (item) => deletePassive(item.res.id);
+  const click_handler_28 = (item) => togglePassiveVisibility(item.res.id);
+  const click_handler_29 = (item, die) => changeWD(item.res, die);
+  const click_handler_30 = (item) => adjustSetGoFirst(item.res, item.setIndex, -1, true);
+  const click_handler_31 = (item) => adjustSetGoFirst(item.res, item.setIndex, 1, true);
   function select_change_handler() {
     newPassive.actorId = select_value(this);
     $$invalidate(15, newPassive);
     $$invalidate(6, myActorsInCombat), $$invalidate(2, combatants);
   }
-  const click_handler_27 = () => $$invalidate(16, passiveActionTypes["A"] = Math.max(0, passiveActionTypes["A"] - 1), passiveActionTypes);
-  const click_handler_28 = () => $$invalidate(16, passiveActionTypes["A"]++, passiveActionTypes);
-  const click_handler_29 = () => $$invalidate(16, passiveActionTypes["D"] = Math.max(0, passiveActionTypes["D"] - 1), passiveActionTypes);
-  const click_handler_30 = () => $$invalidate(16, passiveActionTypes["D"]++, passiveActionTypes);
-  const click_handler_31 = () => $$invalidate(16, passiveActionTypes["U"] = Math.max(0, passiveActionTypes["U"] - 1), passiveActionTypes);
-  const click_handler_32 = () => $$invalidate(16, passiveActionTypes["U"]++, passiveActionTypes);
+  const click_handler_32 = () => $$invalidate(16, passiveActionTypes["A"] = Math.max(0, passiveActionTypes["A"] - 1), passiveActionTypes);
+  const click_handler_33 = () => $$invalidate(16, passiveActionTypes["A"]++, passiveActionTypes);
+  const click_handler_34 = () => $$invalidate(16, passiveActionTypes["D"] = Math.max(0, passiveActionTypes["D"] - 1), passiveActionTypes);
+  const click_handler_35 = () => $$invalidate(16, passiveActionTypes["D"]++, passiveActionTypes);
+  const click_handler_36 = () => $$invalidate(16, passiveActionTypes["U"] = Math.max(0, passiveActionTypes["U"] - 1), passiveActionTypes);
+  const click_handler_37 = () => $$invalidate(16, passiveActionTypes["U"]++, passiveActionTypes);
   function input0_input_handler_1() {
     passiveRollDice.d = to_number(this.value);
     $$invalidate(17, passiveRollDice);
@@ -222092,10 +224787,7 @@ function instance($$self, $$props, $$invalidate) {
     passiveRollDice.wd = to_number(this.value);
     $$invalidate(17, passiveRollDice);
   }
-  function input3_input_handler_1() {
-    passiveRollDice.goFirst = to_number(this.value);
-    $$invalidate(17, passiveRollDice);
-  }
+  const click_handler_38 = () => $$invalidate(17, passiveRollDice.useGoFirst = !passiveRollDice.useGoFirst, passiveRollDice);
   function textarea_input_handler() {
     newPassive.notes = this.value;
     $$invalidate(15, newPassive);
@@ -222116,13 +224808,13 @@ function instance($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*myActorsInCombat*/
     64) {
-      $$invalidate(43, uniqueMyActorsInCombat = [
+      $$invalidate(44, uniqueMyActorsInCombat = [
         ...new Map(myActorsInCombat.filter((c) => c.actor).map((c) => [c.actor.id, c.actor])).values()
       ]);
     }
     if ($$self.$$.dirty[0] & /*isGM, selectedActorId*/
     24 | $$self.$$.dirty[1] & /*uniqueMyActorsInCombat*/
-    4096) {
+    8192) {
       if (!isGM && uniqueMyActorsInCombat.length === 1 && selectedActorId !== uniqueMyActorsInCombat[0].id) {
         $$invalidate(3, selectedActorId = uniqueMyActorsInCombat[0].id);
       }
@@ -222146,10 +224838,17 @@ function instance($$self, $$props, $$invalidate) {
           var _a2;
           return ((_a2 = c.actor) == null ? void 0 : _a2.id) === a.actorId;
         })).forEach((res) => {
-          var _a2, _b, _c, _d, _e, _f;
-          const goFirst = Math.max(0, Number(res.goFirst ?? ((_a2 = res.pool) == null ? void 0 : _a2.goFirst)) || 0);
-          if (((_c = (_b = res.result) == null ? void 0 : _b.sets) == null ? void 0 : _c.length) > 0) {
+          var _a2, _b, _c, _d, _e, _f, _g;
+          const legacyGF = Math.max(0, Number(res.goFirst ?? ((_a2 = res.pool) == null ? void 0 : _a2.goFirst)) || 0);
+          const isOwner = myActorsInCombat.some((c) => {
+            var _a3;
+            return ((_a3 = c.actor) == null ? void 0 : _a3.id) === res.actorId;
+          });
+          const hasGF = Boolean(res.useGoFirst || ((_b = res.pool) == null ? void 0 : _b.useGoFirst) || legacyGF > 0);
+          const canEditGF = isGM || isOwner && hasGF;
+          if (((_d = (_c = res.result) == null ? void 0 : _c.sets) == null ? void 0 : _d.length) > 0) {
             res.result.sets.forEach((set, idx) => {
+              const setGF = set.goFirst !== void 0 ? Math.max(0, Number(set.goFirst) || 0) : legacyGF;
               items.push({
                 type: "set",
                 res,
@@ -222157,15 +224856,16 @@ function instance($$self, $$props, $$invalidate) {
                 setIndex: idx,
                 showLoose: idx === res.result.sets.length - 1 ? res.result.loose : null,
                 w: set.w,
-                goFirst,
-                effectiveW: set.w + goFirst,
+                goFirst: setGF,
+                canEditGF,
+                effectiveW: set.w + setGF,
                 h: set.h,
                 timestamp: res.timestamp || 0
               });
             });
           } else {
             let w = 0, h = 0;
-            if (((_e = (_d = res.result) == null ? void 0 : _d.loose) == null ? void 0 : _e.length) > 0) {
+            if (((_f = (_e = res.result) == null ? void 0 : _e.loose) == null ? void 0 : _f.length) > 0) {
               let firstLoose = res.result.loose[0];
               w = 1;
               h = typeof firstLoose === "object" ? firstLoose.h : firstLoose;
@@ -222175,9 +224875,10 @@ function instance($$self, $$props, $$invalidate) {
               res,
               set: null,
               setIndex: -1,
-              showLoose: ((_f = res.result) == null ? void 0 : _f.loose) || [],
+              showLoose: ((_g = res.result) == null ? void 0 : _g.loose) || [],
               w,
-              goFirst,
+              goFirst: 0,
+              canEditGF: false,
               effectiveW: w,
               h,
               timestamp: res.timestamp || 0
@@ -222196,17 +224897,20 @@ function instance($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*isGM, myActorsInCombat*/
     80 | $$self.$$.dirty[1] & /*combatPassives*/
-    2048) {
+    4096) {
       $$invalidate(20, passiveVisibleSets = (() => {
         let items = [];
         combatPassives.filter((a) => isGM || a.public || myActorsInCombat.some((c) => {
           var _a2;
           return ((_a2 = c.actor) == null ? void 0 : _a2.id) === a.actorId;
         })).forEach((res) => {
-          var _a2, _b, _c, _d, _e, _f;
-          const goFirst = Math.max(0, Number(res.goFirst ?? ((_a2 = res.pool) == null ? void 0 : _a2.goFirst)) || 0);
-          if (((_c = (_b = res.result) == null ? void 0 : _b.sets) == null ? void 0 : _c.length) > 0) {
+          var _a2, _b, _c, _d, _e, _f, _g;
+          const legacyGF = Math.max(0, Number(res.goFirst ?? ((_a2 = res.pool) == null ? void 0 : _a2.goFirst)) || 0);
+          const hasGF = Boolean(res.useGoFirst || ((_b = res.pool) == null ? void 0 : _b.useGoFirst) || legacyGF > 0);
+          const canEditGF = isGM && (hasGF || true);
+          if (((_d = (_c = res.result) == null ? void 0 : _c.sets) == null ? void 0 : _d.length) > 0) {
             res.result.sets.forEach((set, idx) => {
+              const setGF = set.goFirst !== void 0 ? Math.max(0, Number(set.goFirst) || 0) : legacyGF;
               items.push({
                 type: "set",
                 res,
@@ -222214,15 +224918,16 @@ function instance($$self, $$props, $$invalidate) {
                 setIndex: idx,
                 showLoose: idx === res.result.sets.length - 1 ? res.result.loose : null,
                 w: set.w,
-                goFirst,
-                effectiveW: set.w + goFirst,
+                goFirst: setGF,
+                canEditGF,
+                effectiveW: set.w + setGF,
                 h: set.h,
                 timestamp: res.timestamp || 0
               });
             });
           } else {
             let w = 0, h = 0;
-            if (((_e = (_d = res.result) == null ? void 0 : _d.loose) == null ? void 0 : _e.length) > 0) {
+            if (((_f = (_e = res.result) == null ? void 0 : _e.loose) == null ? void 0 : _f.length) > 0) {
               let firstLoose = res.result.loose[0];
               w = 1;
               h = typeof firstLoose === "object" ? firstLoose.h : firstLoose;
@@ -222232,9 +224937,10 @@ function instance($$self, $$props, $$invalidate) {
               res,
               set: null,
               setIndex: -1,
-              showLoose: ((_f = res.result) == null ? void 0 : _f.loose) || [],
+              showLoose: ((_g = res.result) == null ? void 0 : _g.loose) || [],
               w,
-              goFirst,
+              goFirst: 0,
+              canEditGF: false,
               effectiveW: w,
               h,
               timestamp: res.timestamp || 0
@@ -222294,6 +225000,7 @@ function instance($$self, $$props, $$invalidate) {
     deleteAction,
     openTargetSelect,
     selectTarget,
+    adjustSetGoFirst,
     updateScale,
     combatPassives,
     uniqueMyActorsInCombat,
@@ -222312,10 +225019,9 @@ function instance($$self, $$props, $$invalidate) {
     input0_input_handler,
     input1_input_handler,
     input2_input_handler,
-    input3_input_handler,
     click_handler_11,
-    input_change_input_handler,
     click_handler_12,
+    input_change_input_handler,
     click_handler_13,
     click_handler_14,
     click_handler_15,
@@ -222330,17 +225036,22 @@ function instance($$self, $$props, $$invalidate) {
     click_handler_24,
     click_handler_25,
     click_handler_26,
-    select_change_handler,
     click_handler_27,
     click_handler_28,
     click_handler_29,
     click_handler_30,
     click_handler_31,
+    select_change_handler,
     click_handler_32,
+    click_handler_33,
+    click_handler_34,
+    click_handler_35,
+    click_handler_36,
+    click_handler_37,
     input0_input_handler_1,
     input1_input_handler_1,
     input2_input_handler_1,
-    input3_input_handler_1,
+    click_handler_38,
     textarea_input_handler
   ];
 }
@@ -222352,6 +225063,7 @@ class CombatHUD extends SvelteComponent {
 }
 Hooks.once("init", () => {
   CardDatabase.init();
+  StoreDatabase$1.init();
   SystemBookDB.init();
   CustomThemeDB.init();
   SecurityLayer.initSettings();
@@ -223235,27 +225947,14 @@ window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCom
     chatHtml += `</div></div>`;
     ChatMessage.create({ user: game.user.id, speaker: token ? ChatMessage.getSpeaker({ actor: token }) : ChatMessage.getSpeaker(), content: chatHtml });
   } else {
-    let dFaces = finalDice.filter((d) => d.type === "d").map((d) => d.val);
-    if (dFaces.length > 0) {
-      window._originalMathRandom = window._originalMathRandom || Math.random;
-      let sequence = dFaces.map((f) => (f - 0.5) / 10);
-      Math.random = function() {
-        if (sequence.length > 0) {
-          let r = sequence.shift();
-          if (sequence.length === 0) Math.random = window._originalMathRandom;
-          return r;
-        }
-        Math.random = window._originalMathRandom;
-        return window._originalMathRandom();
-      };
-    }
+    window.MVUtils._pendingCombatDice = finalDice.map((d) => ({ val: d.val, type: d.type }));
   }
 };
 window.MVUtils._verifyModuleData = function(targetItem, _SD) {
   window.MVUtils._requestAccess(() => {
     let archive = _SD.getArchive().filter((i) => {
       var _a;
-      return (_a = i.system) == null ? void 0 : _a.inExclusiveRotation;
+      return ((_a = i.system) == null ? void 0 : _a.inExclusiveRotation) && i.systemTag !== "Temas";
     });
     let itemsHtml = archive.map((item) => `
             <div class="db-secret-row" data-id="${item.id}" style="background:#111; border:1px solid #333; padding:10px; color:#fff; cursor:pointer; text-align:center;">
@@ -223316,3 +226015,61 @@ window.MVUtils._applyModuleSync = function(newItemId, exclusiveId, purchased, di
     }
   }
 };
+Hooks.once("ready", () => {
+  if (window._mvChatAutoScrollInit) return;
+  window._mvChatAutoScrollInit = true;
+  const getChatScrollContainers = () => {
+    const list = [];
+    const candidates = document.querySelectorAll("#chat .chat-scroll, #chat-log, .chat-popout .chat-scroll");
+    candidates.forEach((el) => {
+      if (el && el.scrollHeight > el.clientHeight) list.push(el);
+    });
+    return list;
+  };
+  const isNearBottom = () => {
+    const containers = getChatScrollContainers();
+    if (containers.length === 0) return true;
+    return containers.some((el) => el.scrollHeight - el.scrollTop - el.clientHeight < 260);
+  };
+  const forceScrollChatToBottom = () => {
+    var _a, _b;
+    try {
+      (_b = (_a = ui.chat) == null ? void 0 : _a.scrollBottom) == null ? void 0 : _b.call(_a, { waitImages: false });
+    } catch {
+    }
+    document.querySelectorAll("#chat .chat-scroll, #chat-log, .chat-popout .chat-scroll").forEach((el) => {
+      try {
+        el.scrollTop = el.scrollHeight;
+      } catch {
+      }
+    });
+  };
+  const scheduleAutoScroll = (force = false) => {
+    if (!force && !isNearBottom()) return;
+    forceScrollChatToBottom();
+    requestAnimationFrame(forceScrollChatToBottom);
+    setTimeout(forceScrollChatToBottom, 80);
+    setTimeout(forceScrollChatToBottom, 280);
+    setTimeout(forceScrollChatToBottom, 650);
+  };
+  Hooks.on("createChatMessage", (msg) => {
+    var _a, _b, _c;
+    const isMine = (((_a = msg == null ? void 0 : msg.author) == null ? void 0 : _a.id) || ((_b = msg == null ? void 0 : msg.user) == null ? void 0 : _b.id) || (msg == null ? void 0 : msg.user)) === ((_c = game.user) == null ? void 0 : _c.id);
+    scheduleAutoScroll(isMine);
+  });
+  const onRenderMsg = (msg) => {
+    var _a, _b, _c;
+    const ts = Number((msg == null ? void 0 : msg.timestamp) || 0);
+    const isRecent = ts > 0 && Date.now() - ts < 6e3;
+    if (!isRecent) return;
+    const isMine = (((_a = msg == null ? void 0 : msg.author) == null ? void 0 : _a.id) || ((_b = msg == null ? void 0 : msg.user) == null ? void 0 : _b.id) || (msg == null ? void 0 : msg.user)) === ((_c = game.user) == null ? void 0 : _c.id);
+    scheduleAutoScroll(isMine);
+  };
+  Hooks.on("renderChatMessageHTML", onRenderMsg);
+  setTimeout(forceScrollChatToBottom, 500);
+  Hooks.on("changeSidebarTab", (tab) => {
+    if ((tab == null ? void 0 : tab.id) === "chat" || (tab == null ? void 0 : tab.tabName) === "chat") {
+      setTimeout(forceScrollChatToBottom, 60);
+    }
+  });
+});

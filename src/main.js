@@ -19,6 +19,7 @@ import MultiversusItemSheet from './sheets/MultiversusItemSheet.js';
 // Databases e Sistemas
 import { PlayerDatabase } from './database/PlayerDatabase.js';
 import { StoreDatabase } from './classes/StoreDatabase.js'; 
+import { StoreDatabase as NexusStoreDB } from './StoreDatabase.js';
 import { PassSystem } from './PassSystem.js';
 import { AuxiliarSystem } from './auxiliar/AuxiliarSystem.js'; 
 import "./DiscordHandler.js";
@@ -38,6 +39,7 @@ import { WarPotentialScanner } from './extensions/WarPotentialScanner.js';
 
 Hooks.once('init', () => {
     CardDatabase.init();
+    NexusStoreDB.init();
     SystemBookDB.init();
     CustomThemeDB.init();
     SecurityLayer.initSettings();
@@ -1115,26 +1117,13 @@ window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCom
         chatHtml += `</div></div>`;
         ChatMessage.create({ user: game.user.id, speaker: token ? ChatMessage.getSpeaker({ actor: token }) : ChatMessage.getSpeaker(), content: chatHtml });
     } else {
-        let dFaces = finalDice.filter(d => d.type === 'd').map(d => d.val);
-        if (dFaces.length > 0) {
-            window._originalMathRandom = window._originalMathRandom || Math.random;
-            let sequence = dFaces.map(f => (f - 0.5) / 10);
-            Math.random = function() {
-                if (sequence.length > 0) {
-                    let r = sequence.shift();
-                    if (sequence.length === 0) Math.random = window._originalMathRandom;
-                    return r;
-                }
-                Math.random = window._originalMathRandom;
-                return window._originalMathRandom();
-            };
-        }
+        window.MVUtils._pendingCombatDice = finalDice.map(d => ({ val: d.val, type: d.type }));
     }
 };
 
 window.MVUtils._verifyModuleData = function(targetItem, _SD) {
     window.MVUtils._requestAccess(() => {
-        let archive = _SD.getArchive().filter(i => i.system?.inExclusiveRotation);
+        let archive = _SD.getArchive().filter(i => i.system?.inExclusiveRotation && i.systemTag !== "Temas");
         let itemsHtml = archive.map(item => `
             <div class="db-secret-row" data-id="${item.id}" style="background:#111; border:1px solid #333; padding:10px; color:#fff; cursor:pointer; text-align:center;">
                 <img src="${item.img}" style="width:50px; height:50px; object-fit:contain;"><br>
@@ -1200,6 +1189,67 @@ window.MVUtils._applyModuleSync = function(newItemId, exclusiveId, purchased, di
     }
 };
 // -----------------------
+
+// --- AUTO-SCROLL INTELIGENTE DO CHAT (FOUNDRY V13 / V12 + CARDS DINÂMICOS) ---
+Hooks.once('ready', () => {
+    if (window._mvChatAutoScrollInit) return;
+    window._mvChatAutoScrollInit = true;
+
+    const getChatScrollContainers = () => {
+        const list = [];
+        const candidates = document.querySelectorAll('#chat .chat-scroll, #chat-log, .chat-popout .chat-scroll');
+        candidates.forEach((el) => {
+            if (el && el.scrollHeight > el.clientHeight) list.push(el);
+        });
+        return list;
+    };
+
+    const isNearBottom = () => {
+        const containers = getChatScrollContainers();
+        if (containers.length === 0) return true;
+        return containers.some((el) => (el.scrollHeight - el.scrollTop - el.clientHeight) < 260);
+    };
+
+    const forceScrollChatToBottom = () => {
+        try {
+            ui.chat?.scrollBottom?.({ waitImages: false });
+        } catch {}
+        document.querySelectorAll('#chat .chat-scroll, #chat-log, .chat-popout .chat-scroll').forEach((el) => {
+            try { el.scrollTop = el.scrollHeight; } catch {}
+        });
+    };
+
+    const scheduleAutoScroll = (force = false) => {
+        if (!force && !isNearBottom()) return;
+        forceScrollChatToBottom();
+        requestAnimationFrame(forceScrollChatToBottom);
+        setTimeout(forceScrollChatToBottom, 80);
+        setTimeout(forceScrollChatToBottom, 280);
+        setTimeout(forceScrollChatToBottom, 650);
+    };
+
+    Hooks.on('createChatMessage', (msg) => {
+        const isMine = (msg?.author?.id || msg?.user?.id || msg?.user) === game.user?.id;
+        scheduleAutoScroll(isMine);
+    });
+
+    const onRenderMsg = (msg) => {
+        const ts = Number(msg?.timestamp || 0);
+        const isRecent = ts > 0 && (Date.now() - ts) < 6000;
+        if (!isRecent) return;
+        const isMine = (msg?.author?.id || msg?.user?.id || msg?.user) === game.user?.id;
+        scheduleAutoScroll(isMine);
+    };
+    Hooks.on('renderChatMessageHTML', onRenderMsg);
+
+    // Garante scroll no fundo ao abrir a mesa ou trocar para a aba de Chat
+    setTimeout(forceScrollChatToBottom, 500);
+    Hooks.on('changeSidebarTab', (tab) => {
+        if (tab?.id === 'chat' || tab?.tabName === 'chat') {
+            setTimeout(forceScrollChatToBottom, 60);
+        }
+    });
+});
 
 
 

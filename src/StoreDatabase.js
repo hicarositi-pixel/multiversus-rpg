@@ -136,6 +136,7 @@ export const StoreDatabase = {
             
 let possibleItems = archive.filter(item => {
                 if (item.system?.stock === 0) return false;
+                if (item.systemTag === "Temas") return false;
                 if (!item.system?.inExclusiveRotation) return false;
                 if (activeStoreIds.includes(item.id)) return false;
                 if (item.rarity !== chosenRarity) return false;
@@ -163,6 +164,7 @@ let possibleItems = archive.filter(item => {
                 // Fallback: pega qualquer item da rotação
                 let fItems = archive.filter(item => {
                     if (item.system?.stock === 0) return false;
+                    if (item.systemTag === "Temas") return false;
                     if (!item.system?.inExclusiveRotation) return false;
                     if (activeStoreIds.includes(item.id)) return false;
                     

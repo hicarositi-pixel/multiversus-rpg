@@ -49,7 +49,50 @@
         .join(' ');
 
     $: themeColor = currentThemeData?.vars?.['--c-primary'] || '#00ff41';
+    $: iconLayout = currentThemeData?.modularConfig?.iconLayout || currentThemeData?.iconLayout || 'grid';
+    $: customIconPositions = currentThemeData?.modularConfig?.customIconPositions || currentThemeData?.customIconPositions || {};
     $: wallpaperURL = flags.sheetConfig?.wallpaper || "https://mir-s3-cdn-cf.behance.net/project_modules/hd/e4316a93890387.5e70ade47b737.gif";
+
+    function getIconLayoutStyle(layout, idx, total, iconId = '', customMap = {}) {
+        if (layout === 'custom' && iconId && customMap?.[iconId]) {
+            const pt = customMap[iconId];
+            return `left: ${pt.x}%; top: ${pt.y}%;`;
+        }
+        if (layout === 'pentagram') {
+            // 5 pontas exatas do pentagrama (R=178px em torno de 50%, 49%)
+            const starTips = [
+                { x: '0px', y: '-178px' },       // 0: Topo (Combate)
+                { x: '170px', y: '-55px' },      // 1: Direita Superior (Perfil)
+                { x: '105px', y: '144px' },      // 2: Direita Inferior (Atributos)
+                { x: '-105px', y: '144px' },     // 3: Esquerda Inferior (Inventário)
+                { x: '-170px', y: '-55px' }      // 4: Esquerda Superior (Talentos)
+            ];
+            // 4 ícones em arco simétrico à esquerda + 4 à direita (sem cobrir o sigilo central)
+            const wingPts = [
+                { x: 'calc(-1 * min(325px, 39%))', y: '-156px' },
+                { x: 'calc(-1 * min(360px, 42%))', y: '-52px' },
+                { x: 'calc(-1 * min(360px, 42%))', y: '52px' },
+                { x: 'calc(-1 * min(325px, 39%))', y: '156px' },
+                { x: 'min(325px, 39%)', y: '-156px' },
+                { x: 'min(360px, 42%)', y: '-52px' },
+                { x: 'min(360px, 42%)', y: '52px' },
+                { x: 'min(325px, 39%)', y: '156px' }
+            ];
+            let pt;
+            if (idx < 5) pt = starTips[idx];
+            else pt = wingPts[(idx - 5) % wingPts.length];
+            return `left: calc(50% + ${pt.x}); top: calc(49% + ${pt.y});`;
+        }
+        if (layout === 'circle') {
+            if (idx === total - 1) return `left: 50%; top: 49%;`;
+            const count = Math.max(1, total - 1);
+            const ang = ((idx / count) * Math.PI * 2) - (Math.PI / 2);
+            const rx = Math.round(Math.cos(ang) * 235);
+            const ry = Math.round(Math.sin(ang) * 190);
+            return `left: calc(50% + ${rx}px); top: calc(49% + ${ry}px);`;
+        }
+        return '';
+    }
 
     $: {
         if (themeRevision >= 0 && typeof ThemeEngine !== 'undefined' && SHEET_THEMES[activeThemeKey]) {
@@ -227,9 +270,10 @@ function openNexusMenu() {
 
                 <main class="viewport">
                     {#if activeApp === null}
-                        <div class="desktop-grid">
-                            {#each desktopIcons as icon}
+                        <div class="desktop-grid layout-{iconLayout}" data-icon-layout={iconLayout}>
+                            {#each desktopIcons as icon, idx}
                                 <button class="icon-btn" class:danger={icon.id === 'shutdown'}
+                                    style={getIconLayoutStyle(iconLayout, idx, desktopIcons.length, icon.id, customIconPositions)}
                                     on:click={() => icon.action ? icon.action() : activeApp = icon.id}>
                                     <div class="icon-frame">
                                         <i class="fas {icon.icon}"></i>
@@ -662,5 +706,93 @@ function openNexusMenu() {
     :global(.root-terminal i) { text-shadow: 0 0 5px currentColor; }
 
     :global(::-webkit-scrollbar-thumb) { background: var(--c-primary) !important; }
+
+    /* === LAYOUTS MODULARES DE ÍCONES DO DESKTOP === */
+    .desktop-grid.layout-pentagram,
+    .desktop-grid.layout-circle,
+    .desktop-grid.layout-custom {
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    .desktop-grid.layout-pentagram .icon-btn,
+    .desktop-grid.layout-circle .icon-btn,
+    .desktop-grid.layout-custom .icon-btn {
+        position: absolute !important;
+        transform: translate(-50%, -50%) !important;
+        z-index: 2 !important;
+        width: 138px !important;
+        gap: 6px !important;
+    }
+    .desktop-grid.layout-pentagram .icon-btn:hover,
+    .desktop-grid.layout-circle .icon-btn:hover,
+    .desktop-grid.layout-custom .icon-btn:hover {
+        transform: translate(-50%, -50%) scale(1.07) !important;
+        z-index: 5 !important;
+    }
+    .desktop-grid.layout-pentagram .icon-frame,
+    .desktop-grid.layout-circle .icon-frame,
+    .desktop-grid.layout-custom .icon-frame {
+        width: 54px !important;
+        height: 54px !important;
+        font-size: 20px !important;
+    }
+    .desktop-grid.layout-pentagram .label-box,
+    .desktop-grid.layout-circle .label-box,
+    .desktop-grid.layout-custom .label-box {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+    .desktop-grid.layout-pentagram .icon-label,
+    .desktop-grid.layout-circle .icon-label,
+    .desktop-grid.layout-custom .icon-label {
+        display: inline-block;
+        white-space: nowrap;
+        max-width: 146px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2;
+        text-align: center;
+    }
+    .desktop-grid.layout-dock_bottom {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-content: flex-end !important;
+        justify-content: center !important;
+        gap: 10px 14px !important;
+        padding: 18px 24px 22px !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .desktop-grid.layout-sidebar_left {
+        display: grid !important;
+        grid-template-columns: repeat(2, 110px) !important;
+        align-content: start !important;
+        justify-content: start !important;
+        gap: 12px 10px !important;
+        padding: 18px 20px !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+    }
+    .desktop-grid.layout-twin_wings {
+        display: grid !important;
+        grid-template-columns: repeat(2, 125px) 1fr repeat(2, 125px) !important;
+        align-content: center !important;
+        gap: 14px 10px !important;
+        padding: 18px 22px !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .desktop-grid.layout-twin_wings .icon-btn:nth-child(4n+3) {
+        grid-column: 4 !important;
+    }
+    .desktop-grid.layout-twin_wings .icon-btn:nth-child(4n+4) {
+        grid-column: 5 !important;
+    }
 
 </style>

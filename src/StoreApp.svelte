@@ -12,12 +12,13 @@
     const isGM = game.user.isGM;
     const MODULE_ID = "multiversus-rpg";
 
-    const TAGS = ["Todos", "Talentos Principais", "Talentos Secundários", "Memórias", "Habilidades Especiais", "Habilidades Intrínsecas", "Itens", "Veículos", "Portais", "Bases", "Contatos", "Criaturas", "Origens", "Passe"];
+    const TAGS = ["Todos", "Talentos Principais", "Talentos Secundários", "Memórias", "Habilidades Especiais", "Habilidades Intrínsecas", "Itens", "Veículos", "Portais", "Bases", "Contatos", "Criaturas", "Origens", "Temas", "Passe"];
     const RARITIES = ["Todas", "Comum", "Raro", "Lendário", "Mítico", "Universal", "Multiversal"];
 
     let activeTab = 'mercado'; 
     let selectedTag = "Todos";
     let searchQuery = "";
+    let stashSearch = "";
     let selectedRarity = "Todas";
     let userCoins = 0;
     
@@ -74,7 +75,15 @@
     };
 
     $: filteredStoreItems = storeItems.filter(checkFilter);
-    $: filteredInventoryItems = inventoryItems.filter(checkFilter);
+    $: filteredInventoryItems = inventoryItems.filter((item) => {
+        if (!checkFilter(item)) return false;
+        const q = stashSearch.trim().toLowerCase();
+        if (!q) return true;
+        const n = String(item.name || "").toLowerCase();
+        const t = String(item.systemTag || "").toLowerCase();
+        const r = String(item.rarity || "").toLowerCase();
+        return n.includes(q) || t.includes(q) || r.includes(q);
+    });
 
     onMount(() => {
         StoreSocket.init();
@@ -172,6 +181,9 @@
 
     async function toggleActivate(item) {
         if (!item || !item.uniqueId) return;
+        if (item.systemTag === "Temas") {
+            return ui.notifications.info("Temas não precisam ser ativados: enquanto estiverem no Estoque, você já tem acesso na aba Configurações da ficha.");
+        }
         await StoreDatabase.toggleActivationLocal(item.uniqueId);
         refreshData();
         selectedItem = null;
@@ -344,12 +356,22 @@
             {/if}
 
         {:else if activeTab === 'inventario'}
+            <div class="stash-search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" bind:value={stashSearch} placeholder="Pesquisar no Estoque (nome, categoria ou raridade)..." spellcheck="false" />
+                {#if stashSearch}
+                    <button type="button" class="stash-clear-btn" on:click={() => stashSearch = ''} title="Limpar pesquisa">✕</button>
+                {/if}
+                <span class="stash-count">{filteredInventoryItems.length} / {inventoryItems.length}</span>
+            </div>
             <div class="items-grid">
                 {#each filteredInventoryItems as item}
-                    <div class="inv-slot" class:active={item.active} class:pass-reward={item.isPassItem}>
+                    <div class="inv-slot" class:active={item.active} class:pass-reward={item.isPassItem} class:theme-owned={item.systemTag === 'Temas'}>
                         <StoreCard {item} on:click={() => openInventoryItem(item)} />
                         
-                        {#if item.active}
+                        {#if item.systemTag === 'Temas'}
+                            <div class="theme-stash-badge"><i class="fas fa-palette"></i> TEMA ATIVO</div>
+                        {:else if item.active}
                             <div class="active-overlay"><span class="blink">RENDER_ACTIVE</span></div>
                         {/if}
 
@@ -615,6 +637,30 @@
     @keyframes pulseWarning {
         0% { background: rgba(0,0,0,0.85); box-shadow: inset 0 0 10px var(--t-glow); }
         100% { background: rgba(20,0,0,0.9); box-shadow: inset 0 0 40px var(--t-glow); }
+    }
+    .stash-search-bar {
+        display: flex; align-items: center; gap: 10px;
+        margin-bottom: 12px; padding: 8px 12px;
+        background: rgba(0, 0, 0, 0.72);
+        border: 1px solid var(--c-theme);
+        border-radius: 4px;
+    }
+    .stash-search-bar i { color: var(--c-theme); opacity: 0.85; }
+    .stash-search-bar input {
+        flex: 1; background: transparent; border: none; color: #fff;
+        font-family: inherit; font-size: 13px; outline: none;
+    }
+    .stash-clear-btn {
+        background: transparent; border: 1px solid #444; color: #aaa;
+        cursor: pointer; padding: 2px 7px; border-radius: 3px; font-size: 11px;
+    }
+    .stash-clear-btn:hover { border-color: #ff4444; color: #ff4444; }
+    .stash-count { font-size: 11px; color: #94a3b8; white-space: nowrap; }
+    .theme-stash-badge {
+        position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+        background: rgba(2, 12, 28, 0.92); border: 1px solid #38bdf8; color: #38bdf8;
+        font-size: 9px; font-weight: bold; padding: 2px 8px; border-radius: 999px;
+        pointer-events: none; white-space: nowrap; box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
     }
 </style>
 

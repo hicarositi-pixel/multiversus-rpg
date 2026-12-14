@@ -647,6 +647,47 @@ export const CustomThemeDB = {
     },
 
     /**
+     * Verifica se o usuário possui um item da categoria "Temas" no Estoque da Loja
+     * que desbloqueia este tema (enquanto o item permanecer no estoque).
+     */
+    userOwnsThemeInStash(theme, user = game.user) {
+        if (!theme || !user) return false;
+        try {
+            const pData = user.getFlag?.(MODULE_ID, "playerData") || {};
+            const stash = Array.isArray(pData.items) ? pData.items : [];
+            if (stash.length === 0) return false;
+
+            const norm = (s = "") => String(s)
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/^tema\s*[:\-–]\s*/i, "")
+                .trim();
+
+            // Descobre a chave do tema caso não esteja explícita no objeto
+            let themeKey = theme.key || "";
+            if (!themeKey && theme.class && theme.class.startsWith("theme-")) {
+                themeKey = theme.class.replace(/^theme-/, "");
+            }
+            const themeLabelNorm = norm(theme.label || themeKey);
+            const themeKeyNorm = norm(themeKey);
+
+            return stash.some((item) => {
+                if (!item || item.systemTag !== "Temas") return false;
+                const itemThemeKey = String(item.system?.themeKey || item.themeKey || "").trim();
+                if (itemThemeKey && themeKey && itemThemeKey === themeKey) return true;
+                const itemNameNorm = norm(item.name || "");
+                if (!itemNameNorm) return false;
+                return itemNameNorm === themeLabelNorm
+                    || itemNameNorm === themeKeyNorm
+                    || (themeLabelNorm && itemNameNorm.includes(themeLabelNorm));
+            });
+        } catch {
+            return false;
+        }
+    },
+
+    /**
      * Verifica se um usuário tem acesso ao tema (Ficha ou Talento)
      */
     canUserUseTheme(theme, user = game.user) {
@@ -656,6 +697,9 @@ export const CustomThemeDB = {
 
         const allowedUsers = Array.isArray(theme.allowedUsers) ? theme.allowedUsers : [];
         if (allowedUsers.includes(user.id)) return true;
+
+        // Desbloqueio automático enquanto o item "Temas" estiver no Estoque da Loja do jogador
+        if (CustomThemeDB.userOwnsThemeInStash(theme, user)) return true;
 
         const minTier = theme.minPassTier || 'cobre';
         if (minTier === 'none' || minTier === 'exclusivo') {
