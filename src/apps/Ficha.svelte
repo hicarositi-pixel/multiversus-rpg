@@ -28,6 +28,7 @@
     const MODULE_ID = "multiversus-rpg";
     const isGM = game.user.isGM; // Variável global de GM
     let themeRevision = 0;
+    let rootTerminalEl = null;
 
     // --- 1. DADOS REATIVOS (FLAGS) ---
     $: flags = actor?.flags?.[MODULE_ID] || {};
@@ -76,7 +77,8 @@
                 { x: 'min(325px, 39%)', y: '-156px' },
                 { x: 'min(360px, 42%)', y: '-52px' },
                 { x: 'min(360px, 42%)', y: '52px' },
-                { x: 'min(325px, 39%)', y: '156px' }
+                { x: 'min(325px, 39%)', y: '156px' },
+                { x: '0px', y: '205px' }
             ];
             let pt;
             if (idx < 5) pt = starTips[idx];
@@ -132,6 +134,20 @@
 
     function closeSystem() { actor.sheet.close(); }
 
+    function openCentralAtlas() {
+        if (typeof window.openMVAtlas === 'function') {
+            window.openMVAtlas({
+                actor,
+                rootEl: rootTerminalEl,
+                forcePlayerMode: !isGM
+            });
+            return;
+        }
+        const fallbackBtn = document.querySelector('#mv-atlas-btn, .at31-open-btn');
+        if (fallbackBtn) fallbackBtn.click();
+        else ui.notifications.warn("Central Multiversus ainda está inicializando.");
+    }
+
 function openNexusMenu() {
         try {
             // Cria e abre a tela de Abertura/Menu
@@ -184,6 +200,7 @@ function openNexusMenu() {
     }
 
     const desktopIcons = [
+        { id: 'central', icon: 'fa-globe-americas', label: 'CENTRAL', action: openCentralAtlas },
         { id: 'combat', icon: 'fa-crosshairs', label: 'ESTATÍSTICAS DE COMBATE' },
         { id: 'profile', icon: 'fa-id-card', label: 'PERFIL' },
         { id: 'stats', icon: 'fa-dna', label: 'ATRIBUTOS' },
@@ -202,7 +219,7 @@ function openNexusMenu() {
 
 <svelte:window on:keydown={handleKeydown}/>
 
-<div class="cyber-frame root-terminal {currentThemeData.class}" style="{cssString}">
+<div class="cyber-frame root-terminal {currentThemeData.class}" style="{cssString}" bind:this={rootTerminalEl}>
     
     <div class="code-border code-top"></div>
     <div class="code-border code-bottom"></div>
@@ -272,7 +289,12 @@ function openNexusMenu() {
                     {#if activeApp === null}
                         <div class="desktop-grid layout-{iconLayout}" data-icon-layout={iconLayout}>
                             {#each desktopIcons as icon, idx}
-                                <button class="icon-btn" class:danger={icon.id === 'shutdown'}
+                                <button
+                                    type="button"
+                                    class="icon-btn"
+                                    class:danger={icon.id === 'shutdown'}
+                                    data-action={icon.id}
+                                    title={icon.label}
                                     style={getIconLayoutStyle(iconLayout, idx, desktopIcons.length, icon.id, customIconPositions)}
                                     on:click={() => icon.action ? icon.action() : activeApp = icon.id}>
                                     <div class="icon-frame">

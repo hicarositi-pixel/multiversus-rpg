@@ -98501,13 +98501,20 @@ function create_each_block_1$n(ctx) {
       attr(div1, "class", "icon-frame svelte-12hdxgq");
       attr(span, "class", "icon-label svelte-12hdxgq");
       attr(div2, "class", "label-box svelte-12hdxgq");
+      attr(button, "type", "button");
+      attr(button, "class", "icon-btn svelte-12hdxgq");
       attr(
         button,
-        "id",
+        "data-action",
         /*icon*/
-        ctx[32].domId || void 0
+        ctx[32].id
       );
-      attr(button, "class", "icon-btn svelte-12hdxgq");
+      attr(
+        button,
+        "title",
+        /*icon*/
+        ctx[32].label
+      );
       attr(button, "style", button_style_value = getIconLayoutStyle(
         /*iconLayout*/
         ctx[11],
@@ -98520,12 +98527,6 @@ function create_each_block_1$n(ctx) {
         /*customIconPositions*/
         ctx[10]
       ));
-      toggle_class(
-        button,
-        "mv-atlas-app-icon",
-        /*icon*/
-        ctx[32].id === "central"
-      );
       toggle_class(
         button,
         "danger",
@@ -99181,7 +99182,6 @@ function instance$G($$self, $$props, $$invalidate) {
   const desktopIcons = [
     {
       id: "central",
-      domId: "nexus-atlas-mundi-btn",
       icon: "fa-globe-americas",
       label: "CENTRAL",
       action: openCentralAtlas
@@ -191140,139 +191140,16 @@ function initCentralAtlasCore() {
           }
         });
       }
-      function injectAtlasDesktopIcon(rootEl) {
-        var _a2;
-        const grid = rootEl.querySelector(".desktop-grid");
-        if (!grid || grid.querySelector(`#${BTN_ID}`)) return;
-        const appEl = rootEl.closest(".app.window-app, .application");
-        const appId = (_a2 = appEl == null ? void 0 : appEl.dataset) == null ? void 0 : _a2.appid;
-        const sheetApp = appId ? ui.windows[appId] : null;
-        const actor = (sheetApp == null ? void 0 : sheetApp.actor) || (sheetApp == null ? void 0 : sheetApp.object) || (sheetApp == null ? void 0 : sheetApp.document) || game.user.character;
-        const btn = document.createElement("button");
-        btn.id = BTN_ID;
-        btn.type = "button";
-        btn.className = "icon-btn mv-atlas-app-icon";
-        btn.innerHTML = `
-            <div class="icon-frame">
-                <i class="fas fa-globe-americas"></i>
-                <div class="glitch-effect"></div>
-            </div>
-            <div class="label-box"><span class="icon-label">MAPA</span></div>
-        `;
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const theme = extractTerminalTheme(rootEl, actor);
-          window.openMVAtlas({
-            actor,
-            rootEl,
-            theme,
-            forcePlayerMode: !game.user.isGM
-          });
-        });
-        grid.prepend(btn);
+      function injectAtlasDesktopIcon() {
       }
       const startDesktopObserver = () => {
-        if (window._mvAtlasDesktopObs) window._mvAtlasDesktopObs.disconnect();
-        window._mvAtlasDesktopObs = /*MV_ULTRA_OBS*/
-        ((cb) => {
-          const H = window._mvObsHub || (window._mvObsHub = (() => {
-            const s = /* @__PURE__ */ new Set();
-            let t = null, mLast = [];
-            const run2 = (m) => {
-              if (!(game == null ? void 0 : game.ready)) return;
-              if (m) mLast = m;
-              clearTimeout(t);
-              t = setTimeout(() => {
-                if (!document.querySelector(".at31-shell,.v42-shell,.drg-hud,.sheet,.window-app,.application")) return;
-                s.forEach((x) => {
-                  try {
-                    x.cb(mLast, x.o);
-                  } catch (e2) {
-                  }
-                });
-                mLast = [];
-              }, 350);
-            };
-            const boot = () => {
-              if (window._mvObsHubBooted) return;
-              window._mvObsHubBooted = true;
-              ["renderActorSheet", "renderActorSheetV2", "renderDialog", "renderApplication", "renderSidebarTab"].forEach((h) => Hooks.on(h, () => run2([])));
-              setTimeout(() => {
-                ((cb2) => {
-                  let t2;
-                  return (
-                    /*MV_ULTRA_OBS*/
-                    ((cb3) => {
-                      const H2 = window._mvObsHub || (window._mvObsHub = (() => {
-                        const s2 = /* @__PURE__ */ new Set();
-                        let t3 = null, mLast2 = [];
-                        const run3 = (m) => {
-                          if (!(game == null ? void 0 : game.ready)) return;
-                          if (m) mLast2 = m;
-                          clearTimeout(t3);
-                          t3 = setTimeout(() => {
-                            if (!document.querySelector(".at31-shell,.v42-shell,.drg-hud,.sheet,.window-app,.application")) return;
-                            s2.forEach((x) => {
-                              try {
-                                x.cb(mLast2, x.o);
-                              } catch (e3) {
-                              }
-                            });
-                            mLast2 = [];
-                          }, 350);
-                        };
-                        const boot2 = () => {
-                          if (window._mvObsHubBooted) return;
-                          window._mvObsHubBooted = true;
-                          ["renderActorSheet", "renderActorSheetV2", "renderDialog", "renderApplication", "renderSidebarTab"].forEach((h) => Hooks.on(h, () => run3([])));
-                          setTimeout(() => {
-                            new MutationObserver((m) => run3(m)).observe(document.body, { childList: true, subtree: true });
-                          }, 1500);
-                        };
-                        if (game == null ? void 0 : game.ready) boot2();
-                        else Hooks.once("ready", boot2);
-                        return { s: s2, run: run3 };
-                      })());
-                      const o2 = { observe() {
-                        H2.s.add(e2);
-                        if (game == null ? void 0 : game.ready) H2.run([]);
-                      }, disconnect() {
-                        H2.s.delete(e2);
-                      }, takeRecords() {
-                        return [];
-                      } };
-                      const e2 = { cb: cb3, o: o2 };
-                      return o2;
-                    })((m, o2) => {
-                      if (!(game == null ? void 0 : game.ready) || !document.querySelector(".at31-shell,.v42-shell,.drg-hud")) return;
-                      clearTimeout(t2);
-                      t2 = setTimeout(() => cb2(m, o2), 250);
-                    })
-                  );
-                })((m) => run2(m)).observe(document.body, { childList: true, subtree: true });
-              }, 1500);
-            };
-            if (game == null ? void 0 : game.ready) boot();
-            else Hooks.once("ready", boot);
-            return { s, run: run2 };
-          })());
-          const o = { observe() {
-            H.s.add(e);
-            if (game == null ? void 0 : game.ready) H.run([]);
-          }, disconnect() {
-            H.s.delete(e);
-          }, takeRecords() {
-            return [];
-          } };
-          const e = { cb, o };
-          return o;
-        })(() => {
-          document.querySelectorAll(".root-terminal").forEach((el) => injectAtlasDesktopIcon(el));
+        if (window._mvAtlasDesktopObs) {
+          window._mvAtlasDesktopObs.disconnect();
+          window._mvAtlasDesktopObs = null;
+        }
+        document.querySelectorAll(".root-terminal .desktop-grid").forEach((grid) => {
+          grid.querySelectorAll("#nexus-atlas-mundi-btn, #mv-central-sheet-icon, .mv-central-icon, .mv-atlas-app-icon").forEach((el) => el.remove());
         });
-        window._mvAtlasDesktopObs.observe(document.body, { childList: true, subtree: true });
-        document.querySelectorAll(".root-terminal").forEach((el) => injectAtlasDesktopIcon(el));
-        console.log("MV Atlas v3.9 | App MAPA ativo em todas as fichas .root-terminal!");
       };
       if (game.ready) startDesktopObserver();
       else Hooks.once("ready", startDesktopObserver);
@@ -191506,64 +191383,6 @@ function initCentralAtlasCore() {
       const st = document.createElement("style");
       st.id = cssId;
       st.textContent = `
-        /* Remove o quadrado cinza/branco padrão de <button> do Foundry no ícone MAPA */
-        #nexus-atlas-mundi-btn {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            outline: none !important;
-            padding: 4px !important;
-            margin: 0 !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 6px !important;
-            cursor: pointer !important;
-            color: var(--c-primary, #00ff41) !important;
-            width: auto !important;
-            height: auto !important;
-            min-height: 0 !important;
-            line-height: 1.1 !important;
-            transition: transform 0.18s ease, filter 0.18s ease !important;
-        }
-        #nexus-atlas-mundi-btn:hover {
-            transform: translateY(-2px) !important;
-            filter: drop-shadow(0 0 8px var(--c-primary, #00ff41)) !important;
-        }
-        #nexus-atlas-mundi-btn .icon-frame {
-            width: 54px !important;
-            height: 54px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            background: var(--c-panel, rgba(5, 10, 16, 0.78)) !important;
-            border: 1.5px solid var(--c-primary, #00ff41) !important;
-            color: var(--c-primary, #00ff41) !important;
-            font-size: 22px !important;
-            position: relative !important;
-            clip-path: var(--f-clip, polygon(15% 0, 100% 0, 100% 85%, 85% 100%, 0 100%, 0 15%)) !important;
-            box-shadow: 0 0 12px color-mix(in srgb, var(--c-primary, #00ff41) 25%, transparent) !important;
-        }
-        #nexus-atlas-mundi-btn .icon-frame i {
-            color: var(--c-primary, #00ff41) !important;
-            text-shadow: 0 0 8px color-mix(in srgb, var(--c-primary, #00ff41) 60%, transparent) !important;
-        }
-        #nexus-atlas-mundi-btn .label-box {
-            background: rgba(0, 0, 0, 0.72) !important;
-            border: 1px solid color-mix(in srgb, var(--c-primary, #00ff41) 45%, transparent) !important;
-            padding: 2px 7px !important;
-            border-radius: 3px !important;
-        }
-        #nexus-atlas-mundi-btn .icon-label {
-            font-family: var(--font-head, 'Share Tech Mono', monospace) !important;
-            font-size: 10px !important;
-            font-weight: 700 !important;
-            letter-spacing: 0.8px !important;
-            color: var(--c-primary, #00ff41) !important;
-            text-transform: uppercase !important;
-        }
-
         /* Estilo do Documento Profissional & Relações */
         .prof-doc-shell {
             background: linear-gradient(160deg, rgba(10, 19, 34, 0.96), rgba(4, 9, 16, 0.99));
@@ -191602,126 +191421,10 @@ function initCentralAtlasCore() {
         }
     `;
       document.head.appendChild(st);
-      const fixDesktopIconClasses = () => {
-        document.querySelectorAll(".desktop-grid").forEach((grid) => {
-          const btn = grid.querySelector("#nexus-atlas-mundi-btn");
-          if (!btn || btn.dataset.v40Styled) return;
-          const sibling = Array.from(grid.querySelectorAll("button.icon-btn")).find((b) => b.id !== "nexus-atlas-mundi-btn");
-          if (sibling) {
-            sibling.classList.forEach((c) => {
-              if (c.startsWith("svelte-")) btn.classList.add(c);
-            });
-            const sFrame = sibling.querySelector(".icon-frame");
-            const bFrame = btn.querySelector(".icon-frame");
-            if (sFrame && bFrame) sFrame.classList.forEach((c) => {
-              if (c.startsWith("svelte-")) bFrame.classList.add(c);
-            });
-            const sLbl = sibling.querySelector(".icon-label");
-            const bLbl = btn.querySelector(".icon-label");
-            if (sLbl && bLbl) sLbl.classList.forEach((c) => {
-              if (c.startsWith("svelte-")) bLbl.classList.add(c);
-            });
-          }
-          btn.dataset.v40Styled = "1";
-        });
-      };
-      if (window._mvV40IconObs) window._mvV40IconObs.disconnect();
-      window._mvV40IconObs = /*MV_ULTRA_OBS*/
-      ((cb) => {
-        const H = window._mvObsHub || (window._mvObsHub = (() => {
-          const s = /* @__PURE__ */ new Set();
-          let t = null, mLast = [];
-          const run2 = (m) => {
-            if (!(game == null ? void 0 : game.ready)) return;
-            if (m) mLast = m;
-            clearTimeout(t);
-            t = setTimeout(() => {
-              if (!document.querySelector(".at31-shell,.v42-shell,.drg-hud,.sheet,.window-app,.application")) return;
-              s.forEach((x) => {
-                try {
-                  x.cb(mLast, x.o);
-                } catch (e2) {
-                }
-              });
-              mLast = [];
-            }, 350);
-          };
-          const boot = () => {
-            if (window._mvObsHubBooted) return;
-            window._mvObsHubBooted = true;
-            ["renderActorSheet", "renderActorSheetV2", "renderDialog", "renderApplication", "renderSidebarTab"].forEach((h) => Hooks.on(h, () => run2([])));
-            setTimeout(() => {
-              ((cb2) => {
-                let t2;
-                return (
-                  /*MV_ULTRA_OBS*/
-                  ((cb3) => {
-                    const H2 = window._mvObsHub || (window._mvObsHub = (() => {
-                      const s2 = /* @__PURE__ */ new Set();
-                      let t3 = null, mLast2 = [];
-                      const run3 = (m) => {
-                        if (!(game == null ? void 0 : game.ready)) return;
-                        if (m) mLast2 = m;
-                        clearTimeout(t3);
-                        t3 = setTimeout(() => {
-                          if (!document.querySelector(".at31-shell,.v42-shell,.drg-hud,.sheet,.window-app,.application")) return;
-                          s2.forEach((x) => {
-                            try {
-                              x.cb(mLast2, x.o);
-                            } catch (e3) {
-                            }
-                          });
-                          mLast2 = [];
-                        }, 350);
-                      };
-                      const boot2 = () => {
-                        if (window._mvObsHubBooted) return;
-                        window._mvObsHubBooted = true;
-                        ["renderActorSheet", "renderActorSheetV2", "renderDialog", "renderApplication", "renderSidebarTab"].forEach((h) => Hooks.on(h, () => run3([])));
-                        setTimeout(() => {
-                          new MutationObserver((m) => run3(m)).observe(document.body, { childList: true, subtree: true });
-                        }, 1500);
-                      };
-                      if (game == null ? void 0 : game.ready) boot2();
-                      else Hooks.once("ready", boot2);
-                      return { s: s2, run: run3 };
-                    })());
-                    const o2 = { observe() {
-                      H2.s.add(e2);
-                      if (game == null ? void 0 : game.ready) H2.run([]);
-                    }, disconnect() {
-                      H2.s.delete(e2);
-                    }, takeRecords() {
-                      return [];
-                    } };
-                    const e2 = { cb: cb3, o: o2 };
-                    return o2;
-                  })((m, o2) => {
-                    if (!(game == null ? void 0 : game.ready) || !document.querySelector(".at31-shell,.v42-shell,.drg-hud")) return;
-                    clearTimeout(t2);
-                    t2 = setTimeout(() => cb2(m, o2), 250);
-                  })
-                );
-              })((m) => run2(m)).observe(document.body, { childList: true, subtree: true });
-            }, 1500);
-          };
-          if (game == null ? void 0 : game.ready) boot();
-          else Hooks.once("ready", boot);
-          return { s, run: run2 };
-        })());
-        const o = { observe() {
-          H.s.add(e);
-          if (game == null ? void 0 : game.ready) H.run([]);
-        }, disconnect() {
-          H.s.delete(e);
-        }, takeRecords() {
-          return [];
-        } };
-        const e = { cb, o };
-        return o;
-      })(fixDesktopIconClasses);
-      window._mvV40IconObs.observe(document.body, { childList: true, subtree: true });
-      fixDesktopIconClasses();
+      if (window._mvV40IconObs) {
+        window._mvV40IconObs.disconnect();
+        window._mvV40IconObs = null;
+      }
       if (!window._mvAtlasV40Socket) {
         window._mvAtlasV40Socket = true;
         game.socket.on(SOCK_CHANNEL, async (payload) => {
@@ -195199,108 +194902,10 @@ function initCentralAtlasCore() {
         .v43-gal-img { width: 100%; height: 155px; object-fit: cover; display: block; }
     `;
       document.head.appendChild(st);
-      const renameToCentral = () => {
-        document.querySelectorAll("#nexus-atlas-mundi-btn .icon-label").forEach((el) => {
-          if (el.textContent.trim().toUpperCase() === "MAPA") el.textContent = "CENTRAL";
-        });
-      };
-      if (window._mvV43CentralObs) window._mvV43CentralObs.disconnect();
-      window._mvV43CentralObs = /*MV_ULTRA_OBS*/
-      ((cb) => {
-        const H = window._mvObsHub || (window._mvObsHub = (() => {
-          const s = /* @__PURE__ */ new Set();
-          let t = null, mLast = [];
-          const run2 = (m) => {
-            if (!(game == null ? void 0 : game.ready)) return;
-            if (m) mLast = m;
-            clearTimeout(t);
-            t = setTimeout(() => {
-              if (!document.querySelector(".at31-shell,.v42-shell,.drg-hud,.sheet,.window-app,.application")) return;
-              s.forEach((x) => {
-                try {
-                  x.cb(mLast, x.o);
-                } catch (e2) {
-                }
-              });
-              mLast = [];
-            }, 350);
-          };
-          const boot = () => {
-            if (window._mvObsHubBooted) return;
-            window._mvObsHubBooted = true;
-            ["renderActorSheet", "renderActorSheetV2", "renderDialog", "renderApplication", "renderSidebarTab"].forEach((h) => Hooks.on(h, () => run2([])));
-            setTimeout(() => {
-              ((cb2) => {
-                let t2;
-                return (
-                  /*MV_ULTRA_OBS*/
-                  ((cb3) => {
-                    const H2 = window._mvObsHub || (window._mvObsHub = (() => {
-                      const s2 = /* @__PURE__ */ new Set();
-                      let t3 = null, mLast2 = [];
-                      const run3 = (m) => {
-                        if (!(game == null ? void 0 : game.ready)) return;
-                        if (m) mLast2 = m;
-                        clearTimeout(t3);
-                        t3 = setTimeout(() => {
-                          if (!document.querySelector(".at31-shell,.v42-shell,.drg-hud,.sheet,.window-app,.application")) return;
-                          s2.forEach((x) => {
-                            try {
-                              x.cb(mLast2, x.o);
-                            } catch (e3) {
-                            }
-                          });
-                          mLast2 = [];
-                        }, 350);
-                      };
-                      const boot2 = () => {
-                        if (window._mvObsHubBooted) return;
-                        window._mvObsHubBooted = true;
-                        ["renderActorSheet", "renderActorSheetV2", "renderDialog", "renderApplication", "renderSidebarTab"].forEach((h) => Hooks.on(h, () => run3([])));
-                        setTimeout(() => {
-                          new MutationObserver((m) => run3(m)).observe(document.body, { childList: true, subtree: true });
-                        }, 1500);
-                      };
-                      if (game == null ? void 0 : game.ready) boot2();
-                      else Hooks.once("ready", boot2);
-                      return { s: s2, run: run3 };
-                    })());
-                    const o2 = { observe() {
-                      H2.s.add(e2);
-                      if (game == null ? void 0 : game.ready) H2.run([]);
-                    }, disconnect() {
-                      H2.s.delete(e2);
-                    }, takeRecords() {
-                      return [];
-                    } };
-                    const e2 = { cb: cb3, o: o2 };
-                    return o2;
-                  })((m, o2) => {
-                    if (!(game == null ? void 0 : game.ready) || !document.querySelector(".at31-shell,.v42-shell,.drg-hud")) return;
-                    clearTimeout(t2);
-                    t2 = setTimeout(() => cb2(m, o2), 250);
-                  })
-                );
-              })((m) => run2(m)).observe(document.body, { childList: true, subtree: true });
-            }, 1500);
-          };
-          if (game == null ? void 0 : game.ready) boot();
-          else Hooks.once("ready", boot);
-          return { s, run: run2 };
-        })());
-        const o = { observe() {
-          H.s.add(e);
-          if (game == null ? void 0 : game.ready) H.run([]);
-        }, disconnect() {
-          H.s.delete(e);
-        }, takeRecords() {
-          return [];
-        } };
-        const e = { cb, o };
-        return o;
-      })(renameToCentral);
-      window._mvV43CentralObs.observe(document.body, { childList: true, subtree: true });
-      renameToCentral();
+      if (window._mvV43CentralObs) {
+        window._mvV43CentralObs.disconnect();
+        window._mvV43CentralObs = null;
+      }
       function renderBondsSubTab($body, playerObj, canEdit, onSave) {
         const d = getData();
         ensurePlayerV43(playerObj);
@@ -200559,11 +200164,7 @@ ${$htmlBox.val()}`);
     (() => {
       const cleanDuplicateIcons = () => {
         document.querySelectorAll(".root-terminal .desktop-grid").forEach((grid) => {
-          grid.querySelectorAll("#mv-central-sheet-icon, .mv-central-icon").forEach((el) => el.remove());
-          const centralBtns = [...grid.querySelectorAll("button.icon-btn")].filter(
-            (b) => /CENTRAL|ATLAS/i.test(b.textContent || "")
-          );
-          centralBtns.slice(1).forEach((extra) => extra.remove());
+          grid.querySelectorAll("#nexus-atlas-mundi-btn, #mv-central-sheet-icon, .mv-central-icon, .mv-atlas-app-icon").forEach((el) => el.remove());
         });
       };
       const optimizeScenesTab = () => {
