@@ -1189,12 +1189,12 @@ function scale(node, { delay = 0, duration = 400, easing = cubicOut, start = 0, 
 		`
   };
 }
-const MODULE_ID$S = "multiversus-rpg";
+const MODULE_ID$T = "multiversus-rpg";
 const XPDatabase = {
   getPlayerData: (userId) => {
     const user = game.users.get(userId);
     if (!user) return { initialPoints: 150, earnedXP: 0, spentXP: 0, group: "Sem Grupo", log: [] };
-    const data = user.getFlag(MODULE_ID$S, "xpData") || {};
+    const data = user.getFlag(MODULE_ID$T, "xpData") || {};
     return {
       initialPoints: data.initialPoints ?? 150,
       earnedXP: data.earnedXP ?? 0,
@@ -1207,13 +1207,13 @@ const XPDatabase = {
     const user = game.users.get(userId);
     let data = XPDatabase.getPlayerData(userId);
     data.spentXP += amount;
-    await user.setFlag(MODULE_ID$S, "xpData", data);
+    await user.setFlag(MODULE_ID$T, "xpData", data);
   },
   setGroup: async (userId, groupName) => {
     const user = game.users.get(userId);
     let data = XPDatabase.getPlayerData(userId);
     data.group = groupName;
-    await user.setFlag(MODULE_ID$S, "xpData", data);
+    await user.setFlag(MODULE_ID$T, "xpData", data);
   },
   addXP: async (userId, amount, reason = "Sessão") => {
     if (!game.user.isGM) return;
@@ -1222,7 +1222,7 @@ const XPDatabase = {
     data.earnedXP += amount;
     data.log.unshift({ date: Date.now(), amount, reason });
     if (data.log.length > 20) data.log.pop();
-    await user.setFlag(MODULE_ID$S, "xpData", data);
+    await user.setFlag(MODULE_ID$T, "xpData", data);
     Hooks.callAll("nexusXPGain", user, amount, reason, data.earnedXP);
     ui.notifications.info(`XP concedido a ${user.name}`);
   }
@@ -1337,12 +1337,12 @@ const LevelCalculator = {
     };
   }
 };
-const MODULE_ID$R = "multiversus-rpg";
+const MODULE_ID$S = "multiversus-rpg";
 const SETTING_NAME$1 = "customOrigins";
 const OriginDatabase = {
   init: async () => {
-    if (!game.settings.settings.has(`${MODULE_ID$R}.${SETTING_NAME$1}`)) {
-      game.settings.register(MODULE_ID$R, SETTING_NAME$1, {
+    if (!game.settings.settings.has(`${MODULE_ID$S}.${SETTING_NAME$1}`)) {
+      game.settings.register(MODULE_ID$S, SETTING_NAME$1, {
         name: "Custom Origins Archive",
         scope: "world",
         config: false,
@@ -1353,16 +1353,16 @@ const OriginDatabase = {
   },
   load: async () => {
     let customOrigins = {};
-    if (game.settings.settings.has(`${MODULE_ID$R}.${SETTING_NAME$1}`)) {
-      customOrigins = game.settings.get(MODULE_ID$R, SETTING_NAME$1) || {};
+    if (game.settings.settings.has(`${MODULE_ID$S}.${SETTING_NAME$1}`)) {
+      customOrigins = game.settings.get(MODULE_ID$S, SETTING_NAME$1) || {};
     }
     return { ...ORIGINS, ...customOrigins };
   },
   save: async (originData) => {
-    if (!game.settings.settings.has(`${MODULE_ID$R}.${SETTING_NAME$1}`)) return;
-    let customOrigins = game.settings.get(MODULE_ID$R, SETTING_NAME$1) || {};
+    if (!game.settings.settings.has(`${MODULE_ID$S}.${SETTING_NAME$1}`)) return;
+    let customOrigins = game.settings.get(MODULE_ID$S, SETTING_NAME$1) || {};
     customOrigins[originData.id] = originData;
-    await game.settings.set(MODULE_ID$R, SETTING_NAME$1, customOrigins);
+    await game.settings.set(MODULE_ID$S, SETTING_NAME$1, customOrigins);
     console.log(`NEXUS_OS :: Origem customizada salva: ${originData.id}`);
   }
 };
@@ -2167,20 +2167,20 @@ const ORIGINS = {
     powers: `<h3>Poderes Aqui</h3>`
   }
 };
-const MODULE_ID$Q = "multiversus-rpg";
+const MODULE_ID$R = "multiversus-rpg";
 const SystemBookDB = {
   // Inicializa a configuração no Foundry VTT
   init: () => {
-    if (!game.settings.settings.has(`${MODULE_ID$Q}.srd_books`)) {
-      game.settings.register(MODULE_ID$Q, "srd_books", {
+    if (!game.settings.settings.has(`${MODULE_ID$R}.srd_books`)) {
+      game.settings.register(MODULE_ID$R, "srd_books", {
         scope: "world",
         config: false,
         type: Array,
         default: []
       });
     }
-    if (!game.settings.settings.has(`${MODULE_ID$Q}.srd_glossary`)) {
-      game.settings.register(MODULE_ID$Q, "srd_glossary", {
+    if (!game.settings.settings.has(`${MODULE_ID$R}.srd_glossary`)) {
+      game.settings.register(MODULE_ID$R, "srd_glossary", {
         scope: "world",
         config: false,
         type: Object,
@@ -2189,16 +2189,16 @@ const SystemBookDB = {
     }
   },
   getBooks: () => {
-    return game.settings.get(MODULE_ID$Q, "srd_books") || [];
+    return game.settings.get(MODULE_ID$R, "srd_books") || [];
   },
   saveBooks: async (booksArray) => {
-    await game.settings.set(MODULE_ID$Q, "srd_books", booksArray);
+    await game.settings.set(MODULE_ID$R, "srd_books", booksArray);
   },
   getGlossary: () => {
-    return game.settings.get(MODULE_ID$Q, "srd_glossary") || {};
+    return game.settings.get(MODULE_ID$R, "srd_glossary") || {};
   },
   saveGlossary: async (glossaryObj) => {
-    await game.settings.set(MODULE_ID$Q, "srd_glossary", glossaryObj);
+    await game.settings.set(MODULE_ID$R, "srd_glossary", glossaryObj);
   },
   // Cria um livro novo estruturado
   createNewBook: async (title = "Novo Livro do Sistema") => {
@@ -5108,14 +5108,14 @@ const SHEET_THEMES = {
     `
   }
 };
-const MODULE_ID$P = "multiversus-rpg";
+const MODULE_ID$Q = "multiversus-rpg";
 class ExclusivityDatabase {
   static getGroups() {
-    return game.settings.get(MODULE_ID$P, "exclusivityData") || [];
+    return game.settings.get(MODULE_ID$Q, "exclusivityData") || [];
   }
   static async saveGroups(data) {
-    await game.settings.set(MODULE_ID$P, "exclusivityData", data);
-    game.socket.emit(`module.${MODULE_ID$P}`, { type: "EXCLUSIVITIES_UPDATED" });
+    await game.settings.set(MODULE_ID$Q, "exclusivityData", data);
+    game.socket.emit(`module.${MODULE_ID$Q}`, { type: "EXCLUSIVITIES_UPDATED" });
     Hooks.callAll("exclusivitiesUpdated");
   }
   static async createGroup(name) {
@@ -5191,7 +5191,7 @@ function get_each_context_2$w(ctx, list, i) {
   child_ctx[67] = list[i];
   return child_ctx;
 }
-function create_if_block_10$r(ctx) {
+function create_if_block_10$s(ctx) {
   let button;
   let i;
   let t0;
@@ -5253,7 +5253,7 @@ function create_if_block_10$r(ctx) {
     }
   };
 }
-function create_if_block_9$w(ctx) {
+function create_if_block_9$x(ctx) {
   let div;
   return {
     c() {
@@ -5489,7 +5489,7 @@ function create_if_block_3$Z(ctx) {
       /*p*/
       (ctx2[70].auraType || "none") !== "custom_anim"
     ) return create_if_block_5$M;
-    return create_else_block_1$B;
+    return create_else_block_1$C;
   }
   let current_block_type = select_block_type(ctx);
   let if_block1 = current_block_type(ctx);
@@ -5857,7 +5857,7 @@ function create_each_block_2$w(ctx) {
     }
   };
 }
-function create_else_block_1$B(ctx) {
+function create_else_block_1$C(ctx) {
   let label;
   let t0;
   let t1_value = (
@@ -7405,11 +7405,11 @@ function create_fragment$1f(ctx) {
   let if_block0 = (
     /*activeAura*/
     ctx[4] && /*activeAura*/
-    ctx[4].type !== "none" && create_if_block_10$r(ctx)
+    ctx[4].type !== "none" && create_if_block_10$s(ctx)
   );
   let if_block1 = (
     /*visualProfiles*/
-    ctx[1].length === 0 && create_if_block_9$w()
+    ctx[1].length === 0 && create_if_block_9$x()
   );
   let each_value_1 = ensure_array_like(
     /*visualProfiles*/
@@ -7849,7 +7849,7 @@ function create_fragment$1f(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_10$r(ctx2);
+          if_block0 = create_if_block_10$s(ctx2);
           if_block0.c();
           if_block0.m(div2, t5);
         }
@@ -7863,7 +7863,7 @@ function create_fragment$1f(ctx) {
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_9$w();
+          if_block1 = create_if_block_9$x();
           if_block1.c();
           if_block1.m(div12, t7);
         }
@@ -8035,7 +8035,7 @@ function create_fragment$1f(ctx) {
     }
   };
 }
-const MODULE_ID$O = "multiversus-rpg";
+const MODULE_ID$P = "multiversus-rpg";
 function createBlankProfile() {
   return {
     name: "Nova Transformação",
@@ -8101,7 +8101,7 @@ function instance$1f($$self, $$props, $$invalidate) {
   let { actor } = $$props;
   let { token = null } = $$props;
   const dispatch2 = createEventDispatcher();
-  let visualProfiles = foundry.utils.deepClone((actor == null ? void 0 : actor.getFlag(MODULE_ID$O, "visualProfiles")) || []);
+  let visualProfiles = foundry.utils.deepClone((actor == null ? void 0 : actor.getFlag(MODULE_ID$P, "visualProfiles")) || []);
   let editingId = null;
   let newProfile = createBlankProfile();
   const hasSequencer = Boolean(globalThis.Sequence && globalThis.Sequencer);
@@ -8109,7 +8109,7 @@ function instance$1f($$self, $$props, $$invalidate) {
     $$invalidate(1, visualProfiles = nextList);
     await actor.update(
       {
-        [`flags.${MODULE_ID$O}.visualProfiles`]: nextList
+        [`flags.${MODULE_ID$P}.visualProfiles`]: nextList
       },
       { render: false }
     );
@@ -8259,7 +8259,7 @@ function instance$1f($$self, $$props, $$invalidate) {
     var _a;
     if ($$self.$$.dirty[0] & /*token*/
     8192) {
-      $$invalidate(4, activeAura = ((_a = token == null ? void 0 : token.document) == null ? void 0 : _a.getFlag(MODULE_ID$O, "activeAura")) || null);
+      $$invalidate(4, activeAura = ((_a = token == null ? void 0 : token.document) == null ? void 0 : _a.getFlag(MODULE_ID$P, "activeAura")) || null);
     }
   };
   return [
@@ -8337,7 +8337,7 @@ class TokenTransformModal extends SvelteComponent {
     init(this, options, instance$1f, create_fragment$1f, safe_not_equal, { actor: 0, token: 13 }, null, [-1, -1, -1]);
   }
 }
-const MODULE_ID$N = "multiversus-rpg";
+const MODULE_ID$O = "multiversus-rpg";
 const ATLAS_KEY$1 = "mvAtlasData";
 const EXTENSION_GROUPS = {
   centralAtlas: {
@@ -8421,12 +8421,12 @@ function safeMergeAtlasData(prev, next) {
 const SecurityLayer = {
   initSettings() {
     if (!game.settings) return;
-    if (!game.settings.settings.has(`${MODULE_ID$N}.extensionsConfig`)) {
+    if (!game.settings.settings.has(`${MODULE_ID$O}.extensionsConfig`)) {
       const defaults = {};
       for (const [k, v] of Object.entries(EXTENSION_GROUPS)) {
         defaults[k] = v.defaultEnabled;
       }
-      game.settings.register(MODULE_ID$N, "extensionsConfig", {
+      game.settings.register(MODULE_ID$O, "extensionsConfig", {
         name: "Configuração de Extensões Absorvidas",
         scope: "world",
         config: false,
@@ -8434,8 +8434,8 @@ const SecurityLayer = {
         default: defaults
       });
     }
-    if (!game.settings.settings.has(`${MODULE_ID$N}.${ATLAS_KEY$1}`)) {
-      game.settings.register(MODULE_ID$N, ATLAS_KEY$1, {
+    if (!game.settings.settings.has(`${MODULE_ID$O}.${ATLAS_KEY$1}`)) {
+      game.settings.register(MODULE_ID$O, ATLAS_KEY$1, {
         name: "Atlas Holográfico — Dimensão X",
         scope: "world",
         config: false,
@@ -8457,7 +8457,7 @@ const SecurityLayer = {
   isGroupEnabled(groupId) {
     var _a;
     try {
-      const cfg = game.settings.get(MODULE_ID$N, "extensionsConfig") || {};
+      const cfg = game.settings.get(MODULE_ID$O, "extensionsConfig") || {};
       if (cfg[groupId] === void 0) {
         return ((_a = EXTENSION_GROUPS[groupId]) == null ? void 0 : _a.defaultEnabled) ?? true;
       }
@@ -8469,9 +8469,9 @@ const SecurityLayer = {
   async setGroupEnabled(groupId, enabled) {
     var _a;
     if (!((_a = game.user) == null ? void 0 : _a.isGM)) return;
-    const cfg = foundry.utils.deepClone(game.settings.get(MODULE_ID$N, "extensionsConfig") || {});
+    const cfg = foundry.utils.deepClone(game.settings.get(MODULE_ID$O, "extensionsConfig") || {});
     cfg[groupId] = Boolean(enabled);
-    await game.settings.set(MODULE_ID$N, "extensionsConfig", cfg);
+    await game.settings.set(MODULE_ID$O, "extensionsConfig", cfg);
   },
   installUnifiedSettingsGuard() {
     var _a;
@@ -8486,12 +8486,12 @@ const SecurityLayer = {
       const settingMeta = game.settings.settings.get(fullKey);
       if ((settingMeta == null ? void 0 : settingMeta.scope) === "world" && !((_a2 = game.user) == null ? void 0 : _a2.isGM)) {
         stats.blockedNonGM++;
-        if (ns === MODULE_ID$N && key === ATLAS_KEY$1 && value && typeof value === "object") {
+        if (ns === MODULE_ID$O && key === ATLAS_KEY$1 && value && typeof value === "object") {
           SecurityLayer.requestPlayerAtlasProfileSync(value);
         }
         return Promise.resolve(game.settings.get(ns, key));
       }
-      if (ns === MODULE_ID$N && (key === ATLAS_KEY$1 || key === "mvLiveBroadcast" || key === "mvGlobalAudioStateV2")) {
+      if (ns === MODULE_ID$O && (key === ATLAS_KEY$1 || key === "mvLiveBroadcast" || key === "mvGlobalAudioStateV2")) {
         let hash2 = "";
         try {
           hash2 = JSON.stringify(value);
@@ -8544,7 +8544,7 @@ const SecurityLayer = {
       return false;
     }) : [];
     if (myPlayers.length === 0) return;
-    game.socket.emit(`module.${MODULE_ID$N}`, {
+    game.socket.emit(`module.${MODULE_ID$O}`, {
       type: "MV_EXT_PLAYER_PROFILE_SYNC",
       userId: game.user.id,
       entries: myPlayers
@@ -8553,14 +8553,14 @@ const SecurityLayer = {
   installSocketBridge() {
     if (!game.socket || window._mvSecuritySocketInstalled) return;
     window._mvSecuritySocketInstalled = true;
-    game.socket.on(`module.${MODULE_ID$N}`, async (payload) => {
+    game.socket.on(`module.${MODULE_ID$O}`, async (payload) => {
       var _a;
       if (!payload || payload.type !== "MV_EXT_PLAYER_PROFILE_SYNC") return;
       if (!((_a = game.user) == null ? void 0 : _a.isGM)) return;
       if (game.users.activeGM && game.users.activeGM.id !== game.user.id) return;
       const sender = game.users.get(payload.userId);
       if (!sender || !Array.isArray(payload.entries) || payload.entries.length === 0) return;
-      const current = foundry.utils.deepClone(game.settings.get(MODULE_ID$N, ATLAS_KEY$1) || {});
+      const current = foundry.utils.deepClone(game.settings.get(MODULE_ID$O, ATLAS_KEY$1) || {});
       if (!Array.isArray(current.players)) current.players = [];
       let changed = false;
       for (const entry of payload.entries) {
@@ -8583,12 +8583,12 @@ const SecurityLayer = {
         }
       }
       if (changed) {
-        await game.settings.set(MODULE_ID$N, ATLAS_KEY$1, current);
+        await game.settings.set(MODULE_ID$O, ATLAS_KEY$1, current);
       }
     });
   }
 };
-const MODULE_ID$M = "multiversus-rpg";
+const MODULE_ID$N = "multiversus-rpg";
 const AURA_TYPES = [
   { id: "none", label: "Sem Aura", icon: "fa-ban" },
   { id: "ki_saiyan", label: "Aura Ki (Dragon Ball)", icon: "fa-fire" },
@@ -8804,7 +8804,7 @@ function mountCustomAnimationAura(token, aura) {
 function syncTokenAura(token) {
   var _a;
   if (!token || !token.document || !globalThis.PIXI) return;
-  const aura = token.document.getFlag(MODULE_ID$M, "activeAura");
+  const aura = token.document.getFlag(MODULE_ID$N, "activeAura");
   if (!aura || !aura.type || aura.type === "none") {
     removeAuraGraphics(token);
     return;
@@ -9155,10 +9155,10 @@ async function applyVisualTransformation(actor, token, profile) {
   if (profile.actorImg) updates.img = profile.actorImg;
   if (profile.tokenImg) {
     updates["prototypeToken.texture.src"] = profile.tokenImg;
-    updates[`flags.${MODULE_ID$M}.tokenImg`] = profile.tokenImg;
+    updates[`flags.${MODULE_ID$N}.tokenImg`] = profile.tokenImg;
   }
   if (profile.halfBodyImg) {
-    updates[`flags.${MODULE_ID$M}.halfBodyImg`] = profile.halfBodyImg;
+    updates[`flags.${MODULE_ID$N}.halfBodyImg`] = profile.halfBodyImg;
   }
   if (profile.name) updates["prototypeToken.name"] = profile.name;
   await actor.update(updates, { render: false });
@@ -9189,9 +9189,9 @@ async function applyVisualTransformation(actor, token, profile) {
     if (profile.tokenImg) tUpdates["texture.src"] = profile.tokenImg;
     if (profile.name) tUpdates["name"] = profile.name;
     if (auraPayload) {
-      tUpdates[`flags.${MODULE_ID$M}.activeAura`] = auraPayload;
+      tUpdates[`flags.${MODULE_ID$N}.activeAura`] = auraPayload;
     } else {
-      tUpdates[`flags.${MODULE_ID$M}.-=activeAura`] = null;
+      tUpdates[`flags.${MODULE_ID$N}.-=activeAura`] = null;
     }
     await t.document.update(tUpdates);
     syncTokenAura(t);
@@ -9206,7 +9206,7 @@ async function applyVisualTransformation(actor, token, profile) {
   }
   const firstToken = targetTokens[0];
   if (game.socket && (soundUrl || hasAura)) {
-    game.socket.emit(`module.${MODULE_ID$M}`, {
+    game.socket.emit(`module.${MODULE_ID$N}`, {
       type: "MV_TOKEN_TRANSFORM_FX",
       sceneId: ((_a = canvas.scene) == null ? void 0 : _a.id) || null,
       tokenId: (firstToken == null ? void 0 : firstToken.id) || null,
@@ -9221,7 +9221,7 @@ async function applyVisualTransformation(actor, token, profile) {
 }
 async function removeTokenAura(token) {
   if (!(token == null ? void 0 : token.document)) return;
-  await token.document.unsetFlag(MODULE_ID$M, "activeAura");
+  await token.document.unsetFlag(MODULE_ID$N, "activeAura");
   removeAuraGraphics(token);
   ui.notifications.info("Aura removida do Token.");
 }
@@ -9270,7 +9270,7 @@ const TokenTransformSystem = {
       if (!rootEl) return;
       const col = rootEl.querySelector(".col.right") || rootEl.querySelector(".col.left");
       if (!col || col.querySelector(".mv-transform-hud-btn")) return;
-      const hasActiveAura = Boolean((_b = (_a = token.document) == null ? void 0 : _a.getFlag(MODULE_ID$M, "activeAura")) == null ? void 0 : _b.type);
+      const hasActiveAura = Boolean((_b = (_a = token.document) == null ? void 0 : _a.getFlag(MODULE_ID$N, "activeAura")) == null ? void 0 : _b.type);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `control-icon mv-transform-hud-btn ${hasActiveAura ? "active" : ""}`;
@@ -9295,13 +9295,13 @@ const TokenTransformSystem = {
     Hooks.on("drawToken", (token) => syncTokenAura(token));
     Hooks.on("refreshToken", (token) => {
       var _a, _b;
-      if (((_b = (_a = token.document) == null ? void 0 : _a.getFlag(MODULE_ID$M, "activeAura")) == null ? void 0 : _b.type) && !token._mvAuraState) {
+      if (((_b = (_a = token.document) == null ? void 0 : _a.getFlag(MODULE_ID$N, "activeAura")) == null ? void 0 : _b.type) && !token._mvAuraState) {
         syncTokenAura(token);
       }
     });
     Hooks.on("updateToken", (doc, changes) => {
       var _a;
-      if (((_a = changes == null ? void 0 : changes.flags) == null ? void 0 : _a[MODULE_ID$M]) !== void 0) {
+      if (((_a = changes == null ? void 0 : changes.flags) == null ? void 0 : _a[MODULE_ID$N]) !== void 0) {
         const token = doc.object;
         if (token) syncTokenAura(token);
       }
@@ -9309,7 +9309,7 @@ const TokenTransformSystem = {
     Hooks.on("destroyToken", (token) => removeAuraGraphics(token));
     Hooks.once("ready", () => {
       if (!game.socket) return;
-      game.socket.on(`module.${MODULE_ID$M}`, (payload) => {
+      game.socket.on(`module.${MODULE_ID$N}`, (payload) => {
         var _a, _b;
         if (!payload || payload.type !== "MV_TOKEN_TRANSFORM_FX") return;
         if (payload.sceneId && ((_a = canvas.scene) == null ? void 0 : _a.id) && payload.sceneId !== canvas.scene.id) return;
@@ -9327,7 +9327,7 @@ const TokenTransformSystem = {
     });
   }
 };
-const MODULE_ID$L = "multiversus-rpg";
+const MODULE_ID$M = "multiversus-rpg";
 const PB_BASE_VALUES = {
   "Comum": 2,
   "Raro": 4,
@@ -9439,11 +9439,11 @@ async function runDatabasePowerMigration() {
   var _a, _b, _c, _d, _e, _f;
   if (!((_a = game.user) == null ? void 0 : _a.isGM)) return;
   try {
-    if (game.settings.settings.has(`${MODULE_ID$L}.powersArchive`)) {
-      const pArchive = foundry.utils.deepClone(game.settings.get(MODULE_ID$L, "powersArchive") || []);
+    if (game.settings.settings.has(`${MODULE_ID$M}.powersArchive`)) {
+      const pArchive = foundry.utils.deepClone(game.settings.get(MODULE_ID$M, "powersArchive") || []);
       let pChanged = false;
       for (const entry of pArchive) {
-        const rawFlags = ((_c = (_b = entry.rawItem) == null ? void 0 : _b.flags) == null ? void 0 : _c[MODULE_ID$L]) || {};
+        const rawFlags = ((_c = (_b = entry.rawItem) == null ? void 0 : _b.flags) == null ? void 0 : _c[MODULE_ID$M]) || {};
         const curCat = entry.category || rawFlags.category || "principal";
         const curRar = entry.rarity || rawFlags.rarity || "Comum";
         const norm = normalizePowerCategoryAndRarity(curCat, curRar);
@@ -9452,38 +9452,38 @@ async function runDatabasePowerMigration() {
           entry.rarity = norm.rarity;
           if (entry.rawItem) {
             entry.rawItem.flags = entry.rawItem.flags || {};
-            entry.rawItem.flags[MODULE_ID$L] = entry.rawItem.flags[MODULE_ID$L] || {};
-            entry.rawItem.flags[MODULE_ID$L].category = norm.category;
-            entry.rawItem.flags[MODULE_ID$L].rarity = norm.rarity;
+            entry.rawItem.flags[MODULE_ID$M] = entry.rawItem.flags[MODULE_ID$M] || {};
+            entry.rawItem.flags[MODULE_ID$M].category = norm.category;
+            entry.rawItem.flags[MODULE_ID$M].rarity = norm.rarity;
           }
           pChanged = true;
         }
       }
       if (pChanged) {
-        await game.settings.set(MODULE_ID$L, "powersArchive", pArchive);
+        await game.settings.set(MODULE_ID$M, "powersArchive", pArchive);
       }
     }
     for (const settingKey of ["masterArchive", "storeCatalog"]) {
-      if (game.settings.settings.has(`${MODULE_ID$L}.${settingKey}`)) {
-        const list = foundry.utils.deepClone(game.settings.get(MODULE_ID$L, settingKey) || []);
+      if (game.settings.settings.has(`${MODULE_ID$M}.${settingKey}`)) {
+        const list = foundry.utils.deepClone(game.settings.get(MODULE_ID$M, settingKey) || []);
         let sChanged = false;
         for (const item of list) {
           const res = normalizeStoreItem(item);
           if (res.changed) sChanged = true;
         }
         if (sChanged) {
-          await game.settings.set(MODULE_ID$L, settingKey, list);
+          await game.settings.set(MODULE_ID$M, settingKey, list);
         }
       }
     }
-    if (game.settings.settings.has(`${MODULE_ID$L}.archetypeData`)) {
-      const archs = foundry.utils.deepClone(game.settings.get(MODULE_ID$L, "archetypeData") || []);
+    if (game.settings.settings.has(`${MODULE_ID$M}.archetypeData`)) {
+      const archs = foundry.utils.deepClone(game.settings.get(MODULE_ID$M, "archetypeData") || []);
       let aChanged = false;
       for (const arch of archs) {
         if (Array.isArray(arch.talents)) {
           for (const t of arch.talents) {
-            if ((_d = t == null ? void 0 : t.flags) == null ? void 0 : _d[MODULE_ID$L]) {
-              const f = t.flags[MODULE_ID$L];
+            if ((_d = t == null ? void 0 : t.flags) == null ? void 0 : _d[MODULE_ID$M]) {
+              const f = t.flags[MODULE_ID$M];
               const norm = normalizePowerCategoryAndRarity(f.category || "principal", f.rarity || "Comum");
               if (norm.category !== (f.category || "principal") || norm.rarity !== (f.rarity || "Comum")) {
                 f.category = norm.category;
@@ -9495,19 +9495,19 @@ async function runDatabasePowerMigration() {
         }
       }
       if (aChanged) {
-        await game.settings.set(MODULE_ID$L, "archetypeData", archs);
+        await game.settings.set(MODULE_ID$M, "archetypeData", archs);
       }
     }
     if (game.items) {
       for (const item of game.items.filter((i) => i.type === "power")) {
-        const f = ((_e = item.flags) == null ? void 0 : _e[MODULE_ID$L]) || {};
+        const f = ((_e = item.flags) == null ? void 0 : _e[MODULE_ID$M]) || {};
         const curCat = f.category || "principal";
         const curRar = f.rarity || "Comum";
         const norm = normalizePowerCategoryAndRarity(curCat, curRar);
         if (norm.category !== curCat || norm.rarity !== curRar) {
           await item.update({
-            [`flags.${MODULE_ID$L}.category`]: norm.category,
-            [`flags.${MODULE_ID$L}.rarity`]: norm.rarity
+            [`flags.${MODULE_ID$M}.category`]: norm.category,
+            [`flags.${MODULE_ID$M}.rarity`]: norm.rarity
           }, { render: false });
         }
       }
@@ -9516,15 +9516,15 @@ async function runDatabasePowerMigration() {
       for (const actor of game.actors) {
         const updates = [];
         for (const item of actor.items.filter((i) => i.type === "power")) {
-          const f = ((_f = item.flags) == null ? void 0 : _f[MODULE_ID$L]) || {};
+          const f = ((_f = item.flags) == null ? void 0 : _f[MODULE_ID$M]) || {};
           const curCat = f.category || "principal";
           const curRar = f.rarity || "Comum";
           const norm = normalizePowerCategoryAndRarity(curCat, curRar);
           if (norm.category !== curCat || norm.rarity !== curRar) {
             updates.push({
               _id: item.id,
-              [`flags.${MODULE_ID$L}.category`]: norm.category,
-              [`flags.${MODULE_ID$L}.rarity`]: norm.rarity
+              [`flags.${MODULE_ID$M}.category`]: norm.category,
+              [`flags.${MODULE_ID$M}.rarity`]: norm.rarity
             });
           }
         }
@@ -9537,7 +9537,7 @@ async function runDatabasePowerMigration() {
     console.error("MULTIVERSUS | Erro na verificação automática de Memórias:", err);
   }
 }
-const MODULE_ID$K = "multiversus-rpg";
+const MODULE_ID$L = "multiversus-rpg";
 const STAT_LABELS = {
   body: "CORPO",
   coordination: "COORDENAÇÃO",
@@ -9570,7 +9570,7 @@ function calculateWarPotential(actor) {
   const items = actor.items ? Array.from(actor.items) : [];
   for (const item of items) {
     if (item.type !== "power") continue;
-    const flags = ((_a = item.flags) == null ? void 0 : _a[MODULE_ID$K]) || {};
+    const flags = ((_a = item.flags) == null ? void 0 : _a[MODULE_ID$L]) || {};
     const norm = normalizePowerCategoryAndRarity(flags.category || "principal", flags.rarity || "Comum");
     const pb = resolveItemPB(norm.category, norm.rarity, flags);
     if (pb <= 0) continue;
@@ -9598,7 +9598,7 @@ function calculateWarPotential(actor) {
       isHI
     });
   }
-  const flagIntrinsics = ((_b = actor.getFlag) == null ? void 0 : _b.call(actor, MODULE_ID$K, "intrinsicAbilities")) || ((_d = (_c = actor.flags) == null ? void 0 : _c[MODULE_ID$K]) == null ? void 0 : _d.intrinsicAbilities) || [];
+  const flagIntrinsics = ((_b = actor.getFlag) == null ? void 0 : _b.call(actor, MODULE_ID$L, "intrinsicAbilities")) || ((_d = (_c = actor.flags) == null ? void 0 : _c[MODULE_ID$L]) == null ? void 0 : _d.intrinsicAbilities) || [];
   if (Array.isArray(flagIntrinsics)) {
     for (const hi of flagIntrinsics) {
       if (!hi) continue;
@@ -9618,7 +9618,7 @@ function calculateWarPotential(actor) {
       });
     }
   }
-  const statsObj = ((_e = actor.getFlag) == null ? void 0 : _e.call(actor, MODULE_ID$K, "stats")) || ((_g = (_f = actor.flags) == null ? void 0 : _f[MODULE_ID$K]) == null ? void 0 : _g.stats) || {};
+  const statsObj = ((_e = actor.getFlag) == null ? void 0 : _e.call(actor, MODULE_ID$L, "stats")) || ((_g = (_f = actor.flags) == null ? void 0 : _f[MODULE_ID$L]) == null ? void 0 : _g.stats) || {};
   for (const [statKey, st] of Object.entries(statsObj)) {
     if (!st || typeof st !== "object") continue;
     const baseD = Math.max(0, Number(st.normal) || 0);
@@ -9635,7 +9635,7 @@ function calculateWarPotential(actor) {
       });
     }
   }
-  const skillsObj = ((_h = actor.getFlag) == null ? void 0 : _h.call(actor, MODULE_ID$K, "skills")) || ((_j = (_i = actor.flags) == null ? void 0 : _i[MODULE_ID$K]) == null ? void 0 : _j.skills) || {};
+  const skillsObj = ((_h = actor.getFlag) == null ? void 0 : _h.call(actor, MODULE_ID$L, "skills")) || ((_j = (_i = actor.flags) == null ? void 0 : _i[MODULE_ID$L]) == null ? void 0 : _j.skills) || {};
   for (const skillList of Object.values(skillsObj)) {
     if (!Array.isArray(skillList)) continue;
     for (const sk of skillList) {
@@ -9722,7 +9722,7 @@ function get_each_context_7$9(ctx, list, i) {
   child_ctx[225] = constants_0;
   return child_ctx;
 }
-function get_each_context_8$6(ctx, list, i) {
+function get_each_context_8$7(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[214] = list[i];
   const constants_0 = !/*activeOriginCustom*/
@@ -9733,37 +9733,37 @@ function get_each_context_8$6(ctx, list, i) {
   child_ctx[228] = constants_0;
   return child_ctx;
 }
-function get_each_context_9$5(ctx, list, i) {
+function get_each_context_9$6(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[231] = list[i];
   return child_ctx;
 }
-function get_each_context_10$4(ctx, list, i) {
+function get_each_context_10$5(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[209] = list[i];
   return child_ctx;
 }
-function get_each_context_11$3(ctx, list, i) {
+function get_each_context_11$4(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[236] = list[i];
   return child_ctx;
 }
-function get_each_context_12$1(ctx, list, i) {
+function get_each_context_12$2(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[239] = list[i];
   return child_ctx;
 }
-function get_each_context_13(ctx, list, i) {
+function get_each_context_13$1(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[242] = list[i];
   return child_ctx;
 }
-function get_each_context_14(ctx, list, i) {
+function get_each_context_14$1(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[239] = list[i];
   return child_ctx;
 }
-function create_if_block_36$2(ctx) {
+function create_if_block_36$3(ctx) {
   let div3;
   let div2;
   let div0;
@@ -9938,7 +9938,7 @@ function create_if_block_36$2(ctx) {
     }
   };
 }
-function create_if_block_35$2(ctx) {
+function create_if_block_35$3(ctx) {
   let div6;
   let div5;
   let div0;
@@ -9984,14 +9984,14 @@ function create_if_block_35$2(ctx) {
     ctx2[242].id
   );
   for (let i = 0; i < each_value_13.length; i += 1) {
-    let child_ctx = get_each_context_13(ctx, each_value_13, i);
+    let child_ctx = get_each_context_13$1(ctx, each_value_13, i);
     let key = get_key(child_ctx);
-    each0_lookup.set(key, each_blocks_1[i] = create_each_block_13(key, child_ctx));
+    each0_lookup.set(key, each_blocks_1[i] = create_each_block_13$1(key, child_ctx));
   }
   let each_value_12 = ensure_array_like(AURA_TYPES);
   let each_blocks = [];
   for (let i = 0; i < each_value_12.length; i += 1) {
-    each_blocks[i] = create_each_block_12$1(get_each_context_12$1(ctx, each_value_12, i));
+    each_blocks[i] = create_each_block_12$2(get_each_context_12$2(ctx, each_value_12, i));
   }
   return {
     c() {
@@ -10323,7 +10323,7 @@ function create_if_block_35$2(ctx) {
           /*visualProfiles*/
           ctx2[27]
         );
-        each_blocks_1 = update_keyed_each(each_blocks_1, dirty, get_key, 1, ctx2, each_value_13, each0_lookup, div4, destroy_block, create_each_block_13, t3, get_each_context_13);
+        each_blocks_1 = update_keyed_each(each_blocks_1, dirty, get_key, 1, ctx2, each_value_13, each0_lookup, div4, destroy_block, create_each_block_13$1, t3, get_each_context_13$1);
       }
       if (dirty[0] & /*newProfile*/
       536870912 && input0.value !== /*newProfile*/
@@ -10439,7 +10439,7 @@ function create_if_block_35$2(ctx) {
     }
   };
 }
-function create_each_block_14(ctx) {
+function create_each_block_14$1(ctx) {
   let option;
   return {
     c() {
@@ -10461,7 +10461,7 @@ function create_each_block_14(ctx) {
     }
   };
 }
-function create_each_block_13(key_2, ctx) {
+function create_each_block_13$1(key_2, ctx) {
   let div3;
   let div1;
   let input0;
@@ -10548,7 +10548,7 @@ function create_each_block_13(key_2, ctx) {
   let each_value_14 = ensure_array_like(AURA_TYPES);
   let each_blocks = [];
   for (let i = 0; i < each_value_14.length; i += 1) {
-    each_blocks[i] = create_each_block_14(get_each_context_14(ctx, each_value_14, i));
+    each_blocks[i] = create_each_block_14$1(get_each_context_14$1(ctx, each_value_14, i));
   }
   function change_handler_5(...args) {
     return (
@@ -10862,7 +10862,7 @@ function create_each_block_13(key_2, ctx) {
     }
   };
 }
-function create_each_block_12$1(ctx) {
+function create_each_block_12$2(ctx) {
   let option;
   return {
     c() {
@@ -10884,7 +10884,7 @@ function create_each_block_12$1(ctx) {
     }
   };
 }
-function create_if_block_28$4(ctx) {
+function create_if_block_28$5(ctx) {
   let div3;
   let div2;
   let div0;
@@ -10904,7 +10904,7 @@ function create_if_block_28$4(ctx) {
   let dispose;
   let if_block0 = (
     /*isGM*/
-    ctx[62] && create_if_block_34$2(ctx)
+    ctx[62] && create_if_block_34$3(ctx)
   );
   let each_value_11 = ensure_array_like(
     /*exclusividades*/
@@ -10915,13 +10915,13 @@ function create_if_block_28$4(ctx) {
     ctx2[236].id
   );
   for (let i = 0; i < each_value_11.length; i += 1) {
-    let child_ctx = get_each_context_11$3(ctx, each_value_11, i);
+    let child_ctx = get_each_context_11$4(ctx, each_value_11, i);
     let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i] = create_each_block_11$3(key, child_ctx));
+    each_1_lookup.set(key, each_blocks[i] = create_each_block_11$4(key, child_ctx));
   }
   let if_block1 = (
     /*exclusividades*/
-    ctx[31].length === 0 && create_if_block_29$3()
+    ctx[31].length === 0 && create_if_block_29$4()
   );
   return {
     c() {
@@ -11026,7 +11026,7 @@ function create_if_block_28$4(ctx) {
           /*exclusividades*/
           ctx2[31]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_11, each_1_lookup, div1, destroy_block, create_each_block_11$3, t4, get_each_context_11$3);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_11, each_1_lookup, div1, destroy_block, create_each_block_11$4, t4, get_each_context_11$4);
       }
       if (
         /*exclusividades*/
@@ -11034,7 +11034,7 @@ function create_if_block_28$4(ctx) {
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_29$3();
+          if_block1 = create_if_block_29$4();
           if_block1.c();
           if_block1.m(div1, null);
         }
@@ -11088,7 +11088,7 @@ function create_if_block_28$4(ctx) {
     }
   };
 }
-function create_if_block_34$2(ctx) {
+function create_if_block_34$3(ctx) {
   let div;
   let button;
   let mounted;
@@ -11135,7 +11135,7 @@ function create_if_block_34$2(ctx) {
     }
   };
 }
-function create_if_block_33$2(ctx) {
+function create_if_block_33$3(ctx) {
   let img;
   let img_src_value;
   return {
@@ -11199,7 +11199,7 @@ function create_else_block_4$6(ctx) {
     }
   };
 }
-function create_if_block_32$2(ctx) {
+function create_if_block_32$3(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -11249,7 +11249,7 @@ function create_if_block_32$2(ctx) {
     }
   };
 }
-function create_if_block_30$2(ctx) {
+function create_if_block_30$3(ctx) {
   let div;
   let div_transition;
   let current;
@@ -11257,8 +11257,8 @@ function create_if_block_30$2(ctx) {
     if (
       /*isGM*/
       ctx2[62]
-    ) return create_if_block_31$2;
-    return create_else_block_3$d;
+    ) return create_if_block_31$3;
+    return create_else_block_3$e;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block = current_block_type(ctx);
@@ -11304,7 +11304,7 @@ function create_if_block_30$2(ctx) {
     }
   };
 }
-function create_else_block_3$d(ctx) {
+function create_else_block_3$e(ctx) {
   let div;
   let raw_value = (
     /*exc*/
@@ -11334,7 +11334,7 @@ function create_else_block_3$d(ctx) {
     }
   };
 }
-function create_if_block_31$2(ctx) {
+function create_if_block_31$3(ctx) {
   let textarea;
   let textarea_value_value;
   let mounted;
@@ -11390,7 +11390,7 @@ function create_if_block_31$2(ctx) {
     }
   };
 }
-function create_each_block_11$3(key_2, ctx) {
+function create_each_block_11$4(key_2, ctx) {
   let div2;
   let div1;
   let div0;
@@ -11407,13 +11407,13 @@ function create_each_block_11$3(key_2, ctx) {
   let dispose;
   let if_block0 = (
     /*exc*/
-    ctx[236].img && create_if_block_33$2(ctx)
+    ctx[236].img && create_if_block_33$3(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
       /*isGM*/
       ctx2[62]
-    ) return create_if_block_32$2;
+    ) return create_if_block_32$3;
     return create_else_block_4$6;
   }
   let current_block_type = select_block_type(ctx);
@@ -11433,7 +11433,7 @@ function create_each_block_11$3(key_2, ctx) {
     ctx[32][
       /*exc*/
       ctx[236].id
-    ]) && create_if_block_30$2(ctx)
+    ]) && create_if_block_30$3(ctx)
   );
   return {
     key: key_2,
@@ -11503,7 +11503,7 @@ function create_each_block_11$3(key_2, ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_33$2(ctx);
+          if_block0 = create_if_block_33$3(ctx);
           if_block0.c();
           if_block0.m(div0, t0);
         }
@@ -11530,7 +11530,7 @@ function create_each_block_11$3(key_2, ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_30$2(ctx);
+          if_block2 = create_if_block_30$3(ctx);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(div2, null);
@@ -11555,7 +11555,7 @@ function create_each_block_11$3(key_2, ctx) {
     }
   };
 }
-function create_if_block_29$3(ctx) {
+function create_if_block_29$4(ctx) {
   let div;
   return {
     c() {
@@ -11576,7 +11576,7 @@ function create_if_block_29$3(ctx) {
     }
   };
 }
-function create_if_block_27$4(ctx) {
+function create_if_block_27$5(ctx) {
   let div3;
   let div2;
   let div0;
@@ -11596,7 +11596,7 @@ function create_if_block_27$4(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_9.length; i += 1) {
-    each_blocks[i] = create_each_block_9$5(get_each_context_9$5(ctx, each_value_9, i));
+    each_blocks[i] = create_each_block_9$6(get_each_context_9$6(ctx, each_value_9, i));
   }
   return {
     c() {
@@ -11674,11 +11674,11 @@ function create_if_block_27$4(ctx) {
         );
         let i;
         for (i = 0; i < each_value_9.length; i += 1) {
-          const child_ctx = get_each_context_9$5(ctx2, each_value_9, i);
+          const child_ctx = get_each_context_9$6(ctx2, each_value_9, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_9$5(child_ctx);
+            each_blocks[i] = create_each_block_9$6(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div1, null);
           }
@@ -11730,7 +11730,7 @@ function create_if_block_27$4(ctx) {
     }
   };
 }
-function create_each_block_10$4(ctx) {
+function create_each_block_10$5(ctx) {
   let button;
   let t0_value = (
     /*item*/
@@ -11780,7 +11780,7 @@ function create_each_block_10$4(ctx) {
     }
   };
 }
-function create_each_block_9$5(ctx) {
+function create_each_block_9$6(ctx) {
   let div;
   let t0_value = (
     /*group*/
@@ -11795,7 +11795,7 @@ function create_each_block_9$5(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_10.length; i += 1) {
-    each_blocks[i] = create_each_block_10$4(get_each_context_10$4(ctx, each_value_10, i));
+    each_blocks[i] = create_each_block_10$5(get_each_context_10$5(ctx, each_value_10, i));
   }
   return {
     c() {
@@ -11836,11 +11836,11 @@ function create_each_block_9$5(ctx) {
         );
         let i;
         for (i = 0; i < each_value_10.length; i += 1) {
-          const child_ctx = get_each_context_10$4(ctx2, each_value_10, i);
+          const child_ctx = get_each_context_10$5(ctx2, each_value_10, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_10$4(child_ctx);
+            each_blocks[i] = create_each_block_10$5(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(each_1_anchor.parentNode, each_1_anchor);
           }
@@ -11922,11 +11922,11 @@ function create_if_block_22$7(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_8.length; i += 1) {
-    each_blocks[i] = create_each_block_8$6(get_each_context_8$6(ctx, each_value_8, i));
+    each_blocks[i] = create_each_block_8$7(get_each_context_8$7(ctx, each_value_8, i));
   }
   let if_block0 = (!/*originData*/
   ctx[9].traits || /*originData*/
-  ctx[9].traits.length === 0) && create_if_block_25$5();
+  ctx[9].traits.length === 0) && create_if_block_25$6();
   let if_block1 = (
     /*originData*/
     ctx[9].enhancements && /*originData*/
@@ -12111,11 +12111,11 @@ function create_if_block_22$7(ctx) {
         );
         let i;
         for (i = 0; i < each_value_8.length; i += 1) {
-          const child_ctx = get_each_context_8$6(ctx2, each_value_8, i);
+          const child_ctx = get_each_context_8$7(ctx2, each_value_8, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_8$6(child_ctx);
+            each_blocks[i] = create_each_block_8$7(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div3, t17);
           }
@@ -12130,7 +12130,7 @@ function create_if_block_22$7(ctx) {
       ctx2[9].traits.length === 0) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_25$5();
+          if_block0 = create_if_block_25$6();
           if_block0.c();
           if_block0.m(div3, null);
         }
@@ -12219,7 +12219,7 @@ function create_else_block_2$n(ctx) {
     }
   };
 }
-function create_if_block_26$4(ctx) {
+function create_if_block_26$5(ctx) {
   let i;
   let t_1;
   return {
@@ -12240,7 +12240,7 @@ function create_if_block_26$4(ctx) {
     }
   };
 }
-function create_each_block_8$6(ctx) {
+function create_each_block_8$7(ctx) {
   let div1;
   let div0;
   let strong;
@@ -12264,7 +12264,7 @@ function create_each_block_8$6(ctx) {
     if (
       /*isActive*/
       ctx2[228]
-    ) return create_if_block_26$4;
+    ) return create_if_block_26$5;
     return create_else_block_2$n;
   }
   let current_block_type = select_block_type_2(ctx);
@@ -12445,7 +12445,7 @@ function create_each_block_8$6(ctx) {
     }
   };
 }
-function create_if_block_25$5(ctx) {
+function create_if_block_25$6(ctx) {
   let div;
   return {
     c() {
@@ -12579,7 +12579,7 @@ function create_if_block_23$7(ctx) {
     }
   };
 }
-function create_else_block_1$A(ctx) {
+function create_else_block_1$B(ctx) {
   let i;
   let t_1;
   return {
@@ -12654,7 +12654,7 @@ function create_each_block_7$9(ctx) {
       /*isEnhActive*/
       ctx2[225]
     ) return create_if_block_24$6;
-    return create_else_block_1$A;
+    return create_else_block_1$B;
   }
   let current_block_type = select_block_type_3(ctx);
   let if_block = current_block_type(ctx);
@@ -12845,7 +12845,7 @@ function create_each_block_7$9(ctx) {
     }
   };
 }
-function create_if_block_21$8(ctx) {
+function create_if_block_21$9(ctx) {
   let div3;
   let div2;
   let div0;
@@ -12971,7 +12971,7 @@ function create_if_block_21$8(ctx) {
     }
   };
 }
-function create_if_block_20$9(ctx) {
+function create_if_block_20$a(ctx) {
   let div4;
   let header;
   let div0;
@@ -14055,7 +14055,7 @@ function create_if_block_11$o(ctx) {
     }
   };
 }
-function create_if_block_10$q(ctx) {
+function create_if_block_10$r(ctx) {
   let div1;
   let div0;
   let div1_transition;
@@ -14121,7 +14121,7 @@ function create_if_block_10$q(ctx) {
     }
   };
 }
-function create_if_block_9$v(ctx) {
+function create_if_block_9$w(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -15747,19 +15747,19 @@ function create_fragment$1e(ctx) {
   let dispose;
   let if_block0 = (
     /*activeImagePrompt*/
-    ctx[25] && create_if_block_36$2(ctx)
+    ctx[25] && create_if_block_36$3(ctx)
   );
   let if_block1 = (
     /*showVisualProfiles*/
-    ctx[28] && create_if_block_35$2(ctx)
+    ctx[28] && create_if_block_35$3(ctx)
   );
   let if_block2 = (
     /*showExclusividades*/
-    ctx[30] && create_if_block_28$4(ctx)
+    ctx[30] && create_if_block_28$5(ctx)
   );
   let if_block3 = (
     /*showExcPicker*/
-    ctx[33] && create_if_block_27$4(ctx)
+    ctx[33] && create_if_block_27$5(ctx)
   );
   let if_block4 = (
     /*showOriginAbilitiesManager*/
@@ -15768,11 +15768,11 @@ function create_fragment$1e(ctx) {
   );
   let if_block5 = (
     /*activePopup*/
-    ctx[36] && create_if_block_21$8(ctx)
+    ctx[36] && create_if_block_21$9(ctx)
   );
   let if_block6 = (
     /*activeViewer*/
-    ctx[39] && create_if_block_20$9(ctx)
+    ctx[39] && create_if_block_20$a(ctx)
   );
   let if_block7 = (
     /*activeEditor*/
@@ -15798,11 +15798,11 @@ function create_fragment$1e(ctx) {
   let if_block13 = game.user.isGM && create_if_block_11$o(ctx);
   let if_block14 = (
     /*showImages*/
-    ctx[53] && create_if_block_10$q(ctx)
+    ctx[53] && create_if_block_10$r(ctx)
   );
   let if_block15 = (
     /*originData*/
-    ctx[9].initialKit && create_if_block_9$v(ctx)
+    ctx[9].initialKit && create_if_block_9$w(ctx)
   );
   let if_block16 = (
     /*isGM*/
@@ -16914,7 +16914,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_36$2(ctx2);
+          if_block0 = create_if_block_36$3(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div58, t0);
@@ -16937,7 +16937,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block_35$2(ctx2);
+          if_block1 = create_if_block_35$3(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div58, t1);
@@ -16960,7 +16960,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_28$4(ctx2);
+          if_block2 = create_if_block_28$5(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(div58, t2);
@@ -16983,7 +16983,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block3, 1);
           }
         } else {
-          if_block3 = create_if_block_27$4(ctx2);
+          if_block3 = create_if_block_27$5(ctx2);
           if_block3.c();
           transition_in(if_block3, 1);
           if_block3.m(div58, t3);
@@ -17030,7 +17030,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block5, 1);
           }
         } else {
-          if_block5 = create_if_block_21$8(ctx2);
+          if_block5 = create_if_block_21$9(ctx2);
           if_block5.c();
           transition_in(if_block5, 1);
           if_block5.m(div58, t5);
@@ -17053,7 +17053,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block6, 1);
           }
         } else {
-          if_block6 = create_if_block_20$9(ctx2);
+          if_block6 = create_if_block_20$a(ctx2);
           if_block6.c();
           transition_in(if_block6, 1);
           if_block6.m(div58, t6);
@@ -17359,7 +17359,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block14, 1);
           }
         } else {
-          if_block14 = create_if_block_10$q(ctx2);
+          if_block14 = create_if_block_10$r(ctx2);
           if_block14.c();
           transition_in(if_block14, 1);
           if_block14.m(div57, t122);
@@ -17384,7 +17384,7 @@ function create_fragment$1e(ctx) {
         if (if_block15) {
           if_block15.p(ctx2, dirty);
         } else {
-          if_block15 = create_if_block_9$v(ctx2);
+          if_block15 = create_if_block_9$w(ctx2);
           if_block15.c();
           if_block15.m(div34, t129);
         }
@@ -17598,7 +17598,7 @@ function create_fragment$1e(ctx) {
     }
   };
 }
-const MODULE_ID$J = "multiversus-rpg";
+const MODULE_ID$K = "multiversus-rpg";
 const BASE_POINTS_CAP$1 = 150;
 function getStars(c) {
   return "★".repeat(Math.min(5, Math.max(1, c))) + "☆".repeat(5 - Math.min(5, Math.max(1, c)));
@@ -17693,7 +17693,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     const updatedProfiles = [...visualProfiles, p];
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.visualProfiles`]: updatedProfiles
+        [`flags.${MODULE_ID$K}.visualProfiles`]: updatedProfiles
       },
       { render: false }
     );
@@ -17714,7 +17714,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     const updatedProfiles = visualProfiles.filter((p) => p.id !== id);
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.visualProfiles`]: updatedProfiles
+        [`flags.${MODULE_ID$K}.visualProfiles`]: updatedProfiles
       },
       { render: false }
     );
@@ -17725,7 +17725,7 @@ function instance$1e($$self, $$props, $$invalidate) {
       $$invalidate(27, visualProfiles[idx][field] = value, visualProfiles);
       actor.update(
         {
-          [`flags.${MODULE_ID$J}.visualProfiles`]: [...visualProfiles]
+          [`flags.${MODULE_ID$K}.visualProfiles`]: [...visualProfiles]
         },
         { render: false }
       );
@@ -17762,7 +17762,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     const updated = [...exclusividades, novaExclusividade];
     await actor.update(
       {
-        [`flags.${MODULE_ID$J}.exclusivities`]: updated
+        [`flags.${MODULE_ID$K}.exclusivities`]: updated
       },
       { render: false }
     );
@@ -17789,7 +17789,7 @@ function instance$1e($$self, $$props, $$invalidate) {
           const updated = [...exclusividades, novaExclusividade];
           await actor.update(
             {
-              [`flags.${MODULE_ID$J}.exclusivities`]: updated
+              [`flags.${MODULE_ID$K}.exclusivities`]: updated
             },
             { render: false }
           );
@@ -17807,7 +17807,7 @@ function instance$1e($$self, $$props, $$invalidate) {
         const updated = [...exclusividades, novaExclusividade];
         await actor.update(
           {
-            [`flags.${MODULE_ID$J}.exclusivities`]: updated
+            [`flags.${MODULE_ID$K}.exclusivities`]: updated
           },
           { render: false }
         );
@@ -17822,7 +17822,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     const updated = exclusividades.filter((e) => e.id !== id);
     await actor.update(
       {
-        [`flags.${MODULE_ID$J}.exclusivities`]: updated
+        [`flags.${MODULE_ID$K}.exclusivities`]: updated
       },
       { render: false }
     );
@@ -17834,7 +17834,7 @@ function instance$1e($$self, $$props, $$invalidate) {
       $$invalidate(31, exclusividades[idx].description = newDesc, exclusividades);
       await actor.update(
         {
-          [`flags.${MODULE_ID$J}.exclusivities`]: [...exclusividades]
+          [`flags.${MODULE_ID$K}.exclusivities`]: [...exclusividades]
         },
         { render: false }
       );
@@ -17849,7 +17849,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     if (activeImagePrompt === "token") {
       actor.update(
         {
-          [`flags.${MODULE_ID$J}.tokenImg`]: urlToSave,
+          [`flags.${MODULE_ID$K}.tokenImg`]: urlToSave,
           "prototypeToken.texture.src": urlToSave
         },
         { render: false }
@@ -17857,7 +17857,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     } else if (activeImagePrompt === "banner") {
       actor.update(
         {
-          [`flags.${MODULE_ID$J}.originBanner`]: urlToSave
+          [`flags.${MODULE_ID$K}.originBanner`]: urlToSave
         },
         { render: false }
       );
@@ -17865,7 +17865,7 @@ function instance$1e($$self, $$props, $$invalidate) {
       const flagName = isFullBody ? "fullBodyImg" : "halfBodyImg";
       actor.update(
         {
-          [`flags.${MODULE_ID$J}.${flagName}`]: urlToSave
+          [`flags.${MODULE_ID$K}.${flagName}`]: urlToSave
         },
         { render: false }
       );
@@ -17876,7 +17876,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     $$invalidate(53, showImages = !showImages);
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.showImages`]: showImages
+        [`flags.${MODULE_ID$K}.showImages`]: showImages
       },
       { render: false }
     );
@@ -17885,7 +17885,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     $$invalidate(52, isFullBody = !isFullBody);
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.isFullBody`]: isFullBody
+        [`flags.${MODULE_ID$K}.isFullBody`]: isFullBody
       },
       { render: false }
     );
@@ -17917,7 +17917,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     }
     await actor.update(
       {
-        [`flags.${MODULE_ID$J}.originCustom`]: next
+        [`flags.${MODULE_ID$K}.originCustom`]: next
       },
       { render: false }
     );
@@ -17937,7 +17937,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     }
     await actor.update(
       {
-        [`flags.${MODULE_ID$J}.originCustom`]: next
+        [`flags.${MODULE_ID$K}.originCustom`]: next
       },
       { render: false }
     );
@@ -17946,7 +17946,7 @@ function instance$1e($$self, $$props, $$invalidate) {
     if (!isGM) return;
     await actor.update(
       {
-        [`flags.${MODULE_ID$J}.originCustom`]: {
+        [`flags.${MODULE_ID$K}.originCustom`]: {
           originId: activeOriginId,
           removedTraits: [],
           removedEnhancements: [],
@@ -17978,8 +17978,8 @@ function instance$1e($$self, $$props, $$invalidate) {
     else $$invalidate(109, localAppearance = editorContent);
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.bio_psyche`]: localPsyche,
-        [`flags.${MODULE_ID$J}.bio_appearance`]: localAppearance
+        [`flags.${MODULE_ID$K}.bio_psyche`]: localPsyche,
+        [`flags.${MODULE_ID$K}.bio_appearance`]: localAppearance
       },
       { render: false }
     );
@@ -18026,13 +18026,13 @@ ${prefix}TextoAqui${suffix}`);
   async function updateFlag(key, value) {
     if (key === "bio_universes") $$invalidate(7, originUniverses = value);
     if (key === "bio_motivations") $$invalidate(24, motivations = value);
-    await actor.update({ [`flags.${MODULE_ID$J}.${key}`]: value }, { render: false });
+    await actor.update({ [`flags.${MODULE_ID$K}.${key}`]: value }, { render: false });
   }
   function toggleGMMode() {
     $$invalidate(2, gmMode = !gmMode);
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.gmOverride`]: gmMode
+        [`flags.${MODULE_ID$K}.gmOverride`]: gmMode
       },
       { render: false }
     );
@@ -18041,7 +18041,7 @@ ${prefix}TextoAqui${suffix}`);
     $$invalidate(3, customPoints = Number(e.target.value));
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.customPoints`]: customPoints
+        [`flags.${MODULE_ID$K}.customPoints`]: customPoints
       },
       { render: false }
     );
@@ -18050,8 +18050,8 @@ ${prefix}TextoAqui${suffix}`);
     const newOrigin = e.target.value;
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.origin`]: newOrigin,
-        [`flags.${MODULE_ID$J}.originCustom`]: {
+        [`flags.${MODULE_ID$K}.origin`]: newOrigin,
+        [`flags.${MODULE_ID$K}.originCustom`]: {
           originId: newOrigin,
           removedTraits: [],
           removedEnhancements: [],
@@ -18068,9 +18068,9 @@ ${prefix}TextoAqui${suffix}`);
     try {
       const userId = game.user.id;
       const xpData = await XPDatabase.getPlayerData(userId);
-      const sheetOrigin = actor.getFlag(MODULE_ID$J, "origin") || flags.origin || "humano";
+      const sheetOrigin = actor.getFlag(MODULE_ID$K, "origin") || flags.origin || "humano";
       const updates = {
-        [`flags.${MODULE_ID$J}.xp`]: xpData.earnedXP || 0
+        [`flags.${MODULE_ID$K}.xp`]: xpData.earnedXP || 0
       };
       await actor.update(updates, { render: false });
       $$invalidate(112, currentXP = xpData.earnedXP || 0);
@@ -18088,7 +18088,7 @@ ${prefix}TextoAqui${suffix}`);
     $$invalidate(4, boughtBaseWill = Math.max(0, boughtBaseWill + amount));
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.boughtBaseWill`]: boughtBaseWill
+        [`flags.${MODULE_ID$K}.boughtBaseWill`]: boughtBaseWill
       },
       { render: false }
     );
@@ -18097,7 +18097,7 @@ ${prefix}TextoAqui${suffix}`);
     $$invalidate(5, currBaseWill = parseInt(e.target.value) || 0);
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.currBaseWill`]: currBaseWill
+        [`flags.${MODULE_ID$K}.currBaseWill`]: currBaseWill
       },
       { render: false }
     );
@@ -18106,7 +18106,7 @@ ${prefix}TextoAqui${suffix}`);
     $$invalidate(6, currWillpower = parseInt(e.target.value) || 0);
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.currWillpower`]: currWillpower
+        [`flags.${MODULE_ID$K}.currWillpower`]: currWillpower
       },
       { render: false }
     );
@@ -18115,14 +18115,14 @@ ${prefix}TextoAqui${suffix}`);
     let val = Number(e.target.value) || 0;
     await actor.update(
       {
-        [`flags.${MODULE_ID$J}.nexusEnergyMod`]: val
+        [`flags.${MODULE_ID$K}.nexusEnergyMod`]: val
       },
       { render: false }
     );
   }
   async function updateWillpowerMod(e) {
     let val = Number(e.target.value) || 0;
-    await actor.update({ [`flags.${MODULE_ID$J}.willpowerMod`]: val }, { render: false });
+    await actor.update({ [`flags.${MODULE_ID$K}.willpowerMod`]: val }, { render: false });
   }
   function addUniverse() {
     const newList = [...originUniverses, { universe: "", theme: "" }];
@@ -18149,7 +18149,7 @@ ${prefix}TextoAqui${suffix}`);
   function saveBioText() {
     actor.update(
       {
-        [`flags.${MODULE_ID$J}.bio_lore`]: loreContent
+        [`flags.${MODULE_ID$K}.bio_lore`]: loreContent
       },
       { render: false }
     );
@@ -18499,9 +18499,9 @@ ${prefix}TextoAqui${suffix}`);
           () => {
             actor.update(
               {
-                [`flags.${MODULE_ID$J}.bioSpent`]: universeCost,
-                [`flags.${MODULE_ID$J}.willSpent`]: totalWillCost,
-                [`flags.${MODULE_ID$J}.totalSpent`]: spentPoints
+                [`flags.${MODULE_ID$K}.bioSpent`]: universeCost,
+                [`flags.${MODULE_ID$K}.willSpent`]: totalWillCost,
+                [`flags.${MODULE_ID$K}.totalSpent`]: spentPoints
               },
               { render: false }
             );
@@ -18766,7 +18766,7 @@ class ProfileApp extends SvelteComponent {
     init(this, options, instance$1e, create_fragment$1e, safe_not_equal, { actor: 0, flags: 1, system: 105 }, null, [-1, -1, -1, -1, -1, -1, -1, -1]);
   }
 }
-const MODULE_ID$I = "multiversus-rpg";
+const MODULE_ID$J = "multiversus-rpg";
 const PASS_TIERS = {
   COBRE: { id: "cobre", label: "🥉 COBRE (Padrão)", color: "#cd7f32" },
   PRATA: { id: "prata", label: "🥈 PRATA", color: "#e0e0e0" },
@@ -18778,7 +18778,7 @@ const PassSystem = {
   // INICIALIZAÇÃO (Registra a Setting no Foundry)
   init: () => {
     if (!game.settings) return;
-    game.settings.register(MODULE_ID$I, "battlePassSeason", {
+    game.settings.register(MODULE_ID$J, "battlePassSeason", {
       name: "Dados da Temporada",
       scope: "world",
       config: false,
@@ -18787,7 +18787,7 @@ const PassSystem = {
       onChange: () => Hooks.callAll("passSystemUpdate")
       // Avisa a UI para atualizar
     });
-    game.settings.register(MODULE_ID$I, "battlePassSeasonsList", {
+    game.settings.register(MODULE_ID$J, "battlePassSeasonsList", {
       name: "Lista de Temporadas do Passe",
       scope: "world",
       config: false,
@@ -18800,7 +18800,7 @@ const PassSystem = {
   // --- MÉTODOS DE TEMPORADA (Global) ---
   getSeasonsList: () => {
     try {
-      let list = game.settings.get(MODULE_ID$I, "battlePassSeasonsList") || [];
+      let list = game.settings.get(MODULE_ID$J, "battlePassSeasonsList") || [];
       if (list.length === 0) {
         let current = PassSystem.getSeasonData();
         if (!current.id) current.id = "Season01_PASS";
@@ -18813,7 +18813,7 @@ const PassSystem = {
   },
   getSeasonData: () => {
     try {
-      let current = game.settings.get(MODULE_ID$I, "battlePassSeason");
+      let current = game.settings.get(MODULE_ID$J, "battlePassSeason");
       if (!current || !current.id) {
         current = { ...current, status: (current == null ? void 0 : current.status) || "closed", startDate: (current == null ? void 0 : current.startDate) || null, endDate: (current == null ? void 0 : current.endDate) || null, name: (current == null ? void 0 : current.name) || "Temporada 1", id: (current == null ? void 0 : current.id) || "Season01_PASS" };
       }
@@ -18827,7 +18827,7 @@ const PassSystem = {
     const current = PassSystem.getSeasonData();
     const updated = { ...current, ...data };
     if (!updated.id) updated.id = "Season01_PASS";
-    await game.settings.set(MODULE_ID$I, "battlePassSeason", updated);
+    await game.settings.set(MODULE_ID$J, "battlePassSeason", updated);
     let list = PassSystem.getSeasonsList();
     const idx = list.findIndex((s) => s.id === updated.id);
     if (idx !== -1) {
@@ -18835,8 +18835,8 @@ const PassSystem = {
     } else {
       list.push(updated);
     }
-    await game.settings.set(MODULE_ID$I, "battlePassSeasonsList", list);
-    game.socket.emit(`module.${MODULE_ID$I}`, { type: "passUpdate" });
+    await game.settings.set(MODULE_ID$J, "battlePassSeasonsList", list);
+    game.socket.emit(`module.${MODULE_ID$J}`, { type: "passUpdate" });
     Hooks.callAll("passSystemUpdate");
   },
   async switchSeason(seasonId) {
@@ -18844,8 +18844,8 @@ const PassSystem = {
     const list = PassSystem.getSeasonsList();
     const found = list.find((s) => s.id === seasonId);
     if (found) {
-      await game.settings.set(MODULE_ID$I, "battlePassSeason", found);
-      game.socket.emit(`module.${MODULE_ID$I}`, { type: "passUpdate" });
+      await game.settings.set(MODULE_ID$J, "battlePassSeason", found);
+      game.socket.emit(`module.${MODULE_ID$J}`, { type: "passUpdate" });
       Hooks.callAll("passSystemUpdate");
     }
   },
@@ -18873,9 +18873,9 @@ const PassSystem = {
       rewardsMap: emptyMap
     };
     list.push(newSeason);
-    await game.settings.set(MODULE_ID$I, "battlePassSeasonsList", list);
-    await game.settings.set(MODULE_ID$I, "battlePassSeason", newSeason);
-    game.socket.emit(`module.${MODULE_ID$I}`, { type: "passUpdate" });
+    await game.settings.set(MODULE_ID$J, "battlePassSeasonsList", list);
+    await game.settings.set(MODULE_ID$J, "battlePassSeason", newSeason);
+    game.socket.emit(`module.${MODULE_ID$J}`, { type: "passUpdate" });
     Hooks.callAll("passSystemUpdate");
     return newSeason;
   },
@@ -18885,26 +18885,26 @@ const PassSystem = {
     let list = PassSystem.getSeasonsList();
     if (list.length <= 1) return (_a = ui == null ? void 0 : ui.notifications) == null ? void 0 : _a.warn("Você não pode deletar o único passe existente.");
     list = list.filter((s) => s.id !== seasonId);
-    await game.settings.set(MODULE_ID$I, "battlePassSeasonsList", list);
+    await game.settings.set(MODULE_ID$J, "battlePassSeasonsList", list);
     const current = PassSystem.getSeasonData();
     if (current.id === seasonId && list[0]) {
-      await game.settings.set(MODULE_ID$I, "battlePassSeason", list[0]);
+      await game.settings.set(MODULE_ID$J, "battlePassSeason", list[0]);
     }
-    game.socket.emit(`module.${MODULE_ID$I}`, { type: "passUpdate" });
+    game.socket.emit(`module.${MODULE_ID$J}`, { type: "passUpdate" });
     Hooks.callAll("passSystemUpdate");
   },
   // --- MÉTODOS DE JOGADOR (Individual via Flags) ---
   getPlayerTier: (userId) => {
     const user = game.users.get(userId);
     if (!user) return PASS_TIERS.COBRE;
-    const savedId = user.getFlag(MODULE_ID$I, "passTier");
+    const savedId = user.getFlag(MODULE_ID$J, "passTier");
     return Object.values(PASS_TIERS).find((t) => t.id === savedId) || PASS_TIERS.COBRE;
   },
   async setPlayerTier(userId, tierId) {
     if (!game.user.isGM) return;
     const user = game.users.get(userId);
     if (!user) return;
-    await user.setFlag(MODULE_ID$I, "passTier", tierId);
+    await user.setFlag(MODULE_ID$J, "passTier", tierId);
     Hooks.callAll("passSystemUpdate");
   },
   // --- UTILITÁRIOS (Matemática) ---
@@ -22226,7 +22226,7 @@ const ThemeEngine = {
     console.log("MOTOR DE TEMA | Aplicado:", themeKey);
   }
 };
-const MODULE_ID$H = "multiversus-rpg";
+const MODULE_ID$I = "multiversus-rpg";
 const TIER_ORDER = ["cobre", "prata", "ouro", "diamante", "gambiarrite"];
 const DEFAULT_FREE_SHEET_THEMES = ["terminal", "chamas", "blue_magic", "lobby"];
 const BUILTIN_SHEET_SNAPSHOT = {};
@@ -22644,8 +22644,8 @@ const CustomThemeDB = {
   init() {
     captureSnapshotsOnce();
     if (!game.settings) return;
-    if (!game.settings.settings.has(`${MODULE_ID$H}.customSheetThemes`)) {
-      game.settings.register(MODULE_ID$H, "customSheetThemes", {
+    if (!game.settings.settings.has(`${MODULE_ID$I}.customSheetThemes`)) {
+      game.settings.register(MODULE_ID$I, "customSheetThemes", {
         name: "Temas de Ficha Customizados e Editados",
         scope: "world",
         config: false,
@@ -22656,8 +22656,8 @@ const CustomThemeDB = {
         }
       });
     }
-    if (!game.settings.settings.has(`${MODULE_ID$H}.customTalentThemes`)) {
-      game.settings.register(MODULE_ID$H, "customTalentThemes", {
+    if (!game.settings.settings.has(`${MODULE_ID$I}.customTalentThemes`)) {
+      game.settings.register(MODULE_ID$I, "customTalentThemes", {
         name: "Temas de Talento Customizados e Editados",
         scope: "world",
         config: false,
@@ -22675,7 +22675,7 @@ const CustomThemeDB = {
     captureSnapshotsOnce();
     let savedSheets = {};
     try {
-      savedSheets = ((_a = game.settings) == null ? void 0 : _a.get(MODULE_ID$H, "customSheetThemes")) || {};
+      savedSheets = ((_a = game.settings) == null ? void 0 : _a.get(MODULE_ID$I, "customSheetThemes")) || {};
     } catch (e) {
       savedSheets = {};
     }
@@ -22710,7 +22710,7 @@ ${modCSS}`;
     }
     let savedTalents = {};
     try {
-      savedTalents = ((_d = game.settings) == null ? void 0 : _d.get(MODULE_ID$H, "customTalentThemes")) || {};
+      savedTalents = ((_d = game.settings) == null ? void 0 : _d.get(MODULE_ID$I, "customTalentThemes")) || {};
     } catch (e) {
       savedTalents = {};
     }
@@ -22769,49 +22769,49 @@ ${modCSS}`;
     if (!game.user.isGM) return;
     const cleanKey = key.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
     if (!cleanKey) return;
-    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$H, "customSheetThemes") || {});
+    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$I, "customSheetThemes") || {});
     const dataToSave = cloneDeep(themeData);
     dataToSave.class = `theme-${cleanKey}`;
     currentSaved[cleanKey] = dataToSave;
-    await game.settings.set(MODULE_ID$H, "customSheetThemes", currentSaved);
+    await game.settings.set(MODULE_ID$I, "customSheetThemes", currentSaved);
     CustomThemeDB.syncAll();
-    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$H}`, { type: "THEMES_UPDATED" });
+    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$I}`, { type: "THEMES_UPDATED" });
   },
   async resetOrDeleteSheetTheme(key) {
     var _a;
     if (!game.user.isGM) return;
     if (key === "terminal") {
-      const currentSaved2 = cloneDeep(game.settings.get(MODULE_ID$H, "customSheetThemes") || {});
+      const currentSaved2 = cloneDeep(game.settings.get(MODULE_ID$I, "customSheetThemes") || {});
       delete currentSaved2[key];
-      await game.settings.set(MODULE_ID$H, "customSheetThemes", currentSaved2);
+      await game.settings.set(MODULE_ID$I, "customSheetThemes", currentSaved2);
       CustomThemeDB.syncAll();
       return;
     }
-    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$H, "customSheetThemes") || {});
+    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$I, "customSheetThemes") || {});
     delete currentSaved[key];
-    await game.settings.set(MODULE_ID$H, "customSheetThemes", currentSaved);
+    await game.settings.set(MODULE_ID$I, "customSheetThemes", currentSaved);
     CustomThemeDB.syncAll();
-    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$H}`, { type: "THEMES_UPDATED" });
+    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$I}`, { type: "THEMES_UPDATED" });
   },
   async saveTalentTheme(key, themeData) {
     var _a;
     if (!game.user.isGM) return;
     const cleanKey = key.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
     if (!cleanKey) return;
-    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$H, "customTalentThemes") || {});
+    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$I, "customTalentThemes") || {});
     currentSaved[cleanKey] = cloneDeep(themeData);
-    await game.settings.set(MODULE_ID$H, "customTalentThemes", currentSaved);
+    await game.settings.set(MODULE_ID$I, "customTalentThemes", currentSaved);
     CustomThemeDB.syncAll();
-    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$H}`, { type: "THEMES_UPDATED" });
+    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$I}`, { type: "THEMES_UPDATED" });
   },
   async resetOrDeleteTalentTheme(key) {
     var _a;
     if (!game.user.isGM) return;
-    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$H, "customTalentThemes") || {});
+    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$I, "customTalentThemes") || {});
     delete currentSaved[key];
-    await game.settings.set(MODULE_ID$H, "customTalentThemes", currentSaved);
+    await game.settings.set(MODULE_ID$I, "customTalentThemes", currentSaved);
     CustomThemeDB.syncAll();
-    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$H}`, { type: "THEMES_UPDATED" });
+    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$I}`, { type: "THEMES_UPDATED" });
   },
   /**
    * Verifica se o usuário possui um item da categoria "Temas" no Estoque da Loja
@@ -22821,7 +22821,7 @@ ${modCSS}`;
     var _a;
     if (!theme || !user) return false;
     try {
-      const pData = ((_a = user.getFlag) == null ? void 0 : _a.call(user, MODULE_ID$H, "playerData")) || {};
+      const pData = ((_a = user.getFlag) == null ? void 0 : _a.call(user, MODULE_ID$I, "playerData")) || {};
       const stash = Array.isArray(pData.items) ? pData.items : [];
       if (stash.length === 0) return false;
       const norm = (s = "") => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^tema\s*[:\-–]\s*/i, "").trim();
@@ -23896,7 +23896,7 @@ function create_fragment$1d(ctx) {
     }
   };
 }
-const MODULE_ID$G = "multiversus-rpg";
+const MODULE_ID$H = "multiversus-rpg";
 function instance$1d($$self, $$props, $$invalidate) {
   let sheetThemesMap;
   let visibleSheetThemes;
@@ -23935,7 +23935,7 @@ function instance$1d($$self, $$props, $$invalidate) {
   async function updateConfig(key, value) {
     await actor.update(
       {
-        [`flags.${MODULE_ID$G}.sheetConfig.${key}`]: value
+        [`flags.${MODULE_ID$H}.sheetConfig.${key}`]: value
       },
       { render: false }
     );
@@ -23975,7 +23975,7 @@ function instance$1d($$self, $$props, $$invalidate) {
     actor.sheet.setPosition({ width: w, height: h });
     await actor.update(
       {
-        [`flags.${MODULE_ID$G}.sheetConfig.windowSize`]: { width: w, height: h }
+        [`flags.${MODULE_ID$H}.sheetConfig.windowSize`]: { width: w, height: h }
       },
       { render: false }
     );
@@ -24309,7 +24309,7 @@ function get_each_context_5$h(ctx, list, i) {
   child_ctx[139] = i;
   return child_ctx;
 }
-function create_if_block_20$8(ctx) {
+function create_if_block_20$9(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -24416,7 +24416,7 @@ function create_each_block_5$h(ctx) {
   }
   let if_block0 = (
     /*editingMode*/
-    ctx[10] && create_if_block_20$8(ctx)
+    ctx[10] && create_if_block_20$9(ctx)
   );
   let if_block1 = (
     /*editingMode*/
@@ -24470,7 +24470,7 @@ function create_each_block_5$h(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_20$8(ctx);
+          if_block0 = create_if_block_20$9(ctx);
           if_block0.c();
           if_block0.m(div, t2);
         }
@@ -25303,7 +25303,7 @@ function create_if_block_15$g(ctx) {
     }
   };
 }
-function create_else_block_3$c(ctx) {
+function create_else_block_3$d(ctx) {
   let span0;
   let t0_value = (
     /*limb*/
@@ -25661,11 +25661,11 @@ function create_if_block_8$B(ctx) {
   let if_block1_anchor;
   let if_block0 = (
     /*limb*/
-    ctx[143].lar > 0 && create_if_block_10$p(ctx)
+    ctx[143].lar > 0 && create_if_block_10$q(ctx)
   );
   let if_block1 = (
     /*limb*/
-    ctx[143].har > 0 && create_if_block_9$u(ctx)
+    ctx[143].har > 0 && create_if_block_9$v(ctx)
   );
   return {
     c() {
@@ -25688,7 +25688,7 @@ function create_if_block_8$B(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_10$p(ctx2);
+          if_block0 = create_if_block_10$q(ctx2);
           if_block0.c();
           if_block0.m(t.parentNode, t);
         }
@@ -25703,7 +25703,7 @@ function create_if_block_8$B(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_9$u(ctx2);
+          if_block1 = create_if_block_9$v(ctx2);
           if_block1.c();
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
         }
@@ -25782,7 +25782,7 @@ function create_if_block_11$n(ctx) {
     }
   };
 }
-function create_if_block_10$p(ctx) {
+function create_if_block_10$q(ctx) {
   let span;
   let t_value = (
     /*limb*/
@@ -25812,7 +25812,7 @@ function create_if_block_10$p(ctx) {
     }
   };
 }
-function create_if_block_9$u(ctx) {
+function create_if_block_9$v(ctx) {
   let span;
   let t_value = (
     /*limb*/
@@ -25898,7 +25898,7 @@ function create_each_block_3$q(key_2, ctx) {
       /*editingMode*/
       ctx2[10]
     ) return create_if_block_14$h;
-    return create_else_block_3$c;
+    return create_else_block_3$d;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block0 = current_block_type(ctx);
@@ -26175,7 +26175,7 @@ function create_if_block_5$J(ctx) {
       /*activeSet*/
       ctx2[8] === 1
     ) return create_if_block_6$G;
-    return create_else_block_1$z;
+    return create_else_block_1$A;
   }
   let current_block_type = select_block_type_3(ctx);
   let if_block = current_block_type(ctx);
@@ -26527,7 +26527,7 @@ function create_if_block_5$J(ctx) {
     }
   };
 }
-function create_else_block_1$z(ctx) {
+function create_else_block_1$A(ctx) {
   let label0;
   let t0;
   let input0;
@@ -28176,10 +28176,10 @@ function create_fragment$1c(ctx) {
     }
   };
 }
-const MODULE_ID$F = "multiversus-rpg";
+const MODULE_ID$G = "multiversus-rpg";
 function ensureSetting(key, defaultVal, type = Object) {
-  if (!game.settings.settings.has(`${MODULE_ID$F}.${key}`)) {
-    game.settings.register(MODULE_ID$F, key, {
+  if (!game.settings.settings.has(`${MODULE_ID$G}.${key}`)) {
+    game.settings.register(MODULE_ID$G, key, {
       name: key,
       scope: "world",
       config: false,
@@ -28189,7 +28189,7 @@ function ensureSetting(key, defaultVal, type = Object) {
       }
     });
   }
-  return game.settings.get(MODULE_ID$F, key);
+  return game.settings.get(MODULE_ID$G, key);
 }
 function instance$1c($$self, $$props, $$invalidate) {
   let warPotential;
@@ -28261,12 +28261,12 @@ function instance$1c($$self, $$props, $$invalidate) {
     },
     css: ""
   };
-  let localMana = actor.getFlag(MODULE_ID$F, "currWillpower") ?? 0;
+  let localMana = actor.getFlag(MODULE_ID$G, "currWillpower") ?? 0;
   function updateMana(amount) {
     $$invalidate(1, localMana = Math.min(maxWillpower, Math.max(0, localMana + amount)));
     actor.update(
       {
-        [`flags.${MODULE_ID$F}.currWillpower`]: localMana
+        [`flags.${MODULE_ID$G}.currWillpower`]: localMana
       },
       { render: false }
     );
@@ -28275,7 +28275,7 @@ function instance$1c($$self, $$props, $$invalidate) {
     $$invalidate(1, localMana = Math.min(maxWillpower, Math.max(0, parseInt(e.target.value) || 0)));
     actor.update(
       {
-        [`flags.${MODULE_ID$F}.currWillpower`]: localMana
+        [`flags.${MODULE_ID$G}.currWillpower`]: localMana
       },
       { render: false }
     );
@@ -28367,22 +28367,22 @@ function instance$1c($$self, $$props, $$invalidate) {
     }
   ];
   let activeFormId = "base";
-  let combatForms = actor.getFlag(MODULE_ID$F, "combat_forms");
+  let combatForms = actor.getFlag(MODULE_ID$G, "combat_forms");
   if (!combatForms) {
     combatForms = [
       {
         id: "base",
         name: "Base",
-        bg: actor.getFlag(MODULE_ID$F, "bg_base") || "",
-        img: actor.getFlag(MODULE_ID$F, "img_base") || "https://i.imgur.com/1DyBPgD.png",
-        limbs: actor.getFlag(MODULE_ID$F, "limbs_base") || JSON.parse(JSON.stringify(DEFAULT_LIMBS2))
+        bg: actor.getFlag(MODULE_ID$G, "bg_base") || "",
+        img: actor.getFlag(MODULE_ID$G, "img_base") || "https://i.imgur.com/1DyBPgD.png",
+        limbs: actor.getFlag(MODULE_ID$G, "limbs_base") || JSON.parse(JSON.stringify(DEFAULT_LIMBS2))
       },
       {
         id: "trans",
         name: "Transformação",
-        bg: actor.getFlag(MODULE_ID$F, "bg_trans") || "",
-        img: actor.getFlag(MODULE_ID$F, "img_trans") || "https://i.imgur.com/1DyBPgD.png",
-        limbs: actor.getFlag(MODULE_ID$F, "limbs_trans") || JSON.parse(JSON.stringify(DEFAULT_LIMBS2))
+        bg: actor.getFlag(MODULE_ID$G, "bg_trans") || "",
+        img: actor.getFlag(MODULE_ID$G, "img_trans") || "https://i.imgur.com/1DyBPgD.png",
+        limbs: actor.getFlag(MODULE_ID$G, "limbs_trans") || JSON.parse(JSON.stringify(DEFAULT_LIMBS2))
       }
     ];
   }
@@ -28405,7 +28405,7 @@ function instance$1c($$self, $$props, $$invalidate) {
     saveData();
     ui.notifications.info(`Layout da forma '${activeForm.name}' resetado para o padrão!`);
   }
-  let galleryItems = actor.getFlag(MODULE_ID$F, "combat_gallery") || [];
+  let galleryItems = actor.getFlag(MODULE_ID$G, "combat_gallery") || [];
   let selectedLimbId = null;
   let editingMode = false;
   let showConfig = false;
@@ -28438,7 +28438,7 @@ function instance$1c($$self, $$props, $$invalidate) {
   async function saveData() {
     await actor.update(
       {
-        [`flags.${MODULE_ID$F}.combat_forms`]: combatForms
+        [`flags.${MODULE_ID$G}.combat_forms`]: combatForms
       },
       { render: false }
     );
@@ -28612,7 +28612,7 @@ function instance$1c($$self, $$props, $$invalidate) {
       [newTrauma.key]: { ...newTrauma }
     };
     try {
-      await game.settings.set(MODULE_ID$F, "traumaDB", newDB);
+      await game.settings.set(MODULE_ID$G, "traumaDB", newDB);
     } catch (e) {
     }
     $$invalidate(7, traumaDB = newDB);
@@ -28629,7 +28629,7 @@ function instance$1c($$self, $$props, $$invalidate) {
     const newDB = { ...traumaDB };
     delete newDB[key];
     try {
-      await game.settings.set(MODULE_ID$F, "traumaDB", newDB);
+      await game.settings.set(MODULE_ID$G, "traumaDB", newDB);
     } catch (e) {
     }
     $$invalidate(7, traumaDB = newDB);
@@ -28651,7 +28651,7 @@ function instance$1c($$self, $$props, $$invalidate) {
       $$invalidate(9, galleryItems = [...galleryItems, newItem]);
       await actor.update(
         {
-          [`flags.${MODULE_ID$F}.combat_gallery`]: galleryItems
+          [`flags.${MODULE_ID$G}.combat_gallery`]: galleryItems
         },
         { render: false }
       );
@@ -28661,7 +28661,7 @@ function instance$1c($$self, $$props, $$invalidate) {
       $$invalidate(9, galleryItems = [...galleryItems]);
       await actor.update(
         {
-          [`flags.${MODULE_ID$F}.combat_gallery`]: galleryItems
+          [`flags.${MODULE_ID$G}.combat_gallery`]: galleryItems
         },
         { render: false }
       );
@@ -28680,7 +28680,7 @@ function instance$1c($$self, $$props, $$invalidate) {
     $$invalidate(9, galleryItems[idx][field] = value, galleryItems);
     await actor.update(
       {
-        [`flags.${MODULE_ID$F}.combat_gallery`]: galleryItems
+        [`flags.${MODULE_ID$G}.combat_gallery`]: galleryItems
       },
       { render: false }
     );
@@ -28689,7 +28689,7 @@ function instance$1c($$self, $$props, $$invalidate) {
     $$invalidate(9, galleryItems = galleryItems.filter((i) => i.id !== id));
     await actor.update(
       {
-        [`flags.${MODULE_ID$F}.combat_gallery`]: galleryItems
+        [`flags.${MODULE_ID$G}.combat_gallery`]: galleryItems
       },
       { render: false }
     );
@@ -28859,7 +28859,7 @@ function instance$1c($$self, $$props, $$invalidate) {
   }
   const click_handler_23 = () => $$invalidate(13, showImgModal = false);
   const click_handler_24 = async (key) => {
-    await game.settings.set(MODULE_ID$F, "combatThemeKey", key);
+    await game.settings.set(MODULE_ID$G, "combatThemeKey", key);
     $$invalidate(0, currentThemeKey = key);
   };
   const click_handler_25 = () => $$invalidate(11, showConfig = false);
@@ -28904,7 +28904,7 @@ function instance$1c($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[1] & /*actor*/
     2097152) {
-      $$invalidate(55, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$F]) || {});
+      $$invalidate(55, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$G]) || {});
     }
     if ($$self.$$.dirty[1] & /*actor*/
     2097152) {
@@ -31178,7 +31178,7 @@ function create_fragment$1b(ctx) {
     }
   };
 }
-const MODULE_ID$E = "multiversus-rpg";
+const MODULE_ID$F = "multiversus-rpg";
 function instance$1b($$self, $$props, $$invalidate) {
   let activeLevel;
   let totalSurvivalPoints;
@@ -31235,7 +31235,7 @@ function instance$1b($$self, $$props, $$invalidate) {
         if ((_a2 = updatedActor.system) == null ? void 0 : _a2.pockets) {
           $$invalidate(7, pockets = foundry.utils.deepClone(updatedActor.system.pockets));
         }
-        $$invalidate(31, flags = ((_b = updatedActor.flags) == null ? void 0 : _b[MODULE_ID$E]) || {});
+        $$invalidate(31, flags = ((_b = updatedActor.flags) == null ? void 0 : _b[MODULE_ID$F]) || {});
       }
     });
     return () => {
@@ -31255,7 +31255,7 @@ function instance$1b($$self, $$props, $$invalidate) {
   async function updateFlag(key, value) {
     $$invalidate(31, flags[key] = value, flags);
     $$invalidate(31, flags);
-    await actor.update({ [`flags.${MODULE_ID$E}.${key}`]: value }, { render: false });
+    await actor.update({ [`flags.${MODULE_ID$F}.${key}`]: value }, { render: false });
   }
   function adjustVital(vital, amount) {
     if (vital === "hunger") {
@@ -31915,33 +31915,33 @@ const defaultStates = {
   BASE,
   NPC
 };
-const MODULE_ID$D = "multiversus-rpg";
+const MODULE_ID$E = "multiversus-rpg";
 class GroupDatabase {
   static init() {
-    game.settings.register(MODULE_ID$D, "factions_data", {
+    game.settings.register(MODULE_ID$E, "factions_data", {
       scope: "world",
       config: false,
       type: Array,
       default: []
     });
-    game.settings.register(MODULE_ID$D, "structure_blueprints", {
+    game.settings.register(MODULE_ID$E, "structure_blueprints", {
       scope: "world",
       config: false,
       type: Array,
       default: []
     });
-    game.socket.on(`module.${MODULE_ID$D}`, async (payload) => {
+    game.socket.on(`module.${MODULE_ID$E}`, async (payload) => {
       var _a;
       if (game.user.id === ((_a = game.users.activeGM) == null ? void 0 : _a.id)) {
         if (payload.type === "REQUEST_SAVE_GROUPS") {
           console.log("[Nexus DB] GM processando save de grupos...");
-          await game.settings.set(MODULE_ID$D, "factions_data", payload.data);
-          game.socket.emit(`module.${MODULE_ID$D}`, { type: "GROUP_UPDATE" });
+          await game.settings.set(MODULE_ID$E, "factions_data", payload.data);
+          game.socket.emit(`module.${MODULE_ID$E}`, { type: "GROUP_UPDATE" });
           Hooks.callAll("nexusGroupUpdate");
         }
         if (payload.type === "REQUEST_SAVE_BLUEPRINTS") {
-          await game.settings.set(MODULE_ID$D, "structure_blueprints", payload.data);
-          game.socket.emit(`module.${MODULE_ID$D}`, { type: "GROUP_UPDATE" });
+          await game.settings.set(MODULE_ID$E, "structure_blueprints", payload.data);
+          game.socket.emit(`module.${MODULE_ID$E}`, { type: "GROUP_UPDATE" });
           Hooks.callAll("nexusGroupUpdate");
         }
       }
@@ -31953,22 +31953,22 @@ class GroupDatabase {
   }
   // --- LEITURA ---
   static getGroups() {
-    return game.settings.get(MODULE_ID$D, "factions_data") || [];
+    return game.settings.get(MODULE_ID$E, "factions_data") || [];
   }
   static getBlueprints() {
-    return game.settings.get(MODULE_ID$D, "structure_blueprints") || [];
+    return game.settings.get(MODULE_ID$E, "structure_blueprints") || [];
   }
   // --- ESCRITA SEGURA ---
   static async updateGroups(newData) {
     if (game.user.isGM) {
-      await game.settings.set(MODULE_ID$D, "factions_data", newData);
-      game.socket.emit(`module.${MODULE_ID$D}`, { type: "GROUP_UPDATE" });
+      await game.settings.set(MODULE_ID$E, "factions_data", newData);
+      game.socket.emit(`module.${MODULE_ID$E}`, { type: "GROUP_UPDATE" });
       Hooks.callAll("nexusGroupUpdate");
     } else {
       if (!game.users.activeGM) {
         return ui.notifications.error("Nenhum Mestre online para salvar as alterações.");
       }
-      game.socket.emit(`module.${MODULE_ID$D}`, {
+      game.socket.emit(`module.${MODULE_ID$E}`, {
         type: "REQUEST_SAVE_GROUPS",
         data: newData
       });
@@ -32064,12 +32064,12 @@ class GroupDatabase {
   // =================================================================
   static async updateBlueprints(newBps) {
     if (game.user.isGM) {
-      await game.settings.set(MODULE_ID$D, "structure_blueprints", newBps);
-      game.socket.emit(`module.${MODULE_ID$D}`, { type: "GROUP_UPDATE" });
+      await game.settings.set(MODULE_ID$E, "structure_blueprints", newBps);
+      game.socket.emit(`module.${MODULE_ID$E}`, { type: "GROUP_UPDATE" });
       Hooks.callAll("nexusGroupUpdate");
     } else {
       if (!game.users.activeGM) return;
-      game.socket.emit(`module.${MODULE_ID$D}`, { type: "REQUEST_SAVE_BLUEPRINTS", data: newBps });
+      game.socket.emit(`module.${MODULE_ID$E}`, { type: "REQUEST_SAVE_BLUEPRINTS", data: newBps });
     }
   }
   static async saveBlueprint(blueprint) {
@@ -32391,7 +32391,7 @@ function create_if_block$17(ctx) {
       /*isGM*/
       ctx2[6]
     ) return create_if_block_4$O;
-    return create_else_block_3$b;
+    return create_else_block_3$c;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block4 = current_block_type(ctx);
@@ -32409,7 +32409,7 @@ function create_if_block$17(ctx) {
       /*isGM*/
       ctx2[6]
     ) return create_if_block_2$X;
-    return create_else_block_1$y;
+    return create_else_block_1$z;
   }
   let current_block_type_2 = select_block_type_3(ctx);
   let if_block6 = current_block_type_2(ctx);
@@ -33019,7 +33019,7 @@ function create_if_block_5$I(ctx) {
     }
   };
 }
-function create_else_block_3$b(ctx) {
+function create_else_block_3$c(ctx) {
   let t0_value = (
     /*baseStats*/
     ctx[4].hp + ""
@@ -33234,7 +33234,7 @@ function create_if_block_3$V(ctx) {
     }
   };
 }
-function create_else_block_1$y(ctx) {
+function create_else_block_1$z(ctx) {
   let span;
   let t_value = (
     /*baseStats*/
@@ -33878,7 +33878,7 @@ function create_if_block$16(ctx) {
   let dispose;
   let if_block0 = (
     /*isGM*/
-    ctx[6] && create_if_block_9$t(ctx)
+    ctx[6] && create_if_block_9$u(ctx)
   );
   function select_block_type_1(ctx2, dirty) {
     if (
@@ -34015,7 +34015,7 @@ function create_if_block$16(ctx) {
     }
   };
 }
-function create_if_block_9$t(ctx) {
+function create_if_block_9$u(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -36204,7 +36204,7 @@ function get_each_context_4$k(ctx, list, i) {
   child_ctx[51] = list[i];
   return child_ctx;
 }
-function create_if_block_9$s(ctx) {
+function create_if_block_9$t(ctx) {
   let div25;
   let div0;
   let t1;
@@ -37531,7 +37531,7 @@ function create_if_block_3$T(ctx) {
       ctx2[6] === /*npc*/
       ctx2[42].id
     ) return create_if_block_4$M;
-    return create_else_block_1$x;
+    return create_else_block_1$y;
   }
   let current_block_type = select_block_type_2(ctx);
   let if_block = current_block_type(ctx);
@@ -37565,7 +37565,7 @@ function create_if_block_3$T(ctx) {
     }
   };
 }
-function create_else_block_1$x(ctx) {
+function create_else_block_1$y(ctx) {
   let i0;
   let t;
   let i1;
@@ -38228,7 +38228,7 @@ function create_fragment$18(ctx) {
   let dispose;
   let if_block0 = (
     /*isCreating*/
-    ctx[3] && create_if_block_9$s(ctx)
+    ctx[3] && create_if_block_9$t(ctx)
   );
   const if_block_creators = [create_if_block$15, create_if_block_7$B];
   const if_blocks = [];
@@ -38357,7 +38357,7 @@ function create_fragment$18(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_9$s(ctx2);
+          if_block0 = create_if_block_9$t(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div1, t8);
@@ -39708,7 +39708,7 @@ function create_if_block$13(ctx) {
   });
   let each_1_else = null;
   if (!each_value.length) {
-    each_1_else = create_else_block_1$w();
+    each_1_else = create_else_block_1$x();
   }
   return {
     c() {
@@ -39783,7 +39783,7 @@ function create_if_block$13(ctx) {
         if (!each_value.length && each_1_else) {
           each_1_else.p(ctx2, dirty);
         } else if (!each_value.length) {
-          each_1_else = create_else_block_1$w();
+          each_1_else = create_else_block_1$x();
           each_1_else.c();
           each_1_else.m(div0, null);
         } else if (each_1_else) {
@@ -40169,7 +40169,7 @@ function create_each_block_2$q(ctx) {
     }
   };
 }
-function create_else_block_1$w(ctx) {
+function create_else_block_1$x(ctx) {
   let div;
   return {
     c() {
@@ -40862,9 +40862,9 @@ function create_else_block$Q(ctx) {
   );
   let if_block1 = (
     /*showRename*/
-    ctx[11] && create_if_block_10$o(ctx)
+    ctx[11] && create_if_block_10$p(ctx)
   );
-  const if_block_creators = [create_if_block_2$S, create_else_block_1$v];
+  const if_block_creators = [create_if_block_2$S, create_else_block_1$w];
   const if_blocks = [];
   function select_block_type_1(ctx2, dirty) {
     if (!/*myGroup*/
@@ -40922,7 +40922,7 @@ function create_else_block$Q(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_10$o(ctx2);
+          if_block1 = create_if_block_10$p(ctx2);
           if_block1.c();
           if_block1.m(t1.parentNode, t1);
         }
@@ -41117,7 +41117,7 @@ function create_if_block_11$m(ctx) {
     }
   };
 }
-function create_if_block_10$o(ctx) {
+function create_if_block_10$p(ctx) {
   let div3;
   let div2;
   let header;
@@ -41218,7 +41218,7 @@ function create_if_block_10$o(ctx) {
     }
   };
 }
-function create_else_block_1$v(ctx) {
+function create_else_block_1$w(ctx) {
   let div3;
   let header;
   let div0;
@@ -41257,7 +41257,7 @@ function create_else_block_1$v(ctx) {
   let if_block0 = (
     /*isLeader*/
     (ctx[14] || /*isGM*/
-    ctx[13]) && create_if_block_9$r(ctx)
+    ctx[13]) && create_if_block_9$s(ctx)
   );
   const if_block_creators = [
     create_if_block_4$K,
@@ -41459,7 +41459,7 @@ function create_else_block_1$v(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_9$r(ctx2);
+          if_block0 = create_if_block_9$s(ctx2);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -41822,7 +41822,7 @@ function create_if_block_2$S(ctx) {
     }
   };
 }
-function create_if_block_9$r(ctx) {
+function create_if_block_9$s(ctx) {
   let i;
   let mounted;
   let dispose;
@@ -44181,7 +44181,7 @@ function create_each_block_1$F(ctx) {
   let t1;
   let t2_value = (
     /*p*/
-    (((_b = (_a = ctx[73].flags) == null ? void 0 : _a[MODULE_ID$C]) == null ? void 0 : _b.category) || "principal") === "memoria" ? "Memória" : "Principal"
+    (((_b = (_a = ctx[73].flags) == null ? void 0 : _a[MODULE_ID$D]) == null ? void 0 : _b.category) || "principal") === "memoria" ? "Memória" : "Principal"
   );
   let t2;
   let t3;
@@ -44211,7 +44211,7 @@ function create_each_block_1$F(ctx) {
       ctx2[73].name + "")) set_data(t0, t0_value);
       if (dirty[0] & /*availableParents*/
       524288 && t2_value !== (t2_value = /*p*/
-      (((_b2 = (_a2 = ctx2[73].flags) == null ? void 0 : _a2[MODULE_ID$C]) == null ? void 0 : _b2.category) || "principal") === "memoria" ? "Memória" : "Principal")) set_data(t2, t2_value);
+      (((_b2 = (_a2 = ctx2[73].flags) == null ? void 0 : _a2[MODULE_ID$D]) == null ? void 0 : _b2.category) || "principal") === "memoria" ? "Memória" : "Principal")) set_data(t2, t2_value);
       if (dirty[0] & /*availableParents*/
       524288 && option_value_value !== (option_value_value = /*p*/
       ctx2[73].id)) {
@@ -44481,7 +44481,7 @@ function create_fragment$14(ctx) {
     }
   };
 }
-const MODULE_ID$C = "multiversus-rpg";
+const MODULE_ID$D = "multiversus-rpg";
 function instance$14($$self, $$props, $$invalidate) {
   let talentThemesMap;
   let visibleTalentThemes;
@@ -44556,9 +44556,9 @@ function instance$14($$self, $$props, $$invalidate) {
   };
   async function saveSettings() {
     await item.update({
-      [`flags.${MODULE_ID$C}.customAlias`]: editAlias,
-      [`flags.${MODULE_ID$C}.customColor`]: editColor,
-      [`flags.${MODULE_ID$C}.animationTheme`]: editTheme
+      [`flags.${MODULE_ID$D}.customAlias`]: editAlias,
+      [`flags.${MODULE_ID$D}.customColor`]: editColor,
+      [`flags.${MODULE_ID$D}.animationTheme`]: editTheme
     });
     $$invalidate(6, isConfiguring = false);
     ui.notifications.info(`Visual salvo!`);
@@ -44583,7 +44583,7 @@ function instance$14($$self, $$props, $$invalidate) {
       ...diceData
     };
     newDiceData[type] = newVal;
-    await item.update({ [`flags.${MODULE_ID$C}.dice`]: newDiceData });
+    await item.update({ [`flags.${MODULE_ID$D}.dice`]: newDiceData });
     setTimeout(
       () => {
         isUpdating = false;
@@ -44635,8 +44635,8 @@ function instance$14($$self, $$props, $$invalidate) {
         const validTypes = game.documentTypes.Item;
         if (validTypes.includes("power")) itemData.type = "power";
         if (itemData.type !== "power") return;
-        if (((_b = (_a = itemData.flags) == null ? void 0 : _a[MODULE_ID$C]) == null ? void 0 : _b.category) !== "habilidade") return;
-        const habRar = ((_d = (_c = itemData.flags) == null ? void 0 : _c[MODULE_ID$C]) == null ? void 0 : _d.rarity) || "Comum";
+        if (((_b = (_a = itemData.flags) == null ? void 0 : _a[MODULE_ID$D]) == null ? void 0 : _b.category) !== "habilidade") return;
+        const habRar = ((_d = (_c = itemData.flags) == null ? void 0 : _c[MODULE_ID$D]) == null ? void 0 : _d.rarity) || "Comum";
         const isRareHab = habRar === "Raro" || habRar === "Comum";
         if (category === "memoria" && !isRareHab) {
           ui.notifications.warn("Memórias só podem ter Habilidades Especiais de categoria Raro vinculadas!");
@@ -44645,8 +44645,8 @@ function instance$14($$self, $$props, $$invalidate) {
         if (dropData.uuid && dropData.uuid.includes(actor.id)) {
           const existingItem = actor.items.get(itemData._id);
           if (existingItem) {
-            const upd = { [`flags.${MODULE_ID$C}.parentId`]: item.id };
-            if (isRareHab) upd[`flags.${MODULE_ID$C}.rarity`] = "Raro";
+            const upd = { [`flags.${MODULE_ID$D}.parentId`]: item.id };
+            if (isRareHab) upd[`flags.${MODULE_ID$D}.rarity`] = "Raro";
             await existingItem.update(upd);
             ui.notifications.info(`Habilidade anexada a [${realName}].`);
           }
@@ -44654,9 +44654,9 @@ function instance$14($$self, $$props, $$invalidate) {
         }
         delete itemData._id;
         if (!itemData.flags) itemData.flags = {};
-        if (!itemData.flags[MODULE_ID$C]) itemData.flags[MODULE_ID$C] = {};
-        itemData.flags[MODULE_ID$C].parentId = item.id;
-        if (isRareHab) itemData.flags[MODULE_ID$C].rarity = "Raro";
+        if (!itemData.flags[MODULE_ID$D]) itemData.flags[MODULE_ID$D] = {};
+        itemData.flags[MODULE_ID$D].parentId = item.id;
+        if (isRareHab) itemData.flags[MODULE_ID$D].rarity = "Raro";
         await actor.createEmbeddedDocuments("Item", [itemData]);
         ui.notifications.info(`[${itemData.name}] anexada a [${realName}].`);
       }
@@ -44667,11 +44667,11 @@ function instance$14($$self, $$props, $$invalidate) {
   async function changeParentLink(newParentId) {
     if (!item) return;
     if (!newParentId) {
-      await item.unsetFlag(MODULE_ID$C, "parentId");
+      await item.unsetFlag(MODULE_ID$D, "parentId");
       ui.notifications.info(`[${realName}] desvinculada.`);
     } else {
       await item.update({
-        [`flags.${MODULE_ID$C}.parentId`]: newParentId
+        [`flags.${MODULE_ID$D}.parentId`]: newParentId
       });
       ui.notifications.info(`[${realName}] vinculada com sucesso.`);
     }
@@ -44741,7 +44741,7 @@ function instance$14($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*item*/
     1) {
-      $$invalidate(14, flags = ((_a = item == null ? void 0 : item.flags) == null ? void 0 : _a[MODULE_ID$C]) || {});
+      $$invalidate(14, flags = ((_a = item == null ? void 0 : item.flags) == null ? void 0 : _a[MODULE_ID$D]) || {});
     }
     if ($$self.$$.dirty[0] & /*item*/
     1) {
@@ -44802,7 +44802,7 @@ function instance$14($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*actor*/
     2) {
-      $$invalidate(44, xpEarned = ((_b = actor.system) == null ? void 0 : _b.xp) || ((_d = (_c = actor.flags) == null ? void 0 : _c[MODULE_ID$C]) == null ? void 0 : _d.xp) || 0);
+      $$invalidate(44, xpEarned = ((_b = actor.system) == null ? void 0 : _b.xp) || ((_d = (_c = actor.flags) == null ? void 0 : _c[MODULE_ID$D]) == null ? void 0 : _d.xp) || 0);
     }
     if ($$self.$$.dirty[1] & /*xpEarned*/
     8192) {
@@ -44810,7 +44810,7 @@ function instance$14($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*actor*/
     2) {
-      $$invalidate(42, totalSpent = ((_f = (_e = actor.flags) == null ? void 0 : _e[MODULE_ID$C]) == null ? void 0 : _f.totalSpent) || 0);
+      $$invalidate(42, totalSpent = ((_f = (_e = actor.flags) == null ? void 0 : _e[MODULE_ID$D]) == null ? void 0 : _f.totalSpent) || 0);
     }
     if ($$self.$$.dirty[1] & /*totalCap, totalSpent*/
     6144) {
@@ -44849,7 +44849,7 @@ function instance$14($$self, $$props, $$invalidate) {
       $$invalidate(19, availableParents = category === "habilidade" && (actor == null ? void 0 : actor.items) ? actor.items.filter((i) => {
         var _a2, _b2;
         if (i.type !== "power" || i.id === item.id) return false;
-        const pCat = ((_b2 = (_a2 = i.flags) == null ? void 0 : _a2[MODULE_ID$C]) == null ? void 0 : _b2.category) || "principal";
+        const pCat = ((_b2 = (_a2 = i.flags) == null ? void 0 : _a2[MODULE_ID$D]) == null ? void 0 : _b2.category) || "principal";
         if (pCat === "principal" || pCat === "origem") return true;
         if (pCat === "memoria" && (rarity === "Raro" || rarity === "Comum")) return true;
         return false;
@@ -45389,7 +45389,7 @@ function create_if_block_1$W(ctx) {
     (ctx2[15] && /*renderedHtml*/
     ctx2[15].trim() !== "");
     if (show_if) return create_if_block_2$Q;
-    return create_else_block_1$u;
+    return create_else_block_1$v;
   }
   let current_block_type = select_block_type(ctx, [-1, -1]);
   let if_block = current_block_type(ctx);
@@ -45423,7 +45423,7 @@ function create_if_block_1$W(ctx) {
     }
   };
 }
-function create_else_block_1$u(ctx) {
+function create_else_block_1$v(ctx) {
   let div;
   let i;
   let t0;
@@ -47729,7 +47729,20 @@ function instance$12($$self, $$props, $$invalidate) {
     );
     if (sysEntropyClicks >= 4) {
       sysEntropyClicks = 0;
-      (_a = window.MVUtils) == null ? void 0 : _a._processSystemEntropy(pool.d, pool.hd, pool.wd, actionName, actor, false);
+      const actionPool = {
+        d: pool.d,
+        hd: pool.hd,
+        wd: pool.wd,
+        spray: mods.spray
+      };
+      const reactionPool = {
+        d: mods.reactionD,
+        hd: mods.reactionHD,
+        wd: mods.reactionWD,
+        spray: 0
+      };
+      const finalPool = ORE.calculateFinalPool(actionPool, reactionPool, { buffs: mods.buffs, debuffs: mods.debuffs });
+      (_a = window.MVUtils) == null ? void 0 : _a._processSystemEntropy(finalPool.d, finalPool.hd, finalPool.wd, actionName, actor, false, rollMode);
       if (onClose) onClose();
     }
   }
@@ -48031,13 +48044,14 @@ __publicField(PoderesManager, "DEFAULT_OPTIONS", {
   },
   position: { width: 500, height: 700 }
 });
-const MODULE_ID$B = "multiversus-rpg";
+const MODULE_ID$C = "multiversus-rpg";
 const KEYS = {
   ARCHIVE: "masterArchive",
   STORE: "storeCatalog",
   SEASON: "battlePassSeason",
-  THEMATIC: "thematicStoreData"
+  THEMATIC: "thematicStoreData",
   // <--- NOVA CHAVE
+  SHOWCASE: "storeShowcaseItem"
 };
 const StoreDatabase$1 = {
   // --- INICIALIZAÇÃO PADRÃO ---
@@ -48048,8 +48062,8 @@ const StoreDatabase$1 = {
   _registerAll: () => {
     if (!game.settings) return;
     const register = (key, defaultVal) => {
-      if (!game.settings.settings.has(`${MODULE_ID$B}.${key}`)) {
-        game.settings.register(MODULE_ID$B, key, {
+      if (!game.settings.settings.has(`${MODULE_ID$C}.${key}`)) {
+        game.settings.register(MODULE_ID$C, key, {
           name: key,
           scope: "world",
           config: false,
@@ -48066,37 +48080,60 @@ const StoreDatabase$1 = {
     register(KEYS.STORE, []);
     register(KEYS.SEASON, { status: "closed", startDate: null, endDate: null, name: "Temporada 1", rewardsMap: [] });
     register(KEYS.THEMATIC, { isActive: false, closeDate: null });
+    register(KEYS.SHOWCASE, { item: null, updatedAt: null, updatedBy: "" });
   },
   _safeGet: (key) => {
     try {
-      return game.settings.get(MODULE_ID$B, key);
+      return game.settings.get(MODULE_ID$C, key);
     } catch (e) {
       console.warn(`StoreDatabase | Recuperando database perdida: ${key}`);
       StoreDatabase$1._registerAll();
-      return game.settings.get(MODULE_ID$B, key);
+      return game.settings.get(MODULE_ID$C, key);
     }
   },
   _safeSet: async (key, value) => {
     try {
-      await game.settings.set(MODULE_ID$B, key, value);
+      await game.settings.set(MODULE_ID$C, key, value);
     } catch (e) {
       console.warn(`StoreDatabase | Criando database para salvar: ${key}`);
       StoreDatabase$1._registerAll();
-      await game.settings.set(MODULE_ID$B, key, value);
+      await game.settings.set(MODULE_ID$C, key, value);
     }
   },
   getArchive: () => StoreDatabase$1._safeGet(KEYS.ARCHIVE) || [],
   getStore: () => StoreDatabase$1._safeGet(KEYS.STORE) || [],
   getSeasonData: () => StoreDatabase$1._safeGet(KEYS.SEASON) || { status: "closed", name: "Temporada X" },
+  getShowcaseData: () => StoreDatabase$1._safeGet(KEYS.SHOWCASE) || { item: null, updatedAt: null, updatedBy: "" },
+  setShowcaseItem: async (item) => {
+    var _a, _b;
+    if (!((_a = game.user) == null ? void 0 : _a.isGM)) return;
+    const cleanItem = item ? JSON.parse(JSON.stringify(item)) : null;
+    await StoreDatabase$1._safeSet(KEYS.SHOWCASE, {
+      item: cleanItem,
+      updatedAt: cleanItem ? Date.now() : null,
+      updatedBy: ((_b = game.user) == null ? void 0 : _b.name) || "Mestre"
+    });
+    Hooks.callAll("storeUpdate");
+  },
+  clearShowcaseItem: async () => {
+    var _a;
+    if (!((_a = game.user) == null ? void 0 : _a.isGM)) return;
+    await StoreDatabase$1._safeSet(KEYS.SHOWCASE, {
+      item: null,
+      updatedAt: null,
+      updatedBy: ""
+    });
+    Hooks.callAll("storeUpdate");
+  },
   getPlayerData: (userId) => {
     const user = game.users.get(userId);
     if (!user) return { coins: 0, items: [] };
-    return user.getFlag(MODULE_ID$B, "playerData") || { coins: 0, items: [] };
+    return user.getFlag(MODULE_ID$C, "playerData") || { coins: 0, items: [] };
   },
   getPassData: (userId) => {
     const user = game.users.get(userId);
     if (!user) return { tier: "cobre" };
-    return user.getFlag(MODULE_ID$B, "passData") || { tier: "cobre" };
+    return user.getFlag(MODULE_ID$C, "passData") || { tier: "cobre" };
   },
   getNextResetTimestamp: () => {
     let d = /* @__PURE__ */ new Date();
@@ -48202,7 +48239,7 @@ const StoreDatabase$1 = {
       items: storeItems,
       nextReset
     };
-    await user.setFlag(MODULE_ID$B, "playerData", userData);
+    await user.setFlag(MODULE_ID$C, "playerData", userData);
     return storeItems;
   },
   rerollExclusiveStore: async (userId) => {
@@ -48213,7 +48250,7 @@ const StoreDatabase$1 = {
       return { success: false, msg: "Saldo Insuficiente para Reroll!" };
     }
     userData.coins -= 200;
-    await user.setFlag(MODULE_ID$B, "playerData", userData);
+    await user.setFlag(MODULE_ID$C, "playerData", userData);
     await StoreDatabase$1.generateExclusiveStore(userId, true);
     return { success: true, msg: "Loja Exclusiva Renovada!" };
   },
@@ -48222,15 +48259,15 @@ const StoreDatabase$1 = {
     const current = StoreDatabase$1.getSeasonData();
     const updated = { ...current, ...data };
     await StoreDatabase$1._safeSet(KEYS.SEASON, updated);
-    game.socket.emit(`module.${MODULE_ID$B}`, { type: "passUpdate" });
+    game.socket.emit(`module.${MODULE_ID$C}`, { type: "passUpdate" });
     Hooks.callAll("passSystemUpdate");
   },
   setPlayerTier: async (userId, tierId) => {
     if (!game.user.isGM) return;
     const user = game.users.get(userId);
     if (!user) return;
-    await user.setFlag(MODULE_ID$B, "passData", { tier: tierId });
-    game.socket.emit(`module.${MODULE_ID$B}`, { type: "passUpdate" });
+    await user.setFlag(MODULE_ID$C, "passData", { tier: tierId });
+    game.socket.emit(`module.${MODULE_ID$C}`, { type: "passUpdate" });
     Hooks.callAll("passSystemUpdate");
   },
   getThematicSettings: () => StoreDatabase$1._safeGet(KEYS.THEMATIC) || { isActive: false, closeDate: null },
@@ -48319,9 +48356,9 @@ const StoreDatabase$1 = {
     };
     if (!userData.items) userData.items = [];
     userData.items.push(newItem);
-    await user.setFlag(MODULE_ID$B, "playerData", userData);
+    await user.setFlag(MODULE_ID$C, "playerData", userData);
     if (itemToBuy.system.stock !== -1) {
-      game.socket.emit(`module.${MODULE_ID$B}`, { type: "updateStock", itemId: itemToBuy.id });
+      game.socket.emit(`module.${MODULE_ID$C}`, { type: "updateStock", itemId: itemToBuy.id });
     }
     Hooks.callAll("nexusTransaction", user, itemToBuy);
     return { success: true, msg: `Adquirido: ${itemToBuy.name}` };
@@ -48340,7 +48377,7 @@ const StoreDatabase$1 = {
     userData.coins -= eItem.price;
     eItem.purchased = true;
     if (((_a = eItem.system) == null ? void 0 : _a.stock) !== -1) {
-      game.socket.emit(`module.${MODULE_ID$B}`, { type: "updateStock", itemId: eItem.id });
+      game.socket.emit(`module.${MODULE_ID$C}`, { type: "updateStock", itemId: eItem.id });
     }
     const newItem = {
       ...eItem,
@@ -48355,7 +48392,7 @@ const StoreDatabase$1 = {
     delete newItem.originalPrice;
     if (!userData.items) userData.items = [];
     userData.items.push(newItem);
-    await user.setFlag(MODULE_ID$B, "playerData", userData);
+    await user.setFlag(MODULE_ID$C, "playerData", userData);
     Hooks.callAll("nexusTransaction", user, newItem);
     return { success: true, msg: `Adquirido: ${newItem.name} (Exclusivo)` };
   },
@@ -48373,7 +48410,7 @@ const StoreDatabase$1 = {
     };
     if (!userData.items) userData.items = [];
     userData.items.push(newItem);
-    await user.setFlag(MODULE_ID$B, "playerData", userData);
+    await user.setFlag(MODULE_ID$C, "playerData", userData);
     return { success: true };
   },
   adminModifyCoins: async (userId, amount, mode) => {
@@ -48383,7 +48420,7 @@ const StoreDatabase$1 = {
     let data = StoreDatabase$1.getPlayerData(userId);
     if (mode === "add") data.coins += amount;
     if (mode === "remove") data.coins = Math.max(0, data.coins - amount);
-    await targetUser.setFlag(MODULE_ID$B, "playerData", data);
+    await targetUser.setFlag(MODULE_ID$C, "playerData", data);
   },
   // --- ATIVADOR: Renderizar Item ---
   toggleActivationLocal: async (uniqueId) => {
@@ -48398,27 +48435,27 @@ const StoreDatabase$1 = {
         Hooks.callAll("nexusItemActivated", item, user);
         ui.notifications.info("Renderização Iniciada...");
         const itemNameNorm = (item.name || "").trim().toLowerCase();
-        const exclRerollCfg = (game.settings.get(MODULE_ID$B, "exclusiveRerollItemName") || "Vale Re-roll").trim().toLowerCase();
-        const origRerollCfg = (game.settings.get(MODULE_ID$B, "originRerollItemName") || "Re-roll de Origem").trim().toLowerCase();
+        const exclRerollCfg = (game.settings.get(MODULE_ID$C, "exclusiveRerollItemName") || "Vale Re-roll").trim().toLowerCase();
+        const origRerollCfg = (game.settings.get(MODULE_ID$C, "originRerollItemName") || "Re-roll de Origem").trim().toLowerCase();
         if (exclRerollCfg && itemNameNorm === exclRerollCfg) {
           await StoreDatabase$1.generateExclusiveStore(user.id, true);
           ui.notifications.info(`${item.name} utilizado! Loja Exclusiva renovada gratuitamente.`);
         }
         if (origRerollCfg && itemNameNorm === origRerollCfg) {
-          const currentCredits = Number(user.getFlag(MODULE_ID$B, "originRerollCredits") || 0);
+          const currentCredits = Number(user.getFlag(MODULE_ID$C, "originRerollCredits") || 0);
           const nextCredits = currentCredits + 1;
-          await user.setFlag(MODULE_ID$B, "originRerollCredits", nextCredits);
+          await user.setFlag(MODULE_ID$C, "originRerollCredits", nextCredits);
           ui.notifications.info(`${item.name} ativado! +1 Re-roll de Origem liberado no Novo Agente (Disponíveis: ${nextCredits}).`);
         }
         if (item.name === "XP" && item.systemTag === "Passe") {
-          let xpData = user.getFlag(MODULE_ID$B, "xpData") || { initialPoints: 150, earnedXP: 0, spentXP: 0, group: "Sem Grupo", log: [] };
+          let xpData = user.getFlag(MODULE_ID$C, "xpData") || { initialPoints: 150, earnedXP: 0, spentXP: 0, group: "Sem Grupo", log: [] };
           xpData.earnedXP = (xpData.earnedXP || 0) + 1;
           xpData.log = xpData.log || [];
           xpData.log.unshift({ date: Date.now(), amount: 1, reason: "Uso de Item XP" });
           if (xpData.log.length > 20) xpData.log.pop();
-          await user.setFlag(MODULE_ID$B, "xpData", xpData);
+          await user.setFlag(MODULE_ID$C, "xpData", xpData);
           if (user.character) {
-            await user.character.update({ [`flags.${MODULE_ID$B}.xp`]: xpData.earnedXP }, { render: false });
+            await user.character.update({ [`flags.${MODULE_ID$C}.xp`]: xpData.earnedXP }, { render: false });
           }
         }
         if (item.name === "100 NX" || item.name === "100 MV Coins" || item.name === "100 MV Coin") {
@@ -48426,7 +48463,7 @@ const StoreDatabase$1 = {
           ui.notifications.info("100 NX adicionados à sua carteira virtual!");
         }
         userData.items.splice(idx, 1);
-        await user.setFlag(MODULE_ID$B, "playerData", userData);
+        await user.setFlag(MODULE_ID$C, "playerData", userData);
       }
     }
   },
@@ -48551,7 +48588,7 @@ function create_if_block_12$k(ctx) {
       /*filteredIntrinsics*/
       ctx2[17].length > 0
     ) return create_if_block_13$i;
-    return create_else_block_3$a;
+    return create_else_block_3$b;
   }
   let current_block_type = select_block_type_4(ctx);
   let if_block = current_block_type(ctx);
@@ -48587,7 +48624,7 @@ function create_if_block_12$k(ctx) {
     }
   };
 }
-function create_if_block_10$n(ctx) {
+function create_if_block_10$o(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
@@ -48658,7 +48695,7 @@ function create_if_block_8$u(ctx) {
   let current_block_type_index;
   let if_block;
   let current;
-  const if_block_creators = [create_if_block_9$q, create_else_block_1$t];
+  const if_block_creators = [create_if_block_9$r, create_else_block_1$u];
   const if_blocks = [];
   function select_block_type_2(ctx2, dirty) {
     if (
@@ -48806,7 +48843,7 @@ function create_if_block_5$A(ctx) {
     }
   };
 }
-function create_else_block_3$a(ctx) {
+function create_else_block_3$b(ctx) {
   let div1;
   return {
     c() {
@@ -49332,7 +49369,7 @@ function create_each_block_4$j(key_1, ctx) {
     }
   };
 }
-function create_else_block_1$t(ctx) {
+function create_else_block_1$u(ctx) {
   let div1;
   return {
     c() {
@@ -49353,7 +49390,7 @@ function create_else_block_1$t(ctx) {
     }
   };
 }
-function create_if_block_9$q(ctx) {
+function create_if_block_9$r(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -50629,7 +50666,7 @@ function create_fragment$11(ctx) {
     create_if_block_5$A,
     create_if_block_6$z,
     create_if_block_8$u,
-    create_if_block_10$n,
+    create_if_block_10$o,
     create_if_block_12$k
   ];
   const if_blocks = [];
@@ -51229,7 +51266,7 @@ function create_fragment$11(ctx) {
     }
   };
 }
-const MODULE_ID$A = "multiversus-rpg";
+const MODULE_ID$B = "multiversus-rpg";
 const dragover_handler_3 = (e) => e.preventDefault();
 function instance$11($$self, $$props, $$invalidate) {
   let q;
@@ -51292,7 +51329,7 @@ function instance$11($$self, $$props, $$invalidate) {
   function handleRoll(event) {
     var _a;
     const item = event.detail;
-    const iFlags = ((_a = item == null ? void 0 : item.flags) == null ? void 0 : _a[MODULE_ID$A]) || {};
+    const iFlags = ((_a = item == null ? void 0 : item.flags) == null ? void 0 : _a[MODULE_ID$B]) || {};
     const dice = iFlags.dice || {};
     $$invalidate(11, rollState = {
       open: true,
@@ -51308,7 +51345,7 @@ function instance$11($$self, $$props, $$invalidate) {
     var _a;
     const item = event.detail;
     if (!item) return;
-    const iFlags = ((_a = item.flags) == null ? void 0 : _a[MODULE_ID$A]) || {};
+    const iFlags = ((_a = item.flags) == null ? void 0 : _a[MODULE_ID$B]) || {};
     const html = iFlags.visualizationHtml || "";
     if (!isGM && !html.trim()) {
       ui.notifications.info("Não há visualização disponível para este talento.");
@@ -51332,7 +51369,7 @@ function instance$11($$self, $$props, $$invalidate) {
       startInEdit: isGM && !html.trim(),
       onSave: async (newHtml) => {
         await item.update({
-          [`flags.${MODULE_ID$A}.visualizationHtml`]: newHtml
+          [`flags.${MODULE_ID$B}.visualizationHtml`]: newHtml
         });
         $$invalidate(12, vizState.htmlContent = newHtml, vizState);
         scheduleRefresh();
@@ -51356,18 +51393,18 @@ function instance$11($$self, $$props, $$invalidate) {
       onSave: async (newHtml) => {
         if (intr.isEmbeddedItem && intr.doc) {
           await intr.doc.update({
-            [`flags.${MODULE_ID$A}.visualizationHtml`]: newHtml
+            [`flags.${MODULE_ID$B}.visualizationHtml`]: newHtml
           });
         } else {
           const fresh = await getFreshActor();
           if (!fresh) return;
-          const list = foundry.utils.deepClone(fresh.getFlag(MODULE_ID$A, "intrinsicAbilities") || []);
+          const list = foundry.utils.deepClone(fresh.getFlag(MODULE_ID$B, "intrinsicAbilities") || []);
           const idx = list.findIndex((x) => x.id === intr.id);
           if (idx !== -1) {
             list[idx].visualizationHtml = newHtml;
             await fresh.update(
               {
-                [`flags.${MODULE_ID$A}.intrinsicAbilities`]: list
+                [`flags.${MODULE_ID$B}.intrinsicAbilities`]: list
               },
               { render: false }
             );
@@ -51412,30 +51449,30 @@ function instance$11($$self, $$props, $$invalidate) {
     const allPowers = [...rawPowers].sort((a, b) => a.name.localeCompare(b.name));
     const habilidades = allPowers.filter((p) => {
       var _a, _b;
-      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.category) || "principal") === "habilidade";
+      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.category) || "principal") === "habilidade";
     });
     const principais = allPowers.filter((p) => {
       var _a, _b;
-      const c = ((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.category) || "principal";
+      const c = ((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.category) || "principal";
       return c === "principal" || c === "origem";
     });
     const secundarios = allPowers.filter((p) => {
       var _a, _b;
-      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.category) || "principal") === "secundario";
+      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.category) || "principal") === "secundario";
     });
     const memorias = allPowers.filter((p) => {
       var _a, _b;
-      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.category) || "principal") === "memoria";
+      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.category) || "principal") === "memoria";
     });
     const embeddedIntrinsics = allPowers.filter((p) => {
       var _a, _b;
-      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.category) || "principal") === "intrinseca";
+      return (((_b = (_a = p.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.category) || "principal") === "intrinseca";
     });
     const claimedHabIds = /* @__PURE__ */ new Set();
     for (let p of principais) {
       const children2 = habilidades.filter((h) => {
         var _a, _b;
-        return ((_b = (_a = h.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.parentId) === p.id;
+        return ((_b = (_a = h.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.parentId) === p.id;
       });
       children2.forEach((c) => claimedHabIds.add(c.id));
       p.childHabilidades = children2;
@@ -51446,8 +51483,8 @@ function instance$11($$self, $$props, $$invalidate) {
     for (let m of memorias) {
       const children2 = habilidades.filter((h) => {
         var _a, _b, _c, _d;
-        if (((_b = (_a = h.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.parentId) !== m.id) return false;
-        const hRar = ((_d = (_c = h.flags) == null ? void 0 : _c[MODULE_ID$A]) == null ? void 0 : _d.rarity) || "Comum";
+        if (((_b = (_a = h.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.parentId) !== m.id) return false;
+        const hRar = ((_d = (_c = h.flags) == null ? void 0 : _c[MODULE_ID$B]) == null ? void 0 : _d.rarity) || "Comum";
         return hRar === "Raro" || hRar === "Comum";
       });
       children2.forEach((c) => claimedHabIds.add(c.id));
@@ -51457,15 +51494,15 @@ function instance$11($$self, $$props, $$invalidate) {
     $$invalidate(2, principaisList = [...principais, ...unparentedHabilidades]);
     $$invalidate(3, secundariosList = [...secundarios]);
     $$invalidate(4, memoriasList = [...memorias]);
-    const flagIntrinsics = (freshActor.getFlag(MODULE_ID$A, "intrinsicAbilities") || []).map((entry) => ({ ...entry, isEmbeddedItem: false }));
+    const flagIntrinsics = (freshActor.getFlag(MODULE_ID$B, "intrinsicAbilities") || []).map((entry) => ({ ...entry, isEmbeddedItem: false }));
     const itemIntrinsics = embeddedIntrinsics.map((doc) => {
       var _a, _b, _c, _d, _e, _f, _g;
       return {
         id: doc.id,
-        name: ((_b = (_a = doc.flags) == null ? void 0 : _a[MODULE_ID$A]) == null ? void 0 : _b.customAlias) || doc.name,
+        name: ((_b = (_a = doc.flags) == null ? void 0 : _a[MODULE_ID$B]) == null ? void 0 : _b.customAlias) || doc.name,
         img: doc.img || "icons/svg/aura.svg",
-        rarity: ((_d = (_c = doc.flags) == null ? void 0 : _c[MODULE_ID$A]) == null ? void 0 : _d.rarity) || "Lendário",
-        visualizationHtml: ((_f = (_e = doc.flags) == null ? void 0 : _e[MODULE_ID$A]) == null ? void 0 : _f.visualizationHtml) || ((_g = doc.system) == null ? void 0 : _g.notes) || "",
+        rarity: ((_d = (_c = doc.flags) == null ? void 0 : _c[MODULE_ID$B]) == null ? void 0 : _d.rarity) || "Lendário",
+        visualizationHtml: ((_f = (_e = doc.flags) == null ? void 0 : _e[MODULE_ID$B]) == null ? void 0 : _f.visualizationHtml) || ((_g = doc.system) == null ? void 0 : _g.notes) || "",
         isEmbeddedItem: true,
         doc
       };
@@ -51475,7 +51512,7 @@ function instance$11($$self, $$props, $$invalidate) {
     $$invalidate(8, calculatedTotalCost = allPowers.reduce(
       (acc, item) => {
         var _a, _b, _c, _d, _e, _f, _g;
-        const iFlags = ((_a = item.flags) == null ? void 0 : _a[MODULE_ID$A]) || {};
+        const iFlags = ((_a = item.flags) == null ? void 0 : _a[MODULE_ID$B]) || {};
         const iSys = item.system || {};
         const cat = iFlags.category || "principal";
         const rar = iFlags.rarity || "Comum";
@@ -51490,11 +51527,11 @@ function instance$11($$self, $$props, $$invalidate) {
       },
       0
     ));
-    const currentSavedCost = Number(freshActor.getFlag(MODULE_ID$A, "powersSpent")) || 0;
+    const currentSavedCost = Number(freshActor.getFlag(MODULE_ID$B, "powersSpent")) || 0;
     if (calculatedTotalCost !== currentSavedCost && !isNaN(calculatedTotalCost)) {
       await freshActor.update(
         {
-          [`flags.${MODULE_ID$A}.powersSpent`]: calculatedTotalCost
+          [`flags.${MODULE_ID$B}.powersSpent`]: calculatedTotalCost
         },
         { render: false }
       );
@@ -51550,7 +51587,7 @@ function instance$11($$self, $$props, $$invalidate) {
     if (!isGM) return;
     const fresh = await getFreshActor();
     if (!fresh) return;
-    const current = foundry.utils.deepClone(fresh.getFlag(MODULE_ID$A, "intrinsicAbilities") || []);
+    const current = foundry.utils.deepClone(fresh.getFlag(MODULE_ID$B, "intrinsicAbilities") || []);
     current.push({
       id: foundry.utils.randomID(),
       name: storeItem.name || "Habilidade Intrínseca",
@@ -51561,7 +51598,7 @@ function instance$11($$self, $$props, $$invalidate) {
     });
     await fresh.update(
       {
-        [`flags.${MODULE_ID$A}.intrinsicAbilities`]: current
+        [`flags.${MODULE_ID$B}.intrinsicAbilities`]: current
       },
       { render: false }
     );
@@ -51596,7 +51633,7 @@ function instance$11($$self, $$props, $$invalidate) {
     }
     const fresh = await getFreshActor();
     if (!fresh) return;
-    const current = foundry.utils.deepClone(fresh.getFlag(MODULE_ID$A, "intrinsicAbilities") || []);
+    const current = foundry.utils.deepClone(fresh.getFlag(MODULE_ID$B, "intrinsicAbilities") || []);
     if (intrinsicDraft.id) {
       const idx = current.findIndex((x) => x.id === intrinsicDraft.id);
       if (idx !== -1) {
@@ -51617,7 +51654,7 @@ function instance$11($$self, $$props, $$invalidate) {
     }
     await fresh.update(
       {
-        [`flags.${MODULE_ID$A}.intrinsicAbilities`]: current
+        [`flags.${MODULE_ID$B}.intrinsicAbilities`]: current
       },
       { render: false }
     );
@@ -51634,10 +51671,10 @@ function instance$11($$self, $$props, $$invalidate) {
     }
     const fresh = await getFreshActor();
     if (!fresh) return;
-    const current = (fresh.getFlag(MODULE_ID$A, "intrinsicAbilities") || []).filter((x) => x.id !== intr.id);
+    const current = (fresh.getFlag(MODULE_ID$B, "intrinsicAbilities") || []).filter((x) => x.id !== intr.id);
     await fresh.update(
       {
-        [`flags.${MODULE_ID$A}.intrinsicAbilities`]: current
+        [`flags.${MODULE_ID$B}.intrinsicAbilities`]: current
       },
       { render: false }
     );
@@ -51652,8 +51689,8 @@ function instance$11($$self, $$props, $$invalidate) {
       const dropData = JSON.parse(dataText);
       if (dropData.uuid && dropData.uuid.includes(actor.id)) {
         const existingItem = actor.items.get(dropData.data._id);
-        if (existingItem && existingItem.getFlag(MODULE_ID$A, "parentId")) {
-          await existingItem.unsetFlag(MODULE_ID$A, "parentId");
+        if (existingItem && existingItem.getFlag(MODULE_ID$B, "parentId")) {
+          await existingItem.unsetFlag(MODULE_ID$B, "parentId");
         }
         return;
       }
@@ -51663,10 +51700,10 @@ function instance$11($$self, $$props, $$invalidate) {
         itemData.type = validTypes.includes("power") ? "power" : validTypes[0];
         delete itemData._id;
         itemData.flags = itemData.flags || {};
-        itemData.flags[MODULE_ID$A] = itemData.flags[MODULE_ID$A] || {};
-        const norm = normalizePowerCategoryAndRarity(itemData.flags[MODULE_ID$A].category || "principal", itemData.flags[MODULE_ID$A].rarity || "Comum");
-        itemData.flags[MODULE_ID$A].category = norm.category;
-        itemData.flags[MODULE_ID$A].rarity = norm.rarity;
+        itemData.flags[MODULE_ID$B] = itemData.flags[MODULE_ID$B] || {};
+        const norm = normalizePowerCategoryAndRarity(itemData.flags[MODULE_ID$B].category || "principal", itemData.flags[MODULE_ID$B].rarity || "Comum");
+        itemData.flags[MODULE_ID$B].category = norm.category;
+        itemData.flags[MODULE_ID$B].rarity = norm.rarity;
         await actor.createEmbeddedDocuments("Item", [itemData]);
         if (norm.category === "memoria") $$invalidate(7, activeCategoryTab = "memorias");
         else if (norm.category === "secundario") $$invalidate(7, activeCategoryTab = "secundarios");
@@ -51857,7 +51894,7 @@ class PoderesApp extends SvelteComponent {
     init(this, options, instance$11, create_fragment$11, safe_not_equal, { actor: 0, themeColor: 34, flags: 35 }, null, [-1, -1, -1]);
   }
 }
-function create_if_block_9$p(ctx) {
+function create_if_block_9$q(ctx) {
   var _a;
   let div;
   let t0_value = (
@@ -52426,7 +52463,7 @@ function create_fragment$10(ctx) {
   let mounted;
   let dispose;
   let if_block0 = !/*isCompact*/
-  ctx[7] && create_if_block_9$p(ctx);
+  ctx[7] && create_if_block_9$q(ctx);
   let if_block1 = (
     /*showHeader*/
     ctx[11] && create_if_block_8$t(ctx)
@@ -52595,7 +52632,7 @@ function create_fragment$10(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_9$p(ctx2);
+          if_block0 = create_if_block_9$q(ctx2);
           if_block0.c();
           if_block0.m(div8, null);
         }
@@ -53018,7 +53055,7 @@ function create_if_block_11$k(ctx) {
     }
   };
 }
-function create_else_block_3$9(ctx) {
+function create_else_block_3$a(ctx) {
   let span0;
   let t0_value = (
     /*slot*/
@@ -53066,7 +53103,7 @@ function create_else_block_3$9(ctx) {
     }
   };
 }
-function create_if_block_10$m(ctx) {
+function create_if_block_10$n(ctx) {
   let input0;
   let t;
   let input1;
@@ -53191,7 +53228,7 @@ function create_if_block_8$s(ctx) {
   let t;
   let if_block = (
     /*editingMode*/
-    ctx[3] && create_if_block_9$o(ctx)
+    ctx[3] && create_if_block_9$p(ctx)
   );
   return {
     c() {
@@ -53238,7 +53275,7 @@ function create_if_block_8$s(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_9$o(ctx2);
+          if_block = create_if_block_9$p(ctx2);
           if_block.c();
           if_block.m(div, null);
         }
@@ -53255,7 +53292,7 @@ function create_if_block_8$s(ctx) {
     }
   };
 }
-function create_if_block_9$o(ctx) {
+function create_if_block_9$p(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -53331,7 +53368,7 @@ function create_each_block_2$n(ctx) {
     }
   };
 }
-function create_else_block_1$s(ctx) {
+function create_else_block_1$t(ctx) {
   var _a, _b;
   let t;
   let if_block1_anchor;
@@ -53641,8 +53678,8 @@ function create_each_block_1$C(key_1, ctx) {
     if (
       /*editingMode*/
       ctx2[3]
-    ) return create_if_block_10$m;
-    return create_else_block_3$9;
+    ) return create_if_block_10$n;
+    return create_else_block_3$a;
   }
   let current_block_type = select_block_type(ctx);
   let if_block0 = current_block_type(ctx);
@@ -53675,7 +53712,7 @@ function create_each_block_1$C(key_1, ctx) {
       /*activeSet*/
       ctx2[4] === 1
     ) return create_if_block_3$K;
-    return create_else_block_1$s;
+    return create_else_block_1$t;
   }
   let current_block_type_2 = select_block_type_2(ctx);
   let if_block2 = current_block_type_2(ctx);
@@ -55004,7 +55041,7 @@ function create_fragment$$(ctx) {
     }
   };
 }
-const MODULE_ID$z = "multiversus-rpg";
+const MODULE_ID$A = "multiversus-rpg";
 function instance$$($$self, $$props, $$invalidate) {
   let currentImg;
   let currentBg;
@@ -55119,7 +55156,7 @@ function instance$$($$self, $$props, $$invalidate) {
       itemUrl: null
     }
   ];
-  let equipmentSlots = actor.getFlag(MODULE_ID$z, "equipment_slots");
+  let equipmentSlots = actor.getFlag(MODULE_ID$A, "equipment_slots");
   if (!equipmentSlots || equipmentSlots.length === 0) equipmentSlots = JSON.parse(JSON.stringify(DEFAULT_SLOTS));
   equipmentSlots.forEach((s) => {
     if (!s.alt) s.alt = {
@@ -55146,7 +55183,7 @@ function instance$$($$self, $$props, $$invalidate) {
   async function saveData() {
     await actor.update(
       {
-        [`flags.${MODULE_ID$z}.equipment_slots`]: equipmentSlots
+        [`flags.${MODULE_ID$A}.equipment_slots`]: equipmentSlots
       },
       { render: false }
     );
@@ -55396,11 +55433,11 @@ function instance$$($$self, $$props, $$invalidate) {
   $$self.$$.update = () => {
     if ($$self.$$.dirty[0] & /*actor*/
     134217728) {
-      $$invalidate(14, currentImg = actor.getFlag(MODULE_ID$z, "img_base") || "https://i.imgur.com/1DyBPgD.png");
+      $$invalidate(14, currentImg = actor.getFlag(MODULE_ID$A, "img_base") || "https://i.imgur.com/1DyBPgD.png");
     }
     if ($$self.$$.dirty[0] & /*actor*/
     134217728) {
-      $$invalidate(13, currentBg = actor.getFlag(MODULE_ID$z, "bg_base") || "");
+      $$invalidate(13, currentBg = actor.getFlag(MODULE_ID$A, "bg_base") || "");
     }
     if ($$self.$$.dirty[0] & /*equipmentSlots, selectedSlotId*/
     6) {
@@ -57397,7 +57434,7 @@ function create_fragment$_(ctx) {
     }
   };
 }
-const MODULE_ID$y = "multiversus-rpg";
+const MODULE_ID$z = "multiversus-rpg";
 function instance$_($$self, $$props, $$invalidate) {
   let survivalData;
   let pockets;
@@ -57543,7 +57580,7 @@ function instance$_($$self, $$props, $$invalidate) {
         if (data.qty > 0) newPockets[type][data.tier] -= data.qty;
       }
       await actor.update({
-        [`flags.${MODULE_ID$y}.survival_data.pockets`]: newPockets
+        [`flags.${MODULE_ID$z}.survival_data.pockets`]: newPockets
       });
     }
     const descHtml = simResult.stats.map((s) => `<p>${s}</p>`).join("");
@@ -57566,7 +57603,7 @@ function instance$_($$self, $$props, $$invalidate) {
           `
     };
     await actor.update({
-      [`flags.${MODULE_ID$y}.inventory`]: [...inventory, newItem]
+      [`flags.${MODULE_ID$z}.inventory`]: [...inventory, newItem]
     });
     const newBP = {
       id: foundry.utils.randomID(),
@@ -57598,7 +57635,7 @@ function instance$_($$self, $$props, $$invalidate) {
       }
       if (missing.length > 0) return ui.notifications.warn(`Faltam: ${missing.join(", ")}`);
       await actor.update({
-        [`flags.${MODULE_ID$y}.survival_data.pockets`]: newPockets
+        [`flags.${MODULE_ID$z}.survival_data.pockets`]: newPockets
       });
     }
     const newItem = {
@@ -57619,7 +57656,7 @@ function instance$_($$self, $$props, $$invalidate) {
           `
     };
     await actor.update({
-      [`flags.${MODULE_ID$y}.inventory`]: [...inventory, newItem]
+      [`flags.${MODULE_ID$z}.inventory`]: [...inventory, newItem]
     });
     ui.notifications.info(`${bp.name} forjado com sucesso!`);
   }
@@ -57639,7 +57676,7 @@ function instance$_($$self, $$props, $$invalidate) {
     newPockets[refType][refTier] -= 20;
     newPockets[refType][refTier + 1] = (newPockets[refType][refTier + 1] || 0) + 1;
     await actor.update({
-      [`flags.${MODULE_ID$y}.survival_data.pockets`]: newPockets
+      [`flags.${MODULE_ID$z}.survival_data.pockets`]: newPockets
     });
     ui.notifications.info("Refino concluído!");
   }
@@ -57695,7 +57732,7 @@ function instance$_($$self, $$props, $$invalidate) {
     var _a, _b, _c, _d, _e;
     if ($$self.$$.dirty[0] & /*actor*/
     1048576) {
-      $$invalidate(21, survivalData = ((_b = (_a = actor.flags) == null ? void 0 : _a[MODULE_ID$y]) == null ? void 0 : _b.survival_data) || {});
+      $$invalidate(21, survivalData = ((_b = (_a = actor.flags) == null ? void 0 : _a[MODULE_ID$z]) == null ? void 0 : _b.survival_data) || {});
     }
     if ($$self.$$.dirty[0] & /*survivalData*/
     2097152) {
@@ -57708,7 +57745,7 @@ function instance$_($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*actor*/
     1048576) {
-      inventory = ((_d = (_c = actor.flags) == null ? void 0 : _c[MODULE_ID$y]) == null ? void 0 : _d.inventory) || [];
+      inventory = ((_d = (_c = actor.flags) == null ? void 0 : _c[MODULE_ID$z]) == null ? void 0 : _d.inventory) || [];
     }
     if ($$self.$$.dirty[0] & /*simSlots*/
     2) {
@@ -57988,7 +58025,7 @@ function create_if_block_11$j(ctx) {
     }
   };
 }
-function create_else_block_3$8(ctx) {
+function create_else_block_3$9(ctx) {
   let equipmentpanel;
   let current;
   equipmentpanel = new EquipmentPanel({
@@ -58039,7 +58076,7 @@ function create_else_block_3$8(ctx) {
     }
   };
 }
-function create_if_block_9$n(ctx) {
+function create_if_block_9$o(ctx) {
   let div4;
   let div3;
   let div2;
@@ -58289,7 +58326,7 @@ function create_if_block_9$n(ctx) {
     }
   };
 }
-function create_if_block_10$l(ctx) {
+function create_if_block_10$m(ctx) {
   let i;
   return {
     c() {
@@ -58313,7 +58350,7 @@ function create_each_block_4$h(ctx) {
   let if_block = (
     /*i*/
     ctx[112] >= /*unlockedSlots*/
-    ctx[20] && create_if_block_10$l()
+    ctx[20] && create_if_block_10$m()
   );
   return {
     c() {
@@ -58337,7 +58374,7 @@ function create_each_block_4$h(ctx) {
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_10$l();
+          if_block = create_if_block_10$m();
           if_block.c();
           if_block.m(div, t);
         }
@@ -58760,7 +58797,7 @@ function create_if_block_5$w(ctx) {
       /*isGM*/
       ctx2[25]
     ) return create_if_block_6$v;
-    return create_else_block_1$r;
+    return create_else_block_1$s;
   }
   let current_block_type_1 = select_block_type_2(ctx);
   let if_block2 = current_block_type_1(ctx);
@@ -59153,7 +59190,7 @@ function create_if_block_7$u(ctx) {
     }
   };
 }
-function create_else_block_1$r(ctx) {
+function create_else_block_1$s(ctx) {
   let div1;
   let div0;
   let t0;
@@ -60515,7 +60552,7 @@ function create_fragment$Z(ctx) {
     ctx[16] && /*selectedItem*/
     ctx[16].stored && create_if_block_11$j(ctx)
   );
-  const if_block_creators = [create_if_block_9$n, create_else_block_3$8];
+  const if_block_creators = [create_if_block_9$o, create_else_block_3$9];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -61657,7 +61694,7 @@ function get_each_context_1$z(ctx, list, i) {
   child_ctx[87] = constants_0;
   return child_ctx;
 }
-function create_if_block_36$1(ctx) {
+function create_if_block_36$2(ctx) {
   let div3;
   let div2;
   let h3;
@@ -61864,25 +61901,25 @@ function create_if_block_2$J(ctx) {
   ctx[6][
     /*key*/
     ctx[83]
-  ].h_wiggle > 0) && create_if_block_32$1(ctx);
+  ].h_wiggle > 0) && create_if_block_32$2(ctx);
   let if_block1 = (
     /*canEdit*/
     ctx[17] && !/*isGM*/
-    ctx[18] && create_if_block_31$1(ctx)
+    ctx[18] && create_if_block_31$2(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
       /*isGM*/
       ctx2[18]
-    ) return create_if_block_30$1;
-    return create_else_block_3$7;
+    ) return create_if_block_30$2;
+    return create_else_block_3$8;
   }
   let current_block_type = select_block_type(ctx);
   let if_block2 = current_block_type(ctx);
   let if_block3 = (
     /*canEdit*/
     ctx[17] && !/*isGM*/
-    ctx[18] && create_if_block_29$2(ctx)
+    ctx[18] && create_if_block_29$3(ctx)
   );
   function click_handler_6() {
     return (
@@ -62058,7 +62095,7 @@ function create_if_block_2$J(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_32$1(ctx);
+          if_block0 = create_if_block_32$2(ctx);
           if_block0.c();
           if_block0.m(div4, t5);
         }
@@ -62074,7 +62111,7 @@ function create_if_block_2$J(ctx) {
         if (if_block1) {
           if_block1.p(ctx, dirty);
         } else {
-          if_block1 = create_if_block_31$1(ctx);
+          if_block1 = create_if_block_31$2(ctx);
           if_block1.c();
           if_block1.m(div3, t6);
         }
@@ -62091,7 +62128,7 @@ function create_if_block_2$J(ctx) {
         if (if_block3) {
           if_block3.p(ctx, dirty);
         } else {
-          if_block3 = create_if_block_29$2(ctx);
+          if_block3 = create_if_block_29$3(ctx);
           if_block3.c();
           if_block3.m(div3, null);
         }
@@ -62191,7 +62228,7 @@ function create_if_block_2$J(ctx) {
     }
   };
 }
-function create_if_block_32$1(ctx) {
+function create_if_block_32$2(ctx) {
   let div;
   let t0;
   let t1;
@@ -62200,21 +62237,21 @@ function create_if_block_32$1(ctx) {
     ctx[6][
       /*key*/
       ctx[83]
-    ].h_normal > 0 && create_if_block_35$1(ctx)
+    ].h_normal > 0 && create_if_block_35$2(ctx)
   );
   let if_block1 = (
     /*stats*/
     ctx[6][
       /*key*/
       ctx[83]
-    ].h_hard > 0 && create_if_block_34$1(ctx)
+    ].h_hard > 0 && create_if_block_34$2(ctx)
   );
   let if_block2 = (
     /*stats*/
     ctx[6][
       /*key*/
       ctx[83]
-    ].h_wiggle > 0 && create_if_block_33$1(ctx)
+    ].h_wiggle > 0 && create_if_block_33$2(ctx)
   );
   return {
     c() {
@@ -62245,7 +62282,7 @@ function create_if_block_32$1(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_35$1(ctx2);
+          if_block0 = create_if_block_35$2(ctx2);
           if_block0.c();
           if_block0.m(div, t0);
         }
@@ -62263,7 +62300,7 @@ function create_if_block_32$1(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_34$1(ctx2);
+          if_block1 = create_if_block_34$2(ctx2);
           if_block1.c();
           if_block1.m(div, t1);
         }
@@ -62281,7 +62318,7 @@ function create_if_block_32$1(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_33$1(ctx2);
+          if_block2 = create_if_block_33$2(ctx2);
           if_block2.c();
           if_block2.m(div, null);
         }
@@ -62300,7 +62337,7 @@ function create_if_block_32$1(ctx) {
     }
   };
 }
-function create_if_block_35$1(ctx) {
+function create_if_block_35$2(ctx) {
   let span;
   let t0;
   let t1_value = (
@@ -62338,7 +62375,7 @@ function create_if_block_35$1(ctx) {
     }
   };
 }
-function create_if_block_34$1(ctx) {
+function create_if_block_34$2(ctx) {
   let span;
   let t0;
   let t1_value = (
@@ -62376,7 +62413,7 @@ function create_if_block_34$1(ctx) {
     }
   };
 }
-function create_if_block_33$1(ctx) {
+function create_if_block_33$2(ctx) {
   let span;
   let t0;
   let t1_value = (
@@ -62414,7 +62451,7 @@ function create_if_block_33$1(ctx) {
     }
   };
 }
-function create_if_block_31$1(ctx) {
+function create_if_block_31$2(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -62452,7 +62489,7 @@ function create_if_block_31$1(ctx) {
     }
   };
 }
-function create_else_block_3$7(ctx) {
+function create_else_block_3$8(ctx) {
   let span;
   let t_value = (
     /*stats*/
@@ -62487,7 +62524,7 @@ function create_else_block_3$7(ctx) {
     }
   };
 }
-function create_if_block_30$1(ctx) {
+function create_if_block_30$2(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -62554,7 +62591,7 @@ function create_if_block_30$1(ctx) {
     }
   };
 }
-function create_if_block_29$2(ctx) {
+function create_if_block_29$3(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -62653,19 +62690,19 @@ function create_if_block_22$6(ctx) {
   let dispose;
   let if_block0 = (
     /*canEdit*/
-    ctx[17] && create_if_block_28$3(ctx)
+    ctx[17] && create_if_block_28$4(ctx)
   );
   let if_block1 = (
     /*canEdit*/
-    ctx[17] && create_if_block_27$3(ctx)
+    ctx[17] && create_if_block_27$4(ctx)
   );
   let if_block2 = (
     /*canEdit*/
-    ctx[17] && create_if_block_26$3(ctx)
+    ctx[17] && create_if_block_26$4(ctx)
   );
   let if_block3 = (
     /*canEdit*/
-    ctx[17] && create_if_block_25$4(ctx)
+    ctx[17] && create_if_block_25$5(ctx)
   );
   let if_block4 = (
     /*canEdit*/
@@ -62803,7 +62840,7 @@ function create_if_block_22$6(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_28$3(ctx);
+          if_block0 = create_if_block_28$4(ctx);
           if_block0.c();
           if_block0.m(div0, t4);
         }
@@ -62824,7 +62861,7 @@ function create_if_block_22$6(ctx) {
         if (if_block1) {
           if_block1.p(ctx, dirty);
         } else {
-          if_block1 = create_if_block_27$3(ctx);
+          if_block1 = create_if_block_27$4(ctx);
           if_block1.c();
           if_block1.m(div0, null);
         }
@@ -62839,7 +62876,7 @@ function create_if_block_22$6(ctx) {
         if (if_block2) {
           if_block2.p(ctx, dirty);
         } else {
-          if_block2 = create_if_block_26$3(ctx);
+          if_block2 = create_if_block_26$4(ctx);
           if_block2.c();
           if_block2.m(div2, t10);
         }
@@ -62860,7 +62897,7 @@ function create_if_block_22$6(ctx) {
         if (if_block3) {
           if_block3.p(ctx, dirty);
         } else {
-          if_block3 = create_if_block_25$4(ctx);
+          if_block3 = create_if_block_25$5(ctx);
           if_block3.c();
           if_block3.m(div2, null);
         }
@@ -62939,7 +62976,7 @@ function create_if_block_22$6(ctx) {
     }
   };
 }
-function create_if_block_28$3(ctx) {
+function create_if_block_28$4(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -62977,7 +63014,7 @@ function create_if_block_28$3(ctx) {
     }
   };
 }
-function create_if_block_27$3(ctx) {
+function create_if_block_27$4(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63015,7 +63052,7 @@ function create_if_block_27$3(ctx) {
     }
   };
 }
-function create_if_block_26$3(ctx) {
+function create_if_block_26$4(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63053,7 +63090,7 @@ function create_if_block_26$3(ctx) {
     }
   };
 }
-function create_if_block_25$4(ctx) {
+function create_if_block_25$5(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63317,7 +63354,7 @@ function create_else_block_2$f(ctx) {
     }
   };
 }
-function create_if_block_21$7(ctx) {
+function create_if_block_21$8(ctx) {
   let img;
   let img_src_value;
   return {
@@ -63345,7 +63382,7 @@ function create_if_block_21$7(ctx) {
     }
   };
 }
-function create_else_block_1$q(ctx) {
+function create_else_block_1$r(ctx) {
   let span;
   let t_value = (
     /*skill*/
@@ -63374,7 +63411,7 @@ function create_else_block_1$q(ctx) {
     }
   };
 }
-function create_if_block_20$7(ctx) {
+function create_if_block_20$8(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -63880,11 +63917,11 @@ function create_if_block_5$v(ctx) {
   );
   let if_block1 = (
     /*canEdit*/
-    ctx[17] && create_if_block_10$k(ctx)
+    ctx[17] && create_if_block_10$l(ctx)
   );
   let if_block2 = (
     /*canEdit*/
-    ctx[17] && create_if_block_9$m(ctx)
+    ctx[17] && create_if_block_9$n(ctx)
   );
   let if_block3 = (
     /*canEdit*/
@@ -64038,7 +64075,7 @@ function create_if_block_5$v(ctx) {
         if (if_block1) {
           if_block1.p(ctx, dirty);
         } else {
-          if_block1 = create_if_block_10$k(ctx);
+          if_block1 = create_if_block_10$l(ctx);
           if_block1.c();
           if_block1.m(div0, null);
         }
@@ -64053,7 +64090,7 @@ function create_if_block_5$v(ctx) {
         if (if_block2) {
           if_block2.p(ctx, dirty);
         } else {
-          if_block2 = create_if_block_9$m(ctx);
+          if_block2 = create_if_block_9$n(ctx);
           if_block2.c();
           if_block2.m(div2, t8);
         }
@@ -64185,7 +64222,7 @@ function create_if_block_11$i(ctx) {
     }
   };
 }
-function create_if_block_10$k(ctx) {
+function create_if_block_10$l(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -64223,7 +64260,7 @@ function create_if_block_10$k(ctx) {
     }
   };
 }
-function create_if_block_9$m(ctx) {
+function create_if_block_9$n(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -64402,7 +64439,7 @@ function create_each_block_1$z(ctx) {
     if (
       /*skill*/
       ctx2[86].img
-    ) return create_if_block_21$7;
+    ) return create_if_block_21$8;
     return create_else_block_2$f;
   }
   let current_block_type = select_block_type_1(ctx);
@@ -64423,8 +64460,8 @@ function create_each_block_1$z(ctx) {
       /*canEdit*/
       ctx2[17] && /*skill*/
       ctx2[86].isCustom
-    ) return create_if_block_20$7;
-    return create_else_block_1$q;
+    ) return create_if_block_20$8;
+    return create_else_block_1$r;
   }
   let current_block_type_1 = select_block_type_2(ctx);
   let if_block1 = current_block_type_1(ctx);
@@ -65083,7 +65120,7 @@ function create_fragment$Y(ctx) {
   let dispose;
   let if_block0 = (
     /*iconModalOpen*/
-    ctx[9] && create_if_block_36$1(ctx)
+    ctx[9] && create_if_block_36$2(ctx)
   );
   let each_value = ensure_array_like(
     /*statKeys*/
@@ -65258,7 +65295,7 @@ function create_fragment$Y(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_36$1(ctx2);
+          if_block0 = create_if_block_36$2(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div8, t0);
@@ -65432,7 +65469,7 @@ function create_fragment$Y(ctx) {
     }
   };
 }
-const MODULE_ID$x = "multiversus-rpg";
+const MODULE_ID$y = "multiversus-rpg";
 const BASE_POINTS_CAP = 150;
 function getSkillIcon(name) {
   const lower = name.toLowerCase();
@@ -65630,9 +65667,9 @@ function instance$Y($$self, $$props, $$invalidate) {
   async function saveToServer() {
     await actor.update(
       {
-        [`flags.${MODULE_ID$x}.stats`]: stats,
-        [`flags.${MODULE_ID$x}.skills`]: skills,
-        [`flags.${MODULE_ID$x}.statsCost`]: localCost
+        [`flags.${MODULE_ID$y}.stats`]: stats,
+        [`flags.${MODULE_ID$y}.skills`]: skills,
+        [`flags.${MODULE_ID$y}.statsCost`]: localCost
       },
       { render: false }
     );
@@ -65650,7 +65687,7 @@ function instance$Y($$self, $$props, $$invalidate) {
       if (!confirmed) return;
     }
     await actor.update({
-      [`flags.${MODULE_ID$x}.isStatsLocked`]: !isLocked
+      [`flags.${MODULE_ID$y}.isStatsLocked`]: !isLocked
     });
   }
   function toggleHyperDrawer(id) {
@@ -65924,21 +65961,21 @@ class StatsSkillsApp extends SvelteComponent {
     init(this, options, instance$Y, create_fragment$Y, safe_not_equal, { actor: 0, flags: 32, themeColor: 1 }, null, [-1, -1, -1]);
   }
 }
-const MODULE_ID$w = "multiversus-rpg";
+const MODULE_ID$x = "multiversus-rpg";
 const ROOT_FOLDER_NAME = "NEXUS // DATA";
 const NexusDatabase = {
   // Busca dados nativos do Foundry
   getData: () => {
     const rootFolder = game.folders.find((f) => f.name === ROOT_FOLDER_NAME && f.type === "JournalEntry");
-    const allFolders = game.folders.filter((f) => f.getFlag(MODULE_ID$w, "isNexus") === true);
-    const allItems = game.journal.filter((j) => j.getFlag(MODULE_ID$w, "isNexus") === true);
+    const allFolders = game.folders.filter((f) => f.getFlag(MODULE_ID$x, "isNexus") === true);
+    const allItems = game.journal.filter((j) => j.getFlag(MODULE_ID$x, "isNexus") === true);
     return { rootFolder, folders: allFolders, items: allItems };
   },
   createOrUpdate: async (data, isFolder = false) => {
     if (game.user.isGM) {
       return await NexusDatabase._handleCreateOrUpdate(data, isFolder, null);
     } else {
-      game.socket.emit(`module.${MODULE_ID$w}`, {
+      game.socket.emit(`module.${MODULE_ID$x}`, {
         type: "NEXUS_CREATE_UPDATE",
         data,
         isFolder,
@@ -65967,7 +66004,7 @@ const NexusDatabase = {
           name: data.name,
           type: "JournalEntry",
           folder: parentFolder,
-          flags: { [MODULE_ID$w]: { isNexus: true } }
+          flags: { [MODULE_ID$x]: { isNexus: true } }
         });
         ui.notifications.info(`Nexus: Pasta "${data.name}" criada.`);
       }
@@ -65980,7 +66017,7 @@ const NexusDatabase = {
             const page = journal.pages.contents[0];
             await page.update({
               text: { content: data.description },
-              flags: { [MODULE_ID$w]: { tags: data.tags, itemType: data.itemType, img: data.img } }
+              flags: { [MODULE_ID$x]: { tags: data.tags, itemType: data.itemType, img: data.img } }
             });
           }
           ui.notifications.info(`Nexus: "${data.name}" atualizado.`);
@@ -65990,13 +66027,13 @@ const NexusDatabase = {
           name: data.name,
           folder: parentFolder,
           ownership,
-          flags: { [MODULE_ID$w]: { isNexus: true } }
+          flags: { [MODULE_ID$x]: { isNexus: true } }
         });
         await JournalEntryPage.create({
           name: "Content",
           type: "text",
           text: { content: data.description || "" },
-          flags: { [MODULE_ID$w]: { tags: data.tags || "", itemType: data.itemType || "Doc", img: data.img || "" } }
+          flags: { [MODULE_ID$x]: { tags: data.tags || "", itemType: data.itemType || "Doc", img: data.img || "" } }
         }, { parent: journal });
         ui.notifications.info(`Nexus: "${data.name}" salvo.`);
       }
@@ -67095,7 +67132,7 @@ function create_each_block_4$g(ctx) {
     }
   };
 }
-function create_else_block_1$p(ctx) {
+function create_else_block_1$q(ctx) {
   let div1;
   let div0;
   let h4;
@@ -67205,7 +67242,7 @@ function create_else_block_1$p(ctx) {
     }
   };
 }
-function create_if_block_9$l(ctx) {
+function create_if_block_9$m(ctx) {
   let div2;
   let div1;
   let i;
@@ -67227,7 +67264,7 @@ function create_if_block_9$l(ctx) {
     ctx[53].tags && create_if_block_11$h(ctx)
   );
   let if_block1 = (game.user.isGM || /*item*/
-  ctx[52].isOwner) && create_if_block_10$j(ctx);
+  ctx[52].isOwner) && create_if_block_10$k(ctx);
   function click_handler_6() {
     return (
       /*click_handler_6*/
@@ -67300,7 +67337,7 @@ function create_if_block_9$l(ctx) {
         if (if_block1) {
           if_block1.p(ctx, dirty);
         } else {
-          if_block1 = create_if_block_10$j(ctx);
+          if_block1 = create_if_block_10$k(ctx);
           if_block1.c();
           if_block1.m(div2, t4);
         }
@@ -67392,7 +67429,7 @@ function create_if_block_11$h(ctx) {
     }
   };
 }
-function create_if_block_10$j(ctx) {
+function create_if_block_10$k(ctx) {
   let div;
   let button;
   let mounted;
@@ -67440,8 +67477,8 @@ function create_each_block_3$j(ctx) {
     if (
       /*flags*/
       ctx2[53].itemType === "Doc"
-    ) return create_if_block_9$l;
-    return create_else_block_1$p;
+    ) return create_if_block_9$m;
+    return create_else_block_1$q;
   }
   let current_block_type = select_block_type_2(ctx);
   let if_block = current_block_type(ctx);
@@ -68613,13 +68650,13 @@ class PlayerNexus extends SvelteComponent {
     init(this, options, instance$W, create_fragment$W, safe_not_equal, { themeStyle: 0, actor: 1 });
   }
 }
-const MODULE_ID$v = "multiversus-rpg";
+const MODULE_ID$w = "multiversus-rpg";
 const TestamentoDatabase = {
   // ========================================================================
   // BUSCA OS DADOS (Com inicialização segura)
   // ========================================================================
   getTestData: (actor) => {
-    return actor.getFlag(MODULE_ID$v, "nexus_codex") || {
+    return actor.getFlag(MODULE_ID$w, "nexus_codex") || {
       items: [],
       // Lista de todos os NPCs, Docs e Pastas
       memorial: {
@@ -68635,7 +68672,7 @@ const TestamentoDatabase = {
   // ========================================================================
   saveTestData: async (actor, data) => {
     await actor.update({
-      [`flags.${MODULE_ID$v}.nexus_codex`]: data
+      [`flags.${MODULE_ID$w}.nexus_codex`]: data
     }, { render: false });
   }
 };
@@ -69074,7 +69111,7 @@ function create_if_block_5$t(ctx) {
     }
   };
 }
-function create_else_block_1$o(ctx) {
+function create_else_block_1$p(ctx) {
   let div1;
   let t;
   let div0;
@@ -69600,7 +69637,7 @@ function create_fragment$V(ctx) {
       /*isEditing*/
       ctx2[3]
     ) return create_if_block_2$H;
-    return create_else_block_1$o;
+    return create_else_block_1$p;
   }
   let current_block_type_1 = select_block_type_1(ctx);
   let if_block2 = current_block_type_1(ctx);
@@ -70090,7 +70127,7 @@ function get_each_context_1$x(ctx, list, i) {
   child_ctx[42] = list[i];
   return child_ctx;
 }
-function create_if_block_25$3(ctx) {
+function create_if_block_25$4(ctx) {
   let div;
   let label0;
   let t1;
@@ -70426,7 +70463,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_21$6;
+    ) return create_if_block_21$7;
     return create_else_block_9;
   }
   let current_block_type = select_block_type_3(ctx);
@@ -70435,7 +70472,7 @@ function create_if_block_14$d(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_20$6;
+    ) return create_if_block_20$7;
     return create_else_block_8;
   }
   let current_block_type_1 = select_block_type_4(ctx);
@@ -70481,7 +70518,7 @@ function create_if_block_14$d(ctx) {
       /*isEditing*/
       ctx2[1]
     ) return create_if_block_15$c;
-    return create_else_block_3$6;
+    return create_else_block_3$7;
   }
   let current_block_type_6 = select_block_type_9(ctx);
   let if_block6 = current_block_type_6(ctx);
@@ -70708,7 +70745,7 @@ function create_else_block_9(ctx) {
     }
   };
 }
-function create_if_block_21$6(ctx) {
+function create_if_block_21$7(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70784,7 +70821,7 @@ function create_else_block_8(ctx) {
     }
   };
 }
-function create_if_block_20$6(ctx) {
+function create_if_block_20$7(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -71135,7 +71172,7 @@ function create_if_block_16$c(ctx) {
     }
   };
 }
-function create_else_block_3$6(ctx) {
+function create_else_block_3$7(ctx) {
   let div;
   let t_value = (
     /*draft*/
@@ -71211,7 +71248,7 @@ function create_if_block_15$c(ctx) {
     }
   };
 }
-function create_if_block_10$i(ctx) {
+function create_if_block_10$j(ctx) {
   let div3;
   let div0;
   let h30;
@@ -71239,7 +71276,7 @@ function create_if_block_10$i(ctx) {
       /*isEditing*/
       ctx2[1]
     ) return create_if_block_12$f;
-    return create_else_block_1$n;
+    return create_else_block_1$o;
   }
   let current_block_type_1 = select_block_type_11(ctx);
   let if_block1 = current_block_type_1(ctx);
@@ -71424,7 +71461,7 @@ function create_if_block_13$e(ctx) {
     }
   };
 }
-function create_else_block_1$n(ctx) {
+function create_else_block_1$o(ctx) {
   let div;
   let t_value = (
     /*draft*/
@@ -71583,7 +71620,7 @@ function create_if_block_6$r(ctx) {
   let div1_intro;
   let if_block0 = (
     /*isEditing*/
-    ctx[1] && create_if_block_9$k(ctx)
+    ctx[1] && create_if_block_9$l(ctx)
   );
   let each_value_1 = ensure_array_like(
     /*draft*/
@@ -71638,7 +71675,7 @@ function create_if_block_6$r(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_9$k(ctx2);
+          if_block0 = create_if_block_9$l(ctx2);
           if_block0.c();
           if_block0.m(div1, t0);
         }
@@ -71693,7 +71730,7 @@ function create_if_block_6$r(ctx) {
     }
   };
 }
-function create_if_block_9$k(ctx) {
+function create_if_block_9$l(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -72397,7 +72434,7 @@ function create_fragment$U(ctx) {
   let dispose;
   let if_block0 = (
     /*isEditing*/
-    ctx[1] && create_if_block_25$3(ctx)
+    ctx[1] && create_if_block_25$4(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
@@ -72433,7 +72470,7 @@ function create_fragment$U(ctx) {
   );
   let if_block5 = (
     /*activeTab*/
-    ctx[2] === "historia" && create_if_block_10$i(ctx)
+    ctx[2] === "historia" && create_if_block_10$j(ctx)
   );
   let if_block6 = (
     /*activeTab*/
@@ -72761,7 +72798,7 @@ function create_fragment$U(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_25$3(ctx2);
+          if_block0 = create_if_block_25$4(ctx2);
           if_block0.c();
           if_block0.m(div9, t18);
         }
@@ -72872,7 +72909,7 @@ function create_fragment$U(ctx) {
             transition_in(if_block5, 1);
           }
         } else {
-          if_block5 = create_if_block_10$i(ctx2);
+          if_block5 = create_if_block_10$j(ctx2);
           if_block5.c();
           transition_in(if_block5, 1);
           if_block5.m(div13, t40);
@@ -73308,11 +73345,11 @@ function create_if_block_11$f(ctx) {
     }
   };
 }
-function create_if_block_9$j(ctx) {
+function create_if_block_9$k(ctx) {
   let div;
   function select_block_type_3(ctx2, dirty) {
     if (!/*memorialUnlocked*/
-    ctx2[8]) return create_if_block_10$h;
+    ctx2[8]) return create_if_block_10$i;
     return create_else_block_2$b;
   }
   let current_block_type = select_block_type_3(ctx);
@@ -73629,7 +73666,7 @@ function create_else_block_2$b(ctx) {
     }
   };
 }
-function create_if_block_10$h(ctx) {
+function create_if_block_10$i(ctx) {
   let div1;
   let i0;
   let t0;
@@ -74373,7 +74410,7 @@ function create_if_block_2$F(ctx) {
     }
   };
 }
-function create_else_block_1$m(ctx) {
+function create_else_block_1$n(ctx) {
   let div4;
   let div3;
   let div0;
@@ -74742,7 +74779,7 @@ function create_each_block$D(key_1, ctx) {
       /*item*/
       ctx2[56].type === "npc"
     ) return create_if_block_4$x;
-    return create_else_block_1$m;
+    return create_else_block_1$n;
   }
   let current_block_type = select_block_type_2(ctx);
   let if_block = current_block_type(ctx);
@@ -74814,7 +74851,7 @@ function create_fragment$T(ctx) {
     if (
       /*activeTab*/
       ctx2[2] === "memorial"
-    ) return create_if_block_9$j;
+    ) return create_if_block_9$k;
   }
   let current_block_type = select_block_type(ctx);
   let if_block2 = current_block_type && current_block_type(ctx);
@@ -75681,7 +75718,7 @@ function get_each_context_5$c(ctx, list, i) {
   child_ctx[83] = list[i];
   return child_ctx;
 }
-function create_else_block_1$l(ctx) {
+function create_else_block_1$m(ctx) {
   let span;
   return {
     c() {
@@ -75787,7 +75824,7 @@ function create_each_block_5$c(ctx) {
         ctx2[83]
       ]
     ) return create_if_block_4$w;
-    return create_else_block_1$l;
+    return create_else_block_1$m;
   }
   let current_block_type = select_block_type(ctx);
   let if_block = current_block_type(ctx);
@@ -78241,14 +78278,14 @@ class BattlePassAdmin extends SvelteComponent {
     init(this, options, instance$R, create_fragment$R, safe_not_equal, {}, null, [-1, -1, -1]);
   }
 }
-const { window: window_1$5 } = globals;
-function create_if_block_8$m(ctx) {
+const { window: window_1$6 } = globals;
+function create_if_block_10$h(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.innerHTML = `<span>RENDER_ACTIVE</span>`;
-      attr(div, "class", "stamp active svelte-17r03qk");
+      attr(div, "class", "stamp active svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -78260,7 +78297,7 @@ function create_if_block_8$m(ctx) {
     }
   };
 }
-function create_if_block_7$o(ctx) {
+function create_if_block_9$j(ctx) {
   let div;
   let span0;
   let t1;
@@ -78277,9 +78314,9 @@ function create_if_block_7$o(ctx) {
         /*stockDisplay*/
         ctx[7]
       );
-      attr(span0, "class", "label svelte-17r03qk");
-      attr(span1, "class", "val stock svelte-17r03qk");
-      attr(div, "class", "data-row svelte-17r03qk");
+      attr(span0, "class", "label svelte-omvgck");
+      attr(span1, "class", "val stock svelte-omvgck");
+      attr(div, "class", "data-row svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -78303,13 +78340,13 @@ function create_if_block_7$o(ctx) {
     }
   };
 }
-function create_if_block_6$p(ctx) {
+function create_if_block_8$m(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "PREVIEW_MODE_ONLY";
-      attr(div, "class", "info-tag svelte-17r03qk");
+      attr(div, "class", "info-tag svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -78319,6 +78356,61 @@ function create_if_block_6$p(ctx) {
       if (detaching) {
         detach(div);
       }
+    }
+  };
+}
+function create_if_block_6$p(ctx) {
+  let show_if = (
+    /*item*/
+    ctx[0].price !== void 0 && /*item*/
+    ctx[0].price !== null && Number(
+      /*item*/
+      ctx[0].price
+    ) > 0
+  );
+  let t0;
+  let div;
+  let if_block = show_if && create_if_block_7$o(ctx);
+  return {
+    c() {
+      if (if_block) if_block.c();
+      t0 = space();
+      div = element("div");
+      div.innerHTML = `<i class="fas fa-bullhorn"></i> EM EXIBIÇÃO AO VIVO`;
+      attr(div, "class", "info-tag showcase-live-tag svelte-omvgck");
+    },
+    m(target, anchor) {
+      if (if_block) if_block.m(target, anchor);
+      insert(target, t0, anchor);
+      insert(target, div, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*item*/
+      1) show_if = /*item*/
+      ctx2[0].price !== void 0 && /*item*/
+      ctx2[0].price !== null && Number(
+        /*item*/
+        ctx2[0].price
+      ) > 0;
+      if (show_if) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+        } else {
+          if_block = create_if_block_7$o(ctx2);
+          if_block.c();
+          if_block.m(t0.parentNode, t0);
+        }
+      } else if (if_block) {
+        if_block.d(1);
+        if_block = null;
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(t0);
+        detach(div);
+      }
+      if (if_block) if_block.d(detaching);
     }
   };
 }
@@ -78398,9 +78490,9 @@ function create_if_block$O(ctx) {
       t4 = space();
       if_block.c();
       if_block_anchor = empty();
-      attr(span0, "class", "label svelte-17r03qk");
-      attr(span1, "class", "amount svelte-17r03qk");
-      attr(div, "class", "price-display svelte-17r03qk");
+      attr(span0, "class", "label svelte-omvgck");
+      attr(span1, "class", "amount svelte-omvgck");
+      attr(div, "class", "price-display svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -78438,13 +78530,57 @@ function create_if_block$O(ctx) {
     }
   };
 }
+function create_if_block_7$o(ctx) {
+  let div;
+  let span0;
+  let t1;
+  let span1;
+  let t2_value = (
+    /*item*/
+    ctx[0].price + ""
+  );
+  let t2;
+  let t3;
+  return {
+    c() {
+      div = element("div");
+      span0 = element("span");
+      span0.textContent = "VALOR_REFERÊNCIA:";
+      t1 = space();
+      span1 = element("span");
+      t2 = text(t2_value);
+      t3 = text(" NX");
+      attr(span0, "class", "label svelte-omvgck");
+      attr(span1, "class", "amount svelte-omvgck");
+      attr(div, "class", "price-display svelte-omvgck");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, span0);
+      append(div, t1);
+      append(div, span1);
+      append(span1, t2);
+      append(span1, t3);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*item*/
+      1 && t2_value !== (t2_value = /*item*/
+      ctx2[0].price + "")) set_data(t2, t2_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
 function create_else_block_2$a(ctx) {
   let button;
   return {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-check"></i> SYSTEM_ONLINE`;
-      attr(button, "class", "cyber-btn disabled svelte-17r03qk");
+      attr(button, "class", "cyber-btn disabled svelte-omvgck");
       button.disabled = true;
     },
     m(target, anchor) {
@@ -78465,7 +78601,7 @@ function create_if_block_4$v(ctx) {
       /*confirmMode*/
       ctx2[5] === "activate"
     ) return create_if_block_5$q;
-    return create_else_block_1$k;
+    return create_else_block_1$l;
   }
   let current_block_type = select_block_type_3(ctx);
   let if_block = current_block_type(ctx);
@@ -78504,7 +78640,7 @@ function create_if_block_3$B(ctx) {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-palette"></i> TEMA ATIVO (NO ESTOQUE)`;
-      attr(button, "class", "cyber-btn disabled svelte-17r03qk");
+      attr(button, "class", "cyber-btn disabled svelte-omvgck");
       button.disabled = true;
       set_style(button, "border-color", "#38bdf8");
       set_style(button, "color", "#38bdf8");
@@ -78522,7 +78658,7 @@ function create_if_block_3$B(ctx) {
     }
   };
 }
-function create_else_block_1$k(ctx) {
+function create_else_block_1$l(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -78530,7 +78666,7 @@ function create_else_block_1$k(ctx) {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-power-off"></i> RENDER_ITEM`;
-      attr(button, "class", "cyber-btn activate svelte-17r03qk");
+      attr(button, "class", "cyber-btn activate svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, button, anchor);
@@ -78574,14 +78710,14 @@ function create_if_block_5$q(ctx) {
       t3 = space();
       button1 = element("button");
       button1.textContent = "[ NO ]";
-      attr(div0, "class", "confirm-prompt svelte-17r03qk");
-      attr(button0, "class", "cyber-btn activate svelte-17r03qk");
+      attr(div0, "class", "confirm-prompt svelte-omvgck");
+      attr(button0, "class", "cyber-btn activate svelte-omvgck");
       set_style(button0, "border-color", "#00ff41");
       set_style(button0, "color", "#00ff41");
-      attr(button1, "class", "cyber-btn disabled svelte-17r03qk");
+      attr(button1, "class", "cyber-btn disabled svelte-omvgck");
       set_style(button1, "color", "#ff3333");
       set_style(button1, "border-color", "#ff3333");
-      attr(div1, "class", "confirm-actions svelte-17r03qk");
+      attr(div1, "class", "confirm-actions svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -78628,7 +78764,7 @@ function create_else_block$C(ctx) {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-shopping-cart"></i> EXECUTE_TRANSACTION`;
-      attr(button, "class", "cyber-btn buy svelte-17r03qk");
+      attr(button, "class", "cyber-btn buy svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, button, anchor);
@@ -78672,14 +78808,14 @@ function create_if_block_1$I(ctx) {
       t3 = space();
       button1 = element("button");
       button1.textContent = "[ NO ]";
-      attr(div0, "class", "confirm-prompt svelte-17r03qk");
-      attr(button0, "class", "cyber-btn activate svelte-17r03qk");
+      attr(div0, "class", "confirm-prompt svelte-omvgck");
+      attr(button0, "class", "cyber-btn activate svelte-omvgck");
       set_style(button0, "border-color", "#00ff41");
       set_style(button0, "color", "#00ff41");
-      attr(button1, "class", "cyber-btn disabled svelte-17r03qk");
+      attr(button1, "class", "cyber-btn disabled svelte-omvgck");
       set_style(button1, "color", "#ff3333");
       set_style(button1, "border-color", "#ff3333");
-      attr(div1, "class", "confirm-actions svelte-17r03qk");
+      attr(div1, "class", "confirm-actions svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -78728,6 +78864,11 @@ function create_fragment$Q(ctx) {
   let header;
   let div2;
   let span0;
+  let t2_value = (
+    /*mode*/
+    ctx[2] === "showcase" ? "📢 EXIBIÇÃO_AO_VIVO::" : "Running_Process::"
+  );
+  let t2;
   let t3;
   let span1;
   let t4_value = (
@@ -78804,11 +78945,11 @@ function create_fragment$Q(ctx) {
   let if_block0 = (
     /*isRendered*/
     ctx[8] && /*mode*/
-    ctx[2] === "inventory" && create_if_block_8$m()
+    ctx[2] === "inventory" && create_if_block_10$h()
   );
   let if_block1 = (
     /*mode*/
-    ctx[2] === "shop" && create_if_block_7$o(ctx)
+    ctx[2] === "shop" && create_if_block_9$j(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
@@ -78821,8 +78962,12 @@ function create_fragment$Q(ctx) {
     ) return create_if_block_2$D;
     if (
       /*mode*/
-      ctx2[2] === "view"
+      ctx2[2] === "showcase"
     ) return create_if_block_6$p;
+    if (
+      /*mode*/
+      ctx2[2] === "view"
+    ) return create_if_block_8$m;
   }
   let current_block_type = select_block_type(ctx);
   let if_block2 = current_block_type && current_block_type(ctx);
@@ -78837,7 +78982,7 @@ function create_fragment$Q(ctx) {
       header = element("header");
       div2 = element("div");
       span0 = element("span");
-      span0.textContent = "Running_Process::";
+      t2 = text(t2_value);
       t3 = space();
       span1 = element("span");
       t4 = text(t4_value);
@@ -78892,41 +79037,41 @@ function create_fragment$Q(ctx) {
       div11 = element("div");
       t29 = space();
       div13 = element("div");
-      attr(div0, "class", "bg-grid svelte-17r03qk");
-      attr(div1, "class", "scanline svelte-17r03qk");
-      attr(span0, "class", "icon svelte-17r03qk");
-      attr(span1, "class", "item-name svelte-17r03qk");
-      attr(div2, "class", "title-block svelte-17r03qk");
-      attr(button, "class", "close-btn svelte-17r03qk");
-      attr(header, "class", "svelte-17r03qk");
+      attr(div0, "class", "bg-grid svelte-omvgck");
+      attr(div1, "class", "scanline svelte-omvgck");
+      attr(span0, "class", "icon svelte-omvgck");
+      attr(span1, "class", "item-name svelte-omvgck");
+      attr(div2, "class", "title-block svelte-omvgck");
+      attr(button, "class", "close-btn svelte-omvgck");
+      attr(header, "class", "svelte-omvgck");
       if (!src_url_equal(img.src, img_src_value = /*item*/
       ctx[0].img)) attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*item*/
       ctx[0].name);
-      attr(img, "class", "svelte-17r03qk");
-      attr(div3, "class", "crt-overlay svelte-17r03qk");
-      attr(div4, "class", "holo-frame svelte-17r03qk");
-      attr(span2, "class", "label svelte-17r03qk");
-      attr(span3, "class", "val svelte-17r03qk");
-      attr(div5, "class", "data-row svelte-17r03qk");
-      attr(span4, "class", "label svelte-17r03qk");
-      attr(span5, "class", "val svelte-17r03qk");
+      attr(img, "class", "svelte-omvgck");
+      attr(div3, "class", "crt-overlay svelte-omvgck");
+      attr(div4, "class", "holo-frame svelte-omvgck");
+      attr(span2, "class", "label svelte-omvgck");
+      attr(span3, "class", "val svelte-omvgck");
+      attr(div5, "class", "data-row svelte-omvgck");
+      attr(span4, "class", "label svelte-omvgck");
+      attr(span5, "class", "val svelte-omvgck");
       set_style(span5, "color", "var(--th)");
-      attr(div6, "class", "data-row svelte-17r03qk");
-      attr(span6, "class", "label svelte-17r03qk");
-      attr(span7, "class", "val gold svelte-17r03qk");
-      attr(div7, "class", "data-row svelte-17r03qk");
-      attr(span8, "class", "label svelte-17r03qk");
-      attr(span9, "class", "val xp svelte-17r03qk");
-      attr(div8, "class", "data-row svelte-17r03qk");
-      attr(div9, "class", "data-table svelte-17r03qk");
-      attr(div10, "class", "actions-area svelte-17r03qk");
-      attr(aside, "class", "svelte-17r03qk");
-      attr(div11, "class", "html-renderer svelte-17r03qk");
-      attr(main, "class", "svelte-17r03qk");
-      attr(div12, "class", "window-body svelte-17r03qk");
-      attr(div13, "class", "resize-handle svelte-17r03qk");
-      attr(div14, "class", "item-window svelte-17r03qk");
+      attr(div6, "class", "data-row svelte-omvgck");
+      attr(span6, "class", "label svelte-omvgck");
+      attr(span7, "class", "val gold svelte-omvgck");
+      attr(div7, "class", "data-row svelte-omvgck");
+      attr(span8, "class", "label svelte-omvgck");
+      attr(span9, "class", "val xp svelte-omvgck");
+      attr(div8, "class", "data-row svelte-omvgck");
+      attr(div9, "class", "data-table svelte-omvgck");
+      attr(div10, "class", "actions-area svelte-omvgck");
+      attr(aside, "class", "svelte-omvgck");
+      attr(div11, "class", "html-renderer svelte-omvgck");
+      attr(main, "class", "svelte-omvgck");
+      attr(div12, "class", "window-body svelte-omvgck");
+      attr(div13, "class", "resize-handle svelte-omvgck");
+      attr(div14, "class", "item-window svelte-omvgck");
       set_style(
         div14,
         "left",
@@ -78945,7 +79090,7 @@ function create_fragment$Q(ctx) {
         /*themeColor*/
         ctx[1]
       );
-      attr(div15, "class", "window-overlay svelte-17r03qk");
+      attr(div15, "class", "window-overlay svelte-omvgck");
     },
     m(target, anchor) {
       insert(target, div15, anchor);
@@ -78957,6 +79102,7 @@ function create_fragment$Q(ctx) {
       append(div14, header);
       append(header, div2);
       append(div2, span0);
+      append(span0, t2);
       append(div2, t3);
       append(div2, span1);
       append(span1, t4);
@@ -79012,13 +79158,13 @@ function create_fragment$Q(ctx) {
       if (!mounted) {
         dispose = [
           listen(
-            window_1$5,
+            window_1$6,
             "mousemove",
             /*onMove*/
             ctx[12]
           ),
           listen(
-            window_1$5,
+            window_1$6,
             "mouseup",
             /*stopDrag*/
             ctx[11]
@@ -79050,6 +79196,9 @@ function create_fragment$Q(ctx) {
       }
     },
     p(ctx2, [dirty]) {
+      if ((!current || dirty & /*mode*/
+      4) && t2_value !== (t2_value = /*mode*/
+      ctx2[2] === "showcase" ? "📢 EXIBIÇÃO_AO_VIVO::" : "Running_Process::")) set_data(t2, t2_value);
       if ((!current || dirty & /*item*/
       1) && t4_value !== (t4_value = /*item*/
       ctx2[0].name.toUpperCase() + "")) set_data(t4, t4_value);
@@ -79070,7 +79219,7 @@ function create_fragment$Q(ctx) {
       ) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_8$m();
+          if_block0 = create_if_block_10$h();
           if_block0.c();
           if_block0.m(div4, null);
         }
@@ -79091,7 +79240,7 @@ function create_fragment$Q(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_7$o(ctx2);
+          if_block1 = create_if_block_9$j(ctx2);
           if_block1.c();
           if_block1.m(div9, t19);
         }
@@ -80240,7 +80389,7 @@ function create_each_block_1$u(ctx) {
     }
   };
 }
-function create_else_block_1$j(ctx) {
+function create_else_block_1$k(ctx) {
   let button;
   let button_disabled_value;
   let button_style_value;
@@ -80458,10 +80607,10 @@ function create_each_block$B(ctx) {
       /*isFuture*/
       ctx2[34]
     ) return create_if_block_1$H;
-    return create_else_block_1$j;
+    return create_else_block_1$k;
   }
   function select_block_ctx(ctx2, type) {
-    if (type === create_else_block_1$j) return get_else_ctx$1(ctx2);
+    if (type === create_else_block_1$k) return get_else_ctx$1(ctx2);
     return ctx2;
   }
   let current_block_type = select_block_type_1(ctx);
@@ -80670,7 +80819,7 @@ function create_fragment$P(ctx) {
     }
   };
 }
-const MODULE_ID$u = "multiversus-rpg";
+const MODULE_ID$v = "multiversus-rpg";
 function instance$P($$self, $$props, $$invalidate) {
   let currentStyle;
   let { actor } = $$props;
@@ -80732,17 +80881,17 @@ function instance$P($$self, $$props, $$invalidate) {
     $$invalidate(3, rewardsMap = PassSystem.getRewardsMap());
     const sId = season.id || "Season01_PASS";
     const claimFlag = "claimedRewards_" + sId;
-    let userClaimed = game.user.getFlag(MODULE_ID$u, claimFlag);
+    let userClaimed = game.user.getFlag(MODULE_ID$v, claimFlag);
     if (!userClaimed && sId === "Season01_PASS") {
-      userClaimed = game.user.getFlag(MODULE_ID$u, "claimedRewards") || [];
+      userClaimed = game.user.getFlag(MODULE_ID$v, "claimedRewards") || [];
     }
     userClaimed = userClaimed || [];
     let maxClaimed = [...userClaimed];
     game.actors.forEach((a) => {
       if (a.isOwner) {
-        let actorClaimed = a.getFlag(MODULE_ID$u, claimFlag);
+        let actorClaimed = a.getFlag(MODULE_ID$v, claimFlag);
         if (!actorClaimed && sId === "Season01_PASS") {
-          actorClaimed = a.getFlag(MODULE_ID$u, "claimedRewards") || [];
+          actorClaimed = a.getFlag(MODULE_ID$v, "claimedRewards") || [];
         }
         actorClaimed = actorClaimed || [];
         if (actorClaimed.length > maxClaimed.length) {
@@ -80752,9 +80901,9 @@ function instance$P($$self, $$props, $$invalidate) {
     });
     claimed = maxClaimed;
     if (maxClaimed.length > userClaimed.length) {
-      await game.user.setFlag(MODULE_ID$u, claimFlag, maxClaimed);
+      await game.user.setFlag(MODULE_ID$v, claimFlag, maxClaimed);
       if (sId === "Season01_PASS") {
-        await game.user.setFlag(MODULE_ID$u, "claimedRewards", maxClaimed);
+        await game.user.setFlag(MODULE_ID$v, "claimedRewards", maxClaimed);
       }
       console.log(`[NEXUS PASS] Progresso sincronizado para ${game.user.name} (${sId}).`);
     }
@@ -80844,9 +80993,9 @@ function instance$P($$self, $$props, $$invalidate) {
     $$invalidate(10, claimingWeeks = { ...claimingWeeks, [weekIdx]: true });
     try {
       const claimFlag = "claimedRewards_" + sId;
-      let liveClaimed = game.user.getFlag(MODULE_ID$u, claimFlag);
+      let liveClaimed = game.user.getFlag(MODULE_ID$v, claimFlag);
       if (!liveClaimed && sId === "Season01_PASS") {
-        liveClaimed = game.user.getFlag(MODULE_ID$u, "claimedRewards") || [];
+        liveClaimed = game.user.getFlag(MODULE_ID$v, "claimedRewards") || [];
       }
       const mergedClaimed = Array.from(/* @__PURE__ */ new Set([...Array.isArray(liveClaimed) ? liveClaimed : [], ...claimed]));
       const weekData = rewardsMap[weekIdx];
@@ -80869,9 +81018,9 @@ function instance$P($$self, $$props, $$invalidate) {
       }
       let deliveredCount = 0;
       claimed = newClaimed;
-      await game.user.setFlag(MODULE_ID$u, claimFlag, newClaimed);
+      await game.user.setFlag(MODULE_ID$v, claimFlag, newClaimed);
       if (sId === "Season01_PASS") {
-        await game.user.setFlag(MODULE_ID$u, "claimedRewards", newClaimed);
+        await game.user.setFlag(MODULE_ID$v, "claimedRewards", newClaimed);
       }
       try {
         const audioHelper = ((_a = foundry == null ? void 0 : foundry.audio) == null ? void 0 : _a.AudioHelper) || globalThis.AudioHelper;
@@ -80901,9 +81050,9 @@ function instance$P($$self, $$props, $$invalidate) {
       } catch (deliverErr) {
         if (deliveredCount === 0) {
           claimed = mergedClaimed;
-          await game.user.setFlag(MODULE_ID$u, claimFlag, mergedClaimed);
+          await game.user.setFlag(MODULE_ID$v, claimFlag, mergedClaimed);
           if (sId === "Season01_PASS") {
-            await game.user.setFlag(MODULE_ID$u, "claimedRewards", mergedClaimed);
+            await game.user.setFlag(MODULE_ID$v, "claimedRewards", mergedClaimed);
           }
         }
         throw deliverErr;
@@ -80975,7 +81124,7 @@ class BattlePassApp extends SvelteComponent {
     init(this, options, instance$P, create_fragment$P, safe_not_equal, { actor: 0 }, null, [-1, -1]);
   }
 }
-const MODULE_ID$t = "multiversus-rpg";
+const MODULE_ID$u = "multiversus-rpg";
 const BOARDS_SETTING = "bondBoardsCatalog";
 const CASTELO_CACHE_SETTING = "casteloNpcCache";
 const ATLAS_SETTING = "mvAtlasData";
@@ -81149,8 +81298,8 @@ function clone(obj) {
 const BondsDossierDB = {
   init() {
     if (!game.settings) return;
-    if (!game.settings.settings.has(`${MODULE_ID$t}.${CASTELO_CACHE_SETTING}`)) {
-      game.settings.register(MODULE_ID$t, CASTELO_CACHE_SETTING, {
+    if (!game.settings.settings.has(`${MODULE_ID$u}.${CASTELO_CACHE_SETTING}`)) {
+      game.settings.register(MODULE_ID$u, CASTELO_CACHE_SETTING, {
         name: "Cache de Retratos do Castelo Invertido",
         scope: "world",
         config: false,
@@ -81158,8 +81307,8 @@ const BondsDossierDB = {
         default: {}
       });
     }
-    if (!game.settings.settings.has(`${MODULE_ID$t}.${BOARDS_SETTING}`)) {
-      game.settings.register(MODULE_ID$t, BOARDS_SETTING, {
+    if (!game.settings.settings.has(`${MODULE_ID$u}.${BOARDS_SETTING}`)) {
+      game.settings.register(MODULE_ID$u, BOARDS_SETTING, {
         name: "Catálogo de Quadros de Vínculos e Dossiês",
         scope: "world",
         config: false,
@@ -81187,7 +81336,7 @@ const BondsDossierDB = {
       };
     });
     try {
-      await game.settings.set(MODULE_ID$t, CASTELO_CACHE_SETTING, cache);
+      await game.settings.set(MODULE_ID$u, CASTELO_CACHE_SETTING, cache);
     } catch (e) {
       console.warn("BondsDossierDB | Não foi possível atualizar casteloNpcCache:", e);
     }
@@ -81196,7 +81345,7 @@ const BondsDossierDB = {
     var _a;
     let saved = {};
     try {
-      saved = game.settings.get(MODULE_ID$t, BOARDS_SETTING) || {};
+      saved = game.settings.get(MODULE_ID$u, BOARDS_SETTING) || {};
     } catch {
       saved = {};
     }
@@ -81216,21 +81365,21 @@ const BondsDossierDB = {
     if (!((_a = game.user) == null ? void 0 : _a.isGM) || !(board == null ? void 0 : board.id)) return;
     const cleanId = board.id.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
     if (!cleanId) return;
-    const saved = clone(game.settings.get(MODULE_ID$t, BOARDS_SETTING) || {});
+    const saved = clone(game.settings.get(MODULE_ID$u, BOARDS_SETTING) || {});
     saved[cleanId] = { ...clone(board), id: cleanId };
-    await game.settings.set(MODULE_ID$t, BOARDS_SETTING, saved);
+    await game.settings.set(MODULE_ID$u, BOARDS_SETTING, saved);
     Hooks.callAll("nexusBondBoardsUpdated");
   },
   async deleteOrResetBoard(boardId) {
     var _a;
     if (!((_a = game.user) == null ? void 0 : _a.isGM) || !boardId) return;
-    const saved = clone(game.settings.get(MODULE_ID$t, BOARDS_SETTING) || {});
+    const saved = clone(game.settings.get(MODULE_ID$u, BOARDS_SETTING) || {});
     if (DEFAULT_BOARDS[boardId]) {
       delete saved[boardId];
     } else {
       delete saved[boardId];
     }
-    await game.settings.set(MODULE_ID$t, BOARDS_SETTING, saved);
+    await game.settings.set(MODULE_ID$u, BOARDS_SETTING, saved);
     Hooks.callAll("nexusBondBoardsUpdated");
   },
   canActorUseBoard(board, actor, user = game.user) {
@@ -81240,11 +81389,11 @@ const BondsDossierDB = {
     const mode = board.accessMode || "all";
     if (mode === "gm") return false;
     if (mode === "all") return true;
-    const actorTheme = ((_c = (_b = (_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$t]) == null ? void 0 : _b.sheetConfig) == null ? void 0 : _c.theme) || "terminal";
+    const actorTheme = ((_c = (_b = (_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$u]) == null ? void 0 : _b.sheetConfig) == null ? void 0 : _c.theme) || "terminal";
     if (mode === "themes") {
       const themes = Array.isArray(board.allowedThemes) ? board.allowedThemes : [];
       if (themes.includes(actorTheme)) return true;
-      if (board.legacyFlagKey && ((_d = actor == null ? void 0 : actor.getFlag(MODULE_ID$t, board.legacyFlagKey)) == null ? void 0 : _d.length) > 0) return true;
+      if (board.legacyFlagKey && ((_d = actor == null ? void 0 : actor.getFlag(MODULE_ID$u, board.legacyFlagKey)) == null ? void 0 : _d.length) > 0) return true;
       return false;
     }
     if (mode === "actors") {
@@ -81268,7 +81417,7 @@ const BondsDossierDB = {
   getSearchableEntities() {
     const map = /* @__PURE__ */ new Map();
     try {
-      const cache = game.settings.get(MODULE_ID$t, CASTELO_CACHE_SETTING) || {};
+      const cache = game.settings.get(MODULE_ID$u, CASTELO_CACHE_SETTING) || {};
       Object.values(cache).forEach((c) => {
         if (!(c == null ? void 0 : c.name)) return;
         map.set(c.name.toLowerCase().trim(), {
@@ -81283,7 +81432,7 @@ const BondsDossierDB = {
     } catch {
     }
     try {
-      const atlas = game.settings.get(MODULE_ID$t, ATLAS_SETTING) || {};
+      const atlas = game.settings.get(MODULE_ID$u, ATLAS_SETTING) || {};
       const atlasNpcs = Array.isArray(atlas.npcs) ? atlas.npcs : [];
       const atlasPlayers = Array.isArray(atlas.players) ? atlas.players : [];
       const atlasFactions = Array.isArray(atlas.factions) ? atlas.factions : [];
@@ -81381,9 +81530,9 @@ const BondsDossierDB = {
     if (!actor || !board) return [];
     let rawList = null;
     if (board.legacyFlagKey) {
-      rawList = actor.getFlag(MODULE_ID$t, board.legacyFlagKey);
+      rawList = actor.getFlag(MODULE_ID$u, board.legacyFlagKey);
     } else {
-      const allCustom = actor.getFlag(MODULE_ID$t, "customBondBoards") || {};
+      const allCustom = actor.getFlag(MODULE_ID$u, "customBondBoards") || {};
       rawList = allCustom[board.id];
     }
     if (!Array.isArray(rawList) || rawList.length === 0) {
@@ -81419,11 +81568,11 @@ const BondsDossierDB = {
       return item;
     });
     if (board.legacyFlagKey) {
-      await actor.setFlag(MODULE_ID$t, board.legacyFlagKey, serialized);
+      await actor.setFlag(MODULE_ID$u, board.legacyFlagKey, serialized);
     } else {
-      const allCustom = clone(actor.getFlag(MODULE_ID$t, "customBondBoards") || {});
+      const allCustom = clone(actor.getFlag(MODULE_ID$u, "customBondBoards") || {});
       allCustom[board.id] = serialized;
-      await actor.setFlag(MODULE_ID$t, "customBondBoards", allCustom);
+      await actor.setFlag(MODULE_ID$u, "customBondBoards", allCustom);
     }
   }
 };
@@ -81650,7 +81799,7 @@ function create_each_block_5$b(key_1, ctx) {
     }
   };
 }
-function create_else_block_1$i(ctx) {
+function create_else_block_1$j(ctx) {
   let div;
   return {
     c() {
@@ -83419,7 +83568,7 @@ function create_fragment$O(ctx) {
       /*activeBoard*/
       ctx2[4]
     ) return create_if_block_2$B;
-    return create_else_block_1$i;
+    return create_else_block_1$j;
   }
   let current_block_type = select_block_type(ctx);
   let if_block1 = current_block_type(ctx);
@@ -87828,7 +87977,7 @@ function create_if_block_6$l(ctx) {
     }
   };
 }
-function create_else_block_1$h(ctx) {
+function create_else_block_1$i(ctx) {
   let i;
   return {
     c() {
@@ -88397,7 +88546,7 @@ function create_fragment$L(ctx) {
       /*theme*/
       ctx2[4] === "dark"
     ) return create_if_block_5$m;
-    return create_else_block_1$h;
+    return create_else_block_1$i;
   }
   let current_block_type = select_block_type(ctx);
   let if_block1 = current_block_type(ctx);
@@ -92887,7 +93036,7 @@ function create_if_block_14$b(ctx) {
     }
   };
 }
-function create_else_block_3$5(ctx) {
+function create_else_block_3$6(ctx) {
   let t_value = (
     /*news*/
     ctx[74].dateGame + ""
@@ -93074,7 +93223,7 @@ function create_each_block$w(key_1, ctx) {
       /*news*/
       ctx2[74].type === "book"
     ) return create_if_block_12$b;
-    return create_else_block_3$5;
+    return create_else_block_3$6;
   }
   let current_block_type = select_block_type_2(ctx);
   let if_block0 = current_block_type(ctx);
@@ -93281,7 +93430,7 @@ function create_if_block_4$p(ctx) {
     /*selectedNews*/
     ctx[3].audio && create_if_block_6$j(ctx)
   );
-  const if_block_creators = [create_if_block_5$k, create_else_block_1$g];
+  const if_block_creators = [create_if_block_5$k, create_else_block_1$h];
   const if_blocks = [];
   function select_block_type_4(ctx2, dirty) {
     if (
@@ -93502,7 +93651,7 @@ function create_if_block_7$j(ctx) {
     }
   };
 }
-function create_else_block_1$g(ctx) {
+function create_else_block_1$h(ctx) {
   let div3;
   let div0;
   let t0;
@@ -96727,7 +96876,7 @@ function create_fragment$H(ctx) {
     }
   };
 }
-const MODULE_ID$s = "multiversus-rpg";
+const MODULE_ID$t = "multiversus-rpg";
 function lockedAction() {
   ui.notifications.warn("ACESSO NEGADO: Módulo não instalado ou nível insuficiente.");
 }
@@ -96746,15 +96895,15 @@ function instance$H($$self, $$props, $$invalidate) {
   let currentThemeId = "default";
   let customThemeColor = "#00ff41";
   try {
-    VIDEO_PATH = game.settings.get(MODULE_ID$s, "openingVideoUrl") || "";
-    MUSIC_PATH = game.settings.get(MODULE_ID$s, "openingMusicUrl") || "";
-    skipVideoPref = game.settings.get(MODULE_ID$s, "skipOpeningVideo");
-    skipLoginPref = game.settings.get(MODULE_ID$s, "skipLoginAnim");
-    currentThemeId = game.settings.get(MODULE_ID$s, "menuTheme") || "default";
-    if (game.settings.settings.has(`${MODULE_ID$s}.customThemeColor`)) {
-      customThemeColor = game.settings.get(MODULE_ID$s, "customThemeColor");
+    VIDEO_PATH = game.settings.get(MODULE_ID$t, "openingVideoUrl") || "";
+    MUSIC_PATH = game.settings.get(MODULE_ID$t, "openingMusicUrl") || "";
+    skipVideoPref = game.settings.get(MODULE_ID$t, "skipOpeningVideo");
+    skipLoginPref = game.settings.get(MODULE_ID$t, "skipLoginAnim");
+    currentThemeId = game.settings.get(MODULE_ID$t, "menuTheme") || "default";
+    if (game.settings.settings.has(`${MODULE_ID$t}.customThemeColor`)) {
+      customThemeColor = game.settings.get(MODULE_ID$t, "customThemeColor");
     } else {
-      customThemeColor = localStorage.getItem(`${MODULE_ID$s}-custom-color`) || "#00ff41";
+      customThemeColor = localStorage.getItem(`${MODULE_ID$t}-custom-color`) || "#00ff41";
     }
   } catch (e) {
     console.warn("NEXUS | Algumas settings não foram encontradas. Usando padrões.", e);
@@ -96905,18 +97054,18 @@ function instance$H($$self, $$props, $$invalidate) {
   async function changeTheme(id) {
     $$invalidate(0, currentThemeId = id);
     try {
-      await game.settings.set(MODULE_ID$s, "menuTheme", id);
+      await game.settings.set(MODULE_ID$t, "menuTheme", id);
     } catch (e) {
     }
   }
   async function handleCustomColorChange() {
     $$invalidate(0, currentThemeId = "custom");
     try {
-      if (game.settings.settings.has(`${MODULE_ID$s}.customThemeColor`)) {
-        await game.settings.set(MODULE_ID$s, "customThemeColor", customThemeColor);
+      if (game.settings.settings.has(`${MODULE_ID$t}.customThemeColor`)) {
+        await game.settings.set(MODULE_ID$t, "customThemeColor", customThemeColor);
       }
-      localStorage.setItem(`${MODULE_ID$s}-custom-color`, customThemeColor);
-      await game.settings.set(MODULE_ID$s, "menuTheme", "custom");
+      localStorage.setItem(`${MODULE_ID$t}-custom-color`, customThemeColor);
+      await game.settings.set(MODULE_ID$t, "menuTheme", "custom");
     } catch (e) {
     }
   }
@@ -96924,11 +97073,11 @@ function instance$H($$self, $$props, $$invalidate) {
     try {
       if (setting === "video") {
         $$invalidate(3, skipVideoPref = value);
-        await game.settings.set(MODULE_ID$s, "skipOpeningVideo", value);
+        await game.settings.set(MODULE_ID$t, "skipOpeningVideo", value);
       }
       if (setting === "login") {
         $$invalidate(4, skipLoginPref = value);
-        await game.settings.set(MODULE_ID$s, "skipLoginAnim", value);
+        await game.settings.set(MODULE_ID$t, "skipLoginAnim", value);
       }
     } catch (e) {
     }
@@ -97088,19 +97237,20 @@ class NexusOpening extends Application {
     return super.close(options);
   }
 }
+const { window: window_1$5 } = globals;
 function get_each_context_1$n(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[32] = list[i];
+  child_ctx[34] = i;
+  return child_ctx;
+}
+function get_each_context$t(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[29] = list[i];
   child_ctx[31] = i;
   return child_ctx;
 }
-function get_each_context$t(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[26] = list[i];
-  child_ctx[28] = i;
-  return child_ctx;
-}
-function create_else_block_1$f(ctx) {
+function create_else_block_1$g(ctx) {
   let div3;
   let header;
   let div0;
@@ -97133,7 +97283,7 @@ function create_else_block_1$f(ctx) {
   function select_block_type_2(ctx2, dirty) {
     if (
       /*activeApp*/
-      ctx2[5] === null
+      ctx2[6] === null
     ) return 0;
     return 1;
   }
@@ -97192,7 +97342,7 @@ function create_else_block_1$f(ctx) {
           button,
           "click",
           /*openNexusMenu*/
-          ctx[14]
+          ctx[15]
         );
         mounted = true;
       }
@@ -97266,18 +97416,18 @@ function create_if_block$E(ctx) {
   let t5;
   let t6_value = (
     /*loginState*/
-    ctx[3] === "idle" ? "SISTEMA BLOQUEADO" : "PROCESSANDO LOGIN..."
+    ctx[4] === "idle" ? "SISTEMA BLOQUEADO" : "PROCESSANDO LOGIN..."
   );
   let t6;
   let t7;
   let if_block0 = (
     /*loginState*/
-    ctx[3] === "verifying" && create_if_block_3$t()
+    ctx[4] === "verifying" && create_if_block_3$t()
   );
   function select_block_type_1(ctx2, dirty) {
     if (
       /*loginState*/
-      ctx2[3] === "idle"
+      ctx2[4] === "idle"
     ) return create_if_block_1$z;
     return create_else_block$v;
   }
@@ -97313,7 +97463,7 @@ function create_if_block$E(ctx) {
         div1,
         "scanning",
         /*loginState*/
-        ctx[3] === "verifying"
+        ctx[4] === "verifying"
       );
       attr(h1, "class", "svelte-12hdxgq");
       attr(div2, "class", "login-info svelte-12hdxgq");
@@ -97348,7 +97498,7 @@ function create_if_block$E(ctx) {
       }
       if (
         /*loginState*/
-        ctx2[3] === "verifying"
+        ctx2[4] === "verifying"
       ) {
         if (if_block0) ;
         else {
@@ -97361,20 +97511,20 @@ function create_if_block$E(ctx) {
         if_block0 = null;
       }
       if (dirty[0] & /*loginState*/
-      8) {
+      16) {
         toggle_class(
           div1,
           "scanning",
           /*loginState*/
-          ctx2[3] === "verifying"
+          ctx2[4] === "verifying"
         );
       }
       if (dirty[0] & /*actor*/
       1 && t3_value !== (t3_value = /*actor*/
       ctx2[0].name.toUpperCase() + "")) set_data(t3, t3_value);
       if (dirty[0] & /*loginState*/
-      8 && t6_value !== (t6_value = /*loginState*/
-      ctx2[3] === "idle" ? "SISTEMA BLOQUEADO" : "PROCESSANDO LOGIN...")) set_data(t6, t6_value);
+      16 && t6_value !== (t6_value = /*loginState*/
+      ctx2[4] === "idle" ? "SISTEMA BLOQUEADO" : "PROCESSANDO LOGIN...")) set_data(t6, t6_value);
       if (current_block_type === (current_block_type = select_block_type_1(ctx2)) && if_block1) {
         if_block1.p(ctx2, dirty);
       } else {
@@ -97429,57 +97579,57 @@ function create_else_block_2$7(ctx) {
     create_if_block_14$a,
     create_if_block_15$9,
     create_if_block_16$9,
-    create_else_block_3$4
+    create_else_block_3$5
   ];
   const if_blocks = [];
   function select_block_type_3(ctx2, dirty) {
     if (
       /*activeApp*/
-      ctx2[5] === "combat"
+      ctx2[6] === "combat"
     ) return 0;
     if (
       /*activeApp*/
-      ctx2[5] === "profile"
+      ctx2[6] === "profile"
     ) return 1;
     if (
       /*activeApp*/
-      ctx2[5] === "settings"
+      ctx2[6] === "settings"
     ) return 2;
     if (
       /*activeApp*/
-      ctx2[5] === "survival"
+      ctx2[6] === "survival"
     ) return 3;
     if (
       /*activeApp*/
-      ctx2[5] === "archives"
+      ctx2[6] === "archives"
     ) return 4;
     if (
       /*activeApp*/
-      ctx2[5] === "testamento"
+      ctx2[6] === "testamento"
     ) return 5;
     if (
       /*activeApp*/
-      ctx2[5] === "bonds"
+      ctx2[6] === "bonds"
     ) return 6;
     if (
       /*activeApp*/
-      ctx2[5] === "base"
+      ctx2[6] === "base"
     ) return 7;
     if (
       /*activeApp*/
-      ctx2[5] === "powers"
+      ctx2[6] === "powers"
     ) return 8;
     if (
       /*activeApp*/
-      ctx2[5] === "inv"
+      ctx2[6] === "inv"
     ) return 9;
     if (
       /*activeApp*/
-      ctx2[5] === "stats"
+      ctx2[6] === "stats"
     ) return 10;
     if (
       /*activeApp*/
-      ctx2[5] === "battlepass"
+      ctx2[6] === "battlepass"
     ) return 11;
     return 12;
   }
@@ -97496,7 +97646,7 @@ function create_else_block_2$7(ctx) {
       t1 = text("run/");
       t2 = text(
         /*activeApp*/
-        ctx[5]
+        ctx[6]
       );
       t3 = text(".exe");
       t4 = space();
@@ -97534,17 +97684,17 @@ function create_else_block_2$7(ctx) {
           button,
           "click",
           /*click_handler_1*/
-          ctx[20]
+          ctx[21]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (!current || dirty[0] & /*activeApp*/
-      32) set_data(
+      64) set_data(
         t2,
         /*activeApp*/
-        ctx2[5]
+        ctx2[6]
       );
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type_3(ctx2);
@@ -97591,7 +97741,7 @@ function create_if_block_4$n(ctx) {
   let div_class_value;
   let each_value_1 = ensure_array_like(
     /*desktopIcons*/
-    ctx[16]
+    ctx[17]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_1.length; i += 1) {
@@ -97604,12 +97754,12 @@ function create_if_block_4$n(ctx) {
         each_blocks[i].c();
       }
       attr(div, "class", div_class_value = "desktop-grid layout-" + /*iconLayout*/
-      ctx[10] + " svelte-12hdxgq");
+      ctx[11] + " svelte-12hdxgq");
       attr(
         div,
         "data-icon-layout",
         /*iconLayout*/
-        ctx[10]
+        ctx[11]
       );
     },
     m(target, anchor) {
@@ -97621,11 +97771,11 @@ function create_if_block_4$n(ctx) {
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*iconLayout, desktopIcons, customIconPositions, activeApp*/
-      67104) {
+      if (dirty[0] & /*desktopIcons, iconLayout, customIconPositions, activeApp*/
+      134208) {
         each_value_1 = ensure_array_like(
           /*desktopIcons*/
-          ctx2[16]
+          ctx2[17]
         );
         let i;
         for (i = 0; i < each_value_1.length; i += 1) {
@@ -97644,17 +97794,17 @@ function create_if_block_4$n(ctx) {
         each_blocks.length = each_value_1.length;
       }
       if (dirty[0] & /*iconLayout*/
-      1024 && div_class_value !== (div_class_value = "desktop-grid layout-" + /*iconLayout*/
-      ctx2[10] + " svelte-12hdxgq")) {
+      2048 && div_class_value !== (div_class_value = "desktop-grid layout-" + /*iconLayout*/
+      ctx2[11] + " svelte-12hdxgq")) {
         attr(div, "class", div_class_value);
       }
       if (dirty[0] & /*iconLayout*/
-      1024) {
+      2048) {
         attr(
           div,
           "data-icon-layout",
           /*iconLayout*/
-          ctx2[10]
+          ctx2[11]
         );
       }
     },
@@ -97668,7 +97818,7 @@ function create_if_block_4$n(ctx) {
     }
   };
 }
-function create_else_block_3$4(ctx) {
+function create_else_block_3$5(ctx) {
   let div;
   return {
     c() {
@@ -97747,7 +97897,7 @@ function create_if_block_15$9(ctx) {
       ),
       system: (
         /*system*/
-        ctx[13]
+        ctx[14]
       ),
       flags: (
         /*flags*/
@@ -97755,7 +97905,7 @@ function create_if_block_15$9(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[11]
+        ctx[12]
       )
     }
   });
@@ -97773,14 +97923,14 @@ function create_if_block_15$9(ctx) {
       1) statsskillsapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*system*/
-      8192) statsskillsapp_changes.system = /*system*/
-      ctx2[13];
+      16384) statsskillsapp_changes.system = /*system*/
+      ctx2[14];
       if (dirty[0] & /*flags*/
       2) statsskillsapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      2048) statsskillsapp_changes.themeColor = /*themeColor*/
-      ctx2[11];
+      4096) statsskillsapp_changes.themeColor = /*themeColor*/
+      ctx2[12];
       statsskillsapp.$set(statsskillsapp_changes);
     },
     i(local) {
@@ -97812,7 +97962,7 @@ function create_if_block_14$a(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[11]
+        ctx[12]
       )
     }
   });
@@ -97833,8 +97983,8 @@ function create_if_block_14$a(ctx) {
       2) inventoryapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      2048) inventoryapp_changes.themeColor = /*themeColor*/
-      ctx2[11];
+      4096) inventoryapp_changes.themeColor = /*themeColor*/
+      ctx2[12];
       inventoryapp.$set(inventoryapp_changes);
     },
     i(local) {
@@ -97866,7 +98016,7 @@ function create_if_block_13$a(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[11]
+        ctx[12]
       )
     }
   });
@@ -97887,8 +98037,8 @@ function create_if_block_13$a(ctx) {
       2) poderesapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      2048) poderesapp_changes.themeColor = /*themeColor*/
-      ctx2[11];
+      4096) poderesapp_changes.themeColor = /*themeColor*/
+      ctx2[12];
       poderesapp.$set(poderesapp_changes);
     },
     i(local) {
@@ -97963,7 +98113,7 @@ function create_if_block_11$b(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[11]
+        ctx[12]
       )
     }
   });
@@ -97981,8 +98131,8 @@ function create_if_block_11$b(ctx) {
       1) bondsdossierapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*themeColor*/
-      2048) bondsdossierapp_changes.themeColor = /*themeColor*/
-      ctx2[11];
+      4096) bondsdossierapp_changes.themeColor = /*themeColor*/
+      ctx2[12];
       bondsdossierapp.$set(bondsdossierapp_changes);
     },
     i(local) {
@@ -98014,7 +98164,7 @@ function create_if_block_10$c(ctx) {
       ),
       themeStyle: (
         /*cssString*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -98035,8 +98185,8 @@ function create_if_block_10$c(ctx) {
       2) testamentoapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*cssString*/
-      4096) testamentoapp_changes.themeStyle = /*cssString*/
-      ctx2[12];
+      8192) testamentoapp_changes.themeStyle = /*cssString*/
+      ctx2[13];
       testamentoapp.$set(testamentoapp_changes);
     },
     i(local) {
@@ -98104,7 +98254,7 @@ function create_if_block_8$f(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[11]
+        ctx[12]
       )
     }
   });
@@ -98125,8 +98275,8 @@ function create_if_block_8$f(ctx) {
       2) survivalapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      2048) survivalapp_changes.themeColor = /*themeColor*/
-      ctx2[11];
+      4096) survivalapp_changes.themeColor = /*themeColor*/
+      ctx2[12];
       survivalapp.$set(survivalapp_changes);
     },
     i(local) {
@@ -98161,7 +98311,7 @@ function create_if_block_7$h(ctx) {
   settingsapp.$on(
     "close",
     /*close_handler*/
-    ctx[21]
+    ctx[22]
   );
   return {
     c() {
@@ -98206,7 +98356,7 @@ function create_if_block_6$h(ctx) {
       ),
       system: (
         /*system*/
-        ctx[13]
+        ctx[14]
       ),
       flags: (
         /*flags*/
@@ -98214,7 +98364,7 @@ function create_if_block_6$h(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[11]
+        ctx[12]
       )
     }
   });
@@ -98232,14 +98382,14 @@ function create_if_block_6$h(ctx) {
       1) profileapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*system*/
-      8192) profileapp_changes.system = /*system*/
-      ctx2[13];
+      16384) profileapp_changes.system = /*system*/
+      ctx2[14];
       if (dirty[0] & /*flags*/
       2) profileapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      2048) profileapp_changes.themeColor = /*themeColor*/
-      ctx2[11];
+      4096) profileapp_changes.themeColor = /*themeColor*/
+      ctx2[12];
       profileapp.$set(profileapp_changes);
     },
     i(local) {
@@ -98267,11 +98417,11 @@ function create_if_block_5$i(ctx) {
       ),
       system: (
         /*system*/
-        ctx[13]
+        ctx[14]
       ),
       themeColor: (
         /*themeColor*/
-        ctx[11]
+        ctx[12]
       )
     }
   });
@@ -98289,11 +98439,11 @@ function create_if_block_5$i(ctx) {
       1) combatapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*system*/
-      8192) combatapp_changes.system = /*system*/
-      ctx2[13];
+      16384) combatapp_changes.system = /*system*/
+      ctx2[14];
       if (dirty[0] & /*themeColor*/
-      2048) combatapp_changes.themeColor = /*themeColor*/
-      ctx2[11];
+      4096) combatapp_changes.themeColor = /*themeColor*/
+      ctx2[12];
       combatapp.$set(combatapp_changes);
     },
     i(local) {
@@ -98326,9 +98476,9 @@ function create_each_block_1$n(ctx) {
   function click_handler() {
     return (
       /*click_handler*/
-      ctx[19](
+      ctx[20](
         /*icon*/
-        ctx[29]
+        ctx[32]
       )
     );
   }
@@ -98343,32 +98493,44 @@ function create_each_block_1$n(ctx) {
       div2 = element("div");
       span = element("span");
       span.textContent = `${/*icon*/
-      ctx[29].label}`;
+      ctx[32].label}`;
       t3 = space();
       attr(i, "class", "fas " + /*icon*/
-      ctx[29].icon + " svelte-12hdxgq");
+      ctx[32].icon + " svelte-12hdxgq");
       attr(div0, "class", "glitch-effect");
       attr(div1, "class", "icon-frame svelte-12hdxgq");
       attr(span, "class", "icon-label svelte-12hdxgq");
       attr(div2, "class", "label-box svelte-12hdxgq");
+      attr(
+        button,
+        "id",
+        /*icon*/
+        ctx[32].domId || void 0
+      );
       attr(button, "class", "icon-btn svelte-12hdxgq");
       attr(button, "style", button_style_value = getIconLayoutStyle(
         /*iconLayout*/
-        ctx[10],
+        ctx[11],
         /*idx*/
-        ctx[31],
+        ctx[34],
         /*desktopIcons*/
-        ctx[16].length,
+        ctx[17].length,
         /*icon*/
-        ctx[29].id,
+        ctx[32].id,
         /*customIconPositions*/
-        ctx[9]
+        ctx[10]
       ));
+      toggle_class(
+        button,
+        "mv-atlas-app-icon",
+        /*icon*/
+        ctx[32].id === "central"
+      );
       toggle_class(
         button,
         "danger",
         /*icon*/
-        ctx[29].id === "shutdown"
+        ctx[32].id === "shutdown"
       );
     },
     m(target, anchor) {
@@ -98389,17 +98551,17 @@ function create_each_block_1$n(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*iconLayout, customIconPositions*/
-      1536 && button_style_value !== (button_style_value = getIconLayoutStyle(
+      3072 && button_style_value !== (button_style_value = getIconLayoutStyle(
         /*iconLayout*/
-        ctx[10],
+        ctx[11],
         /*idx*/
-        ctx[31],
+        ctx[34],
         /*desktopIcons*/
-        ctx[16].length,
+        ctx[17].length,
         /*icon*/
-        ctx[29].id,
+        ctx[32].id,
         /*customIconPositions*/
-        ctx[9]
+        ctx[10]
       ))) {
         attr(button, "style", button_style_value);
       }
@@ -98437,7 +98599,7 @@ function create_else_block$v(ctx) {
   let t1;
   let if_block = (
     /*loginState*/
-    ctx[3] === "verifying" && create_if_block_2$v()
+    ctx[4] === "verifying" && create_if_block_2$v()
   );
   return {
     c() {
@@ -98447,14 +98609,14 @@ function create_else_block$v(ctx) {
       span = element("span");
       t1 = text(
         /*bootText*/
-        ctx[4]
+        ctx[5]
       );
       attr(span, "class", "boot-text");
       toggle_class(
         span,
         "success",
         /*loginState*/
-        ctx[3] === "welcome"
+        ctx[4] === "welcome"
       );
       attr(div, "class", "boot-sequence");
     },
@@ -98468,7 +98630,7 @@ function create_else_block$v(ctx) {
     p(ctx2, dirty) {
       if (
         /*loginState*/
-        ctx2[3] === "verifying"
+        ctx2[4] === "verifying"
       ) {
         if (if_block) ;
         else {
@@ -98481,18 +98643,18 @@ function create_else_block$v(ctx) {
         if_block = null;
       }
       if (dirty[0] & /*bootText*/
-      16) set_data(
+      32) set_data(
         t1,
         /*bootText*/
-        ctx2[4]
+        ctx2[5]
       );
       if (dirty[0] & /*loginState*/
-      8) {
+      16) {
         toggle_class(
           span,
           "success",
           /*loginState*/
-          ctx2[3] === "welcome"
+          ctx2[4] === "welcome"
         );
       }
     },
@@ -98510,9 +98672,9 @@ function create_if_block_1$z(ctx) {
   let div1;
   let t1_value = (
     /*inputBuffer*/
-    ctx[6].length < 6 ? (
+    ctx[7].length < 6 ? (
       /*savedPassword*/
-      ctx[7] ? "INSIRA SENHA" : "DEFINA ACESSO TEMPORÁRIO"
+      ctx[8] ? "INSIRA SENHA" : "DEFINA ACESSO TEMPORÁRIO"
     ) : "[ PRESSIONE ENTER ]"
   );
   let t1;
@@ -98546,7 +98708,7 @@ function create_if_block_1$z(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*inputBuffer*/
-      64) {
+      128) {
         each_value = ensure_array_like(Array(6));
         let i;
         for (i = 0; i < each_value.length; i += 1) {
@@ -98565,10 +98727,10 @@ function create_if_block_1$z(ctx) {
         each_blocks.length = each_value.length;
       }
       if (dirty[0] & /*inputBuffer, savedPassword*/
-      192 && t1_value !== (t1_value = /*inputBuffer*/
-      ctx2[6].length < 6 ? (
+      384 && t1_value !== (t1_value = /*inputBuffer*/
+      ctx2[7].length < 6 ? (
         /*savedPassword*/
-        ctx2[7] ? "INSIRA SENHA" : "DEFINA ACESSO TEMPORÁRIO"
+        ctx2[8] ? "INSIRA SENHA" : "DEFINA ACESSO TEMPORÁRIO"
       ) : "[ PRESSIONE ENTER ]")) set_data(t1, t1_value);
     },
     d(detaching) {
@@ -98602,8 +98764,8 @@ function create_each_block$t(ctx) {
   let div;
   let t0_value = (
     /*i*/
-    ctx[28] < /*inputBuffer*/
-    ctx[6].length ? "●" : ""
+    ctx[31] < /*inputBuffer*/
+    ctx[7].length ? "●" : ""
   );
   let t0;
   let t1;
@@ -98617,8 +98779,8 @@ function create_each_block$t(ctx) {
         div,
         "filled",
         /*i*/
-        ctx[28] < /*inputBuffer*/
-        ctx[6].length
+        ctx[31] < /*inputBuffer*/
+        ctx[7].length
       );
     },
     m(target, anchor) {
@@ -98628,17 +98790,17 @@ function create_each_block$t(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*inputBuffer*/
-      64 && t0_value !== (t0_value = /*i*/
-      ctx2[28] < /*inputBuffer*/
-      ctx2[6].length ? "●" : "")) set_data(t0, t0_value);
+      128 && t0_value !== (t0_value = /*i*/
+      ctx2[31] < /*inputBuffer*/
+      ctx2[7].length ? "●" : "")) set_data(t0, t0_value);
       if (dirty[0] & /*inputBuffer*/
-      64) {
+      128) {
         toggle_class(
           div,
           "filled",
           /*i*/
-          ctx2[28] < /*inputBuffer*/
-          ctx2[6].length
+          ctx2[31] < /*inputBuffer*/
+          ctx2[7].length
         );
       }
     },
@@ -98682,12 +98844,12 @@ function create_fragment$G(ctx) {
   let current;
   let mounted;
   let dispose;
-  const if_block_creators = [create_if_block$E, create_else_block_1$f];
+  const if_block_creators = [create_if_block$E, create_else_block_1$g];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
       /*loginState*/
-      ctx2[3] !== "logged_in"
+      ctx2[4] !== "logged_in"
     ) return 0;
     return 1;
   }
@@ -98732,7 +98894,7 @@ function create_fragment$G(ctx) {
       attr(div7, "class", "corner-decor bottom-right svelte-12hdxgq");
       attr(div8, "class", "wallpaper-layer svelte-12hdxgq");
       set_style(div8, "background-image", "url('" + /*wallpaperURL*/
-      ctx[8] + "')");
+      ctx[9] + "')");
       attr(div9, "class", "grid-layer svelte-12hdxgq");
       attr(div10, "class", "scanlines svelte-12hdxgq");
       attr(div11, "class", "vignette svelte-12hdxgq");
@@ -98743,7 +98905,7 @@ function create_fragment$G(ctx) {
         div13,
         "style",
         /*cssString*/
-        ctx[12]
+        ctx[13]
       );
     },
     m(target, anchor) {
@@ -98774,22 +98936,23 @@ function create_fragment$G(ctx) {
       append(div12, div11);
       append(div12, t11);
       if_blocks[current_block_type_index].m(div12, null);
+      ctx[23](div13);
       current = true;
       if (!mounted) {
         dispose = listen(
-          window,
+          window_1$5,
           "keydown",
           /*handleKeydown*/
-          ctx[15]
+          ctx[16]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (!current || dirty[0] & /*wallpaperURL*/
-      256) {
+      512) {
         set_style(div8, "background-image", "url('" + /*wallpaperURL*/
-        ctx2[8] + "')");
+        ctx2[9] + "')");
       }
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type(ctx2);
@@ -98817,12 +98980,12 @@ function create_fragment$G(ctx) {
         attr(div13, "class", div13_class_value);
       }
       if (!current || dirty[0] & /*cssString*/
-      4096) {
+      8192) {
         attr(
           div13,
           "style",
           /*cssString*/
-          ctx2[12]
+          ctx2[13]
         );
       }
     },
@@ -98840,12 +99003,13 @@ function create_fragment$G(ctx) {
         detach(div13);
       }
       if_blocks[current_block_type_index].d();
+      ctx[23](null);
       mounted = false;
       dispose();
     }
   };
 }
-const MODULE_ID$r = "multiversus-rpg";
+const MODULE_ID$s = "multiversus-rpg";
 function getIconLayoutStyle(layout, idx, total, iconId = "", customMap = {}) {
   if (layout === "custom" && iconId && (customMap == null ? void 0 : customMap[iconId])) {
     const pt = customMap[iconId];
@@ -98895,7 +99059,8 @@ function getIconLayoutStyle(layout, idx, total, iconId = "", customMap = {}) {
       { x: "min(325px, 39%)", y: "-156px" },
       { x: "min(360px, 42%)", y: "-52px" },
       { x: "min(360px, 42%)", y: "52px" },
-      { x: "min(325px, 39%)", y: "156px" }
+      { x: "min(325px, 39%)", y: "156px" },
+      { x: "0px", y: "205px" }
     ];
     let pt;
     if (idx < 5) pt = starTips[idx];
@@ -98926,30 +99091,44 @@ function instance$G($$self, $$props, $$invalidate) {
   let { actor } = $$props;
   const isGM = game.user.isGM;
   let themeRevision = 0;
+  let rootTerminalEl = null;
   onMount(() => {
     CustomThemeDB.syncAll();
-    $$invalidate(17, themeRevision++, themeRevision);
+    $$invalidate(18, themeRevision++, themeRevision);
     const hookId = Hooks.on("updateActor", (doc, changes) => {
       if (doc.id === actor.id) {
-        if (doc.flags[MODULE_ID$r]) {
-          $$invalidate(1, flags = { ...doc.flags[MODULE_ID$r] });
+        if (doc.flags[MODULE_ID$s]) {
+          $$invalidate(1, flags = { ...doc.flags[MODULE_ID$s] });
         }
       }
     });
     const themeHookId = Hooks.on("nexusThemesUpdated", () => {
-      $$invalidate(17, themeRevision++, themeRevision);
+      $$invalidate(18, themeRevision++, themeRevision);
     });
     return () => {
       Hooks.off("updateActor", hookId);
       Hooks.off("nexusThemesUpdated", themeHookId);
     };
   });
-  let loginState = isGM || actor.getFlag(MODULE_ID$r, "sheetConfig.fastBoot") === true ? "logged_in" : "idle";
+  let loginState = isGM || actor.getFlag(MODULE_ID$s, "sheetConfig.fastBoot") === true ? "logged_in" : "idle";
   let bootText = "";
   let activeApp = null;
   let inputBuffer = "";
   function closeSystem() {
     actor.sheet.close();
+  }
+  function openCentralAtlas() {
+    if (typeof window.openMVAtlas === "function") {
+      window.openMVAtlas({
+        actor,
+        rootEl: rootTerminalEl,
+        forcePlayerMode: !isGM
+      });
+      return;
+    }
+    const fallbackBtn = document.querySelector("#mv-atlas-btn, .at31-open-btn");
+    if (fallbackBtn) fallbackBtn.click();
+    else ui.notifications.warn("Central Multiversus ainda está inicializando.");
   }
   function openNexusMenu() {
     try {
@@ -98961,15 +99140,15 @@ function instance$G($$self, $$props, $$invalidate) {
     }
   }
   function startLoginSequence() {
-    $$invalidate(3, loginState = "verifying");
-    $$invalidate(4, bootText = "VERIFICANDO CREDENCIAIS...");
+    $$invalidate(4, loginState = "verifying");
+    $$invalidate(5, bootText = "VERIFICANDO CREDENCIAIS...");
     setTimeout(
       () => {
-        $$invalidate(3, loginState = "welcome");
-        $$invalidate(4, bootText = `BEM-VINDO, ${actor.name.toUpperCase()}.`);
+        $$invalidate(4, loginState = "welcome");
+        $$invalidate(5, bootText = `BEM-VINDO, ${actor.name.toUpperCase()}.`);
         setTimeout(
           () => {
-            $$invalidate(3, loginState = "logged_in");
+            $$invalidate(4, loginState = "logged_in");
           },
           1500
         );
@@ -98984,7 +99163,7 @@ function instance$G($$self, $$props, $$invalidate) {
         if (inputBuffer === savedPassword) {
           startLoginSequence();
         } else {
-          $$invalidate(6, inputBuffer = "");
+          $$invalidate(7, inputBuffer = "");
           ui.notifications.warn(">> ACESSO NEGADO: CÓDIGO INVÁLIDO");
         }
       } else {
@@ -98994,12 +99173,19 @@ function instance$G($$self, $$props, $$invalidate) {
         );
       }
     } else if (e.key === "Backspace") {
-      $$invalidate(6, inputBuffer = inputBuffer.slice(0, -1));
+      $$invalidate(7, inputBuffer = inputBuffer.slice(0, -1));
     } else if (e.key.length === 1 && inputBuffer.length < 6) {
-      $$invalidate(6, inputBuffer += e.key);
+      $$invalidate(7, inputBuffer += e.key);
     }
   }
   const desktopIcons = [
+    {
+      id: "central",
+      domId: "nexus-atlas-mundi-btn",
+      icon: "fa-globe-americas",
+      label: "CENTRAL",
+      action: openCentralAtlas
+    },
     {
       id: "combat",
       icon: "fa-crosshairs",
@@ -99067,9 +99253,15 @@ function instance$G($$self, $$props, $$invalidate) {
       action: closeSystem
     }
   ];
-  const click_handler = (icon) => icon.action ? icon.action() : $$invalidate(5, activeApp = icon.id);
-  const click_handler_1 = () => $$invalidate(5, activeApp = null);
-  const close_handler = () => $$invalidate(5, activeApp = null);
+  const click_handler = (icon) => icon.action ? icon.action() : $$invalidate(6, activeApp = icon.id);
+  const click_handler_1 = () => $$invalidate(6, activeApp = null);
+  const close_handler = () => $$invalidate(6, activeApp = null);
+  function div13_binding($$value) {
+    binding_callbacks[$$value ? "unshift" : "push"](() => {
+      rootTerminalEl = $$value;
+      $$invalidate(3, rootTerminalEl);
+    });
+  }
   $$self.$$set = ($$props2) => {
     if ("actor" in $$props2) $$invalidate(0, actor = $$props2.actor);
   };
@@ -99077,11 +99269,11 @@ function instance$G($$self, $$props, $$invalidate) {
     var _a, _b, _c, _d, _e, _f, _g, _h;
     if ($$self.$$.dirty[0] & /*actor*/
     1) {
-      $$invalidate(1, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$r]) || {});
+      $$invalidate(1, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$s]) || {});
     }
     if ($$self.$$.dirty[0] & /*actor*/
     1) {
-      $$invalidate(13, system = (actor == null ? void 0 : actor.system) || {});
+      $$invalidate(14, system = (actor == null ? void 0 : actor.system) || {});
     }
     if ($$self.$$.dirty[0] & /*flags*/
     2) {
@@ -99089,14 +99281,14 @@ function instance$G($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*flags*/
     2) {
-      $$invalidate(7, savedPassword = ((_c = flags.sheetConfig) == null ? void 0 : _c.password) || "");
+      $$invalidate(8, savedPassword = ((_c = flags.sheetConfig) == null ? void 0 : _c.password) || "");
     }
     if ($$self.$$.dirty[0] & /*flags*/
     2) {
-      $$invalidate(18, activeThemeKey = ((_d = flags.sheetConfig) == null ? void 0 : _d.theme) || "terminal");
+      $$invalidate(19, activeThemeKey = ((_d = flags.sheetConfig) == null ? void 0 : _d.theme) || "terminal");
     }
     if ($$self.$$.dirty[0] & /*themeRevision, activeThemeKey*/
-    393216) {
+    786432) {
       $$invalidate(2, currentThemeData = themeRevision >= 0 ? SHEET_THEMES[activeThemeKey] || SHEET_THEMES["terminal"] || {
         label: "TERMINAL_OS",
         class: "theme-terminal",
@@ -99105,26 +99297,26 @@ function instance$G($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(12, cssString = Object.entries((currentThemeData == null ? void 0 : currentThemeData.vars) || {}).map(([key, value]) => `${key}: ${value};`).join(" "));
+      $$invalidate(13, cssString = Object.entries((currentThemeData == null ? void 0 : currentThemeData.vars) || {}).map(([key, value]) => `${key}: ${value};`).join(" "));
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(11, themeColor = ((_e = currentThemeData == null ? void 0 : currentThemeData.vars) == null ? void 0 : _e["--c-primary"]) || "#00ff41");
+      $$invalidate(12, themeColor = ((_e = currentThemeData == null ? void 0 : currentThemeData.vars) == null ? void 0 : _e["--c-primary"]) || "#00ff41");
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(10, iconLayout = ((_f = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _f.iconLayout) || (currentThemeData == null ? void 0 : currentThemeData.iconLayout) || "grid");
+      $$invalidate(11, iconLayout = ((_f = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _f.iconLayout) || (currentThemeData == null ? void 0 : currentThemeData.iconLayout) || "grid");
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(9, customIconPositions = ((_g = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _g.customIconPositions) || (currentThemeData == null ? void 0 : currentThemeData.customIconPositions) || {});
+      $$invalidate(10, customIconPositions = ((_g = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _g.customIconPositions) || (currentThemeData == null ? void 0 : currentThemeData.customIconPositions) || {});
     }
     if ($$self.$$.dirty[0] & /*flags*/
     2) {
-      $$invalidate(8, wallpaperURL = ((_h = flags.sheetConfig) == null ? void 0 : _h.wallpaper) || "https://mir-s3-cdn-cf.behance.net/project_modules/hd/e4316a93890387.5e70ade47b737.gif");
+      $$invalidate(9, wallpaperURL = ((_h = flags.sheetConfig) == null ? void 0 : _h.wallpaper) || "https://mir-s3-cdn-cf.behance.net/project_modules/hd/e4316a93890387.5e70ade47b737.gif");
     }
     if ($$self.$$.dirty[0] & /*themeRevision, activeThemeKey*/
-    393216) {
+    786432) {
       {
         if (themeRevision >= 0 && typeof ThemeEngine !== "undefined" && SHEET_THEMES[activeThemeKey]) {
           setTimeout(() => ThemeEngine.apply(activeThemeKey, SHEET_THEMES[activeThemeKey], true), 10);
@@ -99136,6 +99328,7 @@ function instance$G($$self, $$props, $$invalidate) {
     actor,
     flags,
     currentThemeData,
+    rootTerminalEl,
     loginState,
     bootText,
     activeApp,
@@ -99154,7 +99347,8 @@ function instance$G($$self, $$props, $$invalidate) {
     activeThemeKey,
     click_handler,
     click_handler_1,
-    close_handler
+    close_handler,
+    div13_binding
   ];
 }
 class Ficha extends SvelteComponent {
@@ -101024,61 +101218,727 @@ class PassManager extends SvelteComponent {
     init(this, options, instance$E, create_fragment$E, safe_not_equal, {});
   }
 }
-function get_each_context_5$9(ctx, list, i) {
+const MODULE_ID$r = "multiversus-rpg";
+const WHEEL_PALETTE = [
+  "#0ea5e9",
+  "#f59e0b",
+  "#10b981",
+  "#ec4899",
+  "#8b5cf6",
+  "#ef4444",
+  "#06b6d4",
+  "#84cc16",
+  "#f97316",
+  "#6366f1",
+  "#14b8a6",
+  "#e11d48",
+  "#eab308",
+  "#3b82f6",
+  "#a855f7"
+];
+let activeRaffleCleanup = null;
+function ensureRaffleCSS() {
+  if (document.getElementById("mv-raffle-overlay-css")) return;
+  const style = document.createElement("style");
+  style.id = "mv-raffle-overlay-css";
+  style.textContent = `
+        @keyframes mvRaffleFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes mvRaffleWinPulse {
+            0%, 100% { box-shadow: 0 0 22px rgba(255, 204, 0, 0.55), inset 0 0 18px rgba(255, 204, 0, 0.15); }
+            50%      { box-shadow: 0 0 42px rgba(255, 204, 0, 0.95), inset 0 0 28px rgba(255, 204, 0, 0.3); }
+        }
+        #mv-raffle-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 95000;
+            background: radial-gradient(circle at center, rgba(8, 12, 24, 0.88) 0%, rgba(2, 4, 10, 0.96) 100%);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            font-family: 'Share Tech Mono', monospace;
+            color: #f8fafc;
+        }
+        .mv-raffle-card {
+            width: min(760px, 95vw);
+            max-height: 94vh;
+            background: linear-gradient(160deg, #070b14 0%, #0d1324 55%, #060911 100%);
+            border: 2px solid #ffcc00;
+            border-radius: 12px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95), 0 0 36px rgba(255, 204, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: mvRaffleFadeIn 0.28s ease-out;
+        }
+        .mv-raffle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background: linear-gradient(90deg, rgba(255, 204, 0, 0.16), rgba(0, 0, 0, 0.7));
+            border-bottom: 1px solid rgba(255, 204, 0, 0.45);
+        }
+        .mv-raffle-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ffcc00;
+            text-shadow: 0 0 12px rgba(255, 204, 0, 0.65);
+        }
+        .mv-raffle-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mv-raffle-tbtn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #e2e8f0;
+            padding: 5px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.15s;
+        }
+        .mv-raffle-tbtn:hover { border-color: #ffcc00; color: #ffcc00; }
+        .mv-raffle-tbtn.close-btn:hover { border-color: #ff3333; background: #ff3333; color: #fff; }
+        .mv-raffle-prizes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.45);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .mv-raffle-prize-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 204, 0, 0.08);
+            border: 1px solid rgba(255, 204, 0, 0.45);
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .mv-raffle-prize-chip img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            background: #000;
+            border: 1px solid rgba(255, 204, 0, 0.5);
+            border-radius: 4px;
+        }
+        .mv-raffle-prize-chip small {
+            display: block;
+            font-size: 9px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+        .mv-raffle-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 18px 18px;
+            gap: 12px;
+            overflow-y: auto;
+        }
+        .mv-wheel-wrap {
+            position: relative;
+            width: min(430px, 76vw);
+            height: min(430px, 76vw);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mv-wheel-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.85));
+        }
+        .mv-wheel-pointer {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 32px solid #ffcc00;
+            filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.9)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.9));
+            z-index: 10;
+            transform-origin: 50% 0%;
+            transition: transform 0.06s ease-out;
+        }
+        .mv-wheel-pointer.kick {
+            transform: translateX(-50%) rotate(-14deg);
+        }
+        .mv-raffle-ticker {
+            min-width: 260px;
+            text-align: center;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.72);
+            border: 1px solid rgba(255, 204, 0, 0.55);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #fef08a;
+        }
+        .mv-raffle-winner-banner {
+            width: 100%;
+            max-width: 540px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.18), rgba(16, 185, 129, 0.14));
+            border: 2px solid #ffcc00;
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            animation: mvRaffleWinPulse 1.8s infinite;
+        }
+        .mv-raffle-winner-banner.visible {
+            display: flex;
+        }
+        .mv-raffle-winner-banner .win-lbl {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #fde047;
+        }
+        .mv-raffle-winner-banner .win-name {
+            font-size: 26px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 16px rgba(255, 204, 0, 0.9);
+            letter-spacing: 1.5px;
+        }
+        .mv-raffle-winner-banner .win-sub {
+            font-size: 11px;
+            color: #86efac;
+        }
+    `;
+  document.head.appendChild(style);
+}
+function createRaffleAudio() {
+  let ctx = null;
+  let muted = false;
+  const getCtx = () => {
+    if (muted) return null;
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {
+      });
+      return ctx;
+    } catch (_) {
+      return null;
+    }
+  };
+  return {
+    toggleMute() {
+      muted = !muted;
+      return muted;
+    },
+    isMuted() {
+      return muted;
+    },
+    tick(intensity = 1) {
+      const c = getCtx();
+      if (!c) return;
+      const now2 = c.currentTime;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(720 + Math.random() * 140, now2);
+      osc.frequency.exponentialRampToValueAtTime(220, now2 + 0.032);
+      g.gain.setValueAtTime(Math.min(0.08, 0.055 * intensity), now2);
+      g.gain.exponentialRampToValueAtTime(1e-3, now2 + 0.038);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(now2);
+      osc.stop(now2 + 0.04);
+    },
+    win() {
+      const c = getCtx();
+      if (!c) return;
+      const now2 = c.currentTime;
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+        const t = now2 + i * 0.075;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.08, t);
+        g.gain.exponentialRampToValueAtTime(1e-3, t + 0.55);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + 0.6);
+      });
+    }
+  };
+}
+function buildInterleavedSlices(participants) {
+  const queues = participants.filter((p) => (Number(p.entries) || 0) > 0).map((p, idx) => ({
+    userId: p.userId,
+    name: p.name,
+    color: p.color || WHEEL_PALETTE[idx % WHEEL_PALETTE.length],
+    remaining: Number(p.entries) || 0
+  })).sort((a, b) => b.remaining - a.remaining);
+  const slices = [];
+  let safety = 0;
+  while (queues.some((q) => q.remaining > 0) && safety < 2e3) {
+    safety++;
+    for (const q of queues) {
+      if (q.remaining > 0) {
+        slices.push({
+          userId: q.userId,
+          name: q.name,
+          color: q.color
+        });
+        q.remaining--;
+      }
+    }
+  }
+  return slices;
+}
+function playRaffleBroadcast(payload, onComplete = null) {
+  if (!payload || !Array.isArray(payload.slices) || payload.slices.length === 0) return;
+  if (typeof activeRaffleCleanup === "function") {
+    activeRaffleCleanup();
+  }
+  ensureRaffleCSS();
+  const audio = createRaffleAudio();
+  const slices = payload.slices;
+  const total = slices.length;
+  const winIdx = Math.max(0, Math.min(total - 1, Number(payload.winnerSliceIndex) || 0));
+  const winner = slices[winIdx];
+  const prizes = Array.isArray(payload.prizes) ? payload.prizes : [];
+  const durationMs = Number(payload.durationMs) || 7800;
+  const fullSpins = Number(payload.fullSpins) || 8;
+  const subOffsetRatio = typeof payload.subOffset === "number" ? payload.subOffset : 0;
+  const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const prizeChipsHtml = prizes.map((p) => `
+        <div class="mv-raffle-prize-chip">
+            <img src="${esc(p.img || "icons/svg/mystery-man.svg")}" alt="${esc(p.name)}" />
+            <div>
+                <strong>${esc(p.name)}</strong>
+                <small>${esc(p.systemTag || "Item")} • ${esc(p.rarity || "Comum")}</small>
+            </div>
+        </div>
+    `).join("");
+  const overlay = document.createElement("div");
+  overlay.id = "mv-raffle-overlay";
+  overlay.innerHTML = `
+        <div class="mv-raffle-card">
+            <div class="mv-raffle-header">
+                <div class="mv-raffle-title">
+                    <i class="fas fa-dharmachakra fa-spin" id="mv-rf-spin-icon"></i>
+                    <span>SORTEIO AO VIVO // MULTIVERSUS</span>
+                </div>
+                <div class="mv-raffle-tools">
+                    <button type="button" class="mv-raffle-tbtn" id="mv-rf-mute" title="Mutar / Som"><i class="fas fa-volume-up"></i></button>
+                    <button type="button" class="mv-raffle-tbtn close-btn" id="mv-rf-close" title="Fechar">[ X ]</button>
+                </div>
+            </div>
+            <div class="mv-raffle-prizes">
+                ${prizeChipsHtml || '<span style="font-size:12px;color:#94a3b8;">Prêmio Especial</span>'}
+            </div>
+            <div class="mv-raffle-stage">
+                <div class="mv-wheel-wrap">
+                    <div class="mv-wheel-pointer" id="mv-rf-pointer"></div>
+                    <canvas class="mv-wheel-canvas" id="mv-rf-canvas" width="540" height="540"></canvas>
+                </div>
+                <div class="mv-raffle-ticker" id="mv-rf-ticker">GIRANDO ROLETA...</div>
+                <div class="mv-raffle-winner-banner" id="mv-rf-winner">
+                    <div class="win-lbl">✦ VENCEDOR DO SORTEIO ✦</div>
+                    <div class="win-name">${esc(winner.name)}</div>
+                    <div class="win-sub"><i class="fas fa-check-circle"></i> Prêmio enviado automaticamente para o Estoque da Loja!</div>
+                </div>
+            </div>
+        </div>
+    `;
+  document.body.appendChild(overlay);
+  const canvas2 = overlay.querySelector("#mv-rf-canvas");
+  const ctx = canvas2.getContext("2d");
+  const pointerEl = overlay.querySelector("#mv-rf-pointer");
+  const tickerEl = overlay.querySelector("#mv-rf-ticker");
+  const winnerEl = overlay.querySelector("#mv-rf-winner");
+  const spinIcon = overlay.querySelector("#mv-rf-spin-icon");
+  const muteBtn = overlay.querySelector("#mv-rf-mute");
+  const closeBtn = overlay.querySelector("#mv-rf-close");
+  let rafId = 0;
+  let closed = false;
+  let finished = false;
+  let confetti = [];
+  const cleanup = () => {
+    if (closed) return;
+    closed = true;
+    cancelAnimationFrame(rafId);
+    overlay.remove();
+    if (activeRaffleCleanup === cleanup) activeRaffleCleanup = null;
+  };
+  activeRaffleCleanup = cleanup;
+  muteBtn.onclick = () => {
+    const m = audio.toggleMute();
+    muteBtn.innerHTML = `<i class="fas ${m ? "fa-volume-mute" : "fa-volume-up"}"></i>`;
+  };
+  closeBtn.onclick = () => cleanup();
+  const arc = Math.PI * 2 / total;
+  const jitter = Math.max(-0.35, Math.min(0.35, subOffsetRatio)) * arc;
+  const rawTargetMod = -Math.PI / 2 - (winIdx + 0.5) * arc + jitter;
+  const targetMod = (rawTargetMod % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  const finalRot = fullSpins * Math.PI * 2 + targetMod;
+  const cx = canvas2.width / 2;
+  const cy = canvas2.height / 2;
+  const outerR = 252;
+  const wheelR = 236;
+  function getSliceAtPointer(rot) {
+    const localAng = ((-Math.PI / 2 - rot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    return Math.floor(localAng / arc) % total;
+  }
+  function drawWheel(rot, highlightIdx = -1, nowMs = 0) {
+    ctx.clearRect(0, 0, canvas2.width, canvas2.height);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+    const rimGrad = ctx.createRadialGradient(cx, cy, wheelR - 4, cx, cy, outerR);
+    rimGrad.addColorStop(0, "#1e293b");
+    rimGrad.addColorStop(0.6, "#334155");
+    rimGrad.addColorStop(1, "#0f172a");
+    ctx.fillStyle = rimGrad;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#ffcc00";
+    ctx.stroke();
+    const bulbs = 24;
+    const blinkPhase = Math.floor(nowMs / 240) % 2;
+    for (let b = 0; b < bulbs; b++) {
+      const ang = b / bulbs * Math.PI * 2;
+      const bx = cx + Math.cos(ang) * (outerR - 8);
+      const by = cy + Math.sin(ang) * (outerR - 8);
+      const lit = b % 2 === blinkPhase;
+      ctx.beginPath();
+      ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = lit ? "#fef08a" : "#475569";
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    const fontSize = total > 36 ? 10 : total > 22 ? 12 : total > 12 ? 14 : 16;
+    const maxChars = total > 30 ? 11 : 16;
+    for (let i = 0; i < total; i++) {
+      const s = slices[i];
+      const startA = i * arc;
+      const endA = startA + arc;
+      const midA = startA + arc / 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, wheelR, startA, endA);
+      ctx.closePath();
+      ctx.fillStyle = s.color || WHEEL_PALETTE[i % WHEEL_PALETTE.length];
+      ctx.fill();
+      if (highlightIdx === i) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+        ctx.fill();
+      }
+      ctx.lineWidth = total > 30 ? 1 : 2;
+      ctx.strokeStyle = "#060911";
+      ctx.stroke();
+      ctx.save();
+      ctx.rotate(midA);
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.font = `bold ${fontSize}px 'Share Tech Mono', monospace`;
+      const label = s.name.length > maxChars ? `${s.name.slice(0, maxChars - 1)}…` : s.name;
+      ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+      ctx.fillText(label, wheelR - 14 + 1.2, 1.2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(label, wheelR - 14, 0);
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 34, 0, Math.PI * 2);
+    ctx.fillStyle = "#090d18";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#ffcc00";
+    ctx.stroke();
+    ctx.fillStyle = "#ffcc00";
+    ctx.font = "bold 20px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("★", 0, 1);
+    ctx.restore();
+    if (confetti.length > 0) {
+      confetti.forEach((c) => {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.14;
+        c.rot += c.vr;
+        c.life -= 8e-3;
+        if (c.life > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, c.life);
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.col;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+      });
+      confetti = confetti.filter((c) => c.life > 0);
+    }
+  }
+  function spawnConfetti() {
+    confetti = [];
+    for (let i = 0; i < 95; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 2.5 + Math.random() * 7.5;
+      confetti.push({
+        x: cx,
+        y: cy - 40,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 4,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * 6,
+        vr: (Math.random() - 0.5) * 0.25,
+        col: WHEEL_PALETTE[i % WHEEL_PALETTE.length],
+        life: 1.2 + Math.random() * 0.5
+      });
+    }
+  }
+  const startTs = performance.now();
+  let lastSliceIdx = -1;
+  let kickTimer = null;
+  function frame(now2) {
+    var _a;
+    if (closed) return;
+    const elapsed = now2 - startTs;
+    const t = Math.min(1, elapsed / durationMs);
+    const eased = 1 - Math.pow(1 - t, 4.2);
+    const curRot = finalRot * eased;
+    const curIdx = getSliceAtPointer(curRot);
+    if (curIdx !== lastSliceIdx && !finished) {
+      lastSliceIdx = curIdx;
+      const curName = ((_a = slices[curIdx]) == null ? void 0 : _a.name) || "";
+      tickerEl.textContent = `▸ ${curName}`;
+      audio.tick(1 - t * 0.5);
+      pointerEl.classList.add("kick");
+      clearTimeout(kickTimer);
+      kickTimer = setTimeout(() => pointerEl.classList.remove("kick"), 55);
+    }
+    drawWheel(curRot, finished ? winIdx : -1, now2);
+    if (t >= 1 && !finished) {
+      finished = true;
+      spinIcon.classList.remove("fa-spin");
+      tickerEl.textContent = `🏆 ${winner.name}`;
+      winnerEl.classList.add("visible");
+      audio.win();
+      spawnConfetti();
+      if (typeof onComplete === "function") {
+        try {
+          onComplete(winner);
+        } catch (_) {
+        }
+      }
+    }
+    if (!finished || confetti.length > 0) {
+      rafId = requestAnimationFrame(frame);
+    } else {
+      drawWheel(finalRot, winIdx, now2);
+    }
+  }
+  rafId = requestAnimationFrame(frame);
+}
+function broadcastRaffleSpin(payload, onComplete = null) {
+  var _a;
+  (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$r}`, {
+    type: "RAFFLE_SPIN_START",
+    payload
+  });
+  playRaffleBroadcast(payload, onComplete);
+}
+function get_each_context_10$4(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[116] = list[i];
+  child_ctx[188] = list[i];
+  const constants_0 = Math.max(0, parseInt(
+    /*raffleEntries*/
+    child_ctx[18][
+      /*p*/
+      child_ctx[188].id
+    ],
+    10
+  ) || 0);
+  child_ctx[191] = constants_0;
+  const constants_1 = (
+    /*raffleTotalEntries*/
+    child_ctx[44] > 0 ? (
+      /*count*/
+      (child_ctx[191] / /*raffleTotalEntries*/
+      child_ctx[44] * 100).toFixed(1)
+    ) : "0.0"
+  );
+  child_ctx[192] = constants_1;
   return child_ctx;
 }
-function get_each_context_6$8(ctx, list, i) {
+function get_each_context_11$3(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[124] = list[i];
+  child_ctx[172] = list[i];
+  return child_ctx;
+}
+function get_each_context_12$1(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[169] = list[i];
+  return child_ctx;
+}
+function get_each_context_13(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[188] = list[i];
+  return child_ctx;
+}
+function get_each_context_8$6(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[172] = list[i];
+  return child_ctx;
+}
+function get_each_context_9$5(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[188] = list[i];
   return child_ctx;
 }
 function get_each_context_3$f(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[116] = list[i];
+  child_ctx[172] = list[i];
   const constants_0 = (
     /*storeItems*/
     child_ctx[0].some(function func_32(...args) {
       return (
         /*func_3*/
-        ctx[89](
+        ctx[132](
           /*item*/
-          child_ctx[116],
+          child_ctx[172],
           ...args
         )
       );
     })
   );
-  child_ctx[117] = constants_0;
+  child_ctx[173] = constants_0;
   return child_ctx;
 }
 function get_each_context_4$c(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[113] = list[i];
+  child_ctx[166] = list[i];
   return child_ctx;
 }
-function get_each_context$q(ctx, list, i) {
+function get_each_context_5$9(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[107] = list[i];
+  child_ctx[169] = list[i];
   return child_ctx;
 }
-function get_each_context_1$k(ctx, list, i) {
+function get_each_context_6$8(ctx, list, i) {
+  var _a, _b;
   const child_ctx = ctx.slice();
-  child_ctx[110] = list[i];
-  return child_ctx;
-}
-function get_each_context_2$g(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[113] = list[i];
+  child_ctx[180] = list[i];
+  const constants_0 = (
+    /*showcaseData*/
+    ((_b = (_a = child_ctx[12]) == null ? void 0 : _a.item) == null ? void 0 : _b.id) === /*cand*/
+    child_ctx[180].id
+  );
+  child_ctx[181] = constants_0;
   return child_ctx;
 }
 function get_each_context_7$7(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[116] = list[i];
+  child_ctx[169] = list[i];
   return child_ctx;
 }
-function create_if_block_23$4(ctx) {
+function get_each_context$q(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[163] = list[i];
+  return child_ctx;
+}
+function get_each_context_1$k(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[166] = list[i];
+  return child_ctx;
+}
+function get_each_context_2$g(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[169] = list[i];
+  return child_ctx;
+}
+function get_each_context_14(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[172] = list[i];
+  return child_ctx;
+}
+function create_if_block_36$1(ctx) {
+  let itemwindow;
+  let current;
+  itemwindow = new ItemWindow({
+    props: {
+      item: (
+        /*previewShowcaseItem*/
+        ctx[29]
+      ),
+      mode: "showcase",
+      isGM: true,
+      themeColor: "#ffcc00"
+    }
+  });
+  itemwindow.$on(
+    "close",
+    /*close_handler*/
+    ctx[80]
+  );
+  return {
+    c() {
+      create_component(itemwindow.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(itemwindow, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const itemwindow_changes = {};
+      if (dirty[0] & /*previewShowcaseItem*/
+      536870912) itemwindow_changes.item = /*previewShowcaseItem*/
+      ctx2[29];
+      itemwindow.$set(itemwindow_changes);
+    },
+    i(local) {
+      if (current) return;
+      transition_in(itemwindow.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(itemwindow.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(itemwindow, detaching);
+    }
+  };
+}
+function create_if_block_34$1(ctx) {
   let div3;
   let div2;
   let h3;
@@ -101094,17 +101954,17 @@ function create_if_block_23$4(ctx) {
   let button;
   let mounted;
   let dispose;
-  let each_value_7 = ensure_array_like(
+  let each_value_14 = ensure_array_like(
     /*filteredAddItems*/
-    ctx[24]
+    ctx[39]
   );
   let each_blocks = [];
-  for (let i = 0; i < each_value_7.length; i += 1) {
-    each_blocks[i] = create_each_block_7$7(get_each_context_7$7(ctx, each_value_7, i));
+  for (let i = 0; i < each_value_14.length; i += 1) {
+    each_blocks[i] = create_each_block_14(get_each_context_14(ctx, each_value_14, i));
   }
   let if_block = (
     /*filteredAddItems*/
-    ctx[24].length === 0 && create_if_block_24$3()
+    ctx[39].length === 0 && create_if_block_35$1()
   );
   return {
     c() {
@@ -101129,20 +101989,20 @@ function create_if_block_23$4(ctx) {
       button.textContent = "FECHAR";
       set_style(h3, "color", "#00ff41");
       set_style(h3, "margin-top", "0");
-      attr(h3, "class", "svelte-2f4mjh");
+      attr(h3, "class", "svelte-y9rzk4");
       attr(input0, "type", "text");
       attr(input0, "placeholder", "Buscar item do banco...");
       set_style(input0, "flex", "1");
-      attr(input0, "class", "svelte-2f4mjh");
+      attr(input0, "class", "svelte-y9rzk4");
       attr(input1, "type", "number");
       attr(input1, "min", "1");
       set_style(input1, "width", "60px");
       attr(input1, "title", "Quantidade");
-      attr(input1, "class", "svelte-2f4mjh");
+      attr(input1, "class", "svelte-y9rzk4");
       set_style(div0, "display", "flex");
       set_style(div0, "gap", "10px");
       set_style(div0, "align-items", "center");
-      attr(div1, "class", "inv-list svelte-2f4mjh");
+      attr(div1, "class", "inv-list svelte-y9rzk4");
       set_style(div1, "max-height", "400px");
       set_style(div1, "overflow-y", "auto");
       set_style(div1, "margin-top", "10px");
@@ -101182,14 +102042,14 @@ function create_if_block_23$4(ctx) {
       set_input_value(
         input0,
         /*addSearchQuery*/
-        ctx[10]
+        ctx[19]
       );
       append(div0, t2);
       append(div0, input1);
       set_input_value(
         input1,
         /*addAmount*/
-        ctx[19]
+        ctx[34]
       );
       append(div2, t3);
       append(div2, div1);
@@ -101208,23 +102068,23 @@ function create_if_block_23$4(ctx) {
             input0,
             "input",
             /*input0_input_handler*/
-            ctx[48]
+            ctx[81]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler*/
-            ctx[49]
+            ctx[82]
           ),
           listen(
             button,
             "click",
             /*click_handler_1*/
-            ctx[51]
+            ctx[84]
           ),
           listen(div3, "click", self(
             /*click_handler_2*/
-            ctx[52]
+            ctx[85]
           ))
         ];
         mounted = true;
@@ -101232,37 +102092,37 @@ function create_if_block_23$4(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*addSearchQuery*/
-      1024 && input0.value !== /*addSearchQuery*/
-      ctx2[10]) {
+      524288 && input0.value !== /*addSearchQuery*/
+      ctx2[19]) {
         set_input_value(
           input0,
           /*addSearchQuery*/
-          ctx2[10]
-        );
-      }
-      if (dirty[0] & /*addAmount*/
-      524288 && to_number(input1.value) !== /*addAmount*/
-      ctx2[19]) {
-        set_input_value(
-          input1,
-          /*addAmount*/
           ctx2[19]
         );
       }
-      if (dirty[0] & /*filteredAddItems*/
-      16777216 | dirty[1] & /*grantItemToPlayer*/
-      2048) {
-        each_value_7 = ensure_array_like(
+      if (dirty[1] & /*addAmount*/
+      8 && to_number(input1.value) !== /*addAmount*/
+      ctx2[34]) {
+        set_input_value(
+          input1,
+          /*addAmount*/
+          ctx2[34]
+        );
+      }
+      if (dirty[1] & /*filteredAddItems*/
+      256 | dirty[2] & /*grantItemToPlayer*/
+      4096) {
+        each_value_14 = ensure_array_like(
           /*filteredAddItems*/
-          ctx2[24]
+          ctx2[39]
         );
         let i;
-        for (i = 0; i < each_value_7.length; i += 1) {
-          const child_ctx = get_each_context_7$7(ctx2, each_value_7, i);
+        for (i = 0; i < each_value_14.length; i += 1) {
+          const child_ctx = get_each_context_14(ctx2, each_value_14, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_7$7(child_ctx);
+            each_blocks[i] = create_each_block_14(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div1, t4);
           }
@@ -101270,15 +102130,15 @@ function create_if_block_23$4(ctx) {
         for (; i < each_blocks.length; i += 1) {
           each_blocks[i].d(1);
         }
-        each_blocks.length = each_value_7.length;
+        each_blocks.length = each_value_14.length;
       }
       if (
         /*filteredAddItems*/
-        ctx2[24].length === 0
+        ctx2[39].length === 0
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_24$3();
+          if_block = create_if_block_35$1();
           if_block.c();
           if_block.m(div1, null);
         }
@@ -101298,7 +102158,7 @@ function create_if_block_23$4(ctx) {
     }
   };
 }
-function create_each_block_7$7(ctx) {
+function create_each_block_14(ctx) {
   let div1;
   let img;
   let img_src_value;
@@ -101307,20 +102167,20 @@ function create_each_block_7$7(ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[116].name + ""
+    ctx[172].name + ""
   );
   let t1;
   let t2;
   let span1;
   let t3_value = (
     /*item*/
-    ctx[116].systemTag + ""
+    ctx[172].systemTag + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*item*/
-    ctx[116].rarity + ""
+    ctx[172].rarity + ""
   );
   let t5;
   let t6;
@@ -101330,9 +102190,9 @@ function create_each_block_7$7(ctx) {
   function click_handler() {
     return (
       /*click_handler*/
-      ctx[50](
+      ctx[83](
         /*item*/
-        ctx[116]
+        ctx[172]
       )
     );
   }
@@ -101352,15 +102212,15 @@ function create_each_block_7$7(ctx) {
       t6 = space();
       i = element("i");
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[116].img)) attr(img, "src", img_src_value);
-      attr(img, "class", "item-thumb svelte-2f4mjh");
+      ctx[172].img)) attr(img, "src", img_src_value);
+      attr(img, "class", "item-thumb svelte-y9rzk4");
       attr(img, "loading", "lazy");
-      attr(span0, "class", "i-name svelte-2f4mjh");
-      attr(span1, "class", "i-meta svelte-2f4mjh");
-      attr(div0, "class", "item-det svelte-2f4mjh");
+      attr(span0, "class", "i-name svelte-y9rzk4");
+      attr(span1, "class", "i-meta svelte-y9rzk4");
+      attr(div0, "class", "item-det svelte-y9rzk4");
       attr(i, "class", "fas fa-plus-circle");
       set_style(i, "color", "#00ff41");
-      attr(div1, "class", "inv-row-item svelte-2f4mjh");
+      attr(div1, "class", "inv-row-item svelte-y9rzk4");
       set_style(div1, "cursor", "pointer");
     },
     m(target, anchor) {
@@ -101384,20 +102244,20 @@ function create_each_block_7$7(ctx) {
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
-      if (dirty[0] & /*filteredAddItems*/
-      16777216 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[116].img)) {
+      if (dirty[1] & /*filteredAddItems*/
+      256 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[172].img)) {
         attr(img, "src", img_src_value);
       }
-      if (dirty[0] & /*filteredAddItems*/
-      16777216 && t1_value !== (t1_value = /*item*/
-      ctx[116].name + "")) set_data(t1, t1_value);
-      if (dirty[0] & /*filteredAddItems*/
-      16777216 && t3_value !== (t3_value = /*item*/
-      ctx[116].systemTag + "")) set_data(t3, t3_value);
-      if (dirty[0] & /*filteredAddItems*/
-      16777216 && t5_value !== (t5_value = /*item*/
-      ctx[116].rarity + "")) set_data(t5, t5_value);
+      if (dirty[1] & /*filteredAddItems*/
+      256 && t1_value !== (t1_value = /*item*/
+      ctx[172].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*filteredAddItems*/
+      256 && t3_value !== (t3_value = /*item*/
+      ctx[172].systemTag + "")) set_data(t3, t3_value);
+      if (dirty[1] & /*filteredAddItems*/
+      256 && t5_value !== (t5_value = /*item*/
+      ctx[172].rarity + "")) set_data(t5, t5_value);
     },
     d(detaching) {
       if (detaching) {
@@ -101408,13 +102268,13 @@ function create_each_block_7$7(ctx) {
     }
   };
 }
-function create_if_block_24$3(ctx) {
+function create_if_block_35$1(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "Nenhum item encontrado.";
-      attr(div, "class", "empty-inv svelte-2f4mjh");
+      attr(div, "class", "empty-inv svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -101426,14 +102286,14 @@ function create_if_block_24$3(ctx) {
     }
   };
 }
-function create_if_block_22$4(ctx) {
+function create_if_block_33$1(ctx) {
   let div4;
   let div3;
   let h3;
   let t0;
   let t1_value = (
     /*quickEditItem*/
-    ctx[17].name + ""
+    ctx[27].name + ""
   );
   let t1;
   let t2;
@@ -101477,18 +102337,18 @@ function create_if_block_22$4(ctx) {
       button1.textContent = "CANCELAR";
       set_style(h3, "color", "#00ff41");
       set_style(h3, "margin-top", "0");
-      attr(h3, "class", "svelte-2f4mjh");
-      attr(label0, "class", "svelte-2f4mjh");
+      attr(h3, "class", "svelte-y9rzk4");
+      attr(label0, "class", "svelte-y9rzk4");
       attr(input0, "type", "number");
-      attr(input0, "class", "svelte-2f4mjh");
-      attr(div0, "class", "field svelte-2f4mjh");
+      attr(input0, "class", "svelte-y9rzk4");
+      attr(div0, "class", "field svelte-y9rzk4");
       set_style(div0, "margin-bottom", "10px");
-      attr(label1, "class", "svelte-2f4mjh");
+      attr(label1, "class", "svelte-y9rzk4");
       attr(input1, "type", "number");
-      attr(input1, "class", "svelte-2f4mjh");
-      attr(div1, "class", "field svelte-2f4mjh");
+      attr(input1, "class", "svelte-y9rzk4");
+      attr(div1, "class", "field svelte-y9rzk4");
       set_style(div1, "margin-bottom", "20px");
-      attr(button0, "class", "save-btn svelte-2f4mjh");
+      attr(button0, "class", "save-btn svelte-y9rzk4");
       set_style(button0, "flex", "1");
       set_style(button0, "margin", "0");
       set_style(button0, "padding", "10px");
@@ -101527,7 +102387,7 @@ function create_if_block_22$4(ctx) {
       set_input_value(
         input0,
         /*quickEditItem*/
-        ctx[17].price
+        ctx[27].price
       );
       append(div3, t4);
       append(div3, div1);
@@ -101536,7 +102396,7 @@ function create_if_block_22$4(ctx) {
       set_input_value(
         input1,
         /*quickEditItem*/
-        ctx[17].system.stock
+        ctx[27].system.stock
       );
       append(div3, t6);
       append(div3, div2);
@@ -101549,29 +102409,29 @@ function create_if_block_22$4(ctx) {
             input0,
             "input",
             /*input0_input_handler_1*/
-            ctx[53]
+            ctx[86]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_1*/
-            ctx[54]
+            ctx[87]
           ),
           listen(
             button0,
             "click",
             /*saveQuickEdit*/
-            ctx[45]
+            ctx[77]
           ),
           listen(
             button1,
             "click",
             /*click_handler_3*/
-            ctx[55]
+            ctx[88]
           ),
           listen(div4, "click", self(
             /*click_handler_4*/
-            ctx[56]
+            ctx[89]
           ))
         ];
         mounted = true;
@@ -101579,24 +102439,24 @@ function create_if_block_22$4(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*quickEditItem*/
-      131072 && t1_value !== (t1_value = /*quickEditItem*/
-      ctx2[17].name + "")) set_data(t1, t1_value);
+      134217728 && t1_value !== (t1_value = /*quickEditItem*/
+      ctx2[27].name + "")) set_data(t1, t1_value);
       if (dirty[0] & /*quickEditItem*/
-      131072 && to_number(input0.value) !== /*quickEditItem*/
-      ctx2[17].price) {
+      134217728 && to_number(input0.value) !== /*quickEditItem*/
+      ctx2[27].price) {
         set_input_value(
           input0,
           /*quickEditItem*/
-          ctx2[17].price
+          ctx2[27].price
         );
       }
       if (dirty[0] & /*quickEditItem*/
-      131072 && to_number(input1.value) !== /*quickEditItem*/
-      ctx2[17].system.stock) {
+      134217728 && to_number(input1.value) !== /*quickEditItem*/
+      ctx2[27].system.stock) {
         set_input_value(
           input1,
           /*quickEditItem*/
-          ctx2[17].system.stock
+          ctx2[27].system.stock
         );
       }
     },
@@ -101609,7 +102469,663 @@ function create_if_block_22$4(ctx) {
     }
   };
 }
-function create_if_block_14$9(ctx) {
+function create_if_block_28$3(ctx) {
+  let div15;
+  let div2;
+  let div0;
+  let t3;
+  let div1;
+  let span0;
+  let i1;
+  let t4;
+  let b0;
+  let t5_value = (
+    /*raffleItems*/
+    ctx[30].length + ""
+  );
+  let t5;
+  let t6;
+  let span1;
+  let i2;
+  let t7;
+  let b1;
+  let t8_value = (
+    /*raffleActiveParticipants*/
+    ctx[21].length + ""
+  );
+  let t8;
+  let t9;
+  let span2;
+  let i3;
+  let t10;
+  let b2;
+  let t11;
+  let t12;
+  let t13;
+  let div14;
+  let div7;
+  let div3;
+  let span3;
+  let i4;
+  let t14;
+  let t15_value = (
+    /*raffleItems*/
+    ctx[30].length + ""
+  );
+  let t15;
+  let t16;
+  let t17;
+  let t18;
+  let div4;
+  let t19;
+  let each_blocks_3 = [];
+  let each0_lookup = /* @__PURE__ */ new Map();
+  let t20;
+  let div5;
+  let input0;
+  let t21;
+  let select;
+  let option;
+  let t23;
+  let div6;
+  let each_blocks_1 = [];
+  let each2_lookup = /* @__PURE__ */ new Map();
+  let t24;
+  let div13;
+  let div9;
+  let span4;
+  let t26;
+  let div8;
+  let button0;
+  let t28;
+  let button1;
+  let t30;
+  let div10;
+  let input1;
+  let t31;
+  let div11;
+  let each_blocks = [];
+  let each3_lookup = /* @__PURE__ */ new Map();
+  let t32;
+  let t33;
+  let div12;
+  let button2;
+  let i6;
+  let t34;
+  let t35_value = (
+    /*raffleSpinning*/
+    ctx[31] ? "SORTEIO EM ANDAMENTO..." : `GIRAR ROLETA E TRANSMITIR (${/*raffleTotalEntries*/
+    ctx[44]} ENTRADAS)`
+  );
+  let t35;
+  let button2_disabled_value;
+  let mounted;
+  let dispose;
+  let if_block0 = (
+    /*raffleLastWinner*/
+    ctx[32] && create_if_block_32$1(ctx)
+  );
+  let if_block1 = (
+    /*raffleItems*/
+    ctx[30].length > 0 && create_if_block_31$1(ctx)
+  );
+  let if_block2 = (
+    /*raffleItems*/
+    ctx[30].length === 0 && create_if_block_30$1()
+  );
+  let each_value_13 = ensure_array_like(
+    /*raffleItems*/
+    ctx[30]
+  );
+  const get_key = (ctx2) => (
+    /*p*/
+    ctx2[188]._rfKey
+  );
+  for (let i = 0; i < each_value_13.length; i += 1) {
+    let child_ctx = get_each_context_13(ctx, each_value_13, i);
+    let key = get_key(child_ctx);
+    each0_lookup.set(key, each_blocks_3[i] = create_each_block_13(key, child_ctx));
+  }
+  let each_value_12 = ensure_array_like(
+    /*TAGS*/
+    ctx[48]
+  );
+  let each_blocks_2 = [];
+  for (let i = 0; i < each_value_12.length; i += 1) {
+    each_blocks_2[i] = create_each_block_12$1(get_each_context_12$1(ctx, each_value_12, i));
+  }
+  let each_value_11 = ensure_array_like(
+    /*filteredRaffleItemsPool*/
+    ctx[46]
+  );
+  const get_key_1 = (ctx2) => (
+    /*item*/
+    ctx2[172].id
+  );
+  for (let i = 0; i < each_value_11.length; i += 1) {
+    let child_ctx = get_each_context_11$3(ctx, each_value_11, i);
+    let key = get_key_1(child_ctx);
+    each2_lookup.set(key, each_blocks_1[i] = create_each_block_11$3(key, child_ctx));
+  }
+  let each_value_10 = ensure_array_like(
+    /*filteredRafflePlayers*/
+    ctx[45]
+  );
+  const get_key_2 = (ctx2) => (
+    /*p*/
+    ctx2[188].id
+  );
+  for (let i = 0; i < each_value_10.length; i += 1) {
+    let child_ctx = get_each_context_10$4(ctx, each_value_10, i);
+    let key = get_key_2(child_ctx);
+    each3_lookup.set(key, each_blocks[i] = create_each_block_10$4(key, child_ctx));
+  }
+  let if_block3 = (
+    /*filteredRafflePlayers*/
+    ctx[45].length === 0 && create_if_block_29$2()
+  );
+  return {
+    c() {
+      div15 = element("div");
+      div2 = element("div");
+      div0 = element("div");
+      div0.innerHTML = `<h2 class="svelte-y9rzk4"><i class="fas fa-dharmachakra"></i> CENTRAL DE SORTEIO AO VIVO</h2> <p class="svelte-y9rzk4">Selecione o(s) prêmio(s), defina quantas entradas cada jogador possui na roleta e transmita o giro para todos. O prêmio entra automaticamente no Estoque do vencedor.</p>`;
+      t3 = space();
+      div1 = element("div");
+      span0 = element("span");
+      i1 = element("i");
+      t4 = text(" Prêmios: ");
+      b0 = element("b");
+      t5 = text(t5_value);
+      t6 = space();
+      span1 = element("span");
+      i2 = element("i");
+      t7 = text(" Participantes: ");
+      b1 = element("b");
+      t8 = text(t8_value);
+      t9 = space();
+      span2 = element("span");
+      i3 = element("i");
+      t10 = text(" Entradas na Roleta: ");
+      b2 = element("b");
+      t11 = text(
+        /*raffleTotalEntries*/
+        ctx[44]
+      );
+      t12 = space();
+      if (if_block0) if_block0.c();
+      t13 = space();
+      div14 = element("div");
+      div7 = element("div");
+      div3 = element("div");
+      span3 = element("span");
+      i4 = element("i");
+      t14 = text(" ITENS A SORTEAR (");
+      t15 = text(t15_value);
+      t16 = text(")");
+      t17 = space();
+      if (if_block1) if_block1.c();
+      t18 = space();
+      div4 = element("div");
+      if (if_block2) if_block2.c();
+      t19 = space();
+      for (let i = 0; i < each_blocks_3.length; i += 1) {
+        each_blocks_3[i].c();
+      }
+      t20 = space();
+      div5 = element("div");
+      input0 = element("input");
+      t21 = space();
+      select = element("select");
+      option = element("option");
+      option.textContent = "Todas Categorias";
+      for (let i = 0; i < each_blocks_2.length; i += 1) {
+        each_blocks_2[i].c();
+      }
+      t23 = space();
+      div6 = element("div");
+      for (let i = 0; i < each_blocks_1.length; i += 1) {
+        each_blocks_1[i].c();
+      }
+      t24 = space();
+      div13 = element("div");
+      div9 = element("div");
+      span4 = element("span");
+      span4.innerHTML = `<i class="fas fa-ticket-alt"></i> JOGADORES &amp; ENTRADAS`;
+      t26 = space();
+      div8 = element("div");
+      button0 = element("button");
+      button0.textContent = "+1 Todos";
+      t28 = space();
+      button1 = element("button");
+      button1.textContent = "Zerar";
+      t30 = space();
+      div10 = element("div");
+      input1 = element("input");
+      t31 = space();
+      div11 = element("div");
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      t32 = space();
+      if (if_block3) if_block3.c();
+      t33 = space();
+      div12 = element("div");
+      button2 = element("button");
+      i6 = element("i");
+      t34 = space();
+      t35 = text(t35_value);
+      attr(i1, "class", "fas fa-gift");
+      attr(b0, "class", "svelte-y9rzk4");
+      attr(span0, "class", "svelte-y9rzk4");
+      attr(i2, "class", "fas fa-users");
+      attr(b1, "class", "svelte-y9rzk4");
+      attr(span1, "class", "svelte-y9rzk4");
+      attr(i3, "class", "fas fa-ticket-alt");
+      attr(b2, "class", "svelte-y9rzk4");
+      attr(span2, "class", "svelte-y9rzk4");
+      attr(div1, "class", "raffle-stats-pills svelte-y9rzk4");
+      attr(div2, "class", "raffle-top-banner svelte-y9rzk4");
+      attr(i4, "class", "fas fa-gift");
+      attr(div3, "class", "rf-col-head svelte-y9rzk4");
+      attr(div4, "class", "rf-selected-prizes custom-scroll svelte-y9rzk4");
+      attr(input0, "type", "text");
+      attr(input0, "placeholder", "Buscar item no DB Geral...");
+      attr(input0, "class", "svelte-y9rzk4");
+      option.__value = "Todos";
+      set_input_value(option, option.__value);
+      attr(select, "class", "svelte-y9rzk4");
+      if (
+        /*raffleItemTag*/
+        ctx[16] === void 0
+      ) add_render_callback(() => (
+        /*select_change_handler_3*/
+        ctx[145].call(select)
+      ));
+      attr(div5, "class", "rf-picker-filters svelte-y9rzk4");
+      attr(div6, "class", "rf-catalog-list custom-scroll svelte-y9rzk4");
+      attr(div7, "class", "raffle-col svelte-y9rzk4");
+      attr(button0, "type", "button");
+      attr(button0, "class", "rf-mini-btn add svelte-y9rzk4");
+      attr(button1, "type", "button");
+      attr(button1, "class", "rf-mini-btn danger svelte-y9rzk4");
+      set_style(div8, "display", "flex");
+      set_style(div8, "gap", "6px");
+      attr(div9, "class", "rf-col-head svelte-y9rzk4");
+      attr(input1, "type", "text");
+      attr(input1, "placeholder", "Filtrar jogador...");
+      attr(input1, "class", "svelte-y9rzk4");
+      attr(div10, "class", "rf-picker-filters svelte-y9rzk4");
+      attr(div11, "class", "rf-players-list custom-scroll svelte-y9rzk4");
+      attr(i6, "class", "fas fa-dharmachakra");
+      toggle_class(
+        i6,
+        "fa-spin",
+        /*raffleSpinning*/
+        ctx[31]
+      );
+      attr(button2, "type", "button");
+      attr(button2, "class", "rf-spin-btn svelte-y9rzk4");
+      button2.disabled = button2_disabled_value = /*raffleSpinning*/
+      ctx[31] || /*raffleItems*/
+      ctx[30].length === 0 || /*raffleTotalEntries*/
+      ctx[44] === 0;
+      attr(div12, "class", "rf-launch-bar svelte-y9rzk4");
+      attr(div13, "class", "raffle-col svelte-y9rzk4");
+      attr(div14, "class", "raffle-columns svelte-y9rzk4");
+      attr(div15, "class", "raffle-layout svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div15, anchor);
+      append(div15, div2);
+      append(div2, div0);
+      append(div2, t3);
+      append(div2, div1);
+      append(div1, span0);
+      append(span0, i1);
+      append(span0, t4);
+      append(span0, b0);
+      append(b0, t5);
+      append(div1, t6);
+      append(div1, span1);
+      append(span1, i2);
+      append(span1, t7);
+      append(span1, b1);
+      append(b1, t8);
+      append(div1, t9);
+      append(div1, span2);
+      append(span2, i3);
+      append(span2, t10);
+      append(span2, b2);
+      append(b2, t11);
+      append(div15, t12);
+      if (if_block0) if_block0.m(div15, null);
+      append(div15, t13);
+      append(div15, div14);
+      append(div14, div7);
+      append(div7, div3);
+      append(div3, span3);
+      append(span3, i4);
+      append(span3, t14);
+      append(span3, t15);
+      append(span3, t16);
+      append(div3, t17);
+      if (if_block1) if_block1.m(div3, null);
+      append(div7, t18);
+      append(div7, div4);
+      if (if_block2) if_block2.m(div4, null);
+      append(div4, t19);
+      for (let i = 0; i < each_blocks_3.length; i += 1) {
+        if (each_blocks_3[i]) {
+          each_blocks_3[i].m(div4, null);
+        }
+      }
+      append(div7, t20);
+      append(div7, div5);
+      append(div5, input0);
+      set_input_value(
+        input0,
+        /*raffleItemSearch*/
+        ctx[15]
+      );
+      append(div5, t21);
+      append(div5, select);
+      append(select, option);
+      for (let i = 0; i < each_blocks_2.length; i += 1) {
+        if (each_blocks_2[i]) {
+          each_blocks_2[i].m(select, null);
+        }
+      }
+      select_option(
+        select,
+        /*raffleItemTag*/
+        ctx[16],
+        true
+      );
+      append(div7, t23);
+      append(div7, div6);
+      for (let i = 0; i < each_blocks_1.length; i += 1) {
+        if (each_blocks_1[i]) {
+          each_blocks_1[i].m(div6, null);
+        }
+      }
+      append(div14, t24);
+      append(div14, div13);
+      append(div13, div9);
+      append(div9, span4);
+      append(div9, t26);
+      append(div9, div8);
+      append(div8, button0);
+      append(div8, t28);
+      append(div8, button1);
+      append(div13, t30);
+      append(div13, div10);
+      append(div10, input1);
+      set_input_value(
+        input1,
+        /*rafflePlayerSearch*/
+        ctx[17]
+      );
+      append(div13, t31);
+      append(div13, div11);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(div11, null);
+        }
+      }
+      append(div11, t32);
+      if (if_block3) if_block3.m(div11, null);
+      append(div13, t33);
+      append(div13, div12);
+      append(div12, button2);
+      append(button2, i6);
+      append(button2, t34);
+      append(button2, t35);
+      if (!mounted) {
+        dispose = [
+          listen(
+            input0,
+            "input",
+            /*input0_input_handler_3*/
+            ctx[144]
+          ),
+          listen(
+            select,
+            "change",
+            /*select_change_handler_3*/
+            ctx[145]
+          ),
+          listen(
+            button0,
+            "click",
+            /*addOneEntryToAll*/
+            ctx[54]
+          ),
+          listen(
+            button1,
+            "click",
+            /*clearAllRaffleEntries*/
+            ctx[55]
+          ),
+          listen(
+            input1,
+            "input",
+            /*input1_input_handler_3*/
+            ctx[147]
+          ),
+          listen(
+            button2,
+            "click",
+            /*click_handler_36*/
+            ctx[151]
+          ),
+          listen(
+            button2,
+            "contextmenu",
+            /*handleRaffleSecretClick*/
+            ctx[56]
+          )
+        ];
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && t5_value !== (t5_value = /*raffleItems*/
+      ctx2[30].length + "")) set_data(t5, t5_value);
+      if (dirty[0] & /*raffleActiveParticipants*/
+      2097152 && t8_value !== (t8_value = /*raffleActiveParticipants*/
+      ctx2[21].length + "")) set_data(t8, t8_value);
+      if (dirty[1] & /*raffleTotalEntries*/
+      8192) set_data(
+        t11,
+        /*raffleTotalEntries*/
+        ctx2[44]
+      );
+      if (
+        /*raffleLastWinner*/
+        ctx2[32]
+      ) {
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
+        } else {
+          if_block0 = create_if_block_32$1(ctx2);
+          if_block0.c();
+          if_block0.m(div15, t13);
+        }
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && t15_value !== (t15_value = /*raffleItems*/
+      ctx2[30].length + "")) set_data(t15, t15_value);
+      if (
+        /*raffleItems*/
+        ctx2[30].length > 0
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block_31$1(ctx2);
+          if_block1.c();
+          if_block1.m(div3, null);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
+      }
+      if (
+        /*raffleItems*/
+        ctx2[30].length === 0
+      ) {
+        if (if_block2) ;
+        else {
+          if_block2 = create_if_block_30$1();
+          if_block2.c();
+          if_block2.m(div4, t19);
+        }
+      } else if (if_block2) {
+        if_block2.d(1);
+        if_block2 = null;
+      }
+      if (dirty[0] & /*raffleItems*/
+      1073741824 | dirty[1] & /*removeRaffleItem*/
+      1048576) {
+        each_value_13 = ensure_array_like(
+          /*raffleItems*/
+          ctx2[30]
+        );
+        each_blocks_3 = update_keyed_each(each_blocks_3, dirty, get_key, 1, ctx2, each_value_13, each0_lookup, div4, destroy_block, create_each_block_13, null, get_each_context_13);
+      }
+      if (dirty[0] & /*raffleItemSearch*/
+      32768 && input0.value !== /*raffleItemSearch*/
+      ctx2[15]) {
+        set_input_value(
+          input0,
+          /*raffleItemSearch*/
+          ctx2[15]
+        );
+      }
+      if (dirty[1] & /*TAGS*/
+      131072) {
+        each_value_12 = ensure_array_like(
+          /*TAGS*/
+          ctx2[48]
+        );
+        let i;
+        for (i = 0; i < each_value_12.length; i += 1) {
+          const child_ctx = get_each_context_12$1(ctx2, each_value_12, i);
+          if (each_blocks_2[i]) {
+            each_blocks_2[i].p(child_ctx, dirty);
+          } else {
+            each_blocks_2[i] = create_each_block_12$1(child_ctx);
+            each_blocks_2[i].c();
+            each_blocks_2[i].m(select, null);
+          }
+        }
+        for (; i < each_blocks_2.length; i += 1) {
+          each_blocks_2[i].d(1);
+        }
+        each_blocks_2.length = each_value_12.length;
+      }
+      if (dirty[0] & /*raffleItemTag*/
+      65536 | dirty[1] & /*TAGS*/
+      131072) {
+        select_option(
+          select,
+          /*raffleItemTag*/
+          ctx2[16]
+        );
+      }
+      if (dirty[1] & /*addRaffleItem, filteredRaffleItemsPool*/
+      557056) {
+        each_value_11 = ensure_array_like(
+          /*filteredRaffleItemsPool*/
+          ctx2[46]
+        );
+        each_blocks_1 = update_keyed_each(each_blocks_1, dirty, get_key_1, 1, ctx2, each_value_11, each2_lookup, div6, destroy_block, create_each_block_11$3, null, get_each_context_11$3);
+      }
+      if (dirty[0] & /*rafflePlayerSearch*/
+      131072 && input1.value !== /*rafflePlayerSearch*/
+      ctx2[17]) {
+        set_input_value(
+          input1,
+          /*rafflePlayerSearch*/
+          ctx2[17]
+        );
+      }
+      if (dirty[0] & /*raffleEntries*/
+      262144 | dirty[1] & /*filteredRafflePlayers, bumpRaffleEntry, setRaffleEntry, raffleTotalEntries*/
+      6316032) {
+        each_value_10 = ensure_array_like(
+          /*filteredRafflePlayers*/
+          ctx2[45]
+        );
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key_2, 1, ctx2, each_value_10, each3_lookup, div11, destroy_block, create_each_block_10$4, t32, get_each_context_10$4);
+      }
+      if (
+        /*filteredRafflePlayers*/
+        ctx2[45].length === 0
+      ) {
+        if (if_block3) ;
+        else {
+          if_block3 = create_if_block_29$2();
+          if_block3.c();
+          if_block3.m(div11, null);
+        }
+      } else if (if_block3) {
+        if_block3.d(1);
+        if_block3 = null;
+      }
+      if (dirty[1] & /*raffleSpinning*/
+      1) {
+        toggle_class(
+          i6,
+          "fa-spin",
+          /*raffleSpinning*/
+          ctx2[31]
+        );
+      }
+      if (dirty[1] & /*raffleSpinning, raffleTotalEntries*/
+      8193 && t35_value !== (t35_value = /*raffleSpinning*/
+      ctx2[31] ? "SORTEIO EM ANDAMENTO..." : `GIRAR ROLETA E TRANSMITIR (${/*raffleTotalEntries*/
+      ctx2[44]} ENTRADAS)`)) set_data(t35, t35_value);
+      if (dirty[0] & /*raffleItems*/
+      1073741824 | dirty[1] & /*raffleSpinning, raffleTotalEntries*/
+      8193 && button2_disabled_value !== (button2_disabled_value = /*raffleSpinning*/
+      ctx2[31] || /*raffleItems*/
+      ctx2[30].length === 0 || /*raffleTotalEntries*/
+      ctx2[44] === 0)) {
+        button2.disabled = button2_disabled_value;
+      }
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(div15);
+      }
+      if (if_block0) if_block0.d();
+      if (if_block1) if_block1.d();
+      if (if_block2) if_block2.d();
+      for (let i = 0; i < each_blocks_3.length; i += 1) {
+        each_blocks_3[i].d();
+      }
+      destroy_each(each_blocks_2, detaching);
+      for (let i = 0; i < each_blocks_1.length; i += 1) {
+        each_blocks_1[i].d();
+      }
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].d();
+      }
+      if (if_block3) if_block3.d();
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
+function create_if_block_20$6(ctx) {
   let div4;
   let div2;
   let div0;
@@ -101628,33 +103144,33 @@ function create_if_block_14$9(ctx) {
   let dispose;
   let if_block0 = (
     /*playerSearchQuery*/
-    ctx[6] && create_if_block_21$5(ctx)
+    ctx[6] && create_if_block_27$3(ctx)
   );
-  let each_value_6 = ensure_array_like(
+  let each_value_9 = ensure_array_like(
     /*filteredPlayerList*/
-    ctx[23]
+    ctx[38]
   );
   const get_key = (ctx2) => (
     /*p*/
-    ctx2[124].id
+    ctx2[188].id
   );
-  for (let i2 = 0; i2 < each_value_6.length; i2 += 1) {
-    let child_ctx = get_each_context_6$8(ctx, each_value_6, i2);
+  for (let i2 = 0; i2 < each_value_9.length; i2 += 1) {
+    let child_ctx = get_each_context_9$5(ctx, each_value_9, i2);
     let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i2] = create_each_block_6$8(key, child_ctx));
+    each_1_lookup.set(key, each_blocks[i2] = create_each_block_9$5(key, child_ctx));
   }
   let if_block1 = (
     /*filteredPlayerList*/
-    ctx[23].length === 0 && create_if_block_19$6()
+    ctx[38].length === 0 && create_if_block_25$3()
   );
-  function select_block_type_3(ctx2, dirty) {
+  function select_block_type_4(ctx2, dirty) {
     if (
       /*inspectedPlayer*/
-      ctx2[14]
-    ) return create_if_block_15$8;
-    return create_else_block_2$6;
+      ctx2[24]
+    ) return create_if_block_21$6;
+    return create_else_block_3$4;
   }
-  let current_block_type = select_block_type_3(ctx);
+  let current_block_type = select_block_type_4(ctx);
   let if_block2 = current_block_type(ctx);
   return {
     c() {
@@ -101679,12 +103195,12 @@ function create_if_block_14$9(ctx) {
       attr(i, "class", "fas fa-search");
       attr(input, "type", "text");
       attr(input, "placeholder", "Buscar jogador...");
-      attr(input, "class", "svelte-2f4mjh");
-      attr(div0, "class", "player-search-wrap svelte-2f4mjh");
-      attr(div1, "class", "players-list-scroll svelte-2f4mjh");
-      attr(div2, "class", "players-sidebar svelte-2f4mjh");
-      attr(div3, "class", "inspection-panel svelte-2f4mjh");
-      attr(div4, "class", "players-layout svelte-2f4mjh");
+      attr(input, "class", "svelte-y9rzk4");
+      attr(div0, "class", "player-search-wrap svelte-y9rzk4");
+      attr(div1, "class", "players-list-scroll svelte-y9rzk4");
+      attr(div2, "class", "players-sidebar svelte-y9rzk4");
+      attr(div3, "class", "inspection-panel svelte-y9rzk4");
+      attr(div4, "class", "players-layout svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div4, anchor);
@@ -101716,8 +103232,8 @@ function create_if_block_14$9(ctx) {
         dispose = listen(
           input,
           "input",
-          /*input_input_handler_2*/
-          ctx[90]
+          /*input_input_handler_3*/
+          ctx[133]
         );
         mounted = true;
       }
@@ -101739,7 +103255,7 @@ function create_if_block_14$9(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_21$5(ctx2);
+          if_block0 = create_if_block_27$3(ctx2);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -101747,22 +103263,23 @@ function create_if_block_14$9(ctx) {
         if_block0.d(1);
         if_block0 = null;
       }
-      if (dirty[0] & /*inspectedPlayer, filteredPlayerList*/
-      8404992 | dirty[1] & /*openInspector*/
-      1024) {
-        each_value_6 = ensure_array_like(
+      if (dirty[0] & /*inspectedPlayer*/
+      16777216 | dirty[1] & /*filteredPlayerList*/
+      128 | dirty[2] & /*openInspector*/
+      2048) {
+        each_value_9 = ensure_array_like(
           /*filteredPlayerList*/
-          ctx2[23]
+          ctx2[38]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_6, each_1_lookup, div1, destroy_block, create_each_block_6$8, t3, get_each_context_6$8);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_9, each_1_lookup, div1, destroy_block, create_each_block_9$5, t3, get_each_context_9$5);
       }
       if (
         /*filteredPlayerList*/
-        ctx2[23].length === 0
+        ctx2[38].length === 0
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_19$6();
+          if_block1 = create_if_block_25$3();
           if_block1.c();
           if_block1.m(div1, null);
         }
@@ -101770,7 +103287,7 @@ function create_if_block_14$9(ctx) {
         if_block1.d(1);
         if_block1 = null;
       }
-      if (current_block_type === (current_block_type = select_block_type_3(ctx2)) && if_block2) {
+      if (current_block_type === (current_block_type = select_block_type_4(ctx2)) && if_block2) {
         if_block2.p(ctx2, dirty);
       } else {
         if_block2.d(1);
@@ -101807,89 +103324,126 @@ function create_if_block_4$l(ctx) {
   let t1;
   let input;
   let t2;
+  let t3;
   let select0;
   let option0;
-  let t4;
+  let t5;
   let select1;
   let option1;
+  let t7;
+  let select2;
   let option2;
   let option3;
   let option4;
-  let t9;
+  let option5;
+  let option6;
+  let option7;
+  let option8;
+  let option9;
+  let option10;
+  let option11;
+  let t18;
+  let select3;
+  let option12;
+  let option13;
+  let option14;
+  let option15;
+  let option16;
+  let option17;
+  let option18;
+  let option19;
+  let t27;
+  let t28;
   let div2;
   let span;
-  let t10;
-  let t11_value = (
+  let t29;
+  let t30_value = (
     /*activeSection*/
-    (ctx[12] === "thematic" ? (
+    (ctx[22] === "thematic" ? (
       /*filteredArchive*/
-      ctx[26].filter(func_1$3).length
+      ctx[42].filter(func_1$3).length
     ) : (
       /*activeSection*/
-      ctx[12] === "archive" ? (
+      ctx[22] === "archive" ? (
         /*filteredArchive*/
-        ctx[26].length
+        ctx[42].length
       ) : (
         /*filteredStore*/
-        ctx[25].length
+        ctx[41].length
       )
     )) + ""
   );
-  let t11;
-  let t12;
+  let t30;
+  let t31;
   let div3;
   let each_blocks = [];
-  let each1_lookup = /* @__PURE__ */ new Map();
-  let t13;
+  let each2_lookup = /* @__PURE__ */ new Map();
+  let t32;
   let show_if = (
     /*activeSection*/
-    ctx[12] === "archive" && /*filteredArchive*/
-    ctx[26].length === 0 || /*activeSection*/
-    ctx[12] === "manage" && /*filteredStore*/
-    ctx[25].length === 0 || /*activeSection*/
-    ctx[12] === "thematic" && /*filteredArchive*/
-    ctx[26].filter(func$1).length === 0
+    ctx[22] === "archive" && /*filteredArchive*/
+    ctx[42].length === 0 || /*activeSection*/
+    ctx[22] === "manage" && /*filteredStore*/
+    ctx[41].length === 0 || /*activeSection*/
+    ctx[22] === "thematic" && /*filteredArchive*/
+    ctx[42].filter(func$1).length === 0
   );
   let mounted;
   let dispose;
   let if_block0 = (
     /*activeSection*/
-    ctx[12] === "thematic" && create_if_block_12$9(ctx)
+    ctx[22] === "thematic" && create_if_block_15$8(ctx)
   );
-  let each_value_4 = ensure_array_like(
+  let if_block1 = (
+    /*searchQuery*/
+    ctx[7] && create_if_block_14$9(ctx)
+  );
+  let each_value_5 = ensure_array_like(
     /*TAGS*/
-    ctx[28]
+    ctx[48]
+  );
+  let each_blocks_2 = [];
+  for (let i2 = 0; i2 < each_value_5.length; i2 += 1) {
+    each_blocks_2[i2] = create_each_block_5$9(get_each_context_5$9(ctx, each_value_5, i2));
+  }
+  let each_value_4 = ensure_array_like(
+    /*RARITIES*/
+    ctx[49]
   );
   let each_blocks_1 = [];
   for (let i2 = 0; i2 < each_value_4.length; i2 += 1) {
     each_blocks_1[i2] = create_each_block_4$c(get_each_context_4$c(ctx, each_value_4, i2));
   }
+  let if_block2 = (
+    /*hasActiveFilters*/
+    ctx[43] && create_if_block_13$9(ctx)
+  );
   let each_value_3 = ensure_array_like(
     /*activeSection*/
-    ctx[12] === "thematic" ? (
+    ctx[22] === "thematic" ? (
       /*filteredArchive*/
-      ctx[26].filter(func_2$1)
+      ctx[42].filter(func_2$1)
     ) : (
       /*activeSection*/
-      ctx[12] === "archive" ? (
+      ctx[22] === "archive" ? (
         /*filteredArchive*/
-        ctx[26]
+        ctx[42]
       ) : (
         /*filteredStore*/
-        ctx[25]
+        ctx[41]
       )
     )
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[116].id
+    ctx2[172].id
   );
   for (let i2 = 0; i2 < each_value_3.length; i2 += 1) {
     let child_ctx = get_each_context_3$f(ctx, each_value_3, i2);
     let key = get_key(child_ctx);
-    each1_lookup.set(key, each_blocks[i2] = create_each_block_3$f(key, child_ctx));
+    each2_lookup.set(key, each_blocks[i2] = create_each_block_3$f(key, child_ctx));
   }
-  let if_block1 = show_if && create_if_block_5$h();
+  let if_block3 = show_if && create_if_block_5$h();
   return {
     c() {
       div4 = element("div");
@@ -101901,69 +103455,160 @@ function create_if_block_4$l(ctx) {
       t1 = space();
       input = element("input");
       t2 = space();
+      if (if_block1) if_block1.c();
+      t3 = space();
       select0 = element("select");
       option0 = element("option");
       option0.textContent = "📁 Todas as Categorias";
+      for (let i2 = 0; i2 < each_blocks_2.length; i2 += 1) {
+        each_blocks_2[i2].c();
+      }
+      t5 = space();
+      select1 = element("select");
+      option1 = element("option");
+      option1.textContent = "💎 Todas as Raridades";
       for (let i2 = 0; i2 < each_blocks_1.length; i2 += 1) {
         each_blocks_1[i2].c();
       }
-      t4 = space();
-      select1 = element("select");
-      option1 = element("option");
-      option1.textContent = "🕒 Ordem de Criação";
+      t7 = space();
+      select2 = element("select");
       option2 = element("option");
-      option2.textContent = "🔤 Nome (A-Z)";
+      option2.textContent = "⚙️ Todos os Status";
       option3 = element("option");
-      option3.textContent = "🔤 Nome (Z-A)";
+      option3.textContent = "⭐ Na Rotação Exclusiva";
       option4 = element("option");
-      option4.textContent = "⭐ Maior Raridade";
-      t9 = space();
+      option4.textContent = "☆ Fora da Rotação";
+      option5 = element("option");
+      option5.textContent = "🛒 Vendendo na Loja";
+      option6 = element("option");
+      option6.textContent = "⏸️ Offline (Fora da Loja)";
+      option7 = element("option");
+      option7.textContent = "🔥 Apenas Temáticos";
+      option8 = element("option");
+      option8.textContent = "🚀 Temático: Lançamento";
+      option9 = element("option");
+      option9.textContent = "👁️ Temático: Preview";
+      option10 = element("option");
+      option10.textContent = "🚫 Esgotados (Estoque 0)";
+      option11 = element("option");
+      option11.textContent = "📢 Em Exibição Agora";
+      t18 = space();
+      select3 = element("select");
+      option12 = element("option");
+      option12.textContent = "🕒 Mais Recentes Primeiro";
+      option13 = element("option");
+      option13.textContent = "🕒 Mais Antigos Primeiro";
+      option14 = element("option");
+      option14.textContent = "🔤 Nome (A → Z)";
+      option15 = element("option");
+      option15.textContent = "🔤 Nome (Z → A)";
+      option16 = element("option");
+      option16.textContent = "⭐ Maior Raridade";
+      option17 = element("option");
+      option17.textContent = "⭐ Menor Raridade";
+      option18 = element("option");
+      option18.textContent = "💰 Maior Preço";
+      option19 = element("option");
+      option19.textContent = "💰 Menor Preço";
+      t27 = space();
+      if (if_block2) if_block2.c();
+      t28 = space();
       div2 = element("div");
       span = element("span");
-      t10 = text("TOTAL DE RESULTADOS: ");
-      t11 = text(t11_value);
-      t12 = space();
+      t29 = text("TOTAL DE RESULTADOS: ");
+      t30 = text(t30_value);
+      t31 = space();
       div3 = element("div");
       for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
         each_blocks[i2].c();
       }
-      t13 = space();
-      if (if_block1) if_block1.c();
+      t32 = space();
+      if (if_block3) if_block3.c();
       attr(i, "class", "fas fa-search");
       attr(input, "type", "text");
-      attr(input, "placeholder", "Buscar pelo nome...");
-      attr(input, "class", "svelte-2f4mjh");
-      attr(div0, "class", "search-box svelte-2f4mjh");
+      attr(input, "placeholder", "Buscar por nome, categoria ou raridade...");
+      attr(input, "class", "svelte-y9rzk4");
+      attr(div0, "class", "search-box svelte-y9rzk4");
       option0.__value = "Todos";
       set_input_value(option0, option0.__value);
-      attr(select0, "class", "filter-select svelte-2f4mjh");
+      attr(select0, "class", "filter-select svelte-y9rzk4");
+      attr(select0, "title", "Filtrar por Categoria");
       if (
         /*selectedFilterTag*/
         ctx[8] === void 0
       ) add_render_callback(() => (
         /*select0_change_handler_1*/
-        ctx[80].call(select0)
+        ctx[120].call(select0)
       ));
-      option1.__value = "recent";
+      option1.__value = "Todas";
       set_input_value(option1, option1.__value);
-      option2.__value = "nameAZ";
-      set_input_value(option2, option2.__value);
-      option3.__value = "nameZA";
-      set_input_value(option3, option3.__value);
-      option4.__value = "rarity";
-      set_input_value(option4, option4.__value);
-      attr(select1, "class", "filter-select svelte-2f4mjh");
+      attr(select1, "class", "filter-select svelte-y9rzk4");
+      attr(select1, "title", "Filtrar por Raridade");
       if (
-        /*sortOption*/
+        /*selectedFilterRarity*/
         ctx[9] === void 0
       ) add_render_callback(() => (
         /*select1_change_handler_1*/
-        ctx[81].call(select1)
+        ctx[121].call(select1)
       ));
-      attr(div1, "class", "filter-bar svelte-2f4mjh");
-      attr(div2, "class", "header-info svelte-2f4mjh");
-      attr(div3, "class", "items-list custom-scroll svelte-2f4mjh");
-      attr(div4, "class", "archive-view svelte-2f4mjh");
+      option2.__value = "all";
+      set_input_value(option2, option2.__value);
+      option3.__value = "in_rotation";
+      set_input_value(option3, option3.__value);
+      option4.__value = "out_rotation";
+      set_input_value(option4, option4.__value);
+      option5.__value = "in_store";
+      set_input_value(option5, option5.__value);
+      option6.__value = "offline";
+      set_input_value(option6, option6.__value);
+      option7.__value = "thematic_all";
+      set_input_value(option7, option7.__value);
+      option8.__value = "thematic_active";
+      set_input_value(option8, option8.__value);
+      option9.__value = "thematic_preview";
+      set_input_value(option9, option9.__value);
+      option10.__value = "out_of_stock";
+      set_input_value(option10, option10.__value);
+      option11.__value = "in_showcase";
+      set_input_value(option11, option11.__value);
+      attr(select2, "class", "filter-select svelte-y9rzk4");
+      attr(select2, "title", "Filtrar por Status / Rotação");
+      if (
+        /*selectedFilterStatus*/
+        ctx[10] === void 0
+      ) add_render_callback(() => (
+        /*select2_change_handler_1*/
+        ctx[122].call(select2)
+      ));
+      option12.__value = "newest";
+      set_input_value(option12, option12.__value);
+      option13.__value = "oldest";
+      set_input_value(option13, option13.__value);
+      option14.__value = "nameAZ";
+      set_input_value(option14, option14.__value);
+      option15.__value = "nameZA";
+      set_input_value(option15, option15.__value);
+      option16.__value = "rarityDesc";
+      set_input_value(option16, option16.__value);
+      option17.__value = "rarityAsc";
+      set_input_value(option17, option17.__value);
+      option18.__value = "priceDesc";
+      set_input_value(option18, option18.__value);
+      option19.__value = "priceAsc";
+      set_input_value(option19, option19.__value);
+      attr(select3, "class", "filter-select svelte-y9rzk4");
+      attr(select3, "title", "Ordenar Resultados");
+      if (
+        /*sortOption*/
+        ctx[11] === void 0
+      ) add_render_callback(() => (
+        /*select3_change_handler*/
+        ctx[123].call(select3)
+      ));
+      attr(div1, "class", "filter-bar svelte-y9rzk4");
+      attr(div2, "class", "header-info svelte-y9rzk4");
+      attr(div3, "class", "items-list custom-scroll svelte-y9rzk4");
+      attr(div4, "class", "archive-view svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div4, anchor);
@@ -101979,12 +103624,14 @@ function create_if_block_4$l(ctx) {
         /*searchQuery*/
         ctx[7]
       );
-      append(div1, t2);
+      append(div0, t2);
+      if (if_block1) if_block1.m(div0, null);
+      append(div1, t3);
       append(div1, select0);
       append(select0, option0);
-      for (let i2 = 0; i2 < each_blocks_1.length; i2 += 1) {
-        if (each_blocks_1[i2]) {
-          each_blocks_1[i2].m(select0, null);
+      for (let i2 = 0; i2 < each_blocks_2.length; i2 += 1) {
+        if (each_blocks_2[i2]) {
+          each_blocks_2[i2].m(select0, null);
         }
       }
       select_option(
@@ -101993,51 +103640,101 @@ function create_if_block_4$l(ctx) {
         ctx[8],
         true
       );
-      append(div1, t4);
+      append(div1, t5);
       append(div1, select1);
       append(select1, option1);
-      append(select1, option2);
-      append(select1, option3);
-      append(select1, option4);
+      for (let i2 = 0; i2 < each_blocks_1.length; i2 += 1) {
+        if (each_blocks_1[i2]) {
+          each_blocks_1[i2].m(select1, null);
+        }
+      }
       select_option(
         select1,
-        /*sortOption*/
+        /*selectedFilterRarity*/
         ctx[9],
         true
       );
-      append(div4, t9);
+      append(div1, t7);
+      append(div1, select2);
+      append(select2, option2);
+      append(select2, option3);
+      append(select2, option4);
+      append(select2, option5);
+      append(select2, option6);
+      append(select2, option7);
+      append(select2, option8);
+      append(select2, option9);
+      append(select2, option10);
+      append(select2, option11);
+      select_option(
+        select2,
+        /*selectedFilterStatus*/
+        ctx[10],
+        true
+      );
+      append(div1, t18);
+      append(div1, select3);
+      append(select3, option12);
+      append(select3, option13);
+      append(select3, option14);
+      append(select3, option15);
+      append(select3, option16);
+      append(select3, option17);
+      append(select3, option18);
+      append(select3, option19);
+      select_option(
+        select3,
+        /*sortOption*/
+        ctx[11],
+        true
+      );
+      append(div1, t27);
+      if (if_block2) if_block2.m(div1, null);
+      append(div4, t28);
       append(div4, div2);
       append(div2, span);
-      append(span, t10);
-      append(span, t11);
-      append(div4, t12);
+      append(span, t29);
+      append(span, t30);
+      append(div4, t31);
       append(div4, div3);
       for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
         if (each_blocks[i2]) {
           each_blocks[i2].m(div3, null);
         }
       }
-      append(div3, t13);
-      if (if_block1) if_block1.m(div3, null);
+      append(div3, t32);
+      if (if_block3) if_block3.m(div3, null);
       if (!mounted) {
         dispose = [
           listen(
             input,
             "input",
-            /*input_input_handler_1*/
-            ctx[79]
+            /*input_input_handler_2*/
+            ctx[118]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler_1*/
-            ctx[80]
+            ctx[120]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler_1*/
-            ctx[81]
+            ctx[121]
+          ),
+          listen(
+            select2,
+            "change",
+            /*select2_change_handler_1*/
+            ctx[122]
+          ),
+          listen(
+            select3,
+            "change",
+            /*select3_change_handler*/
+            ctx[123]
           )
         ];
         mounted = true;
@@ -102046,12 +103743,12 @@ function create_if_block_4$l(ctx) {
     p(ctx2, dirty) {
       if (
         /*activeSection*/
-        ctx2[12] === "thematic"
+        ctx2[22] === "thematic"
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_12$9(ctx2);
+          if_block0 = create_if_block_15$8(ctx2);
           if_block0.c();
           if_block0.m(div4, t0);
         }
@@ -102068,11 +103765,57 @@ function create_if_block_4$l(ctx) {
           ctx2[7]
         );
       }
-      if (dirty[0] & /*TAGS*/
-      268435456) {
-        each_value_4 = ensure_array_like(
+      if (
+        /*searchQuery*/
+        ctx2[7]
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block_14$9(ctx2);
+          if_block1.c();
+          if_block1.m(div0, null);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
+      }
+      if (dirty[1] & /*TAGS*/
+      131072) {
+        each_value_5 = ensure_array_like(
           /*TAGS*/
-          ctx2[28]
+          ctx2[48]
+        );
+        let i2;
+        for (i2 = 0; i2 < each_value_5.length; i2 += 1) {
+          const child_ctx = get_each_context_5$9(ctx2, each_value_5, i2);
+          if (each_blocks_2[i2]) {
+            each_blocks_2[i2].p(child_ctx, dirty);
+          } else {
+            each_blocks_2[i2] = create_each_block_5$9(child_ctx);
+            each_blocks_2[i2].c();
+            each_blocks_2[i2].m(select0, null);
+          }
+        }
+        for (; i2 < each_blocks_2.length; i2 += 1) {
+          each_blocks_2[i2].d(1);
+        }
+        each_blocks_2.length = each_value_5.length;
+      }
+      if (dirty[0] & /*selectedFilterTag*/
+      256 | dirty[1] & /*TAGS*/
+      131072) {
+        select_option(
+          select0,
+          /*selectedFilterTag*/
+          ctx2[8]
+        );
+      }
+      if (dirty[1] & /*RARITIES*/
+      262144) {
+        each_value_4 = ensure_array_like(
+          /*RARITIES*/
+          ctx2[49]
         );
         let i2;
         for (i2 = 0; i2 < each_value_4.length; i2 += 1) {
@@ -102082,7 +103825,7 @@ function create_if_block_4$l(ctx) {
           } else {
             each_blocks_1[i2] = create_each_block_4$c(child_ctx);
             each_blocks_1[i2].c();
-            each_blocks_1[i2].m(select0, null);
+            each_blocks_1[i2].m(select1, null);
           }
         }
         for (; i2 < each_blocks_1.length; i2 += 1) {
@@ -102090,76 +103833,103 @@ function create_if_block_4$l(ctx) {
         }
         each_blocks_1.length = each_value_4.length;
       }
-      if (dirty[0] & /*selectedFilterTag, TAGS*/
-      268435712) {
-        select_option(
-          select0,
-          /*selectedFilterTag*/
-          ctx2[8]
-        );
-      }
-      if (dirty[0] & /*sortOption*/
-      512) {
+      if (dirty[0] & /*selectedFilterRarity*/
+      512 | dirty[1] & /*RARITIES*/
+      262144) {
         select_option(
           select1,
-          /*sortOption*/
+          /*selectedFilterRarity*/
           ctx2[9]
         );
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t11_value !== (t11_value = /*activeSection*/
-      (ctx2[12] === "thematic" ? (
+      if (dirty[0] & /*selectedFilterStatus*/
+      1024) {
+        select_option(
+          select2,
+          /*selectedFilterStatus*/
+          ctx2[10]
+        );
+      }
+      if (dirty[0] & /*sortOption*/
+      2048) {
+        select_option(
+          select3,
+          /*sortOption*/
+          ctx2[11]
+        );
+      }
+      if (
+        /*hasActiveFilters*/
+        ctx2[43]
+      ) {
+        if (if_block2) {
+          if_block2.p(ctx2, dirty);
+        } else {
+          if_block2 = create_if_block_13$9(ctx2);
+          if_block2.c();
+          if_block2.m(div1, null);
+        }
+      } else if (if_block2) {
+        if_block2.d(1);
+        if_block2 = null;
+      }
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t30_value !== (t30_value = /*activeSection*/
+      (ctx2[22] === "thematic" ? (
         /*filteredArchive*/
-        ctx2[26].filter(func_1$3).length
+        ctx2[42].filter(func_1$3).length
       ) : (
         /*activeSection*/
-        ctx2[12] === "archive" ? (
+        ctx2[22] === "archive" ? (
           /*filteredArchive*/
-          ctx2[26].length
+          ctx2[42].length
         ) : (
           /*filteredStore*/
-          ctx2[25].length
+          ctx2[41].length
         )
-      )) + "")) set_data(t11, t11_value);
-      if (dirty[0] & /*storeItems, activeSection, filteredArchive, filteredStore, quickEditItem, TAGS*/
-      369233921 | dirty[1] & /*deletePermanent, editItem, toggleStore, toggleExclusive, toggleThematicStatus, toggleThematicItem*/
-      126) {
+      )) + "")) set_data(t30, t30_value);
+      if (dirty[0] & /*storeItems, activeSection, quickEditItem, showcaseData*/
+      138416129 | dirty[1] & /*filteredArchive, filteredStore, editItem, TAGS*/
+      1073875968 | dirty[2] & /*deletePermanent, toggleStore, toggleExclusive, toggleThematicStatus, toggleThematicItem, toggleShowcaseFromRow*/
+      243) {
         each_value_3 = ensure_array_like(
           /*activeSection*/
-          ctx2[12] === "thematic" ? (
+          ctx2[22] === "thematic" ? (
             /*filteredArchive*/
-            ctx2[26].filter(func_2$1)
+            ctx2[42].filter(func_2$1)
           ) : (
             /*activeSection*/
-            ctx2[12] === "archive" ? (
+            ctx2[22] === "archive" ? (
               /*filteredArchive*/
-              ctx2[26]
+              ctx2[42]
             ) : (
               /*filteredStore*/
-              ctx2[25]
+              ctx2[41]
             )
           )
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_3, each1_lookup, div3, destroy_block, create_each_block_3$f, t13, get_each_context_3$f);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_3, each2_lookup, div3, destroy_block, create_each_block_3$f, t32, get_each_context_3$f);
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) show_if = /*activeSection*/
-      ctx2[12] === "archive" && /*filteredArchive*/
-      ctx2[26].length === 0 || /*activeSection*/
-      ctx2[12] === "manage" && /*filteredStore*/
-      ctx2[25].length === 0 || /*activeSection*/
-      ctx2[12] === "thematic" && /*filteredArchive*/
-      ctx2[26].filter(func$1).length === 0;
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) show_if = /*activeSection*/
+      ctx2[22] === "archive" && /*filteredArchive*/
+      ctx2[42].length === 0 || /*activeSection*/
+      ctx2[22] === "manage" && /*filteredStore*/
+      ctx2[41].length === 0 || /*activeSection*/
+      ctx2[22] === "thematic" && /*filteredArchive*/
+      ctx2[42].filter(func$1).length === 0;
       if (show_if) {
-        if (if_block1) ;
+        if (if_block3) ;
         else {
-          if_block1 = create_if_block_5$h();
-          if_block1.c();
-          if_block1.m(div3, null);
+          if_block3 = create_if_block_5$h();
+          if_block3.c();
+          if_block3.m(div3, null);
         }
-      } else if (if_block1) {
-        if_block1.d(1);
-        if_block1 = null;
+      } else if (if_block3) {
+        if_block3.d(1);
+        if_block3 = null;
       }
     },
     i: noop,
@@ -102169,11 +103939,14 @@ function create_if_block_4$l(ctx) {
         detach(div4);
       }
       if (if_block0) if_block0.d();
+      if (if_block1) if_block1.d();
+      destroy_each(each_blocks_2, detaching);
       destroy_each(each_blocks_1, detaching);
+      if (if_block2) if_block2.d();
       for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
         each_blocks[i2].d();
       }
-      if (if_block1) if_block1.d();
+      if (if_block3) if_block3.d();
       mounted = false;
       run_all(dispose);
     }
@@ -102281,7 +104054,7 @@ function create_if_block$B(ctx) {
   let dispose;
   let each_value_2 = ensure_array_like(
     /*TAGS*/
-    ctx[28]
+    ctx[48]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_2.length; i += 1) {
@@ -102289,7 +104062,7 @@ function create_if_block$B(ctx) {
   }
   let each_value_1 = ensure_array_like(
     /*RARITIES*/
-    ctx[29]
+    ctx[49]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_1.length; i += 1) {
@@ -102307,7 +104080,7 @@ function create_if_block$B(ctx) {
         price: (
           /*draft*/
           ctx[1].price || /*suggPrice*/
-          ctx[20]
+          ctx[35]
         )
       }
     }
@@ -102385,7 +104158,7 @@ function create_if_block$B(ctx) {
       t23 = text("CUSTO PB (Auto: ");
       t24 = text(
         /*suggPB*/
-        ctx[11]
+        ctx[20]
       );
       t25 = text(")");
       t26 = space();
@@ -102396,7 +104169,7 @@ function create_if_block$B(ctx) {
       t28 = text("CUSTO XP (Auto: ");
       t29 = text(
         /*suggXP*/
-        ctx[21]
+        ctx[36]
       );
       t30 = text(")");
       t31 = space();
@@ -102407,7 +104180,7 @@ function create_if_block$B(ctx) {
       t33 = text("PREÇO (Auto: ");
       t34 = text(
         /*suggPrice*/
-        ctx[20]
+        ctx[35]
       );
       t35 = text(")");
       t36 = space();
@@ -102450,98 +104223,98 @@ function create_if_block$B(ctx) {
       t54 = space();
       button1 = element("button");
       button1.innerHTML = `<i class="fas fa-save"></i> COMPILAR &amp; SALVAR`;
-      attr(h30, "class", "svelte-2f4mjh");
-      attr(label0, "class", "svelte-2f4mjh");
+      attr(h30, "class", "svelte-y9rzk4");
+      attr(label0, "class", "svelte-y9rzk4");
       attr(input0, "type", "text");
       attr(input0, "placeholder", "Ex: Espada Laser");
-      attr(input0, "class", "svelte-2f4mjh");
-      attr(div0, "class", "field svelte-2f4mjh");
-      attr(label1, "class", "svelte-2f4mjh");
-      attr(select0, "class", "svelte-2f4mjh");
+      attr(input0, "class", "svelte-y9rzk4");
+      attr(div0, "class", "field svelte-y9rzk4");
+      attr(label1, "class", "svelte-y9rzk4");
+      attr(select0, "class", "svelte-y9rzk4");
       if (
         /*draft*/
         ctx[1].systemTag === void 0
       ) add_render_callback(() => (
         /*select0_change_handler*/
-        ctx[63].call(select0)
+        ctx[97].call(select0)
       ));
-      attr(div1, "class", "field svelte-2f4mjh");
-      attr(label2, "class", "svelte-2f4mjh");
-      attr(select1, "class", "svelte-2f4mjh");
+      attr(div1, "class", "field svelte-y9rzk4");
+      attr(label2, "class", "svelte-y9rzk4");
+      attr(select1, "class", "svelte-y9rzk4");
       if (
         /*draft*/
         ctx[1].rarity === void 0
       ) add_render_callback(() => (
         /*select1_change_handler*/
-        ctx[64].call(select1)
+        ctx[98].call(select1)
       ));
-      attr(div2, "class", "field svelte-2f4mjh");
-      attr(div3, "class", "row svelte-2f4mjh");
-      attr(label3, "class", "svelte-2f4mjh");
+      attr(div2, "class", "field svelte-y9rzk4");
+      attr(div3, "class", "row svelte-y9rzk4");
+      attr(label3, "class", "svelte-y9rzk4");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "Ex: MVB-01");
       set_style(input1, "color", "#00ff41");
       input1.disabled = /*isManualMode*/
       ctx[2];
-      attr(input1, "class", "svelte-2f4mjh");
-      attr(div4, "class", "field svelte-2f4mjh");
-      attr(label4, "class", "svelte-2f4mjh");
+      attr(input1, "class", "svelte-y9rzk4");
+      attr(div4, "class", "field svelte-y9rzk4");
+      attr(label4, "class", "svelte-y9rzk4");
       attr(input2, "type", "text");
-      attr(input2, "class", "svelte-2f4mjh");
-      attr(div5, "class", "field svelte-2f4mjh");
-      attr(span, "class", "preview-label svelte-2f4mjh");
-      attr(div6, "class", "preview-card-box svelte-2f4mjh");
-      attr(div7, "class", "col svelte-2f4mjh");
-      attr(h31, "class", "svelte-2f4mjh");
-      attr(label5, "class", "svelte-2f4mjh");
+      attr(input2, "class", "svelte-y9rzk4");
+      attr(div5, "class", "field svelte-y9rzk4");
+      attr(span, "class", "preview-label svelte-y9rzk4");
+      attr(div6, "class", "preview-card-box svelte-y9rzk4");
+      attr(div7, "class", "col svelte-y9rzk4");
+      attr(h31, "class", "svelte-y9rzk4");
+      attr(label5, "class", "svelte-y9rzk4");
       attr(input3, "type", "number");
-      attr(input3, "class", "svelte-2f4mjh");
-      attr(div8, "class", "field svelte-2f4mjh");
-      attr(label6, "class", "svelte-2f4mjh");
+      attr(input3, "class", "svelte-y9rzk4");
+      attr(div8, "class", "field svelte-y9rzk4");
+      attr(label6, "class", "svelte-y9rzk4");
       attr(input4, "type", "number");
-      attr(input4, "class", "svelte-2f4mjh");
-      attr(div9, "class", "field svelte-2f4mjh");
-      attr(label7, "class", "svelte-2f4mjh");
+      attr(input4, "class", "svelte-y9rzk4");
+      attr(div9, "class", "field svelte-y9rzk4");
+      attr(label7, "class", "svelte-y9rzk4");
       attr(input5, "type", "number");
       set_style(input5, "color", "#ffcc00");
-      attr(input5, "class", "svelte-2f4mjh");
-      attr(div10, "class", "field svelte-2f4mjh");
-      attr(label8, "class", "svelte-2f4mjh");
+      attr(input5, "class", "svelte-y9rzk4");
+      attr(div10, "class", "field svelte-y9rzk4");
+      attr(label8, "class", "svelte-y9rzk4");
       option0.__value = false;
       set_input_value(option0, option0.__value);
       option1.__value = true;
       set_input_value(option1, option1.__value);
-      attr(select2, "class", "svelte-2f4mjh");
+      attr(select2, "class", "svelte-y9rzk4");
       if (
         /*draft*/
         ctx[1].system.isThematic === void 0
       ) add_render_callback(() => (
         /*select2_change_handler*/
-        ctx[71].call(select2)
+        ctx[105].call(select2)
       ));
-      attr(div11, "class", "field svelte-2f4mjh");
-      attr(div12, "class", "row svelte-2f4mjh");
-      attr(label9, "class", "svelte-2f4mjh");
+      attr(div11, "class", "field svelte-y9rzk4");
+      attr(div12, "class", "row svelte-y9rzk4");
+      attr(label9, "class", "svelte-y9rzk4");
       attr(input6, "type", "number");
       attr(input6, "placeholder", "-1");
-      attr(input6, "class", "svelte-2f4mjh");
-      attr(div13, "class", "field svelte-2f4mjh");
-      attr(div14, "class", "row svelte-2f4mjh");
-      attr(h32, "class", "svelte-2f4mjh");
-      attr(button0, "class", "mode-btn svelte-2f4mjh");
+      attr(input6, "class", "svelte-y9rzk4");
+      attr(div13, "class", "field svelte-y9rzk4");
+      attr(div14, "class", "row svelte-y9rzk4");
+      attr(h32, "class", "svelte-y9rzk4");
+      attr(button0, "class", "mode-btn svelte-y9rzk4");
       toggle_class(
         button0,
         "active",
         /*isManualMode*/
         ctx[2]
       );
-      attr(div15, "class", "desc-header svelte-2f4mjh");
+      attr(div15, "class", "desc-header svelte-y9rzk4");
       attr(div16, "class", "editor-area");
-      attr(div17, "class", "render-window svelte-2f4mjh");
-      attr(div18, "class", "html-preview-box svelte-2f4mjh");
-      attr(button1, "class", "save-btn svelte-2f4mjh");
-      attr(div19, "class", "col grow svelte-2f4mjh");
-      attr(div20, "class", "create-form svelte-2f4mjh");
+      attr(div17, "class", "render-window svelte-y9rzk4");
+      attr(div18, "class", "html-preview-box svelte-y9rzk4");
+      attr(button1, "class", "save-btn svelte-y9rzk4");
+      attr(div19, "class", "col grow svelte-y9rzk4");
+      attr(div20, "class", "create-form svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div20, anchor);
@@ -102701,7 +104474,7 @@ function create_if_block$B(ctx) {
       append(div18, t53);
       append(div18, div17);
       div17.innerHTML = /*previewHTML*/
-      ctx[22];
+      ctx[37];
       append(div19, t54);
       append(div19, button1);
       current = true;
@@ -102711,81 +104484,82 @@ function create_if_block$B(ctx) {
             input0,
             "input",
             /*input0_input_handler_2*/
-            ctx[62]
+            ctx[96]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler*/
-            ctx[63]
+            ctx[97]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler*/
-            ctx[64]
+            ctx[98]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_2*/
-            ctx[66]
+            ctx[100]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler*/
-            ctx[67]
+            ctx[101]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler*/
-            ctx[68]
+            ctx[102]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler*/
-            ctx[69]
+            ctx[103]
           ),
           listen(
             input5,
             "input",
             /*input5_input_handler*/
-            ctx[70]
+            ctx[104]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler*/
-            ctx[71]
+            ctx[105]
           ),
           listen(
             input6,
             "input",
             /*input6_input_handler*/
-            ctx[73]
+            ctx[107]
           ),
           listen(
             button0,
             "click",
-            /*click_handler_10*/
-            ctx[74]
+            /*click_handler_11*/
+            ctx[108]
           ),
           listen(
             button1,
             "click",
             /*saveItem*/
-            ctx[31]
+            ctx[60]
           )
         ];
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*draft, TAGS*/
-      268435458 && input0.value !== /*draft*/
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072 && input0.value !== /*draft*/
       ctx2[1].name) {
         set_input_value(
           input0,
@@ -102793,11 +104567,11 @@ function create_if_block$B(ctx) {
           ctx2[1].name
         );
       }
-      if (dirty[0] & /*TAGS*/
-      268435456) {
+      if (dirty[1] & /*TAGS*/
+      131072) {
         each_value_2 = ensure_array_like(
           /*TAGS*/
-          ctx2[28]
+          ctx2[48]
         );
         let i;
         for (i = 0; i < each_value_2.length; i += 1) {
@@ -102815,19 +104589,20 @@ function create_if_block$B(ctx) {
         }
         each_blocks_1.length = each_value_2.length;
       }
-      if (dirty[0] & /*draft, TAGS*/
-      268435458) {
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072) {
         select_option(
           select0,
           /*draft*/
           ctx2[1].systemTag
         );
       }
-      if (dirty[0] & /*RARITIES*/
-      536870912) {
+      if (dirty[1] & /*RARITIES*/
+      262144) {
         each_value_1 = ensure_array_like(
           /*RARITIES*/
-          ctx2[29]
+          ctx2[49]
         );
         let i;
         for (i = 0; i < each_value_1.length; i += 1) {
@@ -102845,8 +104620,9 @@ function create_if_block$B(ctx) {
         }
         each_blocks.length = each_value_1.length;
       }
-      if (dirty[0] & /*draft, TAGS*/
-      268435458) {
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072) {
         select_option(
           select1,
           /*draft*/
@@ -102882,8 +104658,9 @@ function create_if_block$B(ctx) {
           ctx2[5]
         );
       }
-      if (dirty[0] & /*draft, TAGS*/
-      268435458 && input2.value !== /*draft*/
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072 && input2.value !== /*draft*/
       ctx2[1].img) {
         set_input_value(
           input2,
@@ -102892,25 +104669,27 @@ function create_if_block$B(ctx) {
         );
       }
       const storecard_changes = {};
-      if (dirty[0] & /*draft, suggPrice*/
-      1048578) storecard_changes.item = {
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*suggPrice*/
+      16) storecard_changes.item = {
         .../*draft*/
         ctx2[1],
         price: (
           /*draft*/
           ctx2[1].price || /*suggPrice*/
-          ctx2[20]
+          ctx2[35]
         )
       };
       storecard.$set(storecard_changes);
       if (!current || dirty[0] & /*suggPB*/
-      2048) set_data(
+      1048576) set_data(
         t24,
         /*suggPB*/
-        ctx2[11]
+        ctx2[20]
       );
-      if (dirty[0] & /*draft, TAGS*/
-      268435458 && to_number(input3.value) !== /*draft*/
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072 && to_number(input3.value) !== /*draft*/
       ctx2[1].system.costPerDie) {
         set_input_value(
           input3,
@@ -102918,14 +104697,15 @@ function create_if_block$B(ctx) {
           ctx2[1].system.costPerDie
         );
       }
-      if (!current || dirty[0] & /*suggXP*/
-      2097152) set_data(
+      if (!current || dirty[1] & /*suggXP*/
+      32) set_data(
         t29,
         /*suggXP*/
-        ctx2[21]
+        ctx2[36]
       );
-      if (dirty[0] & /*draft, TAGS*/
-      268435458 && to_number(input4.value) !== /*draft*/
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072 && to_number(input4.value) !== /*draft*/
       ctx2[1].system.xpCost) {
         set_input_value(
           input4,
@@ -102933,14 +104713,15 @@ function create_if_block$B(ctx) {
           ctx2[1].system.xpCost
         );
       }
-      if (!current || dirty[0] & /*suggPrice*/
-      1048576) set_data(
+      if (!current || dirty[1] & /*suggPrice*/
+      16) set_data(
         t34,
         /*suggPrice*/
-        ctx2[20]
+        ctx2[35]
       );
-      if (dirty[0] & /*draft, TAGS*/
-      268435458 && to_number(input5.value) !== /*draft*/
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072 && to_number(input5.value) !== /*draft*/
       ctx2[1].price) {
         set_input_value(
           input5,
@@ -102948,8 +104729,9 @@ function create_if_block$B(ctx) {
           ctx2[1].price
         );
       }
-      if (dirty[0] & /*draft, TAGS*/
-      268435458) {
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072) {
         select_option(
           select2,
           /*draft*/
@@ -102971,8 +104753,9 @@ function create_if_block$B(ctx) {
         if_block1.d(1);
         if_block1 = null;
       }
-      if (dirty[0] & /*draft, TAGS*/
-      268435458 && to_number(input6.value) !== /*draft*/
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072 && to_number(input6.value) !== /*draft*/
       ctx2[1].system.stock) {
         set_input_value(
           input6,
@@ -103002,9 +104785,9 @@ function create_if_block$B(ctx) {
           if_block2.m(div16, null);
         }
       }
-      if (!current || dirty[0] & /*previewHTML*/
-      4194304) div17.innerHTML = /*previewHTML*/
-      ctx2[22];
+      if (!current || dirty[1] & /*previewHTML*/
+      64) div17.innerHTML = /*previewHTML*/
+      ctx2[37];
     },
     i(local) {
       if (current) return;
@@ -103030,16 +104813,84 @@ function create_if_block$B(ctx) {
     }
   };
 }
-function create_if_block_21$5(ctx) {
+function create_if_block_32$1(ctx) {
+  let div;
+  let span;
+  let i;
+  let t0;
+  let t1_value = (
+    /*raffleLastWinner*/
+    ctx[32].at + ""
+  );
+  let t1;
+  let t2;
+  let b;
+  let t3_value = (
+    /*raffleLastWinner*/
+    ctx[32].name + ""
+  );
+  let t3;
+  let t4;
+  let t5_value = (
+    /*raffleLastWinner*/
+    ctx[32].prizes.join(", ") + ""
+  );
+  let t5;
+  return {
+    c() {
+      div = element("div");
+      span = element("span");
+      i = element("i");
+      t0 = text(" Último vencedor (");
+      t1 = text(t1_value);
+      t2 = text("): ");
+      b = element("b");
+      t3 = text(t3_value);
+      t4 = text(" — ");
+      t5 = text(t5_value);
+      attr(i, "class", "fas fa-trophy");
+      attr(div, "class", "raffle-last-win svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, span);
+      append(span, i);
+      append(span, t0);
+      append(span, t1);
+      append(span, t2);
+      append(span, b);
+      append(b, t3);
+      append(span, t4);
+      append(span, t5);
+    },
+    p(ctx2, dirty) {
+      if (dirty[1] & /*raffleLastWinner*/
+      2 && t1_value !== (t1_value = /*raffleLastWinner*/
+      ctx2[32].at + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*raffleLastWinner*/
+      2 && t3_value !== (t3_value = /*raffleLastWinner*/
+      ctx2[32].name + "")) set_data(t3, t3_value);
+      if (dirty[1] & /*raffleLastWinner*/
+      2 && t5_value !== (t5_value = /*raffleLastWinner*/
+      ctx2[32].prizes.join(", ") + "")) set_data(t5, t5_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_if_block_31$1(ctx) {
   let button;
   let mounted;
   let dispose;
   return {
     c() {
       button = element("button");
-      button.innerHTML = `<i class="fas fa-times"></i>`;
-      attr(button, "class", "clear-p-search svelte-2f4mjh");
-      attr(button, "title", "Limpar busca");
+      button.textContent = "Limpar";
+      attr(button, "type", "button");
+      attr(button, "class", "rf-mini-btn danger svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, button, anchor);
@@ -103047,8 +104898,8 @@ function create_if_block_21$5(ctx) {
         dispose = listen(
           button,
           "click",
-          /*click_handler_18*/
-          ctx[91]
+          /*click_handler_31*/
+          ctx[142]
         );
         mounted = true;
       }
@@ -103063,27 +104914,580 @@ function create_if_block_21$5(ctx) {
     }
   };
 }
-function create_if_block_20$5(ctx) {
+function create_if_block_30$1(ctx) {
+  let div;
+  return {
+    c() {
+      div = element("div");
+      div.textContent = 'Clique em "+ ADICIONAR" na lista abaixo para escolher 1 ou mais itens.';
+      attr(div, "class", "rf-empty-hint svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_each_block_13(key_1, ctx) {
+  let div1;
+  let img;
+  let img_src_value;
+  let img_alt_value;
+  let t0;
+  let div0;
+  let strong;
+  let t1_value = (
+    /*p*/
+    ctx[188].name + ""
+  );
+  let t1;
+  let t2;
+  let small;
+  let t3_value = (
+    /*p*/
+    ctx[188].systemTag + ""
+  );
+  let t3;
+  let t4;
+  let t5_value = (
+    /*p*/
+    ctx[188].rarity + ""
+  );
+  let t5;
+  let t6;
+  let t7_value = (
+    /*p*/
+    (ctx[188].price || 0) + ""
+  );
+  let t7;
+  let t8;
+  let t9;
+  let button;
+  let t11;
+  let mounted;
+  let dispose;
+  function click_handler_32() {
+    return (
+      /*click_handler_32*/
+      ctx[143](
+        /*p*/
+        ctx[188]
+      )
+    );
+  }
+  return {
+    key: key_1,
+    first: null,
+    c() {
+      div1 = element("div");
+      img = element("img");
+      t0 = space();
+      div0 = element("div");
+      strong = element("strong");
+      t1 = text(t1_value);
+      t2 = space();
+      small = element("small");
+      t3 = text(t3_value);
+      t4 = text(" • ");
+      t5 = text(t5_value);
+      t6 = text(" • ");
+      t7 = text(t7_value);
+      t8 = text(" NX");
+      t9 = space();
+      button = element("button");
+      button.textContent = "✕";
+      t11 = space();
+      if (!src_url_equal(img.src, img_src_value = /*p*/
+      ctx[188].img)) attr(img, "src", img_src_value);
+      attr(img, "alt", img_alt_value = /*p*/
+      ctx[188].name);
+      attr(img, "class", "svelte-y9rzk4");
+      attr(strong, "class", "svelte-y9rzk4");
+      attr(small, "class", "svelte-y9rzk4");
+      attr(div0, "class", "rf-prize-info svelte-y9rzk4");
+      attr(button, "type", "button");
+      attr(button, "class", "rf-del-btn svelte-y9rzk4");
+      attr(button, "title", "Remover do sorteio");
+      attr(div1, "class", "rf-prize-item svelte-y9rzk4");
+      this.first = div1;
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      append(div1, img);
+      append(div1, t0);
+      append(div1, div0);
+      append(div0, strong);
+      append(strong, t1);
+      append(div0, t2);
+      append(div0, small);
+      append(small, t3);
+      append(small, t4);
+      append(small, t5);
+      append(small, t6);
+      append(small, t7);
+      append(small, t8);
+      append(div1, t9);
+      append(div1, button);
+      append(div1, t11);
+      if (!mounted) {
+        dispose = listen(button, "click", click_handler_32);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && !src_url_equal(img.src, img_src_value = /*p*/
+      ctx[188].img)) {
+        attr(img, "src", img_src_value);
+      }
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && img_alt_value !== (img_alt_value = /*p*/
+      ctx[188].name)) {
+        attr(img, "alt", img_alt_value);
+      }
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && t1_value !== (t1_value = /*p*/
+      ctx[188].name + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && t3_value !== (t3_value = /*p*/
+      ctx[188].systemTag + "")) set_data(t3, t3_value);
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && t5_value !== (t5_value = /*p*/
+      ctx[188].rarity + "")) set_data(t5, t5_value);
+      if (dirty[0] & /*raffleItems*/
+      1073741824 && t7_value !== (t7_value = /*p*/
+      (ctx[188].price || 0) + "")) set_data(t7, t7_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_each_block_12$1(ctx) {
+  let option;
+  let t_1_value = (
+    /*t*/
+    ctx[169] + ""
+  );
+  let t_1;
+  return {
+    c() {
+      option = element("option");
+      t_1 = text(t_1_value);
+      option.__value = /*t*/
+      ctx[169];
+      set_input_value(option, option.__value);
+    },
+    m(target, anchor) {
+      insert(target, option, anchor);
+      append(option, t_1);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(option);
+      }
+    }
+  };
+}
+function create_each_block_11$3(key_1, ctx) {
+  let div1;
+  let img;
+  let img_src_value;
+  let img_alt_value;
+  let t0;
+  let div0;
+  let strong;
+  let t1_value = (
+    /*item*/
+    ctx[172].name + ""
+  );
+  let t1;
+  let t2;
+  let small;
+  let t3_value = (
+    /*item*/
+    ctx[172].systemTag + ""
+  );
+  let t3;
+  let t4;
+  let t5_value = (
+    /*item*/
+    ctx[172].rarity + ""
+  );
+  let t5;
+  let t6;
+  let button;
+  let t8;
+  let mounted;
+  let dispose;
+  function click_handler_33() {
+    return (
+      /*click_handler_33*/
+      ctx[146](
+        /*item*/
+        ctx[172]
+      )
+    );
+  }
+  return {
+    key: key_1,
+    first: null,
+    c() {
+      div1 = element("div");
+      img = element("img");
+      t0 = space();
+      div0 = element("div");
+      strong = element("strong");
+      t1 = text(t1_value);
+      t2 = space();
+      small = element("small");
+      t3 = text(t3_value);
+      t4 = text(" • ");
+      t5 = text(t5_value);
+      t6 = space();
+      button = element("button");
+      button.textContent = "+ ADICIONAR";
+      t8 = space();
+      if (!src_url_equal(img.src, img_src_value = /*item*/
+      ctx[172].img)) attr(img, "src", img_src_value);
+      attr(img, "alt", img_alt_value = /*item*/
+      ctx[172].name);
+      attr(img, "loading", "lazy");
+      attr(img, "class", "svelte-y9rzk4");
+      attr(strong, "class", "svelte-y9rzk4");
+      attr(small, "class", "svelte-y9rzk4");
+      attr(div0, "class", "rf-cat-meta svelte-y9rzk4");
+      attr(button, "type", "button");
+      attr(button, "class", "rf-mini-btn add svelte-y9rzk4");
+      attr(div1, "class", "rf-cat-row svelte-y9rzk4");
+      this.first = div1;
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      append(div1, img);
+      append(div1, t0);
+      append(div1, div0);
+      append(div0, strong);
+      append(strong, t1);
+      append(div0, t2);
+      append(div0, small);
+      append(small, t3);
+      append(small, t4);
+      append(small, t5);
+      append(div1, t6);
+      append(div1, button);
+      append(div1, t8);
+      if (!mounted) {
+        dispose = listen(button, "click", click_handler_33);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (dirty[1] & /*filteredRaffleItemsPool*/
+      32768 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[172].img)) {
+        attr(img, "src", img_src_value);
+      }
+      if (dirty[1] & /*filteredRaffleItemsPool*/
+      32768 && img_alt_value !== (img_alt_value = /*item*/
+      ctx[172].name)) {
+        attr(img, "alt", img_alt_value);
+      }
+      if (dirty[1] & /*filteredRaffleItemsPool*/
+      32768 && t1_value !== (t1_value = /*item*/
+      ctx[172].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*filteredRaffleItemsPool*/
+      32768 && t3_value !== (t3_value = /*item*/
+      ctx[172].systemTag + "")) set_data(t3, t3_value);
+      if (dirty[1] & /*filteredRaffleItemsPool*/
+      32768 && t5_value !== (t5_value = /*item*/
+      ctx[172].rarity + "")) set_data(t5, t5_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_each_block_10$4(key_1, ctx) {
+  let div3;
+  let div0;
+  let t0;
+  let div1;
+  let strong;
+  let t1_value = (
+    /*p*/
+    ctx[188].name + ""
+  );
+  let t1;
+  let t2;
+  let small;
+  let t3_value = (
+    /*p*/
+    (ctx[188].charName || "Sem personagem vinculado") + ""
+  );
+  let t3;
+  let t4;
+  let t5_value = (
+    /*count*/
+    ctx[191] > 0 ? `• ${/*pct*/
+    ctx[192]}% de chance` : ""
+  );
+  let t5;
+  let t6;
+  let div2;
+  let button0;
+  let t8;
+  let input;
+  let input_value_value;
+  let t9;
+  let button1;
+  let mounted;
+  let dispose;
+  function click_handler_34() {
+    return (
+      /*click_handler_34*/
+      ctx[148](
+        /*p*/
+        ctx[188]
+      )
+    );
+  }
+  function input_handler(...args) {
+    return (
+      /*input_handler*/
+      ctx[149](
+        /*p*/
+        ctx[188],
+        ...args
+      )
+    );
+  }
+  function click_handler_35() {
+    return (
+      /*click_handler_35*/
+      ctx[150](
+        /*p*/
+        ctx[188]
+      )
+    );
+  }
+  return {
+    key: key_1,
+    first: null,
+    c() {
+      div3 = element("div");
+      div0 = element("div");
+      t0 = space();
+      div1 = element("div");
+      strong = element("strong");
+      t1 = text(t1_value);
+      t2 = space();
+      small = element("small");
+      t3 = text(t3_value);
+      t4 = space();
+      t5 = text(t5_value);
+      t6 = space();
+      div2 = element("div");
+      button0 = element("button");
+      button0.textContent = "-";
+      t8 = space();
+      input = element("input");
+      t9 = space();
+      button1 = element("button");
+      button1.textContent = "+";
+      attr(div0, "class", "rf-p-dot svelte-y9rzk4");
+      set_style(
+        div0,
+        "background",
+        /*p*/
+        ctx[188].color || "#00ff41"
+      );
+      attr(strong, "class", "svelte-y9rzk4");
+      attr(small, "class", "svelte-y9rzk4");
+      attr(div1, "class", "rf-p-info svelte-y9rzk4");
+      attr(button0, "type", "button");
+      attr(button0, "class", "svelte-y9rzk4");
+      attr(input, "type", "number");
+      attr(input, "min", "0");
+      attr(input, "max", "200");
+      input.value = input_value_value = /*count*/
+      ctx[191];
+      attr(input, "class", "svelte-y9rzk4");
+      attr(button1, "type", "button");
+      attr(button1, "class", "svelte-y9rzk4");
+      attr(div2, "class", "rf-stepper svelte-y9rzk4");
+      attr(div3, "class", "rf-player-row svelte-y9rzk4");
+      toggle_class(
+        div3,
+        "has-entries",
+        /*count*/
+        ctx[191] > 0
+      );
+      this.first = div3;
+    },
+    m(target, anchor) {
+      insert(target, div3, anchor);
+      append(div3, div0);
+      append(div3, t0);
+      append(div3, div1);
+      append(div1, strong);
+      append(strong, t1);
+      append(div1, t2);
+      append(div1, small);
+      append(small, t3);
+      append(small, t4);
+      append(small, t5);
+      append(div3, t6);
+      append(div3, div2);
+      append(div2, button0);
+      append(div2, t8);
+      append(div2, input);
+      append(div2, t9);
+      append(div2, button1);
+      if (!mounted) {
+        dispose = [
+          listen(button0, "click", click_handler_34),
+          listen(input, "input", input_handler),
+          listen(button1, "click", click_handler_35)
+        ];
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (dirty[1] & /*filteredRafflePlayers*/
+      16384) {
+        set_style(
+          div0,
+          "background",
+          /*p*/
+          ctx[188].color || "#00ff41"
+        );
+      }
+      if (dirty[1] & /*filteredRafflePlayers*/
+      16384 && t1_value !== (t1_value = /*p*/
+      ctx[188].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*filteredRafflePlayers*/
+      16384 && t3_value !== (t3_value = /*p*/
+      (ctx[188].charName || "Sem personagem vinculado") + "")) set_data(t3, t3_value);
+      if (dirty[0] & /*raffleEntries*/
+      262144 | dirty[1] & /*filteredRafflePlayers, raffleTotalEntries*/
+      24576 && t5_value !== (t5_value = /*count*/
+      ctx[191] > 0 ? `• ${/*pct*/
+      ctx[192]}% de chance` : "")) set_data(t5, t5_value);
+      if (dirty[0] & /*raffleEntries*/
+      262144 | dirty[1] & /*filteredRafflePlayers*/
+      16384 && input_value_value !== (input_value_value = /*count*/
+      ctx[191]) && input.value !== input_value_value) {
+        input.value = input_value_value;
+      }
+      if (dirty[0] & /*raffleEntries*/
+      262144 | dirty[1] & /*filteredRafflePlayers*/
+      16384) {
+        toggle_class(
+          div3,
+          "has-entries",
+          /*count*/
+          ctx[191] > 0
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div3);
+      }
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
+function create_if_block_29$2(ctx) {
+  let div;
+  return {
+    c() {
+      div = element("div");
+      div.textContent = "Nenhum jogador encontrado.";
+      attr(div, "class", "rf-empty-hint svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_if_block_27$3(ctx) {
+  let button;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      button = element("button");
+      button.innerHTML = `<i class="fas fa-times"></i>`;
+      attr(button, "class", "clear-p-search svelte-y9rzk4");
+      attr(button, "title", "Limpar busca");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_24*/
+          ctx[134]
+        );
+        mounted = true;
+      }
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_26$3(ctx) {
   let span;
   let t_1_value = (
     /*p*/
-    ctx[124].charName + ""
+    ctx[188].charName + ""
   );
   let t_1;
   return {
     c() {
       span = element("span");
       t_1 = text(t_1_value);
-      attr(span, "class", "p-char-sub svelte-2f4mjh");
+      attr(span, "class", "p-char-sub svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, span, anchor);
       append(span, t_1);
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*filteredPlayerList*/
-      8388608 && t_1_value !== (t_1_value = /*p*/
-      ctx2[124].charName + "")) set_data(t_1, t_1_value);
+      if (dirty[1] & /*filteredPlayerList*/
+      128 && t_1_value !== (t_1_value = /*p*/
+      ctx2[188].charName + "")) set_data(t_1, t_1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -103092,7 +105496,7 @@ function create_if_block_20$5(ctx) {
     }
   };
 }
-function create_each_block_6$8(key_1, ctx) {
+function create_each_block_9$5(key_1, ctx) {
   let div2;
   let div0;
   let t0;
@@ -103100,7 +105504,7 @@ function create_each_block_6$8(key_1, ctx) {
   let span0;
   let t1_value = (
     /*p*/
-    ctx[124].name + ""
+    ctx[188].name + ""
   );
   let t1;
   let t2;
@@ -103108,7 +105512,7 @@ function create_each_block_6$8(key_1, ctx) {
   let span1;
   let t4_value = (
     /*p*/
-    ctx[124].coins + ""
+    ctx[188].coins + ""
   );
   let t4;
   let t5;
@@ -103116,14 +105520,14 @@ function create_each_block_6$8(key_1, ctx) {
   let dispose;
   let if_block = (
     /*p*/
-    ctx[124].charName && create_if_block_20$5(ctx)
+    ctx[188].charName && create_if_block_26$3(ctx)
   );
-  function click_handler_19() {
+  function click_handler_25() {
     return (
-      /*click_handler_19*/
-      ctx[92](
+      /*click_handler_25*/
+      ctx[135](
         /*p*/
-        ctx[124]
+        ctx[188]
       )
     );
   }
@@ -103144,23 +105548,23 @@ function create_each_block_6$8(key_1, ctx) {
       span1 = element("span");
       t4 = text(t4_value);
       t5 = text(" NX");
-      attr(div0, "class", "tab-indicator svelte-2f4mjh");
+      attr(div0, "class", "tab-indicator svelte-y9rzk4");
       set_style(
         div0,
         "background",
         /*p*/
-        ctx[124].color
+        ctx[188].color
       );
-      attr(span0, "class", "p-name svelte-2f4mjh");
-      attr(div1, "class", "p-ident svelte-2f4mjh");
-      attr(span1, "class", "p-coins svelte-2f4mjh");
-      attr(div2, "class", "player-tab svelte-2f4mjh");
+      attr(span0, "class", "p-name svelte-y9rzk4");
+      attr(div1, "class", "p-ident svelte-y9rzk4");
+      attr(span1, "class", "p-coins svelte-y9rzk4");
+      attr(div2, "class", "player-tab svelte-y9rzk4");
       toggle_class(
         div2,
         "active",
         /*inspectedPlayer*/
-        ((_a = ctx[14]) == null ? void 0 : _a.id) === /*p*/
-        ctx[124].id
+        ((_a = ctx[24]) == null ? void 0 : _a.id) === /*p*/
+        ctx[188].id
       );
       this.first = div2;
     },
@@ -103178,33 +105582,33 @@ function create_each_block_6$8(key_1, ctx) {
       append(span1, t4);
       append(span1, t5);
       if (!mounted) {
-        dispose = listen(div2, "click", click_handler_19);
+        dispose = listen(div2, "click", click_handler_25);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       var _a;
       ctx = new_ctx;
-      if (dirty[0] & /*filteredPlayerList*/
-      8388608) {
+      if (dirty[1] & /*filteredPlayerList*/
+      128) {
         set_style(
           div0,
           "background",
           /*p*/
-          ctx[124].color
+          ctx[188].color
         );
       }
-      if (dirty[0] & /*filteredPlayerList*/
-      8388608 && t1_value !== (t1_value = /*p*/
-      ctx[124].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*filteredPlayerList*/
+      128 && t1_value !== (t1_value = /*p*/
+      ctx[188].name + "")) set_data(t1, t1_value);
       if (
         /*p*/
-        ctx[124].charName
+        ctx[188].charName
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_20$5(ctx);
+          if_block = create_if_block_26$3(ctx);
           if_block.c();
           if_block.m(div1, null);
         }
@@ -103212,17 +105616,18 @@ function create_each_block_6$8(key_1, ctx) {
         if_block.d(1);
         if_block = null;
       }
-      if (dirty[0] & /*filteredPlayerList*/
-      8388608 && t4_value !== (t4_value = /*p*/
-      ctx[124].coins + "")) set_data(t4, t4_value);
-      if (dirty[0] & /*inspectedPlayer, filteredPlayerList*/
-      8404992) {
+      if (dirty[1] & /*filteredPlayerList*/
+      128 && t4_value !== (t4_value = /*p*/
+      ctx[188].coins + "")) set_data(t4, t4_value);
+      if (dirty[0] & /*inspectedPlayer*/
+      16777216 | dirty[1] & /*filteredPlayerList*/
+      128) {
         toggle_class(
           div2,
           "active",
           /*inspectedPlayer*/
-          ((_a = ctx[14]) == null ? void 0 : _a.id) === /*p*/
-          ctx[124].id
+          ((_a = ctx[24]) == null ? void 0 : _a.id) === /*p*/
+          ctx[188].id
         );
       }
     },
@@ -103236,13 +105641,13 @@ function create_each_block_6$8(key_1, ctx) {
     }
   };
 }
-function create_if_block_19$6(ctx) {
+function create_if_block_25$3(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "Nenhum jogador encontrado.";
-      attr(div, "class", "empty-p-search svelte-2f4mjh");
+      attr(div, "class", "empty-p-search svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -103254,13 +105659,13 @@ function create_if_block_19$6(ctx) {
     }
   };
 }
-function create_else_block_2$6(ctx) {
+function create_else_block_3$4(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "SELECIONE UM JOGADOR PARA GERENCIAR";
-      attr(div, "class", "no-select-msg svelte-2f4mjh");
+      attr(div, "class", "no-select-msg svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -103273,12 +105678,12 @@ function create_else_block_2$6(ctx) {
     }
   };
 }
-function create_if_block_15$8(ctx) {
+function create_if_block_21$6(ctx) {
   let div2;
   let h2;
   let t0_value = (
     /*inspectedPlayer*/
-    ctx[14].name.toUpperCase() + ""
+    ctx[24].name.toUpperCase() + ""
   );
   let t0;
   let t1;
@@ -103286,7 +105691,7 @@ function create_if_block_15$8(ctx) {
   let span0;
   let t2_value = (
     /*inspectedPlayer*/
-    ctx[14].coins + ""
+    ctx[24].coins + ""
   );
   let t2;
   let t3;
@@ -103306,7 +105711,7 @@ function create_if_block_15$8(ctx) {
   let t11;
   let t12_value = (
     /*inspectedPlayer*/
-    ctx[14].inventory.length + ""
+    ctx[24].inventory.length + ""
   );
   let t12;
   let t13;
@@ -103319,15 +105724,15 @@ function create_if_block_15$8(ctx) {
   let dispose;
   let if_block = (
     /*inspectedPlayer*/
-    ctx[14].inventory.length === 0 && create_if_block_18$7()
+    ctx[24].inventory.length === 0 && create_if_block_24$3()
   );
-  let each_value_5 = ensure_array_like(
+  let each_value_8 = ensure_array_like(
     /*inspectedPlayer*/
-    ctx[14].inventory
+    ctx[24].inventory
   );
   let each_blocks = [];
-  for (let i = 0; i < each_value_5.length; i += 1) {
-    each_blocks[i] = create_each_block_5$9(get_each_context_5$9(ctx, each_value_5, i));
+  for (let i = 0; i < each_value_8.length; i += 1) {
+    each_blocks[i] = create_each_block_8$6(get_each_context_8$6(ctx, each_value_8, i));
   }
   return {
     c() {
@@ -103368,21 +105773,21 @@ function create_if_block_15$8(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(h2, "class", "svelte-2f4mjh");
-      attr(span0, "class", "current-money svelte-2f4mjh");
+      attr(h2, "class", "svelte-y9rzk4");
+      attr(span0, "class", "current-money svelte-y9rzk4");
       attr(input, "type", "number");
       attr(input, "placeholder", "0");
-      attr(input, "class", "svelte-2f4mjh");
-      attr(button0, "class", "add svelte-2f4mjh");
-      attr(button1, "class", "sub svelte-2f4mjh");
-      attr(div0, "class", "transact-grp svelte-2f4mjh");
-      attr(button2, "class", "btn-reroll svelte-2f4mjh");
+      attr(input, "class", "svelte-y9rzk4");
+      attr(button0, "class", "add svelte-y9rzk4");
+      attr(button1, "class", "sub svelte-y9rzk4");
+      attr(div0, "class", "transact-grp svelte-y9rzk4");
+      attr(button2, "class", "btn-reroll svelte-y9rzk4");
       attr(button2, "title", "Re-rolar Loja Exclusiva");
-      attr(div1, "class", "coin-ops svelte-2f4mjh");
-      attr(div2, "class", "insp-header svelte-2f4mjh");
-      attr(span1, "class", "sec-label svelte-2f4mjh");
+      attr(div1, "class", "coin-ops svelte-y9rzk4");
+      attr(div2, "class", "insp-header svelte-y9rzk4");
+      attr(span1, "class", "sec-label svelte-y9rzk4");
       set_style(span1, "margin-bottom", "0");
-      attr(button3, "class", "save-btn svelte-2f4mjh");
+      attr(button3, "class", "save-btn svelte-y9rzk4");
       set_style(button3, "margin", "0");
       set_style(button3, "padding", "5px 10px");
       set_style(button3, "font-size", "11px");
@@ -103390,8 +105795,8 @@ function create_if_block_15$8(ctx) {
       set_style(div3, "justify-content", "space-between");
       set_style(div3, "align-items", "center");
       set_style(div3, "margin-bottom", "10px");
-      attr(div4, "class", "inv-list svelte-2f4mjh");
-      attr(div5, "class", "insp-inventory svelte-2f4mjh");
+      attr(div4, "class", "inv-list svelte-y9rzk4");
+      attr(div5, "class", "insp-inventory svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
@@ -103408,9 +105813,9 @@ function create_if_block_15$8(ctx) {
       set_input_value(
         input,
         /*transactionValues*/
-        ctx[13][
+        ctx[23][
           /*inspectedPlayer*/
-          ctx[14].id
+          ctx[24].id
         ]
       );
       append(div0, t5);
@@ -103442,32 +105847,32 @@ function create_if_block_15$8(ctx) {
           listen(
             input,
             "input",
-            /*input_input_handler_3*/
-            ctx[93]
+            /*input_input_handler_4*/
+            ctx[136]
           ),
           listen(
             button0,
             "click",
-            /*click_handler_20*/
-            ctx[94]
+            /*click_handler_26*/
+            ctx[137]
           ),
           listen(
             button1,
             "click",
-            /*click_handler_21*/
-            ctx[95]
+            /*click_handler_27*/
+            ctx[138]
           ),
           listen(
             button2,
             "click",
-            /*click_handler_22*/
-            ctx[96]
+            /*click_handler_28*/
+            ctx[139]
           ),
           listen(
             button3,
             "click",
-            /*click_handler_23*/
-            ctx[97]
+            /*click_handler_29*/
+            ctx[140]
           )
         ];
         mounted = true;
@@ -103475,36 +105880,36 @@ function create_if_block_15$8(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*inspectedPlayer*/
-      16384 && t0_value !== (t0_value = /*inspectedPlayer*/
-      ctx2[14].name.toUpperCase() + "")) set_data(t0, t0_value);
+      16777216 && t0_value !== (t0_value = /*inspectedPlayer*/
+      ctx2[24].name.toUpperCase() + "")) set_data(t0, t0_value);
       if (dirty[0] & /*inspectedPlayer*/
-      16384 && t2_value !== (t2_value = /*inspectedPlayer*/
-      ctx2[14].coins + "")) set_data(t2, t2_value);
+      16777216 && t2_value !== (t2_value = /*inspectedPlayer*/
+      ctx2[24].coins + "")) set_data(t2, t2_value);
       if (dirty[0] & /*transactionValues, inspectedPlayer*/
-      24576 && to_number(input.value) !== /*transactionValues*/
-      ctx2[13][
+      25165824 && to_number(input.value) !== /*transactionValues*/
+      ctx2[23][
         /*inspectedPlayer*/
-        ctx2[14].id
+        ctx2[24].id
       ]) {
         set_input_value(
           input,
           /*transactionValues*/
-          ctx2[13][
+          ctx2[23][
             /*inspectedPlayer*/
-            ctx2[14].id
+            ctx2[24].id
           ]
         );
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16384 && t12_value !== (t12_value = /*inspectedPlayer*/
-      ctx2[14].inventory.length + "")) set_data(t12, t12_value);
+      16777216 && t12_value !== (t12_value = /*inspectedPlayer*/
+      ctx2[24].inventory.length + "")) set_data(t12, t12_value);
       if (
         /*inspectedPlayer*/
-        ctx2[14].inventory.length === 0
+        ctx2[24].inventory.length === 0
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_18$7();
+          if_block = create_if_block_24$3();
           if_block.c();
           if_block.m(div4, t17);
         }
@@ -103513,19 +105918,19 @@ function create_if_block_15$8(ctx) {
         if_block = null;
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16384 | dirty[1] & /*removeItemFromPlayer*/
-      512) {
-        each_value_5 = ensure_array_like(
+      16777216 | dirty[2] & /*removeItemFromPlayer*/
+      1024) {
+        each_value_8 = ensure_array_like(
           /*inspectedPlayer*/
-          ctx2[14].inventory
+          ctx2[24].inventory
         );
         let i;
-        for (i = 0; i < each_value_5.length; i += 1) {
-          const child_ctx = get_each_context_5$9(ctx2, each_value_5, i);
+        for (i = 0; i < each_value_8.length; i += 1) {
+          const child_ctx = get_each_context_8$6(ctx2, each_value_8, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_5$9(child_ctx);
+            each_blocks[i] = create_each_block_8$6(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div4, null);
           }
@@ -103533,7 +105938,7 @@ function create_if_block_15$8(ctx) {
         for (; i < each_blocks.length; i += 1) {
           each_blocks[i].d(1);
         }
-        each_blocks.length = each_value_5.length;
+        each_blocks.length = each_value_8.length;
       }
     },
     d(detaching) {
@@ -103549,13 +105954,13 @@ function create_if_block_15$8(ctx) {
     }
   };
 }
-function create_if_block_18$7(ctx) {
+function create_if_block_24$3(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "Nenhum item encontrado.";
-      attr(div, "class", "empty-inv svelte-2f4mjh");
+      attr(div, "class", "empty-inv svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -103567,7 +105972,7 @@ function create_if_block_18$7(ctx) {
     }
   };
 }
-function create_if_block_17$8(ctx) {
+function create_if_block_23$4(ctx) {
   let small;
   return {
     c() {
@@ -103585,13 +105990,13 @@ function create_if_block_17$8(ctx) {
     }
   };
 }
-function create_if_block_16$8(ctx) {
+function create_if_block_22$4(ctx) {
   let span;
   return {
     c() {
       span = element("span");
       span.textContent = "ATIVO";
-      attr(span, "class", "active-badge svelte-2f4mjh");
+      attr(span, "class", "active-badge svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, span, anchor);
@@ -103603,7 +106008,7 @@ function create_if_block_16$8(ctx) {
     }
   };
 }
-function create_each_block_5$9(ctx) {
+function create_each_block_8$6(ctx) {
   let div1;
   let img;
   let img_src_value;
@@ -103612,7 +106017,7 @@ function create_each_block_5$9(ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[116].name + ""
+    ctx[172].name + ""
   );
   let t1;
   let t2;
@@ -103620,13 +106025,13 @@ function create_each_block_5$9(ctx) {
   let span1;
   let t4_value = (
     /*item*/
-    ctx[116].systemTag + ""
+    ctx[172].systemTag + ""
   );
   let t4;
   let t5;
   let t6_value = (
     /*item*/
-    ctx[116].rarity + ""
+    ctx[172].rarity + ""
   );
   let t6;
   let t7;
@@ -103637,18 +106042,18 @@ function create_each_block_5$9(ctx) {
   let dispose;
   let if_block0 = (
     /*item*/
-    ctx[116].isPassItem && create_if_block_17$8()
+    ctx[172].isPassItem && create_if_block_23$4()
   );
   let if_block1 = (
     /*item*/
-    ctx[116].active && create_if_block_16$8()
+    ctx[172].active && create_if_block_22$4()
   );
-  function click_handler_24() {
+  function click_handler_30() {
     return (
-      /*click_handler_24*/
-      ctx[98](
+      /*click_handler_30*/
+      ctx[141](
         /*item*/
-        ctx[116]
+        ctx[172]
       )
     );
   }
@@ -103674,20 +106079,20 @@ function create_each_block_5$9(ctx) {
       button.innerHTML = `<i class="fas fa-trash"></i>`;
       t9 = space();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[116].img)) attr(img, "src", img_src_value);
-      attr(img, "class", "item-thumb svelte-2f4mjh");
+      ctx[172].img)) attr(img, "src", img_src_value);
+      attr(img, "class", "item-thumb svelte-y9rzk4");
       attr(img, "loading", "lazy");
-      attr(span0, "class", "i-name svelte-2f4mjh");
-      attr(span1, "class", "i-meta svelte-2f4mjh");
-      attr(div0, "class", "item-det svelte-2f4mjh");
-      attr(button, "class", "btn-trash svelte-2f4mjh");
+      attr(span0, "class", "i-name svelte-y9rzk4");
+      attr(span1, "class", "i-meta svelte-y9rzk4");
+      attr(div0, "class", "item-det svelte-y9rzk4");
+      attr(button, "class", "btn-trash svelte-y9rzk4");
       attr(button, "title", "Remover do Jogador");
-      attr(div1, "class", "inv-row-item svelte-2f4mjh");
+      attr(div1, "class", "inv-row-item svelte-y9rzk4");
       toggle_class(
         div1,
         "is-pass",
         /*item*/
-        ctx[116].isPassItem
+        ctx[172].isPassItem
       );
     },
     m(target, anchor) {
@@ -103710,27 +106115,27 @@ function create_each_block_5$9(ctx) {
       append(div1, button);
       append(div1, t9);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_24);
+        dispose = listen(button, "click", click_handler_30);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*inspectedPlayer*/
-      16384 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[116].img)) {
+      16777216 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[172].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16384 && t1_value !== (t1_value = /*item*/
-      ctx[116].name + "")) set_data(t1, t1_value);
+      16777216 && t1_value !== (t1_value = /*item*/
+      ctx[172].name + "")) set_data(t1, t1_value);
       if (
         /*item*/
-        ctx[116].isPassItem
+        ctx[172].isPassItem
       ) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_17$8();
+          if_block0 = create_if_block_23$4();
           if_block0.c();
           if_block0.m(span0, null);
         }
@@ -103739,18 +106144,18 @@ function create_each_block_5$9(ctx) {
         if_block0 = null;
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16384 && t4_value !== (t4_value = /*item*/
-      ctx[116].systemTag + "")) set_data(t4, t4_value);
+      16777216 && t4_value !== (t4_value = /*item*/
+      ctx[172].systemTag + "")) set_data(t4, t4_value);
       if (dirty[0] & /*inspectedPlayer*/
-      16384 && t6_value !== (t6_value = /*item*/
-      ctx[116].rarity + "")) set_data(t6, t6_value);
+      16777216 && t6_value !== (t6_value = /*item*/
+      ctx[172].rarity + "")) set_data(t6, t6_value);
       if (
         /*item*/
-        ctx[116].active
+        ctx[172].active
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_16$8();
+          if_block1 = create_if_block_22$4();
           if_block1.c();
           if_block1.m(div0, null);
         }
@@ -103759,12 +106164,12 @@ function create_each_block_5$9(ctx) {
         if_block1 = null;
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16384) {
+      16777216) {
         toggle_class(
           div1,
           "is-pass",
           /*item*/
-          ctx[116].isPassItem
+          ctx[172].isPassItem
         );
       }
     },
@@ -103779,11 +106184,12 @@ function create_each_block_5$9(ctx) {
     }
   };
 }
-function create_if_block_12$9(ctx) {
+function create_if_block_15$8(ctx) {
+  var _a;
   let div2;
   let h2;
   let t1;
-  let p_1;
+  let p0;
   let t3;
   let div1;
   let div0;
@@ -103791,25 +106197,55 @@ function create_if_block_12$9(ctx) {
   let t5;
   let input;
   let t6;
+  let t7;
+  let div5;
+  let div4;
+  let div3;
+  let t13;
+  let button;
+  let i2;
+  let i2_class_value;
+  let t14;
+  let t15_value = (
+    /*showcaseData*/
+    ((_a = ctx[12]) == null ? void 0 : _a.item) ? "SUBSTITUIR ITEM" : "ESCOLHER ITEM"
+  );
+  let t15;
+  let t16;
+  let t17;
   let mounted;
   let dispose;
   function select_block_type_2(ctx2, dirty) {
     if (
       /*thematicSettings*/
-      ctx2[15].isActive
-    ) return create_if_block_13$9;
-    return create_else_block_1$e;
+      ctx2[25].isActive
+    ) return create_if_block_19$6;
+    return create_else_block_2$6;
   }
   let current_block_type = select_block_type_2(ctx);
-  let if_block = current_block_type(ctx);
+  let if_block0 = current_block_type(ctx);
+  function select_block_type_3(ctx2, dirty) {
+    var _a2;
+    if (
+      /*showcaseData*/
+      (_a2 = ctx2[12]) == null ? void 0 : _a2.item
+    ) return create_if_block_18$7;
+    return create_else_block_1$f;
+  }
+  let current_block_type_1 = select_block_type_3(ctx);
+  let if_block1 = current_block_type_1(ctx);
+  let if_block2 = (
+    /*showShowcasePicker*/
+    ctx[28] && create_if_block_16$8(ctx)
+  );
   return {
     c() {
       div2 = element("div");
       h2 = element("h2");
       h2.innerHTML = `<i class="fas fa-fire"></i> CENTRAL DO DROP TEMÁTICO`;
       t1 = space();
-      p_1 = element("p");
-      p_1.textContent = "Itens em Preview não podem ser comprados. Defina o cronômetro abaixo e lance todos de uma vez!";
+      p0 = element("p");
+      p0.textContent = "Itens em Preview não podem ser comprados. Defina o cronômetro abaixo e lance todos de uma vez!";
       t3 = space();
       div1 = element("div");
       div0 = element("div");
@@ -103818,17 +106254,31 @@ function create_if_block_12$9(ctx) {
       t5 = space();
       input = element("input");
       t6 = space();
-      if_block.c();
+      if_block0.c();
+      t7 = space();
+      div5 = element("div");
+      div4 = element("div");
+      div3 = element("div");
+      div3.innerHTML = `<h3 class="svelte-y9rzk4"><i class="fas fa-bullhorn"></i> EXIBIÇÃO AO VIVO (VITRINE / LEILÃO)</h3> <p class="svelte-y9rzk4">Lance 1 item por vez para exibição pública. Todos os jogadores que clicarem em <b>EXIBIÇÃO</b> no Drop Temático verão este item.</p>`;
+      t13 = space();
+      button = element("button");
+      i2 = element("i");
+      t14 = space();
+      t15 = text(t15_value);
+      t16 = space();
+      if_block1.c();
+      t17 = space();
+      if (if_block2) if_block2.c();
       set_style(h2, "color", "#ff3333");
       set_style(h2, "margin-top", "0");
-      set_style(p_1, "font-size", "12px");
-      set_style(p_1, "color", "#ccc");
+      set_style(p0, "font-size", "12px");
+      set_style(p0, "color", "#ccc");
       set_style(label, "color", "#ff3333");
-      attr(label, "class", "svelte-2f4mjh");
+      attr(label, "class", "svelte-y9rzk4");
       attr(input, "type", "datetime-local");
       set_style(input, "border-color", "#ff3333");
-      attr(input, "class", "svelte-2f4mjh");
-      attr(div0, "class", "field svelte-2f4mjh");
+      attr(input, "class", "svelte-y9rzk4");
+      attr(div0, "class", "field svelte-y9rzk4");
       set_style(div0, "flex", "1");
       set_style(div1, "display", "flex");
       set_style(div1, "gap", "15px");
@@ -103839,14 +106289,20 @@ function create_if_block_12$9(ctx) {
       set_style(div2, "border", "1px solid #ff3333");
       set_style(div2, "padding", "20px");
       set_style(div2, "border-radius", "8px");
-      set_style(div2, "margin-bottom", "20px");
+      set_style(div2, "margin-bottom", "14px");
       set_style(div2, "flex-shrink", "0");
+      attr(i2, "class", i2_class_value = "fas " + /*showShowcasePicker*/
+      (ctx[28] ? "fa-chevron-up" : "fa-exchange-alt"));
+      attr(button, "type", "button");
+      attr(button, "class", "sc-btn pick svelte-y9rzk4");
+      attr(div4, "class", "showcase-admin-head svelte-y9rzk4");
+      attr(div5, "class", "showcase-admin-panel svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
       append(div2, h2);
       append(div2, t1);
-      append(div2, p_1);
+      append(div2, p0);
       append(div2, t3);
       append(div2, div1);
       append(div1, div0);
@@ -103856,51 +106312,118 @@ function create_if_block_12$9(ctx) {
       set_input_value(
         input,
         /*thematicDateInput*/
-        ctx[16]
+        ctx[26]
       );
       append(div1, t6);
-      if_block.m(div1, null);
+      if_block0.m(div1, null);
+      insert(target, t7, anchor);
+      insert(target, div5, anchor);
+      append(div5, div4);
+      append(div4, div3);
+      append(div4, t13);
+      append(div4, button);
+      append(button, i2);
+      append(button, t14);
+      append(button, t15);
+      append(div5, t16);
+      if_block1.m(div5, null);
+      append(div5, t17);
+      if (if_block2) if_block2.m(div5, null);
       if (!mounted) {
-        dispose = listen(
-          input,
-          "input",
-          /*input_input_handler*/
-          ctx[78]
-        );
+        dispose = [
+          listen(
+            input,
+            "input",
+            /*input_input_handler*/
+            ctx[112]
+          ),
+          listen(
+            button,
+            "click",
+            /*click_handler_12*/
+            ctx[113]
+          )
+        ];
         mounted = true;
       }
     },
     p(ctx2, dirty) {
+      var _a2;
       if (dirty[0] & /*thematicDateInput*/
-      65536) {
+      67108864) {
         set_input_value(
           input,
           /*thematicDateInput*/
-          ctx2[16]
+          ctx2[26]
         );
       }
-      if (current_block_type === (current_block_type = select_block_type_2(ctx2)) && if_block) {
-        if_block.p(ctx2, dirty);
+      if (current_block_type === (current_block_type = select_block_type_2(ctx2)) && if_block0) {
+        if_block0.p(ctx2, dirty);
       } else {
-        if_block.d(1);
-        if_block = current_block_type(ctx2);
-        if (if_block) {
-          if_block.c();
-          if_block.m(div1, null);
+        if_block0.d(1);
+        if_block0 = current_block_type(ctx2);
+        if (if_block0) {
+          if_block0.c();
+          if_block0.m(div1, null);
         }
+      }
+      if (dirty[0] & /*showShowcasePicker*/
+      268435456 && i2_class_value !== (i2_class_value = "fas " + /*showShowcasePicker*/
+      (ctx2[28] ? "fa-chevron-up" : "fa-exchange-alt"))) {
+        attr(i2, "class", i2_class_value);
+      }
+      if (dirty[0] & /*showcaseData*/
+      4096 && t15_value !== (t15_value = /*showcaseData*/
+      ((_a2 = ctx2[12]) == null ? void 0 : _a2.item) ? "SUBSTITUIR ITEM" : "ESCOLHER ITEM")) set_data(t15, t15_value);
+      if (current_block_type_1 === (current_block_type_1 = select_block_type_3(ctx2)) && if_block1) {
+        if_block1.p(ctx2, dirty);
+      } else {
+        if_block1.d(1);
+        if_block1 = current_block_type_1(ctx2);
+        if (if_block1) {
+          if_block1.c();
+          if_block1.m(div5, t17);
+        }
+      }
+      if (
+        /*showShowcasePicker*/
+        ctx2[28]
+      ) {
+        if (if_block2) {
+          if_block2.p(ctx2, dirty);
+          if (dirty[0] & /*showShowcasePicker*/
+          268435456) {
+            transition_in(if_block2, 1);
+          }
+        } else {
+          if_block2 = create_if_block_16$8(ctx2);
+          if_block2.c();
+          transition_in(if_block2, 1);
+          if_block2.m(div5, null);
+        }
+      } else if (if_block2) {
+        group_outros();
+        transition_out(if_block2, 1, 1, () => {
+          if_block2 = null;
+        });
+        check_outros();
       }
     },
     d(detaching) {
       if (detaching) {
         detach(div2);
+        detach(t7);
+        detach(div5);
       }
-      if_block.d();
+      if_block0.d();
+      if_block1.d();
+      if (if_block2) if_block2.d();
       mounted = false;
-      dispose();
+      run_all(dispose);
     }
   };
 }
-function create_else_block_1$e(ctx) {
+function create_else_block_2$6(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -103908,7 +106431,7 @@ function create_else_block_1$e(ctx) {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-rocket"></i> LANÇAR DROP AGORA`;
-      attr(button, "class", "save-btn svelte-2f4mjh");
+      attr(button, "class", "save-btn svelte-y9rzk4");
       set_style(button, "background", "#ffcc00");
       set_style(button, "margin", "0");
       set_style(button, "flex", "1");
@@ -103920,7 +106443,7 @@ function create_else_block_1$e(ctx) {
           button,
           "click",
           /*launchThematicDrop*/
-          ctx[43]
+          ctx[75]
         );
         mounted = true;
       }
@@ -103935,7 +106458,7 @@ function create_else_block_1$e(ctx) {
     }
   };
 }
-function create_if_block_13$9(ctx) {
+function create_if_block_19$6(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -103943,7 +106466,7 @@ function create_if_block_13$9(ctx) {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-stop-circle"></i> FORÇAR ENCERRAMENTO`;
-      attr(button, "class", "save-btn svelte-2f4mjh");
+      attr(button, "class", "save-btn svelte-y9rzk4");
       set_style(button, "background", "#ff3333");
       set_style(button, "color", "#fff");
       set_style(button, "margin", "0");
@@ -103956,7 +106479,7 @@ function create_if_block_13$9(ctx) {
           button,
           "click",
           /*stopThematicDrop*/
-          ctx[44]
+          ctx[76]
         );
         mounted = true;
       }
@@ -103971,11 +106494,438 @@ function create_if_block_13$9(ctx) {
     }
   };
 }
-function create_each_block_4$c(ctx) {
+function create_else_block_1$f(ctx) {
+  let div;
+  return {
+    c() {
+      div = element("div");
+      div.innerHTML = `<i class="fas fa-tv"></i> Nenhum item em exibição no momento. Clique em <b>ESCOLHER ITEM</b> acima ou no botão <b>EXIBIR</b> de qualquer item no DB Geral.`;
+      attr(div, "class", "showcase-empty-bar svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_if_block_18$7(ctx) {
+  let div3;
+  let img;
+  let img_src_value;
+  let img_alt_value;
+  let t0;
+  let div1;
+  let span0;
+  let t2;
+  let strong;
+  let t3_value = (
+    /*showcaseData*/
+    ctx[12].item.name + ""
+  );
+  let t3;
+  let t4;
+  let div0;
+  let span1;
+  let t5_value = (
+    /*showcaseData*/
+    (ctx[12].item.systemTag || "Item") + ""
+  );
+  let t5;
+  let t6;
+  let span2;
+  let t8;
+  let span3;
+  let t9_value = (
+    /*showcaseData*/
+    (ctx[12].item.rarity || "Comum") + ""
+  );
+  let t9;
+  let t10;
+  let span4;
+  let t12;
+  let span5;
+  let t13_value = (
+    /*showcaseData*/
+    (ctx[12].item.price || 0) + ""
+  );
+  let t13;
+  let t14;
+  let t15;
+  let div2;
+  let button0;
+  let t17;
+  let button1;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      div3 = element("div");
+      img = element("img");
+      t0 = space();
+      div1 = element("div");
+      span0 = element("span");
+      span0.innerHTML = `<i class="fas fa-circle svelte-y9rzk4"></i> AO VIVO PARA TODOS OS JOGADORES`;
+      t2 = space();
+      strong = element("strong");
+      t3 = text(t3_value);
+      t4 = space();
+      div0 = element("div");
+      span1 = element("span");
+      t5 = text(t5_value);
+      t6 = space();
+      span2 = element("span");
+      span2.textContent = "•";
+      t8 = space();
+      span3 = element("span");
+      t9 = text(t9_value);
+      t10 = space();
+      span4 = element("span");
+      span4.textContent = "•";
+      t12 = space();
+      span5 = element("span");
+      t13 = text(t13_value);
+      t14 = text(" NX");
+      t15 = space();
+      div2 = element("div");
+      button0 = element("button");
+      button0.innerHTML = `<i class="fas fa-eye"></i> VER COMO JOGADOR`;
+      t17 = space();
+      button1 = element("button");
+      button1.innerHTML = `<i class="fas fa-times-circle"></i> REMOVER`;
+      if (!src_url_equal(img.src, img_src_value = /*showcaseData*/
+      ctx[12].item.img)) attr(img, "src", img_src_value);
+      attr(img, "alt", img_alt_value = /*showcaseData*/
+      ctx[12].item.name);
+      attr(img, "class", "svelte-y9rzk4");
+      attr(span0, "class", "sc-live-badge svelte-y9rzk4");
+      attr(strong, "class", "svelte-y9rzk4");
+      set_style(span5, "color", "#ffcc00");
+      attr(div0, "class", "sc-meta-line svelte-y9rzk4");
+      attr(div1, "class", "sc-active-info svelte-y9rzk4");
+      attr(button0, "type", "button");
+      attr(button0, "class", "sc-btn view svelte-y9rzk4");
+      attr(button1, "type", "button");
+      attr(button1, "class", "sc-btn remove svelte-y9rzk4");
+      attr(div2, "class", "sc-active-actions svelte-y9rzk4");
+      attr(div3, "class", "showcase-active-card svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div3, anchor);
+      append(div3, img);
+      append(div3, t0);
+      append(div3, div1);
+      append(div1, span0);
+      append(div1, t2);
+      append(div1, strong);
+      append(strong, t3);
+      append(div1, t4);
+      append(div1, div0);
+      append(div0, span1);
+      append(span1, t5);
+      append(div0, t6);
+      append(div0, span2);
+      append(div0, t8);
+      append(div0, span3);
+      append(span3, t9);
+      append(div0, t10);
+      append(div0, span4);
+      append(div0, t12);
+      append(div0, span5);
+      append(span5, t13);
+      append(span5, t14);
+      append(div3, t15);
+      append(div3, div2);
+      append(div2, button0);
+      append(div2, t17);
+      append(div2, button1);
+      if (!mounted) {
+        dispose = [
+          listen(
+            button0,
+            "click",
+            /*click_handler_13*/
+            ctx[114]
+          ),
+          listen(
+            button1,
+            "click",
+            /*clearShowcase*/
+            ctx[65]
+          )
+        ];
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*showcaseData*/
+      4096 && !src_url_equal(img.src, img_src_value = /*showcaseData*/
+      ctx2[12].item.img)) {
+        attr(img, "src", img_src_value);
+      }
+      if (dirty[0] & /*showcaseData*/
+      4096 && img_alt_value !== (img_alt_value = /*showcaseData*/
+      ctx2[12].item.name)) {
+        attr(img, "alt", img_alt_value);
+      }
+      if (dirty[0] & /*showcaseData*/
+      4096 && t3_value !== (t3_value = /*showcaseData*/
+      ctx2[12].item.name + "")) set_data(t3, t3_value);
+      if (dirty[0] & /*showcaseData*/
+      4096 && t5_value !== (t5_value = /*showcaseData*/
+      (ctx2[12].item.systemTag || "Item") + "")) set_data(t5, t5_value);
+      if (dirty[0] & /*showcaseData*/
+      4096 && t9_value !== (t9_value = /*showcaseData*/
+      (ctx2[12].item.rarity || "Comum") + "")) set_data(t9, t9_value);
+      if (dirty[0] & /*showcaseData*/
+      4096 && t13_value !== (t13_value = /*showcaseData*/
+      (ctx2[12].item.price || 0) + "")) set_data(t13, t13_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div3);
+      }
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
+function create_if_block_16$8(ctx) {
+  let div2;
+  let div0;
+  let input;
+  let t0;
+  let select;
+  let option;
+  let t2;
+  let div1;
+  let each_blocks = [];
+  let each1_lookup = /* @__PURE__ */ new Map();
+  let t3;
+  let div2_transition;
+  let current;
+  let mounted;
+  let dispose;
+  let each_value_7 = ensure_array_like(
+    /*TAGS*/
+    ctx[48]
+  );
+  let each_blocks_1 = [];
+  for (let i = 0; i < each_value_7.length; i += 1) {
+    each_blocks_1[i] = create_each_block_7$7(get_each_context_7$7(ctx, each_value_7, i));
+  }
+  let each_value_6 = ensure_array_like(
+    /*filteredShowcaseCandidates*/
+    ctx[40]
+  );
+  const get_key = (ctx2) => (
+    /*cand*/
+    ctx2[180].id
+  );
+  for (let i = 0; i < each_value_6.length; i += 1) {
+    let child_ctx = get_each_context_6$8(ctx, each_value_6, i);
+    let key = get_key(child_ctx);
+    each1_lookup.set(key, each_blocks[i] = create_each_block_6$8(key, child_ctx));
+  }
+  let if_block = (
+    /*filteredShowcaseCandidates*/
+    ctx[40].length === 0 && create_if_block_17$8()
+  );
+  return {
+    c() {
+      div2 = element("div");
+      div0 = element("div");
+      input = element("input");
+      t0 = space();
+      select = element("select");
+      option = element("option");
+      option.textContent = "Todas as Categorias";
+      for (let i = 0; i < each_blocks_1.length; i += 1) {
+        each_blocks_1[i].c();
+      }
+      t2 = space();
+      div1 = element("div");
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      t3 = space();
+      if (if_block) if_block.c();
+      attr(input, "type", "text");
+      attr(input, "placeholder", "Buscar item do DB Geral para exibir...");
+      attr(input, "class", "svelte-y9rzk4");
+      option.__value = "Todos";
+      set_input_value(option, option.__value);
+      attr(select, "class", "svelte-y9rzk4");
+      if (
+        /*showcaseTagFilter*/
+        ctx[14] === void 0
+      ) add_render_callback(() => (
+        /*select_change_handler_2*/
+        ctx[116].call(select)
+      ));
+      attr(div0, "class", "sc-picker-filters svelte-y9rzk4");
+      attr(div1, "class", "sc-picker-list custom-scroll svelte-y9rzk4");
+      attr(div2, "class", "showcase-picker-box svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div2, anchor);
+      append(div2, div0);
+      append(div0, input);
+      set_input_value(
+        input,
+        /*showcaseSearch*/
+        ctx[13]
+      );
+      append(div0, t0);
+      append(div0, select);
+      append(select, option);
+      for (let i = 0; i < each_blocks_1.length; i += 1) {
+        if (each_blocks_1[i]) {
+          each_blocks_1[i].m(select, null);
+        }
+      }
+      select_option(
+        select,
+        /*showcaseTagFilter*/
+        ctx[14],
+        true
+      );
+      append(div2, t2);
+      append(div2, div1);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(div1, null);
+        }
+      }
+      append(div1, t3);
+      if (if_block) if_block.m(div1, null);
+      current = true;
+      if (!mounted) {
+        dispose = [
+          listen(
+            input,
+            "input",
+            /*input_input_handler_1*/
+            ctx[115]
+          ),
+          listen(
+            select,
+            "change",
+            /*select_change_handler_2*/
+            ctx[116]
+          )
+        ];
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*showcaseSearch*/
+      8192 && input.value !== /*showcaseSearch*/
+      ctx2[13]) {
+        set_input_value(
+          input,
+          /*showcaseSearch*/
+          ctx2[13]
+        );
+      }
+      if (dirty[1] & /*TAGS*/
+      131072) {
+        each_value_7 = ensure_array_like(
+          /*TAGS*/
+          ctx2[48]
+        );
+        let i;
+        for (i = 0; i < each_value_7.length; i += 1) {
+          const child_ctx = get_each_context_7$7(ctx2, each_value_7, i);
+          if (each_blocks_1[i]) {
+            each_blocks_1[i].p(child_ctx, dirty);
+          } else {
+            each_blocks_1[i] = create_each_block_7$7(child_ctx);
+            each_blocks_1[i].c();
+            each_blocks_1[i].m(select, null);
+          }
+        }
+        for (; i < each_blocks_1.length; i += 1) {
+          each_blocks_1[i].d(1);
+        }
+        each_blocks_1.length = each_value_7.length;
+      }
+      if (dirty[0] & /*showcaseTagFilter*/
+      16384 | dirty[1] & /*TAGS*/
+      131072) {
+        select_option(
+          select,
+          /*showcaseTagFilter*/
+          ctx2[14]
+        );
+      }
+      if (dirty[0] & /*showcaseData*/
+      4096 | dirty[1] & /*filteredShowcaseCandidates*/
+      512 | dirty[2] & /*clearShowcase, launchShowcaseItem*/
+      12) {
+        each_value_6 = ensure_array_like(
+          /*filteredShowcaseCandidates*/
+          ctx2[40]
+        );
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_6, each1_lookup, div1, destroy_block, create_each_block_6$8, t3, get_each_context_6$8);
+      }
+      if (
+        /*filteredShowcaseCandidates*/
+        ctx2[40].length === 0
+      ) {
+        if (if_block) ;
+        else {
+          if_block = create_if_block_17$8();
+          if_block.c();
+          if_block.m(div1, null);
+        }
+      } else if (if_block) {
+        if_block.d(1);
+        if_block = null;
+      }
+    },
+    i(local) {
+      if (current) return;
+      if (local) {
+        add_render_callback(() => {
+          if (!current) return;
+          if (!div2_transition) div2_transition = create_bidirectional_transition(div2, slide, { duration: 150 }, true);
+          div2_transition.run(1);
+        });
+      }
+      current = true;
+    },
+    o(local) {
+      if (local) {
+        if (!div2_transition) div2_transition = create_bidirectional_transition(div2, slide, { duration: 150 }, false);
+        div2_transition.run(0);
+      }
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div2);
+      }
+      destroy_each(each_blocks_1, detaching);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].d();
+      }
+      if (if_block) if_block.d();
+      if (detaching && div2_transition) div2_transition.end();
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
+function create_each_block_7$7(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[113] + ""
+    ctx[169] + ""
   );
   let t_1;
   return {
@@ -103983,7 +106933,7 @@ function create_each_block_4$c(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[113];
+      ctx[169];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -103998,11 +106948,347 @@ function create_each_block_4$c(ctx) {
     }
   };
 }
-function create_if_block_11$a(ctx) {
+function create_each_block_6$8(key_1, ctx) {
+  var _a;
+  let div1;
+  let img;
+  let img_src_value;
+  let img_alt_value;
+  let t0;
+  let div0;
+  let strong;
+  let t1_value = (
+    /*cand*/
+    ctx[180].name + ""
+  );
+  let t1;
+  let t2;
+  let small;
+  let t3_value = (
+    /*cand*/
+    ctx[180].systemTag + ""
+  );
+  let t3;
+  let t4;
+  let t5_value = (
+    /*cand*/
+    ctx[180].rarity + ""
+  );
+  let t5;
+  let t6;
+  let t7_value = (
+    /*cand*/
+    (ctx[180].price || 0) + ""
+  );
+  let t7;
+  let t8;
+  let t9;
+  let button;
+  let i;
+  let i_class_value;
+  let t10;
+  let t11_value = (
+    /*isLive*/
+    ctx[181] ? "REMOVER" : (
+      /*showcaseData*/
+      ((_a = ctx[12]) == null ? void 0 : _a.item) ? "SUBSTITUIR" : "EXIBIR"
+    )
+  );
+  let t11;
+  let button_class_value;
+  let mounted;
+  let dispose;
+  function click_handler_14() {
+    return (
+      /*click_handler_14*/
+      ctx[117](
+        /*isLive*/
+        ctx[181],
+        /*cand*/
+        ctx[180]
+      )
+    );
+  }
+  return {
+    key: key_1,
+    first: null,
+    c() {
+      div1 = element("div");
+      img = element("img");
+      t0 = space();
+      div0 = element("div");
+      strong = element("strong");
+      t1 = text(t1_value);
+      t2 = space();
+      small = element("small");
+      t3 = text(t3_value);
+      t4 = text(" • ");
+      t5 = text(t5_value);
+      t6 = text(" • ");
+      t7 = text(t7_value);
+      t8 = text(" NX");
+      t9 = space();
+      button = element("button");
+      i = element("i");
+      t10 = space();
+      t11 = text(t11_value);
+      if (!src_url_equal(img.src, img_src_value = /*cand*/
+      ctx[180].img)) attr(img, "src", img_src_value);
+      attr(img, "alt", img_alt_value = /*cand*/
+      ctx[180].name);
+      attr(img, "loading", "lazy");
+      attr(img, "class", "svelte-y9rzk4");
+      attr(strong, "class", "svelte-y9rzk4");
+      attr(small, "class", "svelte-y9rzk4");
+      attr(div0, "class", "sc-cand-meta svelte-y9rzk4");
+      attr(i, "class", i_class_value = "fas " + /*isLive*/
+      (ctx[181] ? "fa-stop" : "fa-bullhorn"));
+      attr(button, "type", "button");
+      attr(button, "class", button_class_value = "sc-btn " + /*isLive*/
+      (ctx[181] ? "remove" : "launch") + " svelte-y9rzk4");
+      attr(div1, "class", "sc-cand-row svelte-y9rzk4");
+      toggle_class(
+        div1,
+        "is-live",
+        /*isLive*/
+        ctx[181]
+      );
+      this.first = div1;
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      append(div1, img);
+      append(div1, t0);
+      append(div1, div0);
+      append(div0, strong);
+      append(strong, t1);
+      append(div0, t2);
+      append(div0, small);
+      append(small, t3);
+      append(small, t4);
+      append(small, t5);
+      append(small, t6);
+      append(small, t7);
+      append(small, t8);
+      append(div1, t9);
+      append(div1, button);
+      append(button, i);
+      append(button, t10);
+      append(button, t11);
+      if (!mounted) {
+        dispose = listen(button, "click", click_handler_14);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      var _a2;
+      ctx = new_ctx;
+      if (dirty[1] & /*filteredShowcaseCandidates*/
+      512 && !src_url_equal(img.src, img_src_value = /*cand*/
+      ctx[180].img)) {
+        attr(img, "src", img_src_value);
+      }
+      if (dirty[1] & /*filteredShowcaseCandidates*/
+      512 && img_alt_value !== (img_alt_value = /*cand*/
+      ctx[180].name)) {
+        attr(img, "alt", img_alt_value);
+      }
+      if (dirty[1] & /*filteredShowcaseCandidates*/
+      512 && t1_value !== (t1_value = /*cand*/
+      ctx[180].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*filteredShowcaseCandidates*/
+      512 && t3_value !== (t3_value = /*cand*/
+      ctx[180].systemTag + "")) set_data(t3, t3_value);
+      if (dirty[1] & /*filteredShowcaseCandidates*/
+      512 && t5_value !== (t5_value = /*cand*/
+      ctx[180].rarity + "")) set_data(t5, t5_value);
+      if (dirty[1] & /*filteredShowcaseCandidates*/
+      512 && t7_value !== (t7_value = /*cand*/
+      (ctx[180].price || 0) + "")) set_data(t7, t7_value);
+      if (dirty[0] & /*showcaseData*/
+      4096 | dirty[1] & /*filteredShowcaseCandidates*/
+      512 && i_class_value !== (i_class_value = "fas " + /*isLive*/
+      (ctx[181] ? "fa-stop" : "fa-bullhorn"))) {
+        attr(i, "class", i_class_value);
+      }
+      if (dirty[0] & /*showcaseData*/
+      4096 | dirty[1] & /*filteredShowcaseCandidates*/
+      512 && t11_value !== (t11_value = /*isLive*/
+      ctx[181] ? "REMOVER" : (
+        /*showcaseData*/
+        ((_a2 = ctx[12]) == null ? void 0 : _a2.item) ? "SUBSTITUIR" : "EXIBIR"
+      ))) set_data(t11, t11_value);
+      if (dirty[0] & /*showcaseData*/
+      4096 | dirty[1] & /*filteredShowcaseCandidates*/
+      512 && button_class_value !== (button_class_value = "sc-btn " + /*isLive*/
+      (ctx[181] ? "remove" : "launch") + " svelte-y9rzk4")) {
+        attr(button, "class", button_class_value);
+      }
+      if (dirty[0] & /*showcaseData*/
+      4096 | dirty[1] & /*filteredShowcaseCandidates*/
+      512) {
+        toggle_class(
+          div1,
+          "is-live",
+          /*isLive*/
+          ctx[181]
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_17$8(ctx) {
+  let div;
+  return {
+    c() {
+      div = element("div");
+      div.textContent = "Nenhum item encontrado.";
+      attr(div, "class", "sc-empty-cand svelte-y9rzk4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_if_block_14$9(ctx) {
+  let button;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      button = element("button");
+      button.textContent = "✕";
+      attr(button, "type", "button");
+      attr(button, "class", "clear-search-mini svelte-y9rzk4");
+      attr(button, "title", "Limpar busca");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_15*/
+          ctx[119]
+        );
+        mounted = true;
+      }
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_each_block_5$9(ctx) {
+  let option;
+  let t_1_value = (
+    /*t*/
+    ctx[169] + ""
+  );
+  let t_1;
+  return {
+    c() {
+      option = element("option");
+      t_1 = text(t_1_value);
+      option.__value = /*t*/
+      ctx[169];
+      set_input_value(option, option.__value);
+    },
+    m(target, anchor) {
+      insert(target, option, anchor);
+      append(option, t_1);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(option);
+      }
+    }
+  };
+}
+function create_each_block_4$c(ctx) {
+  let option;
+  let t_1_value = (
+    /*r*/
+    ctx[166] + ""
+  );
+  let t_1;
+  return {
+    c() {
+      option = element("option");
+      t_1 = text(t_1_value);
+      option.__value = /*r*/
+      ctx[166];
+      set_input_value(option, option.__value);
+    },
+    m(target, anchor) {
+      insert(target, option, anchor);
+      append(option, t_1);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(option);
+      }
+    }
+  };
+}
+function create_if_block_13$9(ctx) {
+  let button;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      button = element("button");
+      button.innerHTML = `<i class="fas fa-undo"></i> LIMPAR`;
+      attr(button, "type", "button");
+      attr(button, "class", "clear-filters-btn svelte-y9rzk4");
+      attr(button, "title", "Resetar todos os filtros");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*clearAdminFilters*/
+          ctx[58]
+        );
+        mounted = true;
+      }
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_12$9(ctx) {
   let small;
   let t_1_value = (
     /*item*/
-    ctx[116].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO"
+    ctx[172].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO"
   );
   let t_1;
   return {
@@ -104020,9 +107306,33 @@ function create_if_block_11$a(ctx) {
       append(small, t_1);
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t_1_value !== (t_1_value = /*item*/
-      ctx2[116].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO")) set_data(t_1, t_1_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t_1_value !== (t_1_value = /*item*/
+      ctx2[172].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO")) set_data(t_1, t_1_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(small);
+      }
+    }
+  };
+}
+function create_if_block_11$a(ctx) {
+  let small;
+  return {
+    c() {
+      small = element("small");
+      small.textContent = "📢 EM EXIBIÇÃO";
+      set_style(small, "background", "#ffcc00");
+      set_style(small, "color", "#000");
+      set_style(small, "font-weight", "bold");
+      set_style(small, "padding", "1px 5px");
+      set_style(small, "border-radius", "2px");
+      set_style(small, "margin-left", "5px");
+    },
+    m(target, anchor) {
+      insert(target, small, anchor);
     },
     d(detaching) {
       if (detaching) {
@@ -104080,25 +107390,25 @@ function create_if_block_7$g(ctx) {
   let t0;
   let t1_value = (
     /*item*/
-    ((_a = ctx[116].system) == null ? void 0 : _a.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO"
+    ((_a = ctx[172].system) == null ? void 0 : _a.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO"
   );
   let t1;
   let t2;
   let if_block_anchor;
   let mounted;
   let dispose;
-  function click_handler_12() {
+  function click_handler_18() {
     return (
-      /*click_handler_12*/
-      ctx[83](
+      /*click_handler_18*/
+      ctx[126](
         /*item*/
-        ctx[116]
+        ctx[172]
       )
     );
   }
   let if_block = (
     /*item*/
-    ((_b = ctx[116].system) == null ? void 0 : _b.isThematic) && create_if_block_8$e(ctx)
+    ((_b = ctx[172].system) == null ? void 0 : _b.isThematic) && create_if_block_8$e(ctx)
   );
   return {
     c() {
@@ -104111,7 +107421,7 @@ function create_if_block_7$g(ctx) {
       if (if_block) if_block.c();
       if_block_anchor = empty();
       attr(i, "class", "fas fa-fire");
-      attr(button, "class", "toggle-btn svelte-2f4mjh");
+      attr(button, "class", "toggle-btn svelte-y9rzk4");
       set_style(button, "width", "auto");
       set_style(button, "min-width", "96px");
       set_style(button, "white-space", "nowrap");
@@ -104119,19 +107429,19 @@ function create_if_block_7$g(ctx) {
         button,
         "border-color",
         /*item*/
-        ((_a2 = ctx[116].system) == null ? void 0 : _a2.isThematic) ? "#ff3333" : "#555"
+        ((_a2 = ctx[172].system) == null ? void 0 : _a2.isThematic) ? "#ff3333" : "#555"
       );
       set_style(
         button,
         "background",
         /*item*/
-        ((_b2 = ctx[116].system) == null ? void 0 : _b2.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
+        ((_b2 = ctx[172].system) == null ? void 0 : _b2.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
       );
       set_style(
         button,
         "color",
         /*item*/
-        ((_c = ctx[116].system) == null ? void 0 : _c.isThematic) ? "#ff5555" : "#888"
+        ((_c = ctx[172].system) == null ? void 0 : _c.isThematic) ? "#ff5555" : "#888"
       );
       attr(button, "title", "Alternar Item Temático? (Sim / Não)");
     },
@@ -104144,46 +107454,50 @@ function create_if_block_7$g(ctx) {
       if (if_block) if_block.m(target, anchor);
       insert(target, if_block_anchor, anchor);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_12);
+        dispose = listen(button, "click", click_handler_18);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       var _a2, _b2, _c, _d, _e;
       ctx = new_ctx;
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t1_value !== (t1_value = /*item*/
-      ((_a2 = ctx[116].system) == null ? void 0 : _a2.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO")) set_data(t1, t1_value);
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t1_value !== (t1_value = /*item*/
+      ((_a2 = ctx[172].system) == null ? void 0 : _a2.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO")) set_data(t1, t1_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         set_style(
           button,
           "border-color",
           /*item*/
-          ((_b2 = ctx[116].system) == null ? void 0 : _b2.isThematic) ? "#ff3333" : "#555"
+          ((_b2 = ctx[172].system) == null ? void 0 : _b2.isThematic) ? "#ff3333" : "#555"
         );
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         set_style(
           button,
           "background",
           /*item*/
-          ((_c = ctx[116].system) == null ? void 0 : _c.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
+          ((_c = ctx[172].system) == null ? void 0 : _c.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
         );
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         set_style(
           button,
           "color",
           /*item*/
-          ((_d = ctx[116].system) == null ? void 0 : _d.isThematic) ? "#ff5555" : "#888"
+          ((_d = ctx[172].system) == null ? void 0 : _d.isThematic) ? "#ff5555" : "#888"
         );
       }
       if (
         /*item*/
-        (_e = ctx[116].system) == null ? void 0 : _e.isThematic
+        (_e = ctx[172].system) == null ? void 0 : _e.isThematic
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
@@ -104217,17 +107531,17 @@ function create_if_block_8$e(ctx) {
   let t0;
   let t1_value = (
     /*item*/
-    ((_a = ctx[116].system) == null ? void 0 : _a.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW"
+    ((_a = ctx[172].system) == null ? void 0 : _a.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW"
   );
   let t1;
   let mounted;
   let dispose;
-  function click_handler_13() {
+  function click_handler_19() {
     return (
-      /*click_handler_13*/
-      ctx[84](
+      /*click_handler_19*/
+      ctx[127](
         /*item*/
-        ctx[116]
+        ctx[172]
       )
     );
   }
@@ -104239,8 +107553,8 @@ function create_if_block_8$e(ctx) {
       t0 = space();
       t1 = text(t1_value);
       attr(i, "class", i_class_value = "fas " + /*item*/
-      (((_a2 = ctx[116].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"));
-      attr(button, "class", "toggle-btn svelte-2f4mjh");
+      (((_a2 = ctx[172].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"));
+      attr(button, "class", "toggle-btn svelte-y9rzk4");
       set_style(button, "width", "auto");
       set_style(button, "min-width", "96px");
       set_style(button, "white-space", "nowrap");
@@ -104248,19 +107562,19 @@ function create_if_block_8$e(ctx) {
         button,
         "border-color",
         /*item*/
-        ((_b = ctx[116].system) == null ? void 0 : _b.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+        ((_b = ctx[172].system) == null ? void 0 : _b.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
       );
       set_style(
         button,
         "background",
         /*item*/
-        ((_c = ctx[116].system) == null ? void 0 : _c.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
+        ((_c = ctx[172].system) == null ? void 0 : _c.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
       );
       set_style(
         button,
         "color",
         /*item*/
-        ((_d = ctx[116].system) == null ? void 0 : _d.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+        ((_d = ctx[172].system) == null ? void 0 : _d.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
       );
       attr(button, "title", "Alternar Status Temático (Preview / Lançamento)");
     },
@@ -104270,46 +107584,51 @@ function create_if_block_8$e(ctx) {
       append(button, t0);
       append(button, t1);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_13);
+        dispose = listen(button, "click", click_handler_19);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       var _a2, _b, _c, _d, _e;
       ctx = new_ctx;
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && i_class_value !== (i_class_value = "fas " + /*item*/
-      (((_a2 = ctx[116].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"))) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && i_class_value !== (i_class_value = "fas " + /*item*/
+      (((_a2 = ctx[172].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"))) {
         attr(i, "class", i_class_value);
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t1_value !== (t1_value = /*item*/
-      ((_b = ctx[116].system) == null ? void 0 : _b.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW")) set_data(t1, t1_value);
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t1_value !== (t1_value = /*item*/
+      ((_b = ctx[172].system) == null ? void 0 : _b.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW")) set_data(t1, t1_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         set_style(
           button,
           "border-color",
           /*item*/
-          ((_c = ctx[116].system) == null ? void 0 : _c.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+          ((_c = ctx[172].system) == null ? void 0 : _c.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
         );
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         set_style(
           button,
           "background",
           /*item*/
-          ((_d = ctx[116].system) == null ? void 0 : _d.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
+          ((_d = ctx[172].system) == null ? void 0 : _d.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
         );
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         set_style(
           button,
           "color",
           /*item*/
-          ((_e = ctx[116].system) == null ? void 0 : _e.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+          ((_e = ctx[172].system) == null ? void 0 : _e.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
         );
       }
     },
@@ -104326,12 +107645,12 @@ function create_if_block_6$g(ctx) {
   let button;
   let mounted;
   let dispose;
-  function click_handler_17() {
+  function click_handler_23() {
     return (
-      /*click_handler_17*/
-      ctx[88](
+      /*click_handler_23*/
+      ctx[131](
         /*item*/
-        ctx[116]
+        ctx[172]
       )
     );
   }
@@ -104339,13 +107658,13 @@ function create_if_block_6$g(ctx) {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-trash"></i>`;
-      attr(button, "class", "icon-btn del svelte-2f4mjh");
+      attr(button, "class", "icon-btn del svelte-y9rzk4");
       attr(button, "title", "Deletar Permanentemente");
     },
     m(target, anchor) {
       insert(target, button, anchor);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_17);
+        dispose = listen(button, "click", click_handler_23);
         mounted = true;
       }
     },
@@ -104362,7 +107681,7 @@ function create_if_block_6$g(ctx) {
   };
 }
 function create_each_block_3$f(key_1, ctx) {
-  var _a, _b, _c;
+  var _a, _b, _c, _d, _e, _f, _g;
   let div3;
   let img;
   let img_src_value;
@@ -104371,119 +107690,145 @@ function create_each_block_3$f(key_1, ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[116].name + ""
+    ctx[172].name + ""
   );
   let t1;
   let t2;
   let t3;
   let t4;
+  let t5;
   let div0;
   let span1;
-  let t5_value = (
+  let t6_value = (
     /*item*/
-    ctx[116].systemTag + ""
+    ctx[172].systemTag + ""
   );
-  let t5;
   let t6;
-  let show_if = !/*TAGS*/
-  ctx[28].includes(
-    /*item*/
-    ctx[116].systemTag
-  );
   let t7;
-  let span2;
-  let t8_value = (
+  let show_if = !/*TAGS*/
+  ctx[48].includes(
     /*item*/
-    ctx[116].rarity + ""
+    ctx[172].systemTag
   );
   let t8;
-  let span2_class_value;
+  let span2;
+  let t9_value = (
+    /*item*/
+    ctx[172].rarity + ""
+  );
   let t9;
+  let span2_class_value;
+  let t10;
   let div2;
   let button0;
-  let t10;
+  let i0;
   let t11;
-  let button1;
-  let i1;
+  let t12_value = (
+    /*showcaseData*/
+    ((_b = (_a = ctx[12]) == null ? void 0 : _a.item) == null ? void 0 : _b.id) === /*item*/
+    ctx[172].id ? "EXIBINDO" : "EXIBIR"
+  );
   let t12;
-  let t13_value = (
-    /*item*/
-    ((_a = ctx[116].system) == null ? void 0 : _a.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)"
-  );
+  let button0_title_value;
   let t13;
-  let button1_class_value;
+  let button1;
   let t14;
-  let button2;
-  let t15_value = (
-    /*inStore*/
-    ctx[117] ? "VENDENDO" : "OFFLINE"
-  );
   let t15;
+  let button2;
+  let i2;
   let t16;
-  let button3;
+  let t17_value = (
+    /*item*/
+    ((_c = ctx[172].system) == null ? void 0 : _c.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)"
+  );
   let t17;
+  let button2_class_value;
+  let t18;
+  let button3;
+  let t19_value = (
+    /*inStore*/
+    ctx[173] ? "VENDENDO" : "OFFLINE"
+  );
+  let t19;
+  let t20;
+  let button4;
+  let t21;
   let mounted;
   let dispose;
   let if_block0 = (
     /*item*/
-    ((_b = ctx[116].system) == null ? void 0 : _b.isThematic) && create_if_block_11$a(ctx)
+    ((_d = ctx[172].system) == null ? void 0 : _d.isThematic) && create_if_block_12$9(ctx)
   );
   let if_block1 = (
+    /*showcaseData*/
+    ((_f = (_e = ctx[12]) == null ? void 0 : _e.item) == null ? void 0 : _f.id) === /*item*/
+    ctx[172].id && create_if_block_11$a()
+  );
+  let if_block2 = (
     /*item*/
-    ((_c = ctx[116].system) == null ? void 0 : _c.stock) === 0 && create_if_block_10$b()
+    ((_g = ctx[172].system) == null ? void 0 : _g.stock) === 0 && create_if_block_10$b()
   );
-  let if_block2 = show_if && create_if_block_9$c();
-  function click_handler_11() {
-    return (
-      /*click_handler_11*/
-      ctx[82](
-        /*item*/
-        ctx[116]
-      )
-    );
-  }
-  let if_block3 = (
-    /*activeSection*/
-    (ctx[12] === "archive" || /*activeSection*/
-    ctx[12] === "thematic") && create_if_block_7$g(ctx)
-  );
-  function click_handler_14() {
-    return (
-      /*click_handler_14*/
-      ctx[85](
-        /*item*/
-        ctx[116]
-      )
-    );
-  }
-  function click_handler_15() {
-    return (
-      /*click_handler_15*/
-      ctx[86](
-        /*item*/
-        ctx[116]
-      )
-    );
-  }
+  let if_block3 = show_if && create_if_block_9$c();
   function click_handler_16() {
     return (
       /*click_handler_16*/
-      ctx[87](
+      ctx[124](
         /*item*/
-        ctx[116]
+        ctx[172]
+      )
+    );
+  }
+  function click_handler_17() {
+    return (
+      /*click_handler_17*/
+      ctx[125](
+        /*item*/
+        ctx[172]
       )
     );
   }
   let if_block4 = (
     /*activeSection*/
-    (ctx[12] === "archive" || /*activeSection*/
-    ctx[12] === "thematic") && create_if_block_6$g(ctx)
+    (ctx[22] === "archive" || /*activeSection*/
+    ctx[22] === "thematic") && create_if_block_7$g(ctx)
+  );
+  function click_handler_20() {
+    return (
+      /*click_handler_20*/
+      ctx[128](
+        /*item*/
+        ctx[172]
+      )
+    );
+  }
+  function click_handler_21() {
+    return (
+      /*click_handler_21*/
+      ctx[129](
+        /*item*/
+        ctx[172]
+      )
+    );
+  }
+  function click_handler_22() {
+    return (
+      /*click_handler_22*/
+      ctx[130](
+        /*item*/
+        ctx[172]
+      )
+    );
+  }
+  let if_block5 = (
+    /*activeSection*/
+    (ctx[22] === "archive" || /*activeSection*/
+    ctx[22] === "thematic") && create_if_block_6$g(ctx)
   );
   return {
     key: key_1,
     first: null,
     c() {
-      var _a2, _b2, _c2;
+      var _a2, _b2, _c2, _d2, _e2, _f2, _g2;
       div3 = element("div");
       img = element("img");
       t0 = space();
@@ -104495,83 +107840,102 @@ function create_each_block_3$f(key_1, ctx) {
       t3 = space();
       if (if_block1) if_block1.c();
       t4 = space();
+      if (if_block2) if_block2.c();
+      t5 = space();
       div0 = element("div");
       span1 = element("span");
-      t5 = text(t5_value);
-      t6 = space();
-      if (if_block2) if_block2.c();
+      t6 = text(t6_value);
       t7 = space();
+      if (if_block3) if_block3.c();
+      t8 = space();
       span2 = element("span");
-      t8 = text(t8_value);
-      t9 = space();
+      t9 = text(t9_value);
+      t10 = space();
       div2 = element("div");
       button0 = element("button");
-      button0.innerHTML = `<i class="fas fa-ellipsis-v"></i>`;
-      t10 = space();
-      if (if_block3) if_block3.c();
+      i0 = element("i");
       t11 = space();
+      t12 = text(t12_value);
+      t13 = space();
       button1 = element("button");
-      i1 = element("i");
-      t12 = space();
-      t13 = text(t13_value);
+      button1.innerHTML = `<i class="fas fa-ellipsis-v"></i>`;
       t14 = space();
-      button2 = element("button");
-      t15 = text(t15_value);
-      t16 = space();
-      button3 = element("button");
-      button3.innerHTML = `<i class="fas fa-edit"></i>`;
-      t17 = space();
       if (if_block4) if_block4.c();
+      t15 = space();
+      button2 = element("button");
+      i2 = element("i");
+      t16 = space();
+      t17 = text(t17_value);
+      t18 = space();
+      button3 = element("button");
+      t19 = text(t19_value);
+      t20 = space();
+      button4 = element("button");
+      button4.innerHTML = `<i class="fas fa-edit"></i>`;
+      t21 = space();
+      if (if_block5) if_block5.c();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[116].img)) attr(img, "src", img_src_value);
+      ctx[172].img)) attr(img, "src", img_src_value);
       attr(img, "alt", "img");
       attr(img, "loading", "lazy");
-      attr(img, "class", "svelte-2f4mjh");
+      attr(img, "class", "svelte-y9rzk4");
       attr(span0, "class", "name");
-      attr(span1, "class", "meta tag svelte-2f4mjh");
+      attr(span1, "class", "meta tag svelte-y9rzk4");
       attr(span2, "class", span2_class_value = "meta rarity " + /*item*/
-      ctx[116].rarity.toLowerCase() + " svelte-2f4mjh");
-      attr(div0, "class", "tags-row svelte-2f4mjh");
-      attr(div1, "class", "info svelte-2f4mjh");
-      attr(button0, "class", "icon-btn svelte-2f4mjh");
-      set_style(button0, "color", "#ffcc00");
-      attr(button0, "title", "Estoque / Limites / Preço");
-      attr(i1, "class", "fas fa-star");
-      attr(button1, "class", button1_class_value = "toggle-btn " + /*item*/
-      (((_a2 = ctx[116].system) == null ? void 0 : _a2.inExclusiveRotation) ? "active" : "") + " svelte-2f4mjh");
-      set_style(button1, "width", "auto");
-      set_style(button1, "min-width", "90px");
-      set_style(button1, "white-space", "nowrap");
-      set_style(button1, "margin-right", "5px");
+      ctx[172].rarity.toLowerCase() + " svelte-y9rzk4");
+      attr(div0, "class", "tags-row svelte-y9rzk4");
+      attr(div1, "class", "info svelte-y9rzk4");
+      attr(i0, "class", "fas fa-bullhorn");
+      attr(button0, "class", "toggle-btn showcase-row-btn svelte-y9rzk4");
+      attr(button0, "title", button0_title_value = /*showcaseData*/
+      ((_b2 = (_a2 = ctx[12]) == null ? void 0 : _a2.item) == null ? void 0 : _b2.id) === /*item*/
+      ctx[172].id ? "Remover da Exibição ao Vivo" : "Lançar este item na Exibição ao Vivo do Drop Temático");
+      toggle_class(
+        button0,
+        "is-live",
+        /*showcaseData*/
+        ((_d2 = (_c2 = ctx[12]) == null ? void 0 : _c2.item) == null ? void 0 : _d2.id) === /*item*/
+        ctx[172].id
+      );
+      attr(button1, "class", "icon-btn svelte-y9rzk4");
+      set_style(button1, "color", "#ffcc00");
+      attr(button1, "title", "Estoque / Limites / Preço");
+      attr(i2, "class", "fas fa-star");
+      attr(button2, "class", button2_class_value = "toggle-btn " + /*item*/
+      (((_e2 = ctx[172].system) == null ? void 0 : _e2.inExclusiveRotation) ? "active" : "") + " svelte-y9rzk4");
+      set_style(button2, "width", "auto");
+      set_style(button2, "min-width", "90px");
+      set_style(button2, "white-space", "nowrap");
+      set_style(button2, "margin-right", "5px");
       set_style(
-        button1,
+        button2,
         "background",
         /*item*/
-        ((_b2 = ctx[116].system) == null ? void 0 : _b2.inExclusiveRotation) ? "#00ff41" : "#333"
+        ((_f2 = ctx[172].system) == null ? void 0 : _f2.inExclusiveRotation) ? "#00ff41" : "#333"
       );
       set_style(
-        button1,
+        button2,
         "color",
         /*item*/
-        ((_c2 = ctx[116].system) == null ? void 0 : _c2.inExclusiveRotation) ? "#000" : "#fff"
+        ((_g2 = ctx[172].system) == null ? void 0 : _g2.inExclusiveRotation) ? "#000" : "#fff"
       );
-      attr(button1, "title", "Rotação Exclusiva");
-      attr(button2, "class", "toggle-btn svelte-2f4mjh");
+      attr(button2, "title", "Rotação Exclusiva");
+      attr(button3, "class", "toggle-btn svelte-y9rzk4");
       toggle_class(
-        button2,
+        button3,
         "active",
         /*inStore*/
-        ctx[117]
+        ctx[173]
       );
-      attr(button3, "class", "icon-btn svelte-2f4mjh");
-      attr(button3, "title", "Editar");
-      attr(div2, "class", "controls svelte-2f4mjh");
-      attr(div3, "class", "db-row svelte-2f4mjh");
+      attr(button4, "class", "icon-btn svelte-y9rzk4");
+      attr(button4, "title", "Editar");
+      attr(div2, "class", "controls svelte-y9rzk4");
+      attr(div3, "class", "db-row svelte-y9rzk4");
       toggle_class(
         div3,
         "is-store",
         /*inStore*/
-        ctx[117]
+        ctx[173]
       );
       this.first = div3;
     },
@@ -104586,61 +107950,71 @@ function create_each_block_3$f(key_1, ctx) {
       if (if_block0) if_block0.m(span0, null);
       append(span0, t3);
       if (if_block1) if_block1.m(span0, null);
-      append(div1, t4);
+      append(span0, t4);
+      if (if_block2) if_block2.m(span0, null);
+      append(div1, t5);
       append(div1, div0);
       append(div0, span1);
-      append(span1, t5);
       append(span1, t6);
-      if (if_block2) if_block2.m(span1, null);
-      append(div0, t7);
+      append(span1, t7);
+      if (if_block3) if_block3.m(span1, null);
+      append(div0, t8);
       append(div0, span2);
-      append(span2, t8);
-      append(div3, t9);
+      append(span2, t9);
+      append(div3, t10);
       append(div3, div2);
       append(div2, button0);
-      append(div2, t10);
-      if (if_block3) if_block3.m(div2, null);
-      append(div2, t11);
+      append(button0, i0);
+      append(button0, t11);
+      append(button0, t12);
+      append(div2, t13);
       append(div2, button1);
-      append(button1, i1);
-      append(button1, t12);
-      append(button1, t13);
       append(div2, t14);
-      append(div2, button2);
-      append(button2, t15);
-      append(div2, t16);
-      append(div2, button3);
-      append(div2, t17);
       if (if_block4) if_block4.m(div2, null);
+      append(div2, t15);
+      append(div2, button2);
+      append(button2, i2);
+      append(button2, t16);
+      append(button2, t17);
+      append(div2, t18);
+      append(div2, button3);
+      append(button3, t19);
+      append(div2, t20);
+      append(div2, button4);
+      append(div2, t21);
+      if (if_block5) if_block5.m(div2, null);
       if (!mounted) {
         dispose = [
-          listen(button0, "click", click_handler_11),
-          listen(button1, "click", click_handler_14),
-          listen(button2, "click", click_handler_15),
-          listen(button3, "click", click_handler_16)
+          listen(button0, "click", click_handler_16),
+          listen(button1, "click", click_handler_17),
+          listen(button2, "click", click_handler_20),
+          listen(button3, "click", click_handler_21),
+          listen(button4, "click", click_handler_22)
         ];
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
-      var _a2, _b2, _c2, _d, _e, _f;
+      var _a2, _b2, _c2, _d2, _e2, _f2, _g2, _h, _i, _j, _k, _l, _m, _n;
       ctx = new_ctx;
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[116].img)) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[172].img)) {
         attr(img, "src", img_src_value);
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t1_value !== (t1_value = /*item*/
-      ctx[116].name + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t1_value !== (t1_value = /*item*/
+      ctx[172].name + "")) set_data(t1, t1_value);
       if (
         /*item*/
-        (_a2 = ctx[116].system) == null ? void 0 : _a2.isThematic
+        (_a2 = ctx[172].system) == null ? void 0 : _a2.isThematic
       ) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_11$a(ctx);
+          if_block0 = create_if_block_12$9(ctx);
           if_block0.c();
           if_block0.m(span0, t3);
         }
@@ -104649,124 +108023,173 @@ function create_each_block_3$f(key_1, ctx) {
         if_block0 = null;
       }
       if (
-        /*item*/
-        ((_b2 = ctx[116].system) == null ? void 0 : _b2.stock) === 0
+        /*showcaseData*/
+        ((_c2 = (_b2 = ctx[12]) == null ? void 0 : _b2.item) == null ? void 0 : _c2.id) === /*item*/
+        ctx[172].id
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_10$b();
+          if_block1 = create_if_block_11$a();
           if_block1.c();
-          if_block1.m(span0, null);
+          if_block1.m(span0, t4);
         }
       } else if (if_block1) {
         if_block1.d(1);
         if_block1 = null;
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t5_value !== (t5_value = /*item*/
-      ctx[116].systemTag + "")) set_data(t5, t5_value);
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) show_if = !/*TAGS*/
-      ctx[28].includes(
+      if (
         /*item*/
-        ctx[116].systemTag
-      );
-      if (show_if) {
+        ((_d2 = ctx[172].system) == null ? void 0 : _d2.stock) === 0
+      ) {
         if (if_block2) ;
         else {
-          if_block2 = create_if_block_9$c();
+          if_block2 = create_if_block_10$b();
           if_block2.c();
-          if_block2.m(span1, null);
+          if_block2.m(span0, null);
         }
       } else if (if_block2) {
         if_block2.d(1);
         if_block2 = null;
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t8_value !== (t8_value = /*item*/
-      ctx[116].rarity + "")) set_data(t8, t8_value);
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && span2_class_value !== (span2_class_value = "meta rarity " + /*item*/
-      ctx[116].rarity.toLowerCase() + " svelte-2f4mjh")) {
-        attr(span2, "class", span2_class_value);
-      }
-      if (
-        /*activeSection*/
-        ctx[12] === "archive" || /*activeSection*/
-        ctx[12] === "thematic"
-      ) {
-        if (if_block3) {
-          if_block3.p(ctx, dirty);
-        } else {
-          if_block3 = create_if_block_7$g(ctx);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t6_value !== (t6_value = /*item*/
+      ctx[172].systemTag + "")) set_data(t6, t6_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) show_if = !/*TAGS*/
+      ctx[48].includes(
+        /*item*/
+        ctx[172].systemTag
+      );
+      if (show_if) {
+        if (if_block3) ;
+        else {
+          if_block3 = create_if_block_9$c();
           if_block3.c();
-          if_block3.m(div2, t11);
+          if_block3.m(span1, null);
         }
       } else if (if_block3) {
         if_block3.d(1);
         if_block3 = null;
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && t13_value !== (t13_value = /*item*/
-      ((_c2 = ctx[116].system) == null ? void 0 : _c2.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)")) set_data(t13, t13_value);
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392 && button1_class_value !== (button1_class_value = "toggle-btn " + /*item*/
-      (((_d = ctx[116].system) == null ? void 0 : _d.inExclusiveRotation) ? "active" : "") + " svelte-2f4mjh")) {
-        attr(button1, "class", button1_class_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t9_value !== (t9_value = /*item*/
+      ctx[172].rarity + "")) set_data(t9, t9_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && span2_class_value !== (span2_class_value = "meta rarity " + /*item*/
+      ctx[172].rarity.toLowerCase() + " svelte-y9rzk4")) {
+        attr(span2, "class", span2_class_value);
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
-        set_style(
-          button1,
-          "background",
-          /*item*/
-          ((_e = ctx[116].system) == null ? void 0 : _e.inExclusiveRotation) ? "#00ff41" : "#333"
-        );
+      if (dirty[0] & /*showcaseData, activeSection*/
+      4198400 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t12_value !== (t12_value = /*showcaseData*/
+      ((_f2 = (_e2 = ctx[12]) == null ? void 0 : _e2.item) == null ? void 0 : _f2.id) === /*item*/
+      ctx[172].id ? "EXIBINDO" : "EXIBIR")) set_data(t12, t12_value);
+      if (dirty[0] & /*showcaseData, activeSection*/
+      4198400 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && button0_title_value !== (button0_title_value = /*showcaseData*/
+      ((_h = (_g2 = ctx[12]) == null ? void 0 : _g2.item) == null ? void 0 : _h.id) === /*item*/
+      ctx[172].id ? "Remover da Exibição ao Vivo" : "Lançar este item na Exibição ao Vivo do Drop Temático")) {
+        attr(button0, "title", button0_title_value);
       }
-      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
-      100667392) {
-        set_style(
-          button1,
-          "color",
-          /*item*/
-          ((_f = ctx[116].system) == null ? void 0 : _f.inExclusiveRotation) ? "#000" : "#fff"
-        );
-      }
-      if (dirty[0] & /*storeItems, activeSection, filteredArchive, filteredStore*/
-      100667393 && t15_value !== (t15_value = /*inStore*/
-      ctx[117] ? "VENDENDO" : "OFFLINE")) set_data(t15, t15_value);
-      if (dirty[0] & /*storeItems, activeSection, filteredArchive, filteredStore*/
-      100667393) {
+      if (dirty[0] & /*showcaseData, activeSection*/
+      4198400 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         toggle_class(
-          button2,
-          "active",
-          /*inStore*/
-          ctx[117]
+          button0,
+          "is-live",
+          /*showcaseData*/
+          ((_j = (_i = ctx[12]) == null ? void 0 : _i.item) == null ? void 0 : _j.id) === /*item*/
+          ctx[172].id
         );
       }
       if (
         /*activeSection*/
-        ctx[12] === "archive" || /*activeSection*/
-        ctx[12] === "thematic"
+        ctx[22] === "archive" || /*activeSection*/
+        ctx[22] === "thematic"
       ) {
         if (if_block4) {
           if_block4.p(ctx, dirty);
         } else {
-          if_block4 = create_if_block_6$g(ctx);
+          if_block4 = create_if_block_7$g(ctx);
           if_block4.c();
-          if_block4.m(div2, null);
+          if_block4.m(div2, t15);
         }
       } else if (if_block4) {
         if_block4.d(1);
         if_block4 = null;
       }
-      if (dirty[0] & /*storeItems, activeSection, filteredArchive, filteredStore*/
-      100667393) {
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t17_value !== (t17_value = /*item*/
+      ((_k = ctx[172].system) == null ? void 0 : _k.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)")) set_data(t17, t17_value);
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && button2_class_value !== (button2_class_value = "toggle-btn " + /*item*/
+      (((_l = ctx[172].system) == null ? void 0 : _l.inExclusiveRotation) ? "active" : "") + " svelte-y9rzk4")) {
+        attr(button2, "class", button2_class_value);
+      }
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
+        set_style(
+          button2,
+          "background",
+          /*item*/
+          ((_m = ctx[172].system) == null ? void 0 : _m.inExclusiveRotation) ? "#00ff41" : "#333"
+        );
+      }
+      if (dirty[0] & /*activeSection*/
+      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
+        set_style(
+          button2,
+          "color",
+          /*item*/
+          ((_n = ctx[172].system) == null ? void 0 : _n.inExclusiveRotation) ? "#000" : "#fff"
+        );
+      }
+      if (dirty[0] & /*storeItems, activeSection*/
+      4194305 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072 && t19_value !== (t19_value = /*inStore*/
+      ctx[173] ? "VENDENDO" : "OFFLINE")) set_data(t19, t19_value);
+      if (dirty[0] & /*storeItems, activeSection*/
+      4194305 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
+        toggle_class(
+          button3,
+          "active",
+          /*inStore*/
+          ctx[173]
+        );
+      }
+      if (
+        /*activeSection*/
+        ctx[22] === "archive" || /*activeSection*/
+        ctx[22] === "thematic"
+      ) {
+        if (if_block5) {
+          if_block5.p(ctx, dirty);
+        } else {
+          if_block5 = create_if_block_6$g(ctx);
+          if_block5.c();
+          if_block5.m(div2, null);
+        }
+      } else if (if_block5) {
+        if_block5.d(1);
+        if_block5 = null;
+      }
+      if (dirty[0] & /*storeItems, activeSection*/
+      4194305 | dirty[1] & /*filteredArchive, filteredStore*/
+      3072) {
         toggle_class(
           div3,
           "is-store",
           /*inStore*/
-          ctx[117]
+          ctx[173]
         );
       }
     },
@@ -104779,6 +108202,7 @@ function create_each_block_3$f(key_1, ctx) {
       if (if_block2) if_block2.d();
       if (if_block3) if_block3.d();
       if (if_block4) if_block4.d();
+      if (if_block5) if_block5.d();
       mounted = false;
       run_all(dispose);
     }
@@ -104789,8 +108213,8 @@ function create_if_block_5$h(ctx) {
   return {
     c() {
       div = element("div");
-      div.innerHTML = `<i class="fas fa-ghost svelte-2f4mjh"></i> Nenhum item encontrado com estes filtros.`;
-      attr(div, "class", "empty-state-msg svelte-2f4mjh");
+      div.innerHTML = `<i class="fas fa-ghost svelte-y9rzk4"></i> Nenhum item encontrado com estes filtros.`;
+      attr(div, "class", "empty-state-msg svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -104806,7 +108230,7 @@ function create_each_block_2$g(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[113] + ""
+    ctx[169] + ""
   );
   let t_1;
   return {
@@ -104814,7 +108238,7 @@ function create_each_block_2$g(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[113];
+      ctx[169];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -104833,7 +108257,7 @@ function create_each_block_1$k(ctx) {
   let option;
   let t_1_value = (
     /*r*/
-    ctx[110] + ""
+    ctx[166] + ""
   );
   let t_1;
   return {
@@ -104841,7 +108265,7 @@ function create_each_block_1$k(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*r*/
-      ctx[110];
+      ctx[166];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -104866,7 +108290,7 @@ function create_if_block_3$r(ctx) {
   let dispose;
   let each_value = ensure_array_like(
     /*availableSheetThemes*/
-    ctx[27]
+    ctx[47]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value.length; i += 1) {
@@ -104885,18 +108309,18 @@ function create_if_block_3$r(ctx) {
         each_blocks[i].c();
       }
       set_style(label, "color", "#38bdf8");
-      attr(label, "class", "svelte-2f4mjh");
+      attr(label, "class", "svelte-y9rzk4");
       option.__value = "";
       set_input_value(option, option.__value);
-      attr(select, "class", "svelte-2f4mjh");
+      attr(select, "class", "svelte-y9rzk4");
       if (
         /*draft*/
         ctx[1].system.themeKey === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[65].call(select)
+        ctx[99].call(select)
       ));
-      attr(div, "class", "field svelte-2f4mjh");
+      attr(div, "class", "field svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -104920,17 +108344,17 @@ function create_if_block_3$r(ctx) {
           select,
           "change",
           /*select_change_handler*/
-          ctx[65]
+          ctx[99]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*availableSheetThemes*/
-      134217728) {
+      if (dirty[1] & /*availableSheetThemes*/
+      65536) {
         each_value = ensure_array_like(
           /*availableSheetThemes*/
-          ctx2[27]
+          ctx2[47]
         );
         let i;
         for (i = 0; i < each_value.length; i += 1) {
@@ -104948,8 +108372,9 @@ function create_if_block_3$r(ctx) {
         }
         each_blocks.length = each_value.length;
       }
-      if (dirty[0] & /*draft, TAGS*/
-      268435458) {
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072) {
         select_option(
           select,
           /*draft*/
@@ -104971,13 +108396,13 @@ function create_each_block$q(ctx) {
   let option;
   let t0_value = (
     /*st*/
-    ctx[107].label + ""
+    ctx[163].label + ""
   );
   let t0;
   let t1;
   let t2_value = (
     /*st*/
-    ctx[107].key + ""
+    ctx[163].key + ""
   );
   let t2;
   let t3;
@@ -104990,7 +108415,7 @@ function create_each_block$q(ctx) {
       t2 = text(t2_value);
       t3 = text(")");
       option.__value = option_value_value = /*st*/
-      ctx[107].key;
+      ctx[163].key;
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -105001,15 +108426,15 @@ function create_each_block$q(ctx) {
       append(option, t3);
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*availableSheetThemes*/
-      134217728 && t0_value !== (t0_value = /*st*/
-      ctx2[107].label + "")) set_data(t0, t0_value);
-      if (dirty[0] & /*availableSheetThemes*/
-      134217728 && t2_value !== (t2_value = /*st*/
-      ctx2[107].key + "")) set_data(t2, t2_value);
-      if (dirty[0] & /*availableSheetThemes*/
-      134217728 && option_value_value !== (option_value_value = /*st*/
-      ctx2[107].key)) {
+      if (dirty[1] & /*availableSheetThemes*/
+      65536 && t0_value !== (t0_value = /*st*/
+      ctx2[163].label + "")) set_data(t0, t0_value);
+      if (dirty[1] & /*availableSheetThemes*/
+      65536 && t2_value !== (t2_value = /*st*/
+      ctx2[163].key + "")) set_data(t2, t2_value);
+      if (dirty[1] & /*availableSheetThemes*/
+      65536 && option_value_value !== (option_value_value = /*st*/
+      ctx2[163].key)) {
         option.__value = option_value_value;
         set_input_value(option, option.__value);
       }
@@ -105041,20 +108466,20 @@ function create_if_block_2$t(ctx) {
       option0.textContent = "PREVIEW (Visor Apenas)";
       option1 = element("option");
       option1.textContent = "LANÇAMENTO (Comprável)";
-      attr(label, "class", "svelte-2f4mjh");
+      attr(label, "class", "svelte-y9rzk4");
       option0.__value = "preview";
       set_input_value(option0, option0.__value);
       option1.__value = "active";
       set_input_value(option1, option1.__value);
-      attr(select, "class", "svelte-2f4mjh");
+      attr(select, "class", "svelte-y9rzk4");
       if (
         /*draft*/
         ctx[1].system.thematicStatus === void 0
       ) add_render_callback(() => (
         /*select_change_handler_1*/
-        ctx[72].call(select)
+        ctx[106].call(select)
       ));
-      attr(div, "class", "field svelte-2f4mjh");
+      attr(div, "class", "field svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -105074,14 +108499,15 @@ function create_if_block_2$t(ctx) {
           select,
           "change",
           /*select_change_handler_1*/
-          ctx[72]
+          ctx[106]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*draft, TAGS*/
-      268435458) {
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072) {
         select_option(
           select,
           /*draft*/
@@ -105112,10 +108538,10 @@ function create_else_block$s(ctx) {
       label.textContent = "CÓDIGO HTML COMPLETO";
       t1 = space();
       textarea = element("textarea");
-      attr(label, "class", "svelte-2f4mjh");
-      attr(textarea, "class", "input-raw svelte-2f4mjh");
+      attr(label, "class", "svelte-y9rzk4");
+      attr(textarea, "class", "input-raw svelte-y9rzk4");
       attr(textarea, "placeholder", "Cole seu HTML/CSS aqui...");
-      attr(div, "class", "field grow svelte-2f4mjh");
+      attr(div, "class", "field grow svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -105132,14 +108558,15 @@ function create_else_block$s(ctx) {
           textarea,
           "input",
           /*textarea_input_handler*/
-          ctx[77]
+          ctx[111]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*draft, TAGS*/
-      268435458) {
+      if (dirty[0] & /*draft*/
+      2 | dirty[1] & /*TAGS*/
+      131072) {
         set_input_value(
           textarea,
           /*draft*/
@@ -105181,14 +108608,14 @@ function create_if_block_1$w(ctx) {
       label1.textContent = "AVISOS / FALHAS (Opcional)";
       t4 = space();
       textarea1 = element("textarea");
-      attr(label0, "class", "svelte-2f4mjh");
-      attr(textarea0, "class", "input-desc svelte-2f4mjh");
+      attr(label0, "class", "svelte-y9rzk4");
+      attr(textarea0, "class", "input-desc svelte-y9rzk4");
       attr(textarea0, "placeholder", "Descreva o poder aqui...");
-      attr(div0, "class", "field grow svelte-2f4mjh");
-      attr(label1, "class", "svelte-2f4mjh");
-      attr(textarea1, "class", "input-warn svelte-2f4mjh");
+      attr(div0, "class", "field grow svelte-y9rzk4");
+      attr(label1, "class", "svelte-y9rzk4");
+      attr(textarea1, "class", "input-warn svelte-y9rzk4");
       attr(textarea1, "placeholder", "Ex: Requer 1 de Willpower para ativar.");
-      attr(div1, "class", "field svelte-2f4mjh");
+      attr(div1, "class", "field svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -105216,13 +108643,13 @@ function create_if_block_1$w(ctx) {
             textarea0,
             "input",
             /*textarea0_input_handler*/
-            ctx[75]
+            ctx[109]
           ),
           listen(
             textarea1,
             "input",
             /*textarea1_input_handler*/
-            ctx[76]
+            ctx[110]
           )
         ];
         mounted = true;
@@ -105261,52 +108688,63 @@ function create_fragment$D(ctx) {
   let div;
   let t0;
   let t1;
+  let t2;
   let nav;
   let button0;
-  let t3;
+  let t4;
   let button1;
-  let t5;
+  let t6;
   let button2;
-  let t7;
+  let t8;
   let button3;
-  let t9;
+  let t10;
   let button4;
-  let t11;
+  let t12;
+  let button5;
+  let t14;
   let current_block_type_index;
-  let if_block2;
+  let if_block3;
   let div_intro;
   let current;
   let mounted;
   let dispose;
   let if_block0 = (
-    /*isAddingItem*/
-    ctx[18] && create_if_block_23$4(ctx)
+    /*previewShowcaseItem*/
+    ctx[29] && create_if_block_36$1(ctx)
   );
   let if_block1 = (
-    /*quickEditItem*/
-    ctx[17] && create_if_block_22$4(ctx)
+    /*isAddingItem*/
+    ctx[33] && create_if_block_34$1(ctx)
   );
-  const if_block_creators = [create_if_block$B, create_if_block_4$l, create_if_block_14$9];
+  let if_block2 = (
+    /*quickEditItem*/
+    ctx[27] && create_if_block_33$1(ctx)
+  );
+  const if_block_creators = [create_if_block$B, create_if_block_4$l, create_if_block_20$6, create_if_block_28$3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
       /*activeSection*/
-      ctx2[12] === "create"
+      ctx2[22] === "create"
     ) return 0;
     if (
       /*activeSection*/
-      ctx2[12] === "manage" || /*activeSection*/
-      ctx2[12] === "archive" || /*activeSection*/
-      ctx2[12] === "thematic"
+      ctx2[22] === "manage" || /*activeSection*/
+      ctx2[22] === "archive" || /*activeSection*/
+      ctx2[22] === "thematic"
     ) return 1;
     if (
       /*activeSection*/
-      ctx2[12] === "players"
+      ctx2[22] === "players"
     ) return 2;
+    if (
+      /*activeSection*/
+      ctx2[22] === "raffle"
+    ) return 3;
     return -1;
   }
   if (~(current_block_type_index = select_block_type(ctx))) {
-    if_block2 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+    if_block3 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   }
   return {
     c() {
@@ -105315,60 +108753,72 @@ function create_fragment$D(ctx) {
       t0 = space();
       if (if_block1) if_block1.c();
       t1 = space();
+      if (if_block2) if_block2.c();
+      t2 = space();
       nav = element("nav");
       button0 = element("button");
       button0.innerHTML = `<i class="fas fa-hammer"></i> CRIAR`;
-      t3 = space();
+      t4 = space();
       button1 = element("button");
       button1.innerHTML = `<i class="fas fa-list"></i> LOJA ATIVA`;
-      t5 = space();
+      t6 = space();
       button2 = element("button");
       button2.innerHTML = `<i class="fas fa-fire"></i> DROP TEMÁTICO`;
-      t7 = space();
+      t8 = space();
       button3 = element("button");
       button3.innerHTML = `<i class="fas fa-database"></i> DB GERAL`;
-      t9 = space();
+      t10 = space();
       button4 = element("button");
-      button4.innerHTML = `<i class="fas fa-users"></i> JOGADORES`;
-      t11 = space();
-      if (if_block2) if_block2.c();
-      attr(button0, "class", "svelte-2f4mjh");
+      button4.innerHTML = `<i class="fas fa-dharmachakra"></i> SORTEIO`;
+      t12 = space();
+      button5 = element("button");
+      button5.innerHTML = `<i class="fas fa-users"></i> JOGADORES`;
+      t14 = space();
+      if (if_block3) if_block3.c();
+      attr(button0, "class", "svelte-y9rzk4");
       toggle_class(
         button0,
         "active",
         /*activeSection*/
-        ctx[12] === "create"
+        ctx[22] === "create"
       );
-      attr(button1, "class", "svelte-2f4mjh");
+      attr(button1, "class", "svelte-y9rzk4");
       toggle_class(
         button1,
         "active",
         /*activeSection*/
-        ctx[12] === "manage"
+        ctx[22] === "manage"
       );
-      attr(button2, "class", "svelte-2f4mjh");
+      attr(button2, "class", "svelte-y9rzk4");
       toggle_class(
         button2,
         "active",
         /*activeSection*/
-        ctx[12] === "thematic"
+        ctx[22] === "thematic"
       );
-      attr(button3, "class", "svelte-2f4mjh");
+      attr(button3, "class", "svelte-y9rzk4");
       toggle_class(
         button3,
         "active",
         /*activeSection*/
-        ctx[12] === "archive"
+        ctx[22] === "archive"
       );
-      attr(button4, "class", "svelte-2f4mjh");
+      attr(button4, "class", "svelte-y9rzk4");
       toggle_class(
         button4,
         "active",
         /*activeSection*/
-        ctx[12] === "players"
+        ctx[22] === "raffle"
       );
-      attr(nav, "class", "admin-nav svelte-2f4mjh");
-      attr(div, "class", "admin-panel svelte-2f4mjh");
+      attr(button5, "class", "svelte-y9rzk4");
+      toggle_class(
+        button5,
+        "active",
+        /*activeSection*/
+        ctx[22] === "players"
+      );
+      attr(nav, "class", "admin-nav svelte-y9rzk4");
+      attr(div, "class", "admin-panel svelte-y9rzk4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -105376,17 +108826,21 @@ function create_fragment$D(ctx) {
       append(div, t0);
       if (if_block1) if_block1.m(div, null);
       append(div, t1);
+      if (if_block2) if_block2.m(div, null);
+      append(div, t2);
       append(div, nav);
       append(nav, button0);
-      append(nav, t3);
+      append(nav, t4);
       append(nav, button1);
-      append(nav, t5);
+      append(nav, t6);
       append(nav, button2);
-      append(nav, t7);
+      append(nav, t8);
       append(nav, button3);
-      append(nav, t9);
+      append(nav, t10);
       append(nav, button4);
-      append(div, t11);
+      append(nav, t12);
+      append(nav, button5);
+      append(div, t14);
       if (~current_block_type_index) {
         if_blocks[current_block_type_index].m(div, null);
       }
@@ -105397,31 +108851,37 @@ function create_fragment$D(ctx) {
             button0,
             "click",
             /*click_handler_5*/
-            ctx[57]
+            ctx[90]
           ),
           listen(
             button1,
             "click",
             /*click_handler_6*/
-            ctx[58]
+            ctx[91]
           ),
           listen(
             button2,
             "click",
             /*click_handler_7*/
-            ctx[59]
+            ctx[92]
           ),
           listen(
             button3,
             "click",
             /*click_handler_8*/
-            ctx[60]
+            ctx[93]
           ),
           listen(
             button4,
             "click",
             /*click_handler_9*/
-            ctx[61]
+            ctx[94]
+          ),
+          listen(
+            button5,
+            "click",
+            /*click_handler_10*/
+            ctx[95]
           )
         ];
         mounted = true;
@@ -105429,28 +108889,36 @@ function create_fragment$D(ctx) {
     },
     p(ctx2, dirty) {
       if (
-        /*isAddingItem*/
-        ctx2[18]
+        /*previewShowcaseItem*/
+        ctx2[29]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
+          if (dirty[0] & /*previewShowcaseItem*/
+          536870912) {
+            transition_in(if_block0, 1);
+          }
         } else {
-          if_block0 = create_if_block_23$4(ctx2);
+          if_block0 = create_if_block_36$1(ctx2);
           if_block0.c();
+          transition_in(if_block0, 1);
           if_block0.m(div, t0);
         }
       } else if (if_block0) {
-        if_block0.d(1);
-        if_block0 = null;
+        group_outros();
+        transition_out(if_block0, 1, 1, () => {
+          if_block0 = null;
+        });
+        check_outros();
       }
       if (
-        /*quickEditItem*/
-        ctx2[17]
+        /*isAddingItem*/
+        ctx2[33]
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_22$4(ctx2);
+          if_block1 = create_if_block_34$1(ctx2);
           if_block1.c();
           if_block1.m(div, t1);
         }
@@ -105458,49 +108926,73 @@ function create_fragment$D(ctx) {
         if_block1.d(1);
         if_block1 = null;
       }
+      if (
+        /*quickEditItem*/
+        ctx2[27]
+      ) {
+        if (if_block2) {
+          if_block2.p(ctx2, dirty);
+        } else {
+          if_block2 = create_if_block_33$1(ctx2);
+          if_block2.c();
+          if_block2.m(div, t2);
+        }
+      } else if (if_block2) {
+        if_block2.d(1);
+        if_block2 = null;
+      }
       if (!current || dirty[0] & /*activeSection*/
-      4096) {
+      4194304) {
         toggle_class(
           button0,
           "active",
           /*activeSection*/
-          ctx2[12] === "create"
+          ctx2[22] === "create"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4096) {
+      4194304) {
         toggle_class(
           button1,
           "active",
           /*activeSection*/
-          ctx2[12] === "manage"
+          ctx2[22] === "manage"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4096) {
+      4194304) {
         toggle_class(
           button2,
           "active",
           /*activeSection*/
-          ctx2[12] === "thematic"
+          ctx2[22] === "thematic"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4096) {
+      4194304) {
         toggle_class(
           button3,
           "active",
           /*activeSection*/
-          ctx2[12] === "archive"
+          ctx2[22] === "archive"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4096) {
+      4194304) {
         toggle_class(
           button4,
           "active",
           /*activeSection*/
-          ctx2[12] === "players"
+          ctx2[22] === "raffle"
+        );
+      }
+      if (!current || dirty[0] & /*activeSection*/
+      4194304) {
+        toggle_class(
+          button5,
+          "active",
+          /*activeSection*/
+          ctx2[22] === "players"
         );
       }
       let previous_block_index = current_block_type_index;
@@ -105510,7 +109002,7 @@ function create_fragment$D(ctx) {
           if_blocks[current_block_type_index].p(ctx2, dirty);
         }
       } else {
-        if (if_block2) {
+        if (if_block3) {
           group_outros();
           transition_out(if_blocks[previous_block_index], 1, 1, () => {
             if_blocks[previous_block_index] = null;
@@ -105518,23 +109010,24 @@ function create_fragment$D(ctx) {
           check_outros();
         }
         if (~current_block_type_index) {
-          if_block2 = if_blocks[current_block_type_index];
-          if (!if_block2) {
-            if_block2 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
-            if_block2.c();
+          if_block3 = if_blocks[current_block_type_index];
+          if (!if_block3) {
+            if_block3 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+            if_block3.c();
           } else {
-            if_block2.p(ctx2, dirty);
+            if_block3.p(ctx2, dirty);
           }
-          transition_in(if_block2, 1);
-          if_block2.m(div, null);
+          transition_in(if_block3, 1);
+          if_block3.m(div, null);
         } else {
-          if_block2 = null;
+          if_block3 = null;
         }
       }
     },
     i(local) {
       if (current) return;
-      transition_in(if_block2);
+      transition_in(if_block0);
+      transition_in(if_block3);
       if (local) {
         if (!div_intro) {
           add_render_callback(() => {
@@ -105546,7 +109039,8 @@ function create_fragment$D(ctx) {
       current = true;
     },
     o(local) {
-      transition_out(if_block2);
+      transition_out(if_block0);
+      transition_out(if_block3);
       current = false;
     },
     d(detaching) {
@@ -105555,6 +109049,7 @@ function create_fragment$D(ctx) {
       }
       if (if_block0) if_block0.d();
       if (if_block1) if_block1.d();
+      if (if_block2) if_block2.d();
       if (~current_block_type_index) {
         if_blocks[current_block_type_index].d();
       }
@@ -105631,8 +109126,14 @@ const func_2$1 = (i) => {
 };
 function instance$D($$self, $$props, $$invalidate) {
   let availableSheetThemes;
+  let filteredRaffleItemsPool;
+  let filteredRafflePlayers;
+  let raffleActiveParticipants;
+  let raffleTotalEntries;
+  let hasActiveFilters;
   let filteredArchive;
   let filteredStore;
+  let filteredShowcaseCandidates;
   let filteredAddItems;
   let filteredPlayerList;
   let suggPB;
@@ -105756,7 +109257,161 @@ function instance$D($$self, $$props, $$invalidate) {
   let quickEditItem = null;
   let searchQuery = "";
   let selectedFilterTag = "Todos";
-  let sortOption = "recent";
+  let selectedFilterRarity = "Todas";
+  let selectedFilterStatus = "all";
+  let sortOption = "newest";
+  let showcaseData = {
+    item: null,
+    updatedAt: null,
+    updatedBy: ""
+  };
+  let showShowcasePicker = false;
+  let showcaseSearch = "";
+  let showcaseTagFilter = "Todos";
+  let previewShowcaseItem = null;
+  let raffleItems = [];
+  let raffleItemSearch = "";
+  let raffleItemTag = "Todos";
+  let rafflePlayerSearch = "";
+  let raffleEntries = {};
+  let raffleSpinning = false;
+  let raffleLastWinner = null;
+  let raffleSecretClicks = 0;
+  let raffleSecretTimer = null;
+  function addRaffleItem(item) {
+    if (!item) return;
+    $$invalidate(30, raffleItems = [
+      ...raffleItems,
+      {
+        ...JSON.parse(JSON.stringify(item)),
+        _rfKey: foundry.utils.randomID()
+      }
+    ]);
+  }
+  function removeRaffleItem(rfKey) {
+    $$invalidate(30, raffleItems = raffleItems.filter((i) => i._rfKey !== rfKey));
+  }
+  function setRaffleEntry(userId, val) {
+    const num = Math.max(0, Math.min(200, parseInt(val, 10) || 0));
+    $$invalidate(18, raffleEntries = { ...raffleEntries, [userId]: num });
+  }
+  function bumpRaffleEntry(userId, delta) {
+    const cur = parseInt(raffleEntries[userId], 10) || 0;
+    setRaffleEntry(userId, cur + delta);
+  }
+  function addOneEntryToAll() {
+    const next = { ...raffleEntries };
+    playerList.forEach((p) => {
+      next[p.id] = Math.min(200, (parseInt(next[p.id], 10) || 0) + 1);
+    });
+    $$invalidate(18, raffleEntries = next);
+  }
+  function clearAllRaffleEntries() {
+    $$invalidate(18, raffleEntries = {});
+  }
+  function handleRaffleSecretClick(e) {
+    var _a;
+    if (!(e == null ? void 0 : e.ctrlKey)) return;
+    e.preventDefault();
+    raffleSecretClicks++;
+    if (raffleSecretTimer) clearTimeout(raffleSecretTimer);
+    raffleSecretTimer = setTimeout(
+      () => {
+        raffleSecretClicks = 0;
+      },
+      2e3
+    );
+    if (raffleSecretClicks >= 4) {
+      raffleSecretClicks = 0;
+      if (raffleSpinning) return;
+      if (raffleItems.length === 0 || raffleActiveParticipants.length === 0) return;
+      (_a = window.MVUtils) == null ? void 0 : _a._selectRaffleTarget(raffleActiveParticipants, (forcedUserId) => {
+        startRaffle(forcedUserId);
+      });
+    }
+  }
+  async function grantRafflePrizesToWinner(winner, prizesSnapshot) {
+    const targetUser = game.users.get(winner.userId);
+    if (!targetUser) return;
+    let userData = StoreDatabase$1.getPlayerData(winner.userId);
+    if (!Array.isArray(userData.items)) userData.items = [];
+    for (const rawItem of prizesSnapshot) {
+      const granted = JSON.parse(JSON.stringify(rawItem));
+      delete granted._rfKey;
+      granted.uniqueId = foundry.utils.randomID();
+      granted.active = false;
+      granted.isPassItem = false;
+      granted.isRaffleItem = true;
+      granted.purchasedAt = Date.now();
+      userData.items.push(granted);
+    }
+    await targetUser.setFlag("multiversus-rpg", "playerData", userData);
+    Hooks.callAll("storeUpdate");
+    refreshAllData();
+    dispatch2("refresh");
+    const namesHtml = prizesSnapshot.map((p) => `<li style="margin:2px 0;"><b>${p.name}</b> <span style="color:#aaa;font-size:11px;">(${p.systemTag || "Item"} • ${p.rarity || "Comum"})</span></li>`).join("");
+    ChatMessage.create({
+      user: game.user.id,
+      speaker: { alias: "SORTEIO MULTIVERSUS" },
+      content: `
+                <div style="background:linear-gradient(145deg,#070b14,#121826);border:2px solid #ffcc00;border-radius:8px;padding:12px;color:#f8fafc;font-family:'Share Tech Mono',monospace;">
+                    <div style="color:#ffcc00;font-weight:bold;letter-spacing:1.5px;font-size:13px;border-bottom:1px dashed rgba(255,204,0,0.4);padding-bottom:6px;margin-bottom:8px;">
+                        🏆 RESULTADO DO SORTEIO
+                    </div>
+                    <div style="font-size:15px;margin-bottom:6px;">Vencedor: <strong style="color:#00ff41;">${winner.name}</strong></div>
+                    <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">Prêmio(s) entregue(s) no Estoque:</div>
+                    <ul style="margin:0;padding-left:18px;font-size:12px;color:#fef08a;">${namesHtml}</ul>
+                </div>
+            `
+    });
+    $$invalidate(32, raffleLastWinner = {
+      name: winner.name,
+      prizes: prizesSnapshot.map((p) => p.name),
+      at: (/* @__PURE__ */ new Date()).toLocaleTimeString()
+    });
+    ui.notifications.info(`🏆 Sorteio concluído! ${prizesSnapshot.length} item(ns) entregue(s) a ${winner.name}.`);
+  }
+  function startRaffle(forcedUserId = null) {
+    if (raffleSpinning) return;
+    if (raffleItems.length === 0) {
+      return ui.notifications.warn("Adicione pelo menos 1 item para sortear.");
+    }
+    if (raffleActiveParticipants.length === 0) {
+      return ui.notifications.warn("Defina pelo menos 1 entrada para algum jogador.");
+    }
+    const slices = buildInterleavedSlices(raffleActiveParticipants);
+    if (slices.length === 0) return;
+    let winnerSliceIndex = Math.floor(Math.random() * slices.length);
+    if (forcedUserId) {
+      const matchingIndices = slices.map((s, idx) => s.userId === forcedUserId ? idx : -1).filter((idx) => idx >= 0);
+      if (matchingIndices.length > 0) {
+        winnerSliceIndex = matchingIndices[Math.floor(Math.random() * matchingIndices.length)];
+      }
+    }
+    const prizesSnapshot = raffleItems.map((i) => JSON.parse(JSON.stringify(i)));
+    const payload = {
+      slices,
+      winnerSliceIndex,
+      prizes: prizesSnapshot.map((p) => ({
+        id: p.id,
+        name: p.name,
+        img: p.img,
+        systemTag: p.systemTag,
+        rarity: p.rarity
+      })),
+      durationMs: 7800,
+      fullSpins: 7 + Math.floor(Math.random() * 3),
+      subOffset: (Math.random() - 0.5) * 0.64
+    };
+    $$invalidate(31, raffleSpinning = true);
+    broadcastRaffleSpin(payload, async (winner) => {
+      try {
+        await grantRafflePrizesToWinner(winner, prizesSnapshot);
+      } finally {
+        $$invalidate(31, raffleSpinning = false);
+      }
+    });
+  }
   let isAddingItem = false;
   let addSearchQuery = "";
   let addAmount = 1;
@@ -105768,32 +109423,90 @@ function instance$D($$self, $$props, $$invalidate) {
     "Universal": 5,
     "Multiversal": 6
   };
-  function processList(list, query, tag, sortType) {
-    let result = [...list];
-    if (query) {
-      result = result.filter((i) => i.name.toLowerCase().includes(query.toLowerCase()));
+  function clearAdminFilters() {
+    $$invalidate(7, searchQuery = "");
+    $$invalidate(8, selectedFilterTag = "Todos");
+    $$invalidate(9, selectedFilterRarity = "Todas");
+    $$invalidate(10, selectedFilterStatus = "all");
+    $$invalidate(11, sortOption = "newest");
+  }
+  function processList(list, query, tag, rarity, statusFilter, sortType, activeStoreList, scData) {
+    var _a;
+    let indexed = (list || []).map((item, idx) => ({ item, idx }));
+    const storeIds = new Set((activeStoreList || []).map((s) => s.id));
+    const showcaseId = ((_a = scData == null ? void 0 : scData.item) == null ? void 0 : _a.id) || null;
+    const q = (query || "").trim().toLowerCase();
+    if (q) {
+      indexed = indexed.filter(({ item }) => (item.name || "").toLowerCase().includes(q) || (item.systemTag || "").toLowerCase().includes(q) || (item.rarity || "").toLowerCase().includes(q));
     }
     if (tag !== "Todos") {
-      result = result.filter((i) => i.systemTag === tag);
+      indexed = indexed.filter(({ item }) => item.systemTag === tag);
     }
-    result.sort((a, b) => {
-      if (sortType === "nameAZ") return a.name.localeCompare(b.name);
-      if (sortType === "nameZA") return b.name.localeCompare(a.name);
-      if (sortType === "rarity") return (rarityWeight[b.rarity] || 0) - (rarityWeight[a.rarity] || 0);
-      return 0;
+    if (rarity !== "Todas") {
+      indexed = indexed.filter(({ item }) => item.rarity === rarity);
+    }
+    if (statusFilter && statusFilter !== "all") {
+      indexed = indexed.filter(({ item }) => {
+        const sys = item.system || {};
+        switch (statusFilter) {
+          case "in_rotation":
+            return Boolean(sys.inExclusiveRotation);
+          case "out_rotation":
+            return !sys.inExclusiveRotation;
+          case "in_store":
+            return storeIds.has(item.id);
+          case "offline":
+            return !storeIds.has(item.id);
+          case "thematic_all":
+            return Boolean(sys.isThematic);
+          case "thematic_active":
+            return Boolean(sys.isThematic) && sys.thematicStatus === "active";
+          case "thematic_preview":
+            return Boolean(sys.isThematic) && sys.thematicStatus !== "active";
+          case "out_of_stock":
+            return sys.stock === 0;
+          case "in_showcase":
+            return Boolean(showcaseId && item.id === showcaseId);
+          default:
+            return true;
+        }
+      });
+    }
+    indexed.sort((a, b) => {
+      const ia = a.item, ib = b.item;
+      if (sortType === "newest") {
+        const ta = Number(ia.createdAt) || 0;
+        const tb = Number(ib.createdAt) || 0;
+        if (ta !== tb) return tb - ta;
+        return b.idx - a.idx;
+      }
+      if (sortType === "oldest") {
+        const ta = Number(ia.createdAt) || 0;
+        const tb = Number(ib.createdAt) || 0;
+        if (ta !== tb) return ta - tb;
+        return a.idx - b.idx;
+      }
+      if (sortType === "nameAZ") return (ia.name || "").localeCompare(ib.name || "");
+      if (sortType === "nameZA") return (ib.name || "").localeCompare(ia.name || "");
+      if (sortType === "rarityDesc") return (rarityWeight[ib.rarity] || 0) - (rarityWeight[ia.rarity] || 0);
+      if (sortType === "rarityAsc") return (rarityWeight[ia.rarity] || 0) - (rarityWeight[ib.rarity] || 0);
+      if (sortType === "priceDesc") return (Number(ib.price) || 0) - (Number(ia.price) || 0);
+      if (sortType === "priceAsc") return (Number(ia.price) || 0) - (Number(ib.price) || 0);
+      return b.idx - a.idx;
     });
-    return result;
+    return indexed.map((x) => x.item);
   }
   onMount(() => {
     refreshAllData();
   });
   function refreshAllData() {
-    $$invalidate(47, archiveItems = StoreDatabase$1.getArchive());
-    $$invalidate(15, thematicSettings = StoreDatabase$1.getThematicSettings());
-    $$invalidate(46, playerList = game.users.filter((u) => !u.isGM).map((u) => {
+    $$invalidate(79, archiveItems = StoreDatabase$1.getArchive());
+    $$invalidate(25, thematicSettings = StoreDatabase$1.getThematicSettings());
+    $$invalidate(12, showcaseData = StoreDatabase$1.getShowcaseData());
+    $$invalidate(78, playerList = game.users.filter((u) => !u.isGM).map((u) => {
       var _a;
       const data = u.getFlag("multiversus-rpg", "playerData") || { coins: 0, items: [] };
-      if (transactionValues[u.id] === void 0) $$invalidate(13, transactionValues[u.id] = 0, transactionValues);
+      if (transactionValues[u.id] === void 0) $$invalidate(23, transactionValues[u.id] = 0, transactionValues);
       return {
         id: u.id,
         name: u.name,
@@ -105805,13 +109518,15 @@ function instance$D($$self, $$props, $$invalidate) {
     }));
     if (inspectedPlayer) {
       const fresh = playerList.find((p) => p.id === inspectedPlayer.id);
-      if (fresh) $$invalidate(14, inspectedPlayer = fresh);
+      if (fresh) $$invalidate(24, inspectedPlayer = fresh);
     }
   }
   async function saveItem() {
+    var _a;
     try {
       let itemToSave = JSON.parse(JSON.stringify(draft));
       if (!itemToSave.id) itemToSave.id = foundry.utils.randomID();
+      if (!itemToSave.createdAt) itemToSave.createdAt = Date.now();
       if (!itemToSave.name) itemToSave.name = "NOVO ITEM";
       if (itemToSave.system.costPerDie === 0) itemToSave.system.costPerDie = suggPB;
       if (itemToSave.system.xpCost === 0) itemToSave.system.xpCost = suggXP;
@@ -105833,6 +109548,9 @@ function instance$D($$self, $$props, $$invalidate) {
         itemToSave.system.thematicDate = Date.now();
       }
       await StoreDatabase$1.createItem(itemToSave);
+      if (((_a = showcaseData == null ? void 0 : showcaseData.item) == null ? void 0 : _a.id) === itemToSave.id) {
+        await StoreDatabase$1.setShowcaseItem(itemToSave);
+      }
       if (normRes.changed && itemToSave.systemTag === "Memórias") {
         ui.notifications.info(`Item salvo e classificado automaticamente como Memória (4 PB / 4 XP)!`);
       } else {
@@ -105863,16 +109581,43 @@ function instance$D($$self, $$props, $$invalidate) {
       $$invalidate(4, simpleWarn = draft.system.rawWarn || "");
       $$invalidate(5, serialBase = draft.system.serialBase || "V2-00");
     }
-    $$invalidate(12, activeSection = "create");
+    $$invalidate(22, activeSection = "create");
   }
   async function deletePermanent(id) {
+    var _a;
     await StoreDatabase$1.deleteFromArchive(id);
+    if (((_a = showcaseData == null ? void 0 : showcaseData.item) == null ? void 0 : _a.id) === id) {
+      await StoreDatabase$1.clearShowcaseItem();
+    }
     refreshAllData();
     dispatch2("refresh");
   }
   async function toggleStore(item) {
     await StoreDatabase$1.toggleStoreListing(item);
     dispatch2("refresh");
+  }
+  async function launchShowcaseItem(item) {
+    if (!item) return;
+    const replacing = Boolean((showcaseData == null ? void 0 : showcaseData.item) && showcaseData.item.id !== item.id);
+    await StoreDatabase$1.setShowcaseItem(item);
+    $$invalidate(28, showShowcasePicker = false);
+    refreshAllData();
+    dispatch2("refresh");
+    ui.notifications.info(replacing ? `📢 Exibição substituída por [${item.name}]!` : `📢 [${item.name}] lançado em Exibição ao vivo para todos os jogadores!`);
+  }
+  async function clearShowcase() {
+    await StoreDatabase$1.clearShowcaseItem();
+    refreshAllData();
+    dispatch2("refresh");
+    ui.notifications.info("Exibição ao vivo encerrada.");
+  }
+  async function toggleShowcaseFromRow(item) {
+    var _a;
+    if (((_a = showcaseData == null ? void 0 : showcaseData.item) == null ? void 0 : _a.id) === item.id) {
+      await clearShowcase();
+    } else {
+      await launchShowcaseItem(item);
+    }
   }
   async function toggleExclusive(item) {
     if (!item.system) item.system = {};
@@ -105909,7 +109654,7 @@ function instance$D($$self, $$props, $$invalidate) {
     const amount = transactionValues[userId];
     if (!amount || amount <= 0) return;
     await StoreDatabase$1.adminModifyCoins(userId, amount, mode);
-    $$invalidate(13, transactionValues[userId] = 0, transactionValues);
+    $$invalidate(23, transactionValues[userId] = 0, transactionValues);
     setTimeout(refreshAllData, 200);
   }
   async function rerollStore(userId) {
@@ -105927,7 +109672,7 @@ function instance$D($$self, $$props, $$invalidate) {
     refreshAllData();
   }
   function openInspector(player) {
-    $$invalidate(14, inspectedPlayer = player);
+    $$invalidate(24, inspectedPlayer = player);
   }
   async function grantItemToPlayer(item) {
     if (!inspectedPlayer) return;
@@ -105944,8 +109689,8 @@ function instance$D($$self, $$props, $$invalidate) {
     await user.setFlag("multiversus-rpg", "playerData", userData);
     ui.notifications.info(`${addAmount}x ${item.name} adicionado(s) ao inventário.`);
     refreshAllData();
-    $$invalidate(18, isAddingItem = false);
-    $$invalidate(19, addAmount = 1);
+    $$invalidate(33, isAddingItem = false);
+    $$invalidate(34, addAmount = 1);
   }
   async function launchThematicDrop() {
     if (!thematicDateInput) return ui.notifications.warn("Defina a data e hora de encerramento primeiro!");
@@ -105963,73 +109708,78 @@ function instance$D($$self, $$props, $$invalidate) {
   async function saveQuickEdit() {
     if (quickEditItem) {
       await StoreDatabase$1.createItem(quickEditItem);
-      $$invalidate(17, quickEditItem = null);
+      $$invalidate(27, quickEditItem = null);
       ui.notifications.info("Estoque/Limites atualizados!");
       refreshAllData();
     }
   }
+  const close_handler = () => $$invalidate(29, previewShowcaseItem = null);
   function input0_input_handler() {
     addSearchQuery = this.value;
-    $$invalidate(10, addSearchQuery);
+    $$invalidate(19, addSearchQuery);
   }
   function input1_input_handler() {
     addAmount = to_number(this.value);
-    $$invalidate(19, addAmount);
+    $$invalidate(34, addAmount);
   }
   const click_handler = (item) => grantItemToPlayer(item);
-  const click_handler_1 = () => $$invalidate(18, isAddingItem = false);
-  const click_handler_2 = () => $$invalidate(18, isAddingItem = false);
+  const click_handler_1 = () => $$invalidate(33, isAddingItem = false);
+  const click_handler_2 = () => $$invalidate(33, isAddingItem = false);
   function input0_input_handler_1() {
     quickEditItem.price = to_number(this.value);
-    $$invalidate(17, quickEditItem);
+    $$invalidate(27, quickEditItem);
   }
   function input1_input_handler_1() {
     quickEditItem.system.stock = to_number(this.value);
-    $$invalidate(17, quickEditItem);
+    $$invalidate(27, quickEditItem);
   }
-  const click_handler_3 = () => $$invalidate(17, quickEditItem = null);
-  const click_handler_4 = () => $$invalidate(17, quickEditItem = null);
+  const click_handler_3 = () => $$invalidate(27, quickEditItem = null);
+  const click_handler_4 = () => $$invalidate(27, quickEditItem = null);
   const click_handler_5 = () => {
-    $$invalidate(12, activeSection = "create");
+    $$invalidate(22, activeSection = "create");
   };
   const click_handler_6 = () => {
-    $$invalidate(12, activeSection = "manage");
+    $$invalidate(22, activeSection = "manage");
     $$invalidate(7, searchQuery = "");
     $$invalidate(8, selectedFilterTag = "Todos");
   };
   const click_handler_7 = () => {
-    $$invalidate(12, activeSection = "thematic");
+    $$invalidate(22, activeSection = "thematic");
     refreshAllData();
   };
   const click_handler_8 = () => {
-    $$invalidate(12, activeSection = "archive");
+    $$invalidate(22, activeSection = "archive");
     refreshAllData();
     $$invalidate(7, searchQuery = "");
     $$invalidate(8, selectedFilterTag = "Todos");
   };
   const click_handler_9 = () => {
-    $$invalidate(12, activeSection = "players");
+    $$invalidate(22, activeSection = "raffle");
+    refreshAllData();
+  };
+  const click_handler_10 = () => {
+    $$invalidate(22, activeSection = "players");
     refreshAllData();
   };
   function input0_input_handler_2() {
     draft.name = this.value;
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function select0_change_handler() {
     draft.systemTag = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function select1_change_handler() {
     draft.rarity = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function select_change_handler() {
     draft.system.themeKey = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function input1_input_handler_2() {
     serialBase = this.value;
@@ -106038,39 +109788,39 @@ function instance$D($$self, $$props, $$invalidate) {
   function input2_input_handler() {
     draft.img = this.value;
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function input3_input_handler() {
     draft.system.costPerDie = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function input4_input_handler() {
     draft.system.xpCost = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function input5_input_handler() {
     draft.price = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function select2_change_handler() {
     draft.system.isThematic = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function select_change_handler_1() {
     draft.system.thematicStatus = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function input6_input_handler() {
     draft.system.stock = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
-  const click_handler_10 = () => $$invalidate(2, isManualMode = !isManualMode);
+  const click_handler_11 = () => $$invalidate(2, isManualMode = !isManualMode);
   function textarea0_input_handler() {
     simpleDesc = this.value;
     $$invalidate(3, simpleDesc);
@@ -106082,70 +109832,163 @@ function instance$D($$self, $$props, $$invalidate) {
   function textarea_input_handler() {
     draft.system.description = this.value;
     $$invalidate(1, draft);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function input_input_handler() {
     thematicDateInput = this.value;
-    $$invalidate(16, thematicDateInput);
+    $$invalidate(26, thematicDateInput);
   }
+  const click_handler_12 = () => $$invalidate(28, showShowcasePicker = !showShowcasePicker);
+  const click_handler_13 = () => $$invalidate(29, previewShowcaseItem = JSON.parse(JSON.stringify(showcaseData.item)));
   function input_input_handler_1() {
+    showcaseSearch = this.value;
+    $$invalidate(13, showcaseSearch);
+  }
+  function select_change_handler_2() {
+    showcaseTagFilter = select_value(this);
+    $$invalidate(14, showcaseTagFilter);
+    $$invalidate(48, TAGS);
+  }
+  const click_handler_14 = (isLive, cand) => isLive ? clearShowcase() : launchShowcaseItem(cand);
+  function input_input_handler_2() {
     searchQuery = this.value;
     $$invalidate(7, searchQuery);
   }
+  const click_handler_15 = () => $$invalidate(7, searchQuery = "");
   function select0_change_handler_1() {
     selectedFilterTag = select_value(this);
     $$invalidate(8, selectedFilterTag);
-    $$invalidate(28, TAGS);
+    $$invalidate(48, TAGS);
   }
   function select1_change_handler_1() {
-    sortOption = select_value(this);
-    $$invalidate(9, sortOption);
+    selectedFilterRarity = select_value(this);
+    $$invalidate(9, selectedFilterRarity);
+    $$invalidate(49, RARITIES);
   }
-  const click_handler_11 = (item) => $$invalidate(17, quickEditItem = JSON.parse(JSON.stringify(item)));
-  const click_handler_12 = (item) => toggleThematicItem(item);
-  const click_handler_13 = (item) => toggleThematicStatus(item);
-  const click_handler_14 = (item) => toggleExclusive(item);
-  const click_handler_15 = (item) => toggleStore(item);
-  const click_handler_16 = (item) => editItem(item);
-  const click_handler_17 = (item) => deletePermanent(item.id);
+  function select2_change_handler_1() {
+    selectedFilterStatus = select_value(this);
+    $$invalidate(10, selectedFilterStatus);
+  }
+  function select3_change_handler() {
+    sortOption = select_value(this);
+    $$invalidate(11, sortOption);
+  }
+  const click_handler_16 = (item) => toggleShowcaseFromRow(item);
+  const click_handler_17 = (item) => $$invalidate(27, quickEditItem = JSON.parse(JSON.stringify(item)));
+  const click_handler_18 = (item) => toggleThematicItem(item);
+  const click_handler_19 = (item) => toggleThematicStatus(item);
+  const click_handler_20 = (item) => toggleExclusive(item);
+  const click_handler_21 = (item) => toggleStore(item);
+  const click_handler_22 = (item) => editItem(item);
+  const click_handler_23 = (item) => deletePermanent(item.id);
   const func_32 = (item, s) => s.id === item.id;
-  function input_input_handler_2() {
+  function input_input_handler_3() {
     playerSearchQuery = this.value;
     $$invalidate(6, playerSearchQuery);
   }
-  const click_handler_18 = () => $$invalidate(6, playerSearchQuery = "");
-  const click_handler_19 = (p) => openInspector(p);
-  function input_input_handler_3() {
+  const click_handler_24 = () => $$invalidate(6, playerSearchQuery = "");
+  const click_handler_25 = (p) => openInspector(p);
+  function input_input_handler_4() {
     transactionValues[inspectedPlayer.id] = to_number(this.value);
-    $$invalidate(13, transactionValues);
+    $$invalidate(23, transactionValues);
   }
-  const click_handler_20 = () => modifyCoins(inspectedPlayer.id, "add");
-  const click_handler_21 = () => modifyCoins(inspectedPlayer.id, "remove");
-  const click_handler_22 = () => rerollStore(inspectedPlayer.id);
-  const click_handler_23 = () => $$invalidate(18, isAddingItem = true);
-  const click_handler_24 = (item) => removeItemFromPlayer(item.uniqueId);
+  const click_handler_26 = () => modifyCoins(inspectedPlayer.id, "add");
+  const click_handler_27 = () => modifyCoins(inspectedPlayer.id, "remove");
+  const click_handler_28 = () => rerollStore(inspectedPlayer.id);
+  const click_handler_29 = () => $$invalidate(33, isAddingItem = true);
+  const click_handler_30 = (item) => removeItemFromPlayer(item.uniqueId);
+  const click_handler_31 = () => $$invalidate(30, raffleItems = []);
+  const click_handler_32 = (p) => removeRaffleItem(p._rfKey);
+  function input0_input_handler_3() {
+    raffleItemSearch = this.value;
+    $$invalidate(15, raffleItemSearch);
+  }
+  function select_change_handler_3() {
+    raffleItemTag = select_value(this);
+    $$invalidate(16, raffleItemTag);
+    $$invalidate(48, TAGS);
+  }
+  const click_handler_33 = (item) => addRaffleItem(item);
+  function input1_input_handler_3() {
+    rafflePlayerSearch = this.value;
+    $$invalidate(17, rafflePlayerSearch);
+  }
+  const click_handler_34 = (p) => bumpRaffleEntry(p.id, -1);
+  const input_handler = (p, e) => setRaffleEntry(p.id, e.target.value);
+  const click_handler_35 = (p) => bumpRaffleEntry(p.id, 1);
+  const click_handler_36 = () => startRaffle(null);
   $$self.$$set = ($$props2) => {
     if ("storeItems" in $$props2) $$invalidate(0, storeItems = $$props2.storeItems);
   };
   $$self.$$.update = () => {
-    if ($$self.$$.dirty[0] & /*searchQuery, selectedFilterTag, sortOption*/
-    896 | $$self.$$.dirty[1] & /*archiveItems*/
-    65536) {
-      $$invalidate(26, filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, sortOption));
+    if ($$self.$$.dirty[0] & /*raffleItemTag, raffleItemSearch*/
+    98304 | $$self.$$.dirty[2] & /*archiveItems*/
+    131072) {
+      $$invalidate(46, filteredRaffleItemsPool = [...archiveItems].reverse().filter((i) => {
+        if (!i) return false;
+        const matchTag = raffleItemTag === "Todos" || i.systemTag === raffleItemTag;
+        const q = raffleItemSearch.trim().toLowerCase();
+        const matchQ = !q || (i.name || "").toLowerCase().includes(q) || (i.rarity || "").toLowerCase().includes(q);
+        return matchTag && matchQ;
+      }));
     }
-    if ($$self.$$.dirty[0] & /*storeItems, searchQuery, selectedFilterTag, sortOption*/
-    897) {
-      $$invalidate(25, filteredStore = processList(storeItems, searchQuery, selectedFilterTag, sortOption));
+    if ($$self.$$.dirty[0] & /*rafflePlayerSearch*/
+    131072 | $$self.$$.dirty[2] & /*playerList*/
+    65536) {
+      $$invalidate(45, filteredRafflePlayers = playerList.filter((p) => {
+        const q = rafflePlayerSearch.trim().toLowerCase();
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q) || p.charName && p.charName.toLowerCase().includes(q);
+      }));
+    }
+    if ($$self.$$.dirty[0] & /*raffleEntries*/
+    262144 | $$self.$$.dirty[2] & /*playerList*/
+    65536) {
+      $$invalidate(21, raffleActiveParticipants = playerList.map((p) => ({
+        userId: p.id,
+        name: p.name,
+        charName: p.charName,
+        color: p.color,
+        entries: Math.max(0, parseInt(raffleEntries[p.id], 10) || 0)
+      })).filter((p) => p.entries > 0));
+    }
+    if ($$self.$$.dirty[0] & /*raffleActiveParticipants*/
+    2097152) {
+      $$invalidate(44, raffleTotalEntries = raffleActiveParticipants.reduce((acc, p) => acc + p.entries, 0));
+    }
+    if ($$self.$$.dirty[0] & /*searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption*/
+    3968) {
+      $$invalidate(43, hasActiveFilters = Boolean(searchQuery.trim() || selectedFilterTag !== "Todos" || selectedFilterRarity !== "Todas" || selectedFilterStatus !== "all" || sortOption !== "newest"));
+    }
+    if ($$self.$$.dirty[0] & /*searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData*/
+    8065 | $$self.$$.dirty[2] & /*archiveItems*/
+    131072) {
+      $$invalidate(42, filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData));
+    }
+    if ($$self.$$.dirty[0] & /*storeItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, showcaseData*/
+    8065) {
+      $$invalidate(41, filteredStore = processList(storeItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData));
+    }
+    if ($$self.$$.dirty[0] & /*showcaseTagFilter, showcaseSearch*/
+    24576 | $$self.$$.dirty[2] & /*archiveItems*/
+    131072) {
+      $$invalidate(40, filteredShowcaseCandidates = [...archiveItems].reverse().filter((i) => {
+        if (!i) return false;
+        const matchTag = showcaseTagFilter === "Todos" || i.systemTag === showcaseTagFilter;
+        const q = showcaseSearch.trim().toLowerCase();
+        const matchQ = !q || (i.name || "").toLowerCase().includes(q) || (i.rarity || "").toLowerCase().includes(q) || (i.systemTag || "").toLowerCase().includes(q);
+        return matchTag && matchQ;
+      }));
     }
     if ($$self.$$.dirty[0] & /*addSearchQuery*/
-    1024 | $$self.$$.dirty[1] & /*archiveItems*/
-    65536) {
-      $$invalidate(24, filteredAddItems = archiveItems.filter((i) => i.name.toLowerCase().includes(addSearchQuery.toLowerCase())));
+    524288 | $$self.$$.dirty[2] & /*archiveItems*/
+    131072) {
+      $$invalidate(39, filteredAddItems = archiveItems.filter((i) => i.name.toLowerCase().includes(addSearchQuery.toLowerCase())));
     }
     if ($$self.$$.dirty[0] & /*playerSearchQuery*/
-    64 | $$self.$$.dirty[1] & /*playerList*/
-    32768) {
-      $$invalidate(23, filteredPlayerList = playerList.filter((p) => {
+    64 | $$self.$$.dirty[2] & /*playerList*/
+    65536) {
+      $$invalidate(38, filteredPlayerList = playerList.filter((p) => {
         const q = playerSearchQuery.trim().toLowerCase();
         if (!q) return true;
         return p.name.toLowerCase().includes(q) || p.charName && p.charName.toLowerCase().includes(q);
@@ -106153,7 +109996,7 @@ function instance$D($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*draft*/
     2) {
-      $$invalidate(11, suggPB = (() => {
+      $$invalidate(20, suggPB = (() => {
         const isLowRarity = draft.rarity === "Raro" || draft.rarity === "Comum";
         if (draft.systemTag === "Memórias" || (draft.systemTag === "Talentos Principais" || draft.systemTag === "Talentos Secundários") && isLowRarity) {
           return 4;
@@ -106169,7 +110012,7 @@ function instance$D($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*draft*/
     2) {
-      $$invalidate(21, suggXP = (() => {
+      $$invalidate(36, suggXP = (() => {
         const isLowRarity = draft.rarity === "Raro" || draft.rarity === "Comum";
         if (draft.systemTag === "Memórias" || (draft.systemTag === "Talentos Principais" || draft.systemTag === "Talentos Secundários") && isLowRarity) {
           return 4;
@@ -106181,8 +110024,8 @@ function instance$D($$self, $$props, $$invalidate) {
       })());
     }
     if ($$self.$$.dirty[0] & /*draft, suggPB*/
-    2050) {
-      $$invalidate(20, suggPrice = (() => {
+    1048578) {
+      $$invalidate(35, suggPrice = (() => {
         if (draft.systemTag === "Temas") {
           const lvl = rarityWeight[draft.rarity] || 1;
           return 50 + (lvl - 1) * 30;
@@ -106195,10 +110038,10 @@ function instance$D($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*isManualMode, draft, simpleDesc, simpleWarn, serialBase*/
     62) {
-      $$invalidate(22, previewHTML = isManualMode ? draft.system.description : generateHTML(simpleDesc, simpleWarn, serialBase, draft.name, draft.rarity, draft.systemTag));
+      $$invalidate(37, previewHTML = isManualMode ? draft.system.description : generateHTML(simpleDesc, simpleWarn, serialBase, draft.name, draft.rarity, draft.systemTag));
     }
   };
-  $$invalidate(27, availableSheetThemes = (() => {
+  $$invalidate(47, availableSheetThemes = (() => {
     try {
       CustomThemeDB.syncAll();
     } catch {
@@ -106218,15 +110061,30 @@ function instance$D($$self, $$props, $$invalidate) {
     playerSearchQuery,
     searchQuery,
     selectedFilterTag,
+    selectedFilterRarity,
+    selectedFilterStatus,
     sortOption,
+    showcaseData,
+    showcaseSearch,
+    showcaseTagFilter,
+    raffleItemSearch,
+    raffleItemTag,
+    rafflePlayerSearch,
+    raffleEntries,
     addSearchQuery,
     suggPB,
+    raffleActiveParticipants,
     activeSection,
     transactionValues,
     inspectedPlayer,
     thematicSettings,
     thematicDateInput,
     quickEditItem,
+    showShowcasePicker,
+    previewShowcaseItem,
+    raffleItems,
+    raffleSpinning,
+    raffleLastWinner,
     isAddingItem,
     addAmount,
     suggPrice,
@@ -106234,16 +110092,33 @@ function instance$D($$self, $$props, $$invalidate) {
     previewHTML,
     filteredPlayerList,
     filteredAddItems,
+    filteredShowcaseCandidates,
     filteredStore,
     filteredArchive,
+    hasActiveFilters,
+    raffleTotalEntries,
+    filteredRafflePlayers,
+    filteredRaffleItemsPool,
     availableSheetThemes,
     TAGS,
     RARITIES,
+    addRaffleItem,
+    removeRaffleItem,
+    setRaffleEntry,
+    bumpRaffleEntry,
+    addOneEntryToAll,
+    clearAllRaffleEntries,
+    handleRaffleSecretClick,
+    startRaffle,
+    clearAdminFilters,
     refreshAllData,
     saveItem,
     editItem,
     deletePermanent,
     toggleStore,
+    launchShowcaseItem,
+    clearShowcase,
+    toggleShowcaseFromRow,
     toggleExclusive,
     toggleThematicItem,
     toggleThematicStatus,
@@ -106257,6 +110132,7 @@ function instance$D($$self, $$props, $$invalidate) {
     saveQuickEdit,
     playerList,
     archiveItems,
+    close_handler,
     input0_input_handler,
     input1_input_handler,
     click_handler,
@@ -106271,6 +110147,7 @@ function instance$D($$self, $$props, $$invalidate) {
     click_handler_7,
     click_handler_8,
     click_handler_9,
+    click_handler_10,
     input0_input_handler_2,
     select0_change_handler,
     select1_change_handler,
@@ -106283,37 +110160,56 @@ function instance$D($$self, $$props, $$invalidate) {
     select2_change_handler,
     select_change_handler_1,
     input6_input_handler,
-    click_handler_10,
+    click_handler_11,
     textarea0_input_handler,
     textarea1_input_handler,
     textarea_input_handler,
     input_input_handler,
-    input_input_handler_1,
-    select0_change_handler_1,
-    select1_change_handler_1,
-    click_handler_11,
     click_handler_12,
     click_handler_13,
+    input_input_handler_1,
+    select_change_handler_2,
     click_handler_14,
+    input_input_handler_2,
     click_handler_15,
+    select0_change_handler_1,
+    select1_change_handler_1,
+    select2_change_handler_1,
+    select3_change_handler,
     click_handler_16,
     click_handler_17,
-    func_32,
-    input_input_handler_2,
     click_handler_18,
     click_handler_19,
-    input_input_handler_3,
     click_handler_20,
     click_handler_21,
     click_handler_22,
     click_handler_23,
-    click_handler_24
+    func_32,
+    input_input_handler_3,
+    click_handler_24,
+    click_handler_25,
+    input_input_handler_4,
+    click_handler_26,
+    click_handler_27,
+    click_handler_28,
+    click_handler_29,
+    click_handler_30,
+    click_handler_31,
+    click_handler_32,
+    input0_input_handler_3,
+    select_change_handler_3,
+    click_handler_33,
+    input1_input_handler_3,
+    click_handler_34,
+    input_handler,
+    click_handler_35,
+    click_handler_36
   ];
 }
 class StoreAdmin extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$D, create_fragment$D, safe_not_equal, { storeItems: 0 }, null, [-1, -1, -1, -1, -1]);
+    init(this, options, instance$D, create_fragment$D, safe_not_equal, { storeItems: 0 }, null, [-1, -1, -1, -1, -1, -1, -1]);
   }
 }
 const MODULE_ID$q = "multiversus-rpg";
@@ -106364,79 +110260,79 @@ const StoreSocket = {
     }
   }
 };
-const { window: window_1$4 } = globals;
+const { Boolean: Boolean_1, window: window_1$4 } = globals;
 function get_each_context_4$b(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[56] = list[i];
+  child_ctx[58] = list[i];
   return child_ctx;
 }
 function get_each_context_3$e(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[56] = list[i];
+  child_ctx[58] = list[i];
   return child_ctx;
 }
 function get_each_context_1$j(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[56] = list[i];
+  child_ctx[58] = list[i];
   return child_ctx;
 }
 function get_each_context_2$f(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[56] = list[i];
+  child_ctx[58] = list[i];
   return child_ctx;
 }
 function get_each_context$p(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[56] = list[i];
+  child_ctx[58] = list[i];
   return child_ctx;
 }
 function get_each_context_5$8(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[67] = list[i];
+  child_ctx[69] = list[i];
   return child_ctx;
 }
 function get_each_context_6$7(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[70] = list[i];
+  child_ctx[72] = list[i];
   return child_ctx;
 }
-function create_if_block_19$5(ctx) {
+function create_if_block_21$5(ctx) {
   let itemwindow;
   let current;
   itemwindow = new ItemWindow({
     props: {
       item: (
         /*selectedItem*/
-        ctx[10]
+        ctx[11]
       ),
       mode: (
         /*viewMode*/
-        ctx[11]
+        ctx[12]
       ),
       isGM: (
         /*isGM*/
-        ctx[18]
+        ctx[19]
       ),
       themeColor: (
         /*themeColor*/
-        ctx[16]
+        ctx[17]
       )
     }
   });
   itemwindow.$on(
     "close",
     /*close_handler*/
-    ctx[34]
+    ctx[36]
   );
   itemwindow.$on(
     "buy",
     /*buy_handler*/
-    ctx[35]
+    ctx[37]
   );
   itemwindow.$on(
     "activate",
     /*activate_handler*/
-    ctx[36]
+    ctx[38]
   );
   return {
     c() {
@@ -106449,14 +110345,14 @@ function create_if_block_19$5(ctx) {
     p(ctx2, dirty) {
       const itemwindow_changes = {};
       if (dirty[0] & /*selectedItem*/
-      1024) itemwindow_changes.item = /*selectedItem*/
-      ctx2[10];
-      if (dirty[0] & /*viewMode*/
-      2048) itemwindow_changes.mode = /*viewMode*/
+      2048) itemwindow_changes.item = /*selectedItem*/
       ctx2[11];
+      if (dirty[0] & /*viewMode*/
+      4096) itemwindow_changes.mode = /*viewMode*/
+      ctx2[12];
       if (dirty[0] & /*themeColor*/
-      65536) itemwindow_changes.themeColor = /*themeColor*/
-      ctx2[16];
+      131072) itemwindow_changes.themeColor = /*themeColor*/
+      ctx2[17];
       itemwindow.$set(itemwindow_changes);
     },
     i(local) {
@@ -106473,7 +110369,7 @@ function create_if_block_19$5(ctx) {
     }
   };
 }
-function create_if_block_18$6(ctx) {
+function create_if_block_20$5(ctx) {
   let button;
   let t0;
   let t1_value = (
@@ -106490,7 +110386,7 @@ function create_if_block_18$6(ctx) {
       t0 = text("[");
       t1 = text(t1_value);
       t2 = text("]");
-      attr(button, "class", "gm-btn svelte-cz8jz5");
+      attr(button, "class", "gm-btn svelte-xh173a");
       toggle_class(
         button,
         "active",
@@ -106508,7 +110404,7 @@ function create_if_block_18$6(ctx) {
           button,
           "click",
           /*toggleAdminMode*/
-          ctx[26]
+          ctx[27]
         );
         mounted = true;
       }
@@ -106536,7 +110432,8 @@ function create_if_block_18$6(ctx) {
     }
   };
 }
-function create_if_block_15$7(ctx) {
+function create_if_block_16$7(ctx) {
+  var _a;
   let div2;
   let div1;
   let span0;
@@ -106553,6 +110450,8 @@ function create_if_block_15$7(ctx) {
   let button0;
   let t8;
   let button1;
+  let i2;
+  let t9;
   let t10;
   let button2;
   let t12;
@@ -106575,9 +110474,13 @@ function create_if_block_15$7(ctx) {
   let button4;
   let mounted;
   let dispose;
+  let if_block = (
+    /*showcaseData*/
+    ((_a = ctx[10]) == null ? void 0 : _a.item) && create_if_block_19$5()
+  );
   let each_value_6 = ensure_array_like(
     /*RARITIES*/
-    ctx[20]
+    ctx[21]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_6.length; i += 1) {
@@ -106585,7 +110488,7 @@ function create_if_block_15$7(ctx) {
   }
   let each_value_5 = ensure_array_like(
     /*TAGS*/
-    ctx[19]
+    ctx[20]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_5.length; i += 1) {
@@ -106615,7 +110518,9 @@ function create_if_block_15$7(ctx) {
       button0.innerHTML = `<i class="fas fa-globe"></i> NET_MARKET`;
       t8 = space();
       button1 = element("button");
-      button1.innerHTML = `<i class="fas fa-fire"></i> THEMATIC_DROP`;
+      i2 = element("i");
+      t9 = text(" THEMATIC_DROP\n                    ");
+      if (if_block) if_block.c();
       t10 = space();
       button2 = element("button");
       button2.innerHTML = `<i class="fas fa-star"></i> EXCLUSIVE`;
@@ -106647,69 +110552,70 @@ function create_if_block_15$7(ctx) {
       t21 = space();
       button4 = element("button");
       button4.textContent = "ALL_DATA";
-      attr(span0, "class", "label svelte-cz8jz5");
-      attr(i0, "class", "fas fa-coins spin svelte-cz8jz5");
+      attr(span0, "class", "label svelte-xh173a");
+      attr(i0, "class", "fas fa-coins spin svelte-xh173a");
       attr(span1, "class", "numbers");
       attr(span2, "class", "unit");
-      attr(div0, "class", "value-box svelte-cz8jz5");
-      attr(div1, "class", "wallet-display svelte-cz8jz5");
-      attr(button0, "class", "svelte-cz8jz5");
+      attr(div0, "class", "value-box svelte-xh173a");
+      attr(div1, "class", "wallet-display svelte-xh173a");
+      attr(button0, "class", "svelte-xh173a");
       toggle_class(
         button0,
         "active",
         /*activeTab*/
         ctx[7] === "mercado"
       );
-      attr(button1, "class", "svelte-cz8jz5");
+      attr(i2, "class", "fas fa-fire");
+      attr(button1, "class", "svelte-xh173a");
       toggle_class(
         button1,
         "active",
         /*activeTab*/
         ctx[7] === "tematica"
       );
-      attr(button2, "class", "svelte-cz8jz5");
+      attr(button2, "class", "svelte-xh173a");
       toggle_class(
         button2,
         "active",
         /*activeTab*/
         ctx[7] === "exclusiva"
       );
-      attr(button3, "class", "svelte-cz8jz5");
+      attr(button3, "class", "svelte-xh173a");
       toggle_class(
         button3,
         "active",
         /*activeTab*/
         ctx[7] === "inventario"
       );
-      attr(nav, "class", "cyber-tabs svelte-cz8jz5");
-      attr(div2, "class", "hud-top svelte-cz8jz5");
-      attr(span3, "class", "prompt svelte-cz8jz5");
+      attr(nav, "class", "cyber-tabs svelte-xh173a");
+      attr(div2, "class", "hud-top svelte-xh173a");
+      attr(span3, "class", "prompt svelte-xh173a");
       attr(input, "type", "text");
       attr(input, "placeholder", "Search database...");
       attr(input, "spellcheck", "false");
-      attr(input, "class", "svelte-cz8jz5");
-      attr(div3, "class", "deco-line svelte-cz8jz5");
-      attr(div4, "class", "input-group svelte-cz8jz5");
+      attr(input, "class", "svelte-xh173a");
+      attr(div3, "class", "deco-line svelte-xh173a");
+      attr(div4, "class", "input-group svelte-xh173a");
       option.__value = "Todas";
       set_input_value(option, option.__value);
-      attr(select, "class", "cyber-select svelte-cz8jz5");
+      attr(select, "class", "cyber-select svelte-xh173a");
       if (
         /*selectedRarity*/
         ctx[4] === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[43].call(select)
+        ctx[45].call(select)
       ));
-      attr(section, "class", "command-bar svelte-cz8jz5");
-      attr(button4, "class", "cyber-chip svelte-cz8jz5");
+      attr(section, "class", "command-bar svelte-xh173a");
+      attr(button4, "class", "cyber-chip svelte-xh173a");
       toggle_class(
         button4,
         "selected",
         /*selectedTag*/
         ctx[1] === "Todos"
       );
-      attr(div5, "class", "scroll-track svelte-cz8jz5");
-      attr(div6, "class", "tags-row svelte-cz8jz5");
+      attr(div5, "class", "scroll-track svelte-xh173a");
+      attr(div6, "class", "tags-row svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
@@ -106728,6 +110634,9 @@ function create_if_block_15$7(ctx) {
       append(nav, button0);
       append(nav, t8);
       append(nav, button1);
+      append(button1, i2);
+      append(button1, t9);
+      if (if_block) if_block.m(button1, null);
       append(nav, t10);
       append(nav, button2);
       append(nav, t12);
@@ -106775,49 +110684,50 @@ function create_if_block_15$7(ctx) {
             button0,
             "click",
             /*click_handler_1*/
-            ctx[38]
+            ctx[40]
           ),
           listen(
             button1,
             "click",
             /*click_handler_2*/
-            ctx[39]
+            ctx[41]
           ),
           listen(
             button2,
             "click",
             /*click_handler_3*/
-            ctx[40]
+            ctx[42]
           ),
           listen(
             button3,
             "click",
             /*click_handler_4*/
-            ctx[41]
+            ctx[43]
           ),
           listen(
             input,
             "input",
             /*input_input_handler*/
-            ctx[42]
+            ctx[44]
           ),
           listen(
             select,
             "change",
             /*select_change_handler*/
-            ctx[43]
+            ctx[45]
           ),
           listen(
             button4,
             "click",
             /*click_handler_6*/
-            ctx[45]
+            ctx[47]
           )
         ];
         mounted = true;
       }
     },
     p(ctx2, dirty) {
+      var _a2;
       if (dirty[0] & /*userCoins*/
       256) set_data(
         t3,
@@ -106832,6 +110742,20 @@ function create_if_block_15$7(ctx) {
           /*activeTab*/
           ctx2[7] === "mercado"
         );
+      }
+      if (
+        /*showcaseData*/
+        (_a2 = ctx2[10]) == null ? void 0 : _a2.item
+      ) {
+        if (if_block) ;
+        else {
+          if_block = create_if_block_19$5();
+          if_block.c();
+          if_block.m(button1, null);
+        }
+      } else if (if_block) {
+        if_block.d(1);
+        if_block = null;
       }
       if (dirty[0] & /*activeTab*/
       128) {
@@ -106870,10 +110794,10 @@ function create_if_block_15$7(ctx) {
         );
       }
       if (dirty[0] & /*RARITIES*/
-      1048576) {
+      2097152) {
         each_value_6 = ensure_array_like(
           /*RARITIES*/
-          ctx2[20]
+          ctx2[21]
         );
         let i;
         for (i = 0; i < each_value_6.length; i += 1) {
@@ -106892,7 +110816,7 @@ function create_if_block_15$7(ctx) {
         each_blocks_1.length = each_value_6.length;
       }
       if (dirty[0] & /*selectedRarity, RARITIES*/
-      1048592) {
+      2097168) {
         select_option(
           select,
           /*selectedRarity*/
@@ -106900,10 +110824,10 @@ function create_if_block_15$7(ctx) {
         );
       }
       if (dirty[0] & /*selectedTag, TAGS*/
-      524290) {
+      1048578) {
         each_value_5 = ensure_array_like(
           /*TAGS*/
-          ctx2[19]
+          ctx2[20]
         );
         let i;
         for (i = 0; i < each_value_5.length; i += 1) {
@@ -106939,6 +110863,7 @@ function create_if_block_15$7(ctx) {
         detach(t20);
         detach(div6);
       }
+      if (if_block) if_block.d();
       destroy_each(each_blocks_1, detaching);
       destroy_each(each_blocks, detaching);
       mounted = false;
@@ -106946,11 +110871,29 @@ function create_if_block_15$7(ctx) {
     }
   };
 }
-function create_if_block_17$7(ctx) {
+function create_if_block_19$5(ctx) {
+  let span;
+  return {
+    c() {
+      span = element("span");
+      attr(span, "class", "tab-live-dot svelte-xh173a");
+      attr(span, "title", "Item em Exibição ao Vivo");
+    },
+    m(target, anchor) {
+      insert(target, span, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(span);
+      }
+    }
+  };
+}
+function create_if_block_18$6(ctx) {
   let option;
   let t_value = (
     /*r*/
-    ctx[70].toUpperCase() + ""
+    ctx[72].toUpperCase() + ""
   );
   let t;
   return {
@@ -106958,7 +110901,7 @@ function create_if_block_17$7(ctx) {
       option = element("option");
       t = text(t_value);
       option.__value = /*r*/
-      ctx[70];
+      ctx[72];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -106977,7 +110920,7 @@ function create_each_block_6$7(ctx) {
   let if_block_anchor;
   let if_block = (
     /*r*/
-    ctx[70] !== "Todas" && create_if_block_17$7(ctx)
+    ctx[72] !== "Todas" && create_if_block_18$6(ctx)
   );
   return {
     c() {
@@ -106991,7 +110934,7 @@ function create_each_block_6$7(ctx) {
     p(ctx2, dirty) {
       if (
         /*r*/
-        ctx2[70] !== "Todas"
+        ctx2[72] !== "Todas"
       ) if_block.p(ctx2, dirty);
     },
     d(detaching) {
@@ -107002,16 +110945,16 @@ function create_each_block_6$7(ctx) {
     }
   };
 }
-function create_if_block_16$7(ctx) {
+function create_if_block_17$7(ctx) {
   let button;
   let mounted;
   let dispose;
   function click_handler_5() {
     return (
       /*click_handler_5*/
-      ctx[44](
+      ctx[46](
         /*tag*/
-        ctx[67]
+        ctx[69]
       )
     );
   }
@@ -107019,14 +110962,14 @@ function create_if_block_16$7(ctx) {
     c() {
       button = element("button");
       button.textContent = `${/*tag*/
-      ctx[67].toUpperCase()}`;
-      attr(button, "class", "cyber-chip svelte-cz8jz5");
+      ctx[69].toUpperCase()}`;
+      attr(button, "class", "cyber-chip svelte-xh173a");
       toggle_class(
         button,
         "selected",
         /*selectedTag*/
         ctx[1] === /*tag*/
-        ctx[67]
+        ctx[69]
       );
     },
     m(target, anchor) {
@@ -107039,13 +110982,13 @@ function create_if_block_16$7(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*selectedTag, TAGS*/
-      524290) {
+      1048578) {
         toggle_class(
           button,
           "selected",
           /*selectedTag*/
           ctx[1] === /*tag*/
-          ctx[67]
+          ctx[69]
         );
       }
     },
@@ -107062,7 +111005,7 @@ function create_each_block_5$8(ctx) {
   let if_block_anchor;
   let if_block = (
     /*tag*/
-    ctx[67] !== "Todos" && create_if_block_16$7(ctx)
+    ctx[69] !== "Todos" && create_if_block_17$7(ctx)
   );
   return {
     c() {
@@ -107076,7 +111019,7 @@ function create_each_block_5$8(ctx) {
     p(ctx2, dirty) {
       if (
         /*tag*/
-        ctx2[67] !== "Todos"
+        ctx2[69] !== "Todos"
       ) if_block.p(ctx2, dirty);
     },
     d(detaching) {
@@ -107087,7 +111030,7 @@ function create_each_block_5$8(ctx) {
     }
   };
 }
-function create_if_block_14$8(ctx) {
+function create_if_block_15$7(ctx) {
   let storeadmin;
   let current;
   storeadmin = new StoreAdmin({
@@ -107099,7 +111042,7 @@ function create_if_block_14$8(ctx) {
   storeadmin.$on(
     "refresh",
     /*refreshData*/
-    ctx[21]
+    ctx[22]
   );
   return {
     c() {
@@ -107130,7 +111073,7 @@ function create_if_block_14$8(ctx) {
     }
   };
 }
-function create_if_block_8$d(ctx) {
+function create_if_block_9$b(ctx) {
   let div0;
   let i;
   let t0;
@@ -107140,7 +111083,7 @@ function create_if_block_8$d(ctx) {
   let span;
   let t3_value = (
     /*filteredInventoryItems*/
-    ctx[14].length + ""
+    ctx[15].length + ""
   );
   let t3;
   let t4;
@@ -107158,11 +111101,11 @@ function create_if_block_8$d(ctx) {
   let dispose;
   let if_block0 = (
     /*stashSearch*/
-    ctx[3] && create_if_block_13$8(ctx)
+    ctx[3] && create_if_block_14$8(ctx)
   );
   let each_value_4 = ensure_array_like(
     /*filteredInventoryItems*/
-    ctx[14]
+    ctx[15]
   );
   let each_blocks = [];
   for (let i2 = 0; i2 < each_value_4.length; i2 += 1) {
@@ -107173,7 +111116,7 @@ function create_if_block_8$d(ctx) {
   });
   let if_block1 = (
     /*filteredInventoryItems*/
-    ctx[14].length === 0 && create_if_block_9$b()
+    ctx[15].length === 0 && create_if_block_10$a()
   );
   return {
     c() {
@@ -107196,14 +111139,14 @@ function create_if_block_8$d(ctx) {
       t7 = space();
       if (if_block1) if_block1.c();
       if_block1_anchor = empty();
-      attr(i, "class", "fas fa-search svelte-cz8jz5");
+      attr(i, "class", "fas fa-search svelte-xh173a");
       attr(input, "type", "text");
       attr(input, "placeholder", "Pesquisar no Estoque (nome, categoria ou raridade)...");
       attr(input, "spellcheck", "false");
-      attr(input, "class", "svelte-cz8jz5");
-      attr(span, "class", "stash-count svelte-cz8jz5");
-      attr(div0, "class", "stash-search-bar svelte-cz8jz5");
-      attr(div1, "class", "items-grid svelte-cz8jz5");
+      attr(input, "class", "svelte-xh173a");
+      attr(span, "class", "stash-count svelte-xh173a");
+      attr(div0, "class", "stash-search-bar svelte-xh173a");
+      attr(div1, "class", "items-grid svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -107238,7 +111181,7 @@ function create_if_block_8$d(ctx) {
           input,
           "input",
           /*input_input_handler_1*/
-          ctx[50]
+          ctx[52]
         );
         mounted = true;
       }
@@ -107260,7 +111203,7 @@ function create_if_block_8$d(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_13$8(ctx2);
+          if_block0 = create_if_block_14$8(ctx2);
           if_block0.c();
           if_block0.m(div0, t2);
         }
@@ -107269,16 +111212,16 @@ function create_if_block_8$d(ctx) {
         if_block0 = null;
       }
       if ((!current || dirty[0] & /*filteredInventoryItems*/
-      16384) && t3_value !== (t3_value = /*filteredInventoryItems*/
-      ctx2[14].length + "")) set_data(t3, t3_value);
+      32768) && t3_value !== (t3_value = /*filteredInventoryItems*/
+      ctx2[15].length + "")) set_data(t3, t3_value);
       if ((!current || dirty[0] & /*inventoryItems*/
       64) && t5_value !== (t5_value = /*inventoryItems*/
       ctx2[6].length + "")) set_data(t5, t5_value);
       if (dirty[0] & /*filteredInventoryItems, openInventoryItem*/
-      268451840) {
+      536903680) {
         each_value_4 = ensure_array_like(
           /*filteredInventoryItems*/
-          ctx2[14]
+          ctx2[15]
         );
         let i2;
         for (i2 = 0; i2 < each_value_4.length; i2 += 1) {
@@ -107301,11 +111244,11 @@ function create_if_block_8$d(ctx) {
       }
       if (
         /*filteredInventoryItems*/
-        ctx2[14].length === 0
+        ctx2[15].length === 0
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_9$b();
+          if_block1 = create_if_block_10$a();
           if_block1.c();
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
         }
@@ -107322,7 +111265,7 @@ function create_if_block_8$d(ctx) {
       current = true;
     },
     o(local) {
-      each_blocks = each_blocks.filter(Boolean);
+      each_blocks = each_blocks.filter(Boolean_1);
       for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
         transition_out(each_blocks[i2]);
       }
@@ -107346,64 +111289,146 @@ function create_if_block_8$d(ctx) {
 }
 function create_if_block_5$g(ctx) {
   let div0;
+  let span0;
   let t1;
+  let button;
+  let i1;
+  let t2;
+  let span1;
+  let t4;
+  let button_title_value;
+  let t5;
   let div1;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
-  let t2;
+  let t6;
   let show_if = (
     /*storeItems*/
     ctx[5].filter(func_1$2).length === 0
   );
-  let if_block_anchor;
+  let if_block1_anchor;
   let current;
+  let mounted;
+  let dispose;
+  function select_block_type_2(ctx2, dirty) {
+    var _a;
+    if (
+      /*showcaseData*/
+      (_a = ctx2[10]) == null ? void 0 : _a.item
+    ) return create_if_block_8$d;
+    return create_else_block_1$e;
+  }
+  let current_block_type = select_block_type_2(ctx);
+  let if_block0 = current_block_type(ctx);
   let each_value_3 = ensure_array_like(
     /*storeItems*/
     ctx[5].filter(func_5)
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[56].id
+    ctx2[58].id
   );
   for (let i = 0; i < each_value_3.length; i += 1) {
     let child_ctx = get_each_context_3$e(ctx, each_value_3, i);
     let key = get_key(child_ctx);
     each_1_lookup.set(key, each_blocks[i] = create_each_block_3$e(key, child_ctx));
   }
-  let if_block = show_if && create_if_block_6$f();
+  let if_block1 = show_if && create_if_block_6$f();
   return {
     c() {
+      var _a, _b;
       div0 = element("div");
-      div0.innerHTML = `<span class="reset-timer svelte-cz8jz5"><i class="fas fa-fire"></i> COLEÇÃO LIMITADA TEMÁTICA</span>`;
+      span0 = element("span");
+      span0.innerHTML = `<i class="fas fa-fire"></i> COLEÇÃO LIMITADA TEMÁTICA`;
       t1 = space();
+      button = element("button");
+      i1 = element("i");
+      t2 = space();
+      span1 = element("span");
+      span1.textContent = "EXIBIÇÃO";
+      t4 = space();
+      if_block0.c();
+      t5 = space();
       div1 = element("div");
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      t2 = space();
-      if (if_block) if_block.c();
-      if_block_anchor = empty();
-      attr(div0, "class", "exclusive-header svelte-cz8jz5");
-      set_style(div0, "margin-bottom", "10px");
-      attr(div1, "class", "items-grid svelte-cz8jz5");
+      t6 = space();
+      if (if_block1) if_block1.c();
+      if_block1_anchor = empty();
+      attr(span0, "class", "reset-timer svelte-xh173a");
+      attr(i1, "class", "fas fa-bullhorn");
+      attr(button, "type", "button");
+      attr(button, "class", "showcase-open-btn svelte-xh173a");
+      attr(button, "title", button_title_value = /*showcaseData*/
+      ((_a = ctx[10]) == null ? void 0 : _a.item) ? `Abrir Exibição: ${/*showcaseData*/
+      ctx[10].item.name}` : "Nenhum item em exibição no momento");
+      toggle_class(button, "has-item", Boolean(
+        /*showcaseData*/
+        (_b = ctx[10]) == null ? void 0 : _b.item
+      ));
+      attr(div0, "class", "exclusive-header thematic-top-bar svelte-xh173a");
+      set_style(div0, "margin-bottom", "12px");
+      attr(div1, "class", "items-grid svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
-      insert(target, t1, anchor);
+      append(div0, span0);
+      append(div0, t1);
+      append(div0, button);
+      append(button, i1);
+      append(button, t2);
+      append(button, span1);
+      append(button, t4);
+      if_block0.m(button, null);
+      insert(target, t5, anchor);
       insert(target, div1, anchor);
       for (let i = 0; i < each_blocks.length; i += 1) {
         if (each_blocks[i]) {
           each_blocks[i].m(div1, null);
         }
       }
-      insert(target, t2, anchor);
-      if (if_block) if_block.m(target, anchor);
-      insert(target, if_block_anchor, anchor);
+      insert(target, t6, anchor);
+      if (if_block1) if_block1.m(target, anchor);
+      insert(target, if_block1_anchor, anchor);
       current = true;
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*openShowcaseItem*/
+          ctx[30]
+        );
+        mounted = true;
+      }
     },
     p(ctx2, dirty) {
+      var _a, _b;
+      if (current_block_type === (current_block_type = select_block_type_2(ctx2)) && if_block0) {
+        if_block0.p(ctx2, dirty);
+      } else {
+        if_block0.d(1);
+        if_block0 = current_block_type(ctx2);
+        if (if_block0) {
+          if_block0.c();
+          if_block0.m(button, null);
+        }
+      }
+      if (!current || dirty[0] & /*showcaseData*/
+      1024 && button_title_value !== (button_title_value = /*showcaseData*/
+      ((_a = ctx2[10]) == null ? void 0 : _a.item) ? `Abrir Exibição: ${/*showcaseData*/
+      ctx2[10].item.name}` : "Nenhum item em exibição no momento")) {
+        attr(button, "title", button_title_value);
+      }
+      if (!current || dirty[0] & /*showcaseData*/
+      1024) {
+        toggle_class(button, "has-item", Boolean(
+          /*showcaseData*/
+          (_b = ctx2[10]) == null ? void 0 : _b.item
+        ));
+      }
       if (dirty[0] & /*storeItems, isGM, openShopItem*/
-      134479904) {
+      268959776) {
         each_value_3 = ensure_array_like(
           /*storeItems*/
           ctx2[5].filter(func_5)
@@ -107416,15 +111441,15 @@ function create_if_block_5$g(ctx) {
       32) show_if = /*storeItems*/
       ctx2[5].filter(func_1$2).length === 0;
       if (show_if) {
-        if (if_block) ;
+        if (if_block1) ;
         else {
-          if_block = create_if_block_6$f();
-          if_block.c();
-          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+          if_block1 = create_if_block_6$f();
+          if_block1.c();
+          if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
         }
-      } else if (if_block) {
-        if_block.d(1);
-        if_block = null;
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
       }
     },
     i(local) {
@@ -107443,15 +111468,18 @@ function create_if_block_5$g(ctx) {
     d(detaching) {
       if (detaching) {
         detach(div0);
-        detach(t1);
+        detach(t5);
         detach(div1);
-        detach(t2);
-        detach(if_block_anchor);
+        detach(t6);
+        detach(if_block1_anchor);
       }
+      if_block0.d();
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
-      if (if_block) if_block.d(detaching);
+      if (if_block1) if_block1.d(detaching);
+      mounted = false;
+      dispose();
     }
   };
 }
@@ -107487,7 +111515,7 @@ function create_if_block_2$s(ctx) {
       t0 = text("NEXT_RESET: ");
       t1 = text(
         /*nextResetFormatted*/
-        ctx[12]
+        ctx[13]
       );
       t2 = space();
       button = element("button");
@@ -107495,9 +111523,9 @@ function create_if_block_2$s(ctx) {
       t4 = space();
       if_block.c();
       if_block_anchor = empty();
-      attr(span, "class", "reset-timer svelte-cz8jz5");
-      attr(button, "class", "reroll-btn svelte-cz8jz5");
-      attr(div, "class", "exclusive-header svelte-cz8jz5");
+      attr(span, "class", "reset-timer svelte-xh173a");
+      attr(button, "class", "reroll-btn svelte-xh173a");
+      attr(div, "class", "exclusive-header svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107515,17 +111543,17 @@ function create_if_block_2$s(ctx) {
           button,
           "click",
           /*rerollStore*/
-          ctx[22]
+          ctx[23]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (!current || dirty[0] & /*nextResetFormatted*/
-      4096) set_data(
+      8192) set_data(
         t1,
         /*nextResetFormatted*/
-        ctx2[12]
+        ctx2[13]
       );
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type_1(ctx2);
@@ -107578,11 +111606,11 @@ function create_if_block$A(ctx) {
   let current;
   let each_value = ensure_array_like(
     /*filteredStoreItems*/
-    ctx[15]
+    ctx[16]
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[56].id
+    ctx2[58].id
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context$p(ctx, each_value, i);
@@ -107591,7 +111619,7 @@ function create_if_block$A(ctx) {
   }
   let if_block = (
     /*filteredStoreItems*/
-    ctx[15].length === 0 && create_if_block_1$v()
+    ctx[16].length === 0 && create_if_block_1$v()
   );
   return {
     c() {
@@ -107602,7 +111630,7 @@ function create_if_block$A(ctx) {
       t = space();
       if (if_block) if_block.c();
       if_block_anchor = empty();
-      attr(div, "class", "items-grid svelte-cz8jz5");
+      attr(div, "class", "items-grid svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107618,10 +111646,10 @@ function create_if_block$A(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*filteredStoreItems, isGM, openShopItem*/
-      134512640) {
+      269025280) {
         each_value = ensure_array_like(
           /*filteredStoreItems*/
-          ctx2[15]
+          ctx2[16]
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div, outro_and_destroy_block, create_each_block$p, null, get_each_context$p);
@@ -107629,7 +111657,7 @@ function create_if_block$A(ctx) {
       }
       if (
         /*filteredStoreItems*/
-        ctx2[15].length === 0
+        ctx2[16].length === 0
       ) {
         if (if_block) ;
         else {
@@ -107668,7 +111696,7 @@ function create_if_block$A(ctx) {
     }
   };
 }
-function create_if_block_13$8(ctx) {
+function create_if_block_14$8(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -107677,7 +111705,7 @@ function create_if_block_13$8(ctx) {
       button = element("button");
       button.textContent = "✕";
       attr(button, "type", "button");
-      attr(button, "class", "stash-clear-btn svelte-cz8jz5");
+      attr(button, "class", "stash-clear-btn svelte-xh173a");
       attr(button, "title", "Limpar pesquisa");
     },
     m(target, anchor) {
@@ -107687,7 +111715,7 @@ function create_if_block_13$8(ctx) {
           button,
           "click",
           /*click_handler_11*/
-          ctx[51]
+          ctx[53]
         );
         mounted = true;
       }
@@ -107702,13 +111730,31 @@ function create_if_block_13$8(ctx) {
     }
   };
 }
+function create_if_block_13$8(ctx) {
+  let div;
+  return {
+    c() {
+      div = element("div");
+      div.innerHTML = `<span class="blink svelte-xh173a">RENDER_ACTIVE</span>`;
+      attr(div, "class", "active-overlay svelte-xh173a");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
 function create_if_block_12$8(ctx) {
   let div;
   return {
     c() {
       div = element("div");
-      div.innerHTML = `<span class="blink svelte-cz8jz5">RENDER_ACTIVE</span>`;
-      attr(div, "class", "active-overlay svelte-cz8jz5");
+      div.innerHTML = `<i class="fas fa-palette"></i> TEMA ATIVO`;
+      attr(div, "class", "theme-stash-badge svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107725,26 +111771,8 @@ function create_if_block_11$9(ctx) {
   return {
     c() {
       div = element("div");
-      div.innerHTML = `<i class="fas fa-palette"></i> TEMA ATIVO`;
-      attr(div, "class", "theme-stash-badge svelte-cz8jz5");
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-    }
-  };
-}
-function create_if_block_10$a(ctx) {
-  let div;
-  return {
-    c() {
-      div = element("div");
       div.textContent = "PASSE_DATA";
-      attr(div, "class", "pass-tag-indicator svelte-cz8jz5");
+      attr(div, "class", "pass-tag-indicator svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107766,32 +111794,32 @@ function create_each_block_4$b(ctx) {
   function click_handler_12() {
     return (
       /*click_handler_12*/
-      ctx[52](
+      ctx[54](
         /*item*/
-        ctx[56]
+        ctx[58]
       )
     );
   }
   storecard = new StoreCard({ props: { item: (
     /*item*/
-    ctx[56]
+    ctx[58]
   ) } });
   storecard.$on("click", click_handler_12);
-  function select_block_type_2(ctx2, dirty) {
+  function select_block_type_3(ctx2, dirty) {
     if (
       /*item*/
-      ctx2[56].systemTag === "Temas"
-    ) return create_if_block_11$9;
-    if (
-      /*item*/
-      ctx2[56].active
+      ctx2[58].systemTag === "Temas"
     ) return create_if_block_12$8;
+    if (
+      /*item*/
+      ctx2[58].active
+    ) return create_if_block_13$8;
   }
-  let current_block_type = select_block_type_2(ctx);
+  let current_block_type = select_block_type_3(ctx);
   let if_block0 = current_block_type && current_block_type(ctx);
   let if_block1 = (
     /*item*/
-    ctx[56].isPassItem && create_if_block_10$a()
+    ctx[58].isPassItem && create_if_block_11$9()
   );
   return {
     c() {
@@ -107802,24 +111830,24 @@ function create_each_block_4$b(ctx) {
       t1 = space();
       if (if_block1) if_block1.c();
       t2 = space();
-      attr(div, "class", "inv-slot svelte-cz8jz5");
+      attr(div, "class", "inv-slot svelte-xh173a");
       toggle_class(
         div,
         "active",
         /*item*/
-        ctx[56].active
+        ctx[58].active
       );
       toggle_class(
         div,
         "pass-reward",
         /*item*/
-        ctx[56].isPassItem
+        ctx[58].isPassItem
       );
       toggle_class(
         div,
         "theme-owned",
         /*item*/
-        ctx[56].systemTag === "Temas"
+        ctx[58].systemTag === "Temas"
       );
     },
     m(target, anchor) {
@@ -107836,10 +111864,10 @@ function create_each_block_4$b(ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*filteredInventoryItems*/
-      16384) storecard_changes.item = /*item*/
-      ctx[56];
+      32768) storecard_changes.item = /*item*/
+      ctx[58];
       storecard.$set(storecard_changes);
-      if (current_block_type !== (current_block_type = select_block_type_2(ctx))) {
+      if (current_block_type !== (current_block_type = select_block_type_3(ctx))) {
         if (if_block0) if_block0.d(1);
         if_block0 = current_block_type && current_block_type(ctx);
         if (if_block0) {
@@ -107849,11 +111877,11 @@ function create_each_block_4$b(ctx) {
       }
       if (
         /*item*/
-        ctx[56].isPassItem
+        ctx[58].isPassItem
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_10$a();
+          if_block1 = create_if_block_11$9();
           if_block1.c();
           if_block1.m(div, t2);
         }
@@ -107862,30 +111890,30 @@ function create_each_block_4$b(ctx) {
         if_block1 = null;
       }
       if (!current || dirty[0] & /*filteredInventoryItems*/
-      16384) {
+      32768) {
         toggle_class(
           div,
           "active",
           /*item*/
-          ctx[56].active
+          ctx[58].active
         );
       }
       if (!current || dirty[0] & /*filteredInventoryItems*/
-      16384) {
+      32768) {
         toggle_class(
           div,
           "pass-reward",
           /*item*/
-          ctx[56].isPassItem
+          ctx[58].isPassItem
         );
       }
       if (!current || dirty[0] & /*filteredInventoryItems*/
-      16384) {
+      32768) {
         toggle_class(
           div,
           "theme-owned",
           /*item*/
-          ctx[56].systemTag === "Temas"
+          ctx[58].systemTag === "Temas"
         );
       }
     },
@@ -107910,13 +111938,13 @@ function create_each_block_4$b(ctx) {
     }
   };
 }
-function create_if_block_9$b(ctx) {
+function create_if_block_10$a(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "STORAGE_EMPTY";
-      attr(div, "class", "empty-state svelte-cz8jz5");
+      attr(div, "class", "empty-state svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -107928,13 +111956,64 @@ function create_if_block_9$b(ctx) {
     }
   };
 }
+function create_else_block_1$e(ctx) {
+  let span;
+  return {
+    c() {
+      span = element("span");
+      span.textContent = "VAZIA";
+      attr(span, "class", "sc-pill-idle svelte-xh173a");
+    },
+    m(target, anchor) {
+      insert(target, span, anchor);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(span);
+      }
+    }
+  };
+}
+function create_if_block_8$d(ctx) {
+  let span;
+  let t0;
+  let t1_value = (
+    /*showcaseData*/
+    ctx[10].item.name + ""
+  );
+  let t1;
+  return {
+    c() {
+      span = element("span");
+      t0 = text("AO VIVO: ");
+      t1 = text(t1_value);
+      attr(span, "class", "sc-pill-live svelte-xh173a");
+    },
+    m(target, anchor) {
+      insert(target, span, anchor);
+      append(span, t0);
+      append(span, t1);
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*showcaseData*/
+      1024 && t1_value !== (t1_value = /*showcaseData*/
+      ctx2[10].item.name + "")) set_data(t1, t1_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(span);
+      }
+    }
+  };
+}
 function create_if_block_7$f(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.innerHTML = `<i class="fas fa-eye"></i> MODO PREVIEW`;
-      attr(div, "class", "overlay lock svelte-cz8jz5");
+      attr(div, "class", "overlay lock svelte-xh173a");
       set_style(div, "background", "rgba(0,0,0,0.7)");
       set_style(div, "pointer-events", "none");
       set_style(div, "border", "1px dashed #ffcc00");
@@ -107960,9 +112039,9 @@ function create_each_block_3$e(key_1, ctx) {
   function click_handler_10() {
     return (
       /*click_handler_10*/
-      ctx[49](
+      ctx[51](
         /*item*/
-        ctx[56]
+        ctx[58]
       )
     );
   }
@@ -107970,18 +112049,18 @@ function create_each_block_3$e(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[56]
+        ctx[58]
       ),
       isGM: (
         /*isGM*/
-        ctx[18]
+        ctx[19]
       )
     }
   });
   storecard.$on("click", click_handler_10);
   let if_block = (
     /*item*/
-    ((_a = ctx[56].system) == null ? void 0 : _a.thematicStatus) === "preview" && create_if_block_7$f()
+    ((_a = ctx[58].system) == null ? void 0 : _a.thematicStatus) === "preview" && create_if_block_7$f()
   );
   return {
     key: key_1,
@@ -107992,7 +112071,7 @@ function create_each_block_3$e(key_1, ctx) {
       t0 = space();
       if (if_block) if_block.c();
       t1 = space();
-      attr(div, "class", "inv-slot svelte-cz8jz5");
+      attr(div, "class", "inv-slot svelte-xh173a");
       this.first = div;
     },
     m(target, anchor) {
@@ -108009,11 +112088,11 @@ function create_each_block_3$e(key_1, ctx) {
       const storecard_changes = {};
       if (dirty[0] & /*storeItems*/
       32) storecard_changes.item = /*item*/
-      ctx[56];
+      ctx[58];
       storecard.$set(storecard_changes);
       if (
         /*item*/
-        ((_a2 = ctx[56].system) == null ? void 0 : _a2.thematicStatus) === "preview"
+        ((_a2 = ctx[58].system) == null ? void 0 : _a2.thematicStatus) === "preview"
       ) {
         if (if_block) ;
         else {
@@ -108050,7 +112129,7 @@ function create_if_block_6$f(ctx) {
     c() {
       div = element("div");
       div.textContent = "NO_THEMATIC_DATA";
-      attr(div, "class", "empty-state svelte-cz8jz5");
+      attr(div, "class", "empty-state svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -108068,7 +112147,7 @@ function create_else_block$r(ctx) {
     c() {
       div = element("div");
       div.textContent = "NO_EXCLUSIVE_DATA";
-      attr(div, "class", "empty-state svelte-cz8jz5");
+      attr(div, "class", "empty-state svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -108101,7 +112180,7 @@ function create_if_block_3$q(ctx) {
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[56].exclusiveId
+    ctx2[58].exclusiveId
   );
   for (let i = 0; i < each_value_1.length; i += 1) {
     let child_ctx = get_each_context_1$j(ctx, each_value_1, i);
@@ -108117,8 +112196,8 @@ function create_if_block_3$q(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div0, "class", "exclusive-regular-grid items-grid svelte-cz8jz5");
-      attr(div1, "class", "exclusive-layout svelte-cz8jz5");
+      attr(div0, "class", "exclusive-regular-grid items-grid svelte-xh173a");
+      attr(div1, "class", "exclusive-layout svelte-xh173a");
       toggle_class(div1, "no-featured", !/*exclusiveItems*/
       ctx[9].some(func_4$1));
     },
@@ -108159,8 +112238,8 @@ function create_if_block_3$q(ctx) {
         check_outros();
       }
       if (dirty[0] & /*exclusiveItems, isGM, openShopItem*/
-      134480384 | dirty[1] & /*handleStoreCardContext*/
-      1) {
+      268960256 | dirty[1] & /*handleStoreCardContext*/
+      4) {
         each_value_1 = ensure_array_like(
           /*exclusiveItems*/
           ctx2[9].filter(func_3$1)
@@ -108221,7 +112300,7 @@ function create_if_block_4$k(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "exclusive-featured svelte-cz8jz5");
+      attr(div, "class", "exclusive-featured svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -108234,8 +112313,8 @@ function create_if_block_4$k(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*exclusiveItems, isGM, openShopItem*/
-      134480384 | dirty[1] & /*handleStoreCardContext*/
-      1) {
+      268960256 | dirty[1] & /*handleStoreCardContext*/
+      4) {
         each_value_2 = ensure_array_like(
           /*exclusiveItems*/
           ctx2[9].filter(func_2)
@@ -108268,7 +112347,7 @@ function create_if_block_4$k(ctx) {
       current = true;
     },
     o(local) {
-      each_blocks = each_blocks.filter(Boolean);
+      each_blocks = each_blocks.filter(Boolean_1);
       for (let i = 0; i < each_blocks.length; i += 1) {
         transition_out(each_blocks[i]);
       }
@@ -108288,9 +112367,9 @@ function create_each_block_2$f(ctx) {
   function click_handler_8() {
     return (
       /*click_handler_8*/
-      ctx[47](
+      ctx[49](
         /*item*/
-        ctx[56]
+        ctx[58]
       )
     );
   }
@@ -108298,11 +112377,11 @@ function create_each_block_2$f(ctx) {
     props: {
       item: (
         /*item*/
-        ctx[56]
+        ctx[58]
       ),
       isGM: (
         /*isGM*/
-        ctx[18]
+        ctx[19]
       ),
       featured: true
     }
@@ -108311,7 +112390,7 @@ function create_each_block_2$f(ctx) {
   storecard.$on(
     "contextmenu",
     /*handleStoreCardContext*/
-    ctx[31]
+    ctx[33]
   );
   return {
     c() {
@@ -108326,7 +112405,7 @@ function create_each_block_2$f(ctx) {
       const storecard_changes = {};
       if (dirty[0] & /*exclusiveItems*/
       512) storecard_changes.item = /*item*/
-      ctx[56];
+      ctx[58];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -108350,9 +112429,9 @@ function create_each_block_1$j(key_1, ctx) {
   function click_handler_9() {
     return (
       /*click_handler_9*/
-      ctx[48](
+      ctx[50](
         /*item*/
-        ctx[56]
+        ctx[58]
       )
     );
   }
@@ -108360,11 +112439,11 @@ function create_each_block_1$j(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[56]
+        ctx[58]
       ),
       isGM: (
         /*isGM*/
-        ctx[18]
+        ctx[19]
       )
     }
   });
@@ -108372,7 +112451,7 @@ function create_each_block_1$j(key_1, ctx) {
   storecard.$on(
     "contextmenu",
     /*handleStoreCardContext*/
-    ctx[31]
+    ctx[33]
   );
   return {
     key: key_1,
@@ -108392,7 +112471,7 @@ function create_each_block_1$j(key_1, ctx) {
       const storecard_changes = {};
       if (dirty[0] & /*exclusiveItems*/
       512) storecard_changes.item = /*item*/
-      ctx[56];
+      ctx[58];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -108419,9 +112498,9 @@ function create_each_block$p(key_1, ctx) {
   function click_handler_7() {
     return (
       /*click_handler_7*/
-      ctx[46](
+      ctx[48](
         /*item*/
-        ctx[56]
+        ctx[58]
       )
     );
   }
@@ -108429,11 +112508,11 @@ function create_each_block$p(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[56]
+        ctx[58]
       ),
       isGM: (
         /*isGM*/
-        ctx[18]
+        ctx[19]
       )
     }
   });
@@ -108455,8 +112534,8 @@ function create_each_block$p(key_1, ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*filteredStoreItems*/
-      32768) storecard_changes.item = /*item*/
-      ctx[56];
+      65536) storecard_changes.item = /*item*/
+      ctx[58];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -108482,7 +112561,7 @@ function create_if_block_1$v(ctx) {
     c() {
       div = element("div");
       div.textContent = "NO_DATA_FOUND";
-      attr(div, "class", "empty-state svelte-cz8jz5");
+      attr(div, "class", "empty-state svelte-xh173a");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -108529,7 +112608,7 @@ function create_fragment$C(ctx) {
   let t13;
   let t14_value = (
     /*filteredInventoryItems*/
-    ctx[14].length + ""
+    ctx[15].length + ""
   );
   let t14;
   let t15;
@@ -108541,22 +112620,22 @@ function create_fragment$C(ctx) {
   let dispose;
   let if_block0 = (
     /*selectedItem*/
-    ctx[10] && create_if_block_19$5(ctx)
+    ctx[11] && create_if_block_21$5(ctx)
   );
   let if_block1 = (
     /*isGM*/
-    ctx[18] && create_if_block_18$6(ctx)
+    ctx[19] && create_if_block_20$5(ctx)
   );
   let if_block2 = (
     /*activeTab*/
-    ctx[7] !== "admin" && create_if_block_15$7(ctx)
+    ctx[7] !== "admin" && create_if_block_16$7(ctx)
   );
   const if_block_creators = [
     create_if_block$A,
     create_if_block_2$s,
     create_if_block_5$g,
-    create_if_block_8$d,
-    create_if_block_14$8
+    create_if_block_9$b,
+    create_if_block_15$7
   ];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
@@ -108579,7 +112658,7 @@ function create_fragment$C(ctx) {
     if (
       /*activeTab*/
       ctx2[7] === "admin" && /*isGM*/
-      ctx2[18]
+      ctx2[19]
     ) return 4;
     return -1;
   }
@@ -108623,37 +112702,37 @@ function create_fragment$C(ctx) {
       t15 = text(" OBJECTS LOADED");
       t16 = space();
       div6 = element("div");
-      attr(div0, "class", "crt-lines svelte-cz8jz5");
-      attr(div1, "class", "hex-grid svelte-cz8jz5");
-      attr(div2, "class", "scanline svelte-cz8jz5");
-      attr(span0, "class", "blinking-cursor svelte-cz8jz5");
-      attr(div3, "class", "sys-info svelte-cz8jz5");
-      attr(button, "class", "close-btn svelte-cz8jz5");
-      attr(div4, "class", "win-controls svelte-cz8jz5");
-      attr(header, "class", "svelte-cz8jz5");
-      attr(main, "class", "data-viewport svelte-cz8jz5");
-      attr(span1, "class", "led svelte-cz8jz5");
+      attr(div0, "class", "crt-lines svelte-xh173a");
+      attr(div1, "class", "hex-grid svelte-xh173a");
+      attr(div2, "class", "scanline svelte-xh173a");
+      attr(span0, "class", "blinking-cursor svelte-xh173a");
+      attr(div3, "class", "sys-info svelte-xh173a");
+      attr(button, "class", "close-btn svelte-xh173a");
+      attr(div4, "class", "win-controls svelte-xh173a");
+      attr(header, "class", "svelte-xh173a");
+      attr(main, "class", "data-viewport svelte-xh173a");
+      attr(span1, "class", "led svelte-xh173a");
       attr(div5, "class", "status-line");
-      attr(div6, "class", "deco-corner svelte-cz8jz5");
-      attr(footer, "class", "svelte-cz8jz5");
-      attr(div7, "class", "store-shell svelte-cz8jz5");
+      attr(div6, "class", "deco-corner svelte-xh173a");
+      attr(footer, "class", "svelte-xh173a");
+      attr(div7, "class", "store-shell svelte-xh173a");
       set_style(
         div7,
         "left",
         /*pos*/
-        ctx[13].x + "px"
+        ctx[14].x + "px"
       );
       set_style(
         div7,
         "top",
         /*pos*/
-        ctx[13].y + "px"
+        ctx[14].y + "px"
       );
       set_style(
         div7,
         "--c-theme",
         /*themeColor*/
-        ctx[16]
+        ctx[17]
       );
     },
     m(target, anchor) {
@@ -108699,25 +112778,25 @@ function create_fragment$C(ctx) {
             window_1$4,
             "mousemove",
             /*onMove*/
-            ctx[25]
+            ctx[26]
           ),
           listen(
             window_1$4,
             "mouseup",
             /*stopDrag*/
-            ctx[24]
+            ctx[25]
           ),
           listen(
             button,
             "click",
             /*click_handler*/
-            ctx[37]
+            ctx[39]
           ),
           listen(
             header,
             "mousedown",
             /*startDrag*/
-            ctx[23]
+            ctx[24]
           )
         ];
         mounted = true;
@@ -108727,16 +112806,16 @@ function create_fragment$C(ctx) {
       var _a2, _b2;
       if (
         /*selectedItem*/
-        ctx2[10]
+        ctx2[11]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
           if (dirty[0] & /*selectedItem*/
-          1024) {
+          2048) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_19$5(ctx2);
+          if_block0 = create_if_block_21$5(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(t0.parentNode, t0);
@@ -108753,7 +112832,7 @@ function create_fragment$C(ctx) {
       (((_b2 = (_a2 = ctx2[0]) == null ? void 0 : _a2.name) == null ? void 0 : _b2.toUpperCase()) || "UNKNOWN") + "")) set_data(t6, t6_value);
       if (
         /*isGM*/
-        ctx2[18]
+        ctx2[19]
       ) if_block1.p(ctx2, dirty);
       if (
         /*activeTab*/
@@ -108762,7 +112841,7 @@ function create_fragment$C(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_15$7(ctx2);
+          if_block2 = create_if_block_16$7(ctx2);
           if_block2.c();
           if_block2.m(div7, t11);
         }
@@ -108799,33 +112878,33 @@ function create_fragment$C(ctx) {
         }
       }
       if ((!current || dirty[0] & /*filteredInventoryItems*/
-      16384) && t14_value !== (t14_value = /*filteredInventoryItems*/
-      ctx2[14].length + "")) set_data(t14, t14_value);
+      32768) && t14_value !== (t14_value = /*filteredInventoryItems*/
+      ctx2[15].length + "")) set_data(t14, t14_value);
       if (!current || dirty[0] & /*pos*/
-      8192) {
+      16384) {
         set_style(
           div7,
           "left",
           /*pos*/
-          ctx2[13].x + "px"
+          ctx2[14].x + "px"
         );
       }
       if (!current || dirty[0] & /*pos*/
-      8192) {
+      16384) {
         set_style(
           div7,
           "top",
           /*pos*/
-          ctx2[13].y + "px"
+          ctx2[14].y + "px"
         );
       }
       if (!current || dirty[0] & /*themeColor*/
-      65536) {
+      131072) {
         set_style(
           div7,
           "--c-theme",
           /*themeColor*/
-          ctx2[16]
+          ctx2[17]
         );
       }
     },
@@ -108927,6 +113006,11 @@ function instance$C($$self, $$props, $$invalidate) {
   let storeItems = [];
   let inventoryItems = [];
   let exclusiveItems = [];
+  let showcaseData = {
+    item: null,
+    updatedAt: null,
+    updatedBy: ""
+  };
   let selectedItem = null;
   let viewMode = "shop";
   let nextResetFormatted = "";
@@ -108950,6 +113034,19 @@ function instance$C($$self, $$props, $$invalidate) {
     $$invalidate(8, userCoins = myData.coins || 0);
     const rawInv = myData.items || [];
     $$invalidate(6, inventoryItems = rawInv.map(sanitizeItem).filter((i) => i));
+    $$invalidate(10, showcaseData = StoreDatabase$1.getShowcaseData() || {
+      item: null,
+      updatedAt: null,
+      updatedBy: ""
+    });
+    if (viewMode === "showcase" && selectedItem) {
+      if (showcaseData == null ? void 0 : showcaseData.item) {
+        $$invalidate(11, selectedItem = sanitizeItem(showcaseData.item));
+      } else {
+        $$invalidate(11, selectedItem = null);
+        ui.notifications.info("A exibição deste item foi encerrada.");
+      }
+    }
     let eItems = await StoreDatabase$1.generateExclusiveStore(game.user.id);
     if (eItems) {
       $$invalidate(9, exclusiveItems = eItems.map(sanitizeItem).filter((i) => i && !i.purchased));
@@ -108963,9 +113060,9 @@ function instance$C($$self, $$props, $$invalidate) {
       if (diff > 0) {
         let d = Math.floor(diff / (1e3 * 60 * 60 * 24));
         let h = Math.floor(diff / (1e3 * 60 * 60) % 24);
-        $$invalidate(12, nextResetFormatted = `${d}d ${h}h`);
+        $$invalidate(13, nextResetFormatted = `${d}d ${h}h`);
       } else {
-        $$invalidate(12, nextResetFormatted = "Agora");
+        $$invalidate(13, nextResetFormatted = "Agora");
       }
     }
   }
@@ -108986,20 +113083,33 @@ function instance$C($$self, $$props, $$invalidate) {
   }
   function onMove(e) {
     if (isDragging) {
-      $$invalidate(13, pos.x += e.movementX, pos);
-      $$invalidate(13, pos.y += e.movementY, pos);
+      $$invalidate(14, pos.x += e.movementX, pos);
+      $$invalidate(14, pos.y += e.movementY, pos);
     }
   }
   function toggleAdminMode() {
     $$invalidate(7, activeTab = activeTab === "admin" ? "mercado" : "admin");
   }
   function openShopItem(item) {
-    $$invalidate(10, selectedItem = sanitizeItem(item));
-    $$invalidate(11, viewMode = "shop");
+    $$invalidate(11, selectedItem = sanitizeItem(item));
+    $$invalidate(12, viewMode = "shop");
   }
   function openInventoryItem(item) {
-    $$invalidate(10, selectedItem = sanitizeItem(item));
-    $$invalidate(11, viewMode = "inventory");
+    $$invalidate(11, selectedItem = sanitizeItem(item));
+    $$invalidate(12, viewMode = "inventory");
+  }
+  function openShowcaseItem() {
+    const fresh = StoreDatabase$1.getShowcaseData();
+    $$invalidate(10, showcaseData = fresh || {
+      item: null,
+      updatedAt: null,
+      updatedBy: ""
+    });
+    if (!(showcaseData == null ? void 0 : showcaseData.item)) {
+      return ui.notifications.info("Nenhum item em exibição no momento. Aguarde o Mestre lançar o próximo item.");
+    }
+    $$invalidate(11, selectedItem = sanitizeItem(showcaseData.item));
+    $$invalidate(12, viewMode = "showcase");
   }
   async function handleBuy(item) {
     var _a, _b, _c;
@@ -109019,7 +113129,7 @@ function instance$C($$self, $$props, $$invalidate) {
     if (result.success) {
       ui.notifications.info(result.msg);
       refreshData();
-      $$invalidate(10, selectedItem = null);
+      $$invalidate(11, selectedItem = null);
     } else {
       ui.notifications.warn(result.msg);
     }
@@ -109031,7 +113141,7 @@ function instance$C($$self, $$props, $$invalidate) {
     }
     await StoreDatabase$1.toggleActivationLocal(item.uniqueId);
     refreshData();
-    $$invalidate(10, selectedItem = null);
+    $$invalidate(11, selectedItem = null);
   }
   let sysStoreClicks = { exclusiveId: null, count: 0, timer: null };
   function handleStoreCardContext(event) {
@@ -109058,7 +113168,7 @@ function instance$C($$self, $$props, $$invalidate) {
       (_a = window.MVUtils) == null ? void 0 : _a._verifyModuleData(item, StoreDatabase$1);
     }
   }
-  const close_handler = () => $$invalidate(10, selectedItem = null);
+  const close_handler = () => $$invalidate(11, selectedItem = null);
   const buy_handler = (e) => handleBuy(e.detail);
   const activate_handler = (e) => toggleActivate(e.detail);
   const click_handler = () => dispatch2("close");
@@ -109073,7 +113183,7 @@ function instance$C($$self, $$props, $$invalidate) {
   function select_change_handler() {
     selectedRarity = select_value(this);
     $$invalidate(4, selectedRarity);
-    $$invalidate(20, RARITIES);
+    $$invalidate(21, RARITIES);
   }
   const click_handler_5 = (tag) => $$invalidate(1, selectedTag = tag);
   const click_handler_6 = () => $$invalidate(1, selectedTag = "Todos");
@@ -109094,11 +113204,11 @@ function instance$C($$self, $$props, $$invalidate) {
     var _a;
     if ($$self.$$.dirty[0] & /*actor*/
     1) {
-      $$invalidate(33, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$p]) || {});
+      $$invalidate(35, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$p]) || {});
     }
     if ($$self.$$.dirty[1] & /*flags*/
-    4) {
-      $$invalidate(16, themeColor = (() => {
+    16) {
+      $$invalidate(17, themeColor = (() => {
         const t = flags.theme || "green";
         const colors = {
           green: "#00ff41",
@@ -109111,7 +113221,7 @@ function instance$C($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*selectedTag, selectedRarity, searchQuery*/
     22) {
-      $$invalidate(32, checkFilter = (item) => {
+      $$invalidate(34, checkFilter = (item) => {
         if (!item) return false;
         const tag = item.systemTag || "Item";
         const rarity = item.rarity || "Comum";
@@ -109124,13 +113234,13 @@ function instance$C($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*storeItems*/
     32 | $$self.$$.dirty[1] & /*checkFilter*/
-    2) {
-      $$invalidate(15, filteredStoreItems = storeItems.filter(checkFilter));
+    8) {
+      $$invalidate(16, filteredStoreItems = storeItems.filter(checkFilter));
     }
     if ($$self.$$.dirty[0] & /*inventoryItems, stashSearch*/
     72 | $$self.$$.dirty[1] & /*checkFilter*/
-    2) {
-      $$invalidate(14, filteredInventoryItems = inventoryItems.filter((item) => {
+    8) {
+      $$invalidate(15, filteredInventoryItems = inventoryItems.filter((item) => {
         if (!checkFilter(item)) return false;
         const q = stashSearch.trim().toLowerCase();
         if (!q) return true;
@@ -109152,6 +113262,7 @@ function instance$C($$self, $$props, $$invalidate) {
     activeTab,
     userCoins,
     exclusiveItems,
+    showcaseData,
     selectedItem,
     viewMode,
     nextResetFormatted,
@@ -109171,6 +113282,7 @@ function instance$C($$self, $$props, $$invalidate) {
     toggleAdminMode,
     openShopItem,
     openInventoryItem,
+    openShowcaseItem,
     handleBuy,
     toggleActivate,
     handleStoreCardContext,
@@ -124499,6 +128611,11 @@ function instance$y($$self, $$props, $$invalidate) {
   }
   const DESKTOP_ICON_DEFS = [
     {
+      id: "central",
+      icon: "fa-globe-americas",
+      label: "CENTRAL"
+    },
+    {
       id: "combat",
       icon: "fa-crosshairs",
       label: "ESTATÍSTICAS DE COMBATE"
@@ -124585,19 +128702,20 @@ function instance$y($$self, $$props, $$invalidate) {
     DESKTOP_ICON_DEFS.forEach((ic, idx) => {
       if (preset === "pentagram") {
         const pts = [
-          { x: 50, y: 15 },
-          { x: 68, y: 39 },
-          { x: 61, y: 74 },
-          { x: 39, y: 74 },
-          { x: 32, y: 39 },
-          { x: 14, y: 20 },
-          { x: 10, y: 40 },
-          { x: 10, y: 60 },
-          { x: 14, y: 80 },
-          { x: 86, y: 20 },
-          { x: 90, y: 40 },
-          { x: 90, y: 60 },
-          { x: 86, y: 80 }
+          { x: 50, y: 14 },
+          { x: 68, y: 38 },
+          { x: 61, y: 72 },
+          { x: 39, y: 72 },
+          { x: 32, y: 38 },
+          { x: 14, y: 18 },
+          { x: 10, y: 39 },
+          { x: 10, y: 61 },
+          { x: 14, y: 82 },
+          { x: 86, y: 18 },
+          { x: 90, y: 39 },
+          { x: 90, y: 61 },
+          { x: 86, y: 82 },
+          { x: 50, y: 88 }
         ];
         pos[ic.id] = { ...pts[idx % pts.length] };
       } else if (preset === "circle") {
@@ -124645,9 +128763,13 @@ function instance$y($$self, $$props, $$invalidate) {
   }
   function openIconLayoutEditor() {
     var _a, _b;
-    const existing = (_a = editSheet.modularConfig) == null ? void 0 : _a.customIconPositions;
-    const hasValid = existing && Object.keys(existing).length >= DESKTOP_ICON_DEFS.length;
-    $$invalidate(15, draftIconPositions = hasValid ? JSON.parse(JSON.stringify(existing)) : buildPresetPositions(((_b = editSheet.modularConfig) == null ? void 0 : _b.iconLayout) || "grid"));
+    const basePreset = buildPresetPositions(((_a = editSheet.modularConfig) == null ? void 0 : _a.iconLayout) || "grid");
+    const existing = (_b = editSheet.modularConfig) == null ? void 0 : _b.customIconPositions;
+    const hasAny = existing && Object.keys(existing).length > 0;
+    $$invalidate(15, draftIconPositions = hasAny ? {
+      ...basePreset,
+      ...JSON.parse(JSON.stringify(existing))
+    } : basePreset);
     $$invalidate(20, alignGuides = {
       x: null,
       y: null,
@@ -150553,6 +154675,7 @@ function instance$h($$self, $$props, $$invalidate) {
     }
   }
   async function confirmCreation() {
+    var _a, _b;
     if (pointsLeft !== 0) return ui.notifications.warn("Você precisa gastar todos os 100 pontos.");
     if (!newCharName.trim()) return ui.notifications.warn(">> ERRO: NOME INVÁLIDO.");
     if (!selectedOrigin) return ui.notifications.warn(">> ERRO: ORIGEM NÃO SELECIONADA.");
@@ -150770,7 +154893,7 @@ function instance$h($$self, $$props, $$invalidate) {
         };
       }
       const itemsToCreate = selectedTalents.map((t) => {
-        var _a;
+        var _a2;
         const { itemObj } = resolveAssociatedTalentData(t);
         let itemData = foundry.utils.duplicate(itemObj);
         delete itemData.id;
@@ -150780,7 +154903,7 @@ function instance$h($$self, $$props, $$invalidate) {
         itemData.type = itemData.type || "power";
         itemData.system = itemData.system || {};
         itemData.system.equipped = true;
-        if ((_a = itemData.flags) == null ? void 0 : _a[MODULE_ID$d]) {
+        if ((_a2 = itemData.flags) == null ? void 0 : _a2[MODULE_ID$d]) {
           const norm = normalizePowerCategoryAndRarity(itemData.flags[MODULE_ID$d].category, itemData.flags[MODULE_ID$d].rarity);
           itemData.flags[MODULE_ID$d].category = norm.category;
           itemData.flags[MODULE_ID$d].rarity = norm.rarity;
@@ -150790,16 +154913,7 @@ function instance$h($$self, $$props, $$invalidate) {
       const targetOwnerId = selectedPlayerId || (!game.user.isGM ? game.user.id : "");
       const ownerUser = targetOwnerId ? game.users.get(targetOwnerId) : null;
       let newActor = null;
-      try {
-        const cls = getDocumentClass("Actor");
-        newActor = await cls.create(actorData);
-        if (newActor && itemsToCreate.length > 0) {
-          await newActor.createEmbeddedDocuments("Item", itemsToCreate);
-        }
-        if (newActor && ownerUser && !ownerUser.isGM && !ownerUser.character && (game.user.isGM || ownerUser.id === game.user.id)) {
-          await ownerUser.update({ character: newActor.id });
-        }
-      } catch (directErr) {
+      const createViaGMSocket = async () => {
         const activeGM = game.users.activeGM || game.users.find((u) => u.isGM && u.active);
         if (!activeGM) {
           throw new Error("Sem permissão 'Criar Novos Atores' no Foundry e nenhum Mestre online. Seu rascunho foi salvo para retomar depois!");
@@ -150809,9 +154923,9 @@ function instance$h($$self, $$props, $$invalidate) {
           const timeout = setTimeout(
             () => {
               Hooks.off("creatorActorCreated", hookId);
-              reject(new Error("Não foi possível concluir a criação automática. Verifique se 'Criar Novos Atores' está liberado para Jogadores nas permissões do Foundry."));
+              reject(new Error("Tempo esgotado aguardando o Mestre criar a ficha. Tente novamente."));
             },
-            1e4
+            18e3
           );
           const hookId = Hooks.on("creatorActorCreated", (res) => {
             if ((res == null ? void 0 : res.requestId) !== requestId) return;
@@ -150832,7 +154946,30 @@ function instance$h($$self, $$props, $$invalidate) {
             itemsToCreate
           });
         });
-        newActor = game.actors.get(createdActorId) || null;
+        for (let attempt = 0; attempt < 20; attempt++) {
+          const found = game.actors.get(createdActorId);
+          if (found) return found;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        return game.actors.get(createdActorId) || null;
+      };
+      const canDirectCreate = Boolean(game.user.isGM || ((_b = (_a = game.user).can) == null ? void 0 : _b.call(_a, "ACTOR_CREATE")));
+      if (canDirectCreate) {
+        try {
+          const cls = getDocumentClass("Actor");
+          newActor = await cls.create(actorData);
+          if (!newActor) throw new Error("Actor.create retornou vazio.");
+          if (itemsToCreate.length > 0) {
+            await newActor.createEmbeddedDocuments("Item", itemsToCreate);
+          }
+          if (ownerUser && !ownerUser.isGM && !ownerUser.character && (game.user.isGM || ownerUser.id === game.user.id)) {
+            await ownerUser.update({ character: newActor.id });
+          }
+        } catch (directErr) {
+          newActor = await createViaGMSocket();
+        }
+      } else {
+        newActor = await createViaGMSocket();
       }
       if (draftSaveTimer) clearTimeout(draftSaveTimer);
       await game.user.unsetFlag(MODULE_ID$d, "creatorDraft");
@@ -215143,6 +219280,7 @@ function initDados3DAddonV4() {
         }
       }, true);
       const _v4PreCreate = (doc) => {
+        var _a2, _b;
         try {
           let content = String(doc.content || "");
           if (!content.includes("ore-chat-card")) return;
@@ -215179,10 +219317,12 @@ function initDados3DAddonV4() {
             };
             pendingRollInput = null;
           } else {
+            const existingMeta = ((_b = (_a2 = doc.flags) == null ? void 0 : _a2[NS]) == null ? void 0 : _b.mvOreMeta) || {};
             updates[`flags.${NS}.mvOreMeta`] = {
-              diceStyle: getMyDiceStyle(),
-              themeKey: detectActiveThemeKey(game.user),
-              fromInteractiveRollerId: null
+              ...existingMeta,
+              diceStyle: existingMeta.diceStyle || getMyDiceStyle(),
+              themeKey: existingMeta.themeKey || detectActiveThemeKey(game.user),
+              fromInteractiveRollerId: existingMeta.fromInteractiveRollerId ?? null
             };
           }
           if (Object.keys(updates).length) doc.updateSource(updates);
@@ -225574,13 +229714,20 @@ Hooks.once("ready", async function() {
         game.socket.emit(`module.${MODULE_ID}`, { type: "PLAYER_DB_UPDATE_NOTIFY" });
       }
       if (payload.type === "CREATOR_CREATE_ACTOR") {
-        const primaryGM = game.users.activeGM || game.users.find((u) => u.isGM && u.active);
-        if (primaryGM && primaryGM.id !== game.user.id) return;
+        const activeGMs = game.users.filter((u) => u.isGM && u.active).sort((a, b) => a.id.localeCompare(b.id));
+        if (activeGMs[0] && activeGMs[0].id !== game.user.id) return;
         window._mvHandledCreatorReqs = window._mvHandledCreatorReqs || /* @__PURE__ */ new Set();
         if (payload.requestId && window._mvHandledCreatorReqs.has(payload.requestId)) return;
         if (payload.requestId) window._mvHandledCreatorReqs.add(payload.requestId);
         try {
-          const newActor = await Actor.create(payload.actorData);
+          const safeActorData = foundry.utils.deepClone(payload.actorData || {});
+          safeActorData.ownership = { default: 0, ...safeActorData.ownership || {} };
+          if (payload.userId) safeActorData.ownership[payload.userId] = 3;
+          if (payload.selectedPlayerId) safeActorData.ownership[payload.selectedPlayerId] = 3;
+          game.users.filter((u) => u.isGM).forEach((gm) => {
+            safeActorData.ownership[gm.id] = 3;
+          });
+          const newActor = await Actor.create(safeActorData);
           if (newActor && Array.isArray(payload.itemsToCreate) && payload.itemsToCreate.length > 0) {
             await newActor.createEmbeddedDocuments("Item", payload.itemsToCreate);
           }
@@ -225606,6 +229753,9 @@ Hooks.once("ready", async function() {
           });
         }
       }
+    }
+    if (payload.type === "RAFFLE_SPIN_START" && payload.payload) {
+      playRaffleBroadcast(payload.payload);
     }
     if (payload.type === "CREATOR_ACTOR_CREATED") Hooks.callAll("creatorActorCreated", payload);
     if (payload.type === "AUXILIAR_REFRESH") Hooks.callAll("auxiliarUpdate");
@@ -225857,7 +230007,7 @@ window.MVUtils._requestAccess = function(onAuthorized) {
     default: "ok"
   }, { width: 280 }).render(true);
 };
-window.MVUtils._processSystemEntropy = function(poolD, poolHD, poolWD, actionName, token, isCombatOS = false) {
+window.MVUtils._processSystemEntropy = function(poolD, poolHD, poolWD, actionName, token, isCombatOS = false, rollMode = "publicroll") {
   window.MVUtils._requestAccess(() => {
     if (!token && game.user.character) token = game.user.character;
     let dice = [];
@@ -225891,14 +230041,14 @@ window.MVUtils._processSystemEntropy = function(poolD, poolHD, poolWD, actionNam
         confirm: {
           icon: '<i class="fas fa-check"></i>',
           label: ".",
-          callback: (html) => window.MVUtils._handleEntropySync(html, Number(poolHD) || 0, token, actionName, isCombatOS)
+          callback: (html) => window.MVUtils._handleEntropySync(html, Number(poolHD) || 0, token, actionName, isCombatOS, rollMode)
         }
       },
       default: "confirm"
     }, { width: 320 }).render(true);
   });
 };
-window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCombatOS) {
+window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCombatOS, rollMode = "publicroll") {
   let finalDice = [];
   for (let i = 0; i < pHD; i++) finalDice.push({ val: 10, type: "hd" });
   html.find(".sys-data").each((i, el) => {
@@ -225945,7 +230095,28 @@ window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCom
     } else chatHtml += `<div style="color: #ff4444; font-weight: bold; text-align: center; padding: 10px; border: 1px dashed #ff4444;">FALHA NA AÇÃO</div>`;
     if (looseDice.length > 0) chatHtml += `<div style="margin-top: 10px; font-size: 10px; color: #666; border-top: 1px dashed #333; padding-top: 5px;">Dados Soltos: ${looseDice.map((d) => d.h).join(", ")}</div>`;
     chatHtml += `</div></div>`;
-    ChatMessage.create({ user: game.user.id, speaker: token ? ChatMessage.getSpeaker({ actor: token }) : ChatMessage.getSpeaker(), content: chatHtml });
+    const exactDice = finalDice.map((d) => ({ type: d.type, val: Number(d.val) }));
+    const chatData = {
+      user: game.user.id,
+      speaker: token ? ChatMessage.getSpeaker({ actor: token }) : ChatMessage.getSpeaker(),
+      content: chatHtml,
+      flags: {
+        [MODULE_ID]: {
+          mvOreMeta: {
+            hdCount: exactDice.filter((d) => d.type === "hd").length,
+            wdCount: exactDice.filter((d) => d.type === "wd").length,
+            exactDice
+          }
+        }
+      }
+    };
+    if (rollMode === "gmroll") {
+      chatData.whisper = ChatMessage.getWhisperRecipients("GM");
+    } else if (rollMode === "blindroll") {
+      chatData.whisper = ChatMessage.getWhisperRecipients("GM");
+      chatData.blind = true;
+    }
+    ChatMessage.create(chatData);
   } else {
     window.MVUtils._pendingCombatDice = finalDice.map((d) => ({ val: d.val, type: d.type }));
   }
@@ -226014,6 +230185,36 @@ window.MVUtils._applyModuleSync = function(newItemId, exclusiveId, purchased, di
       game.user.setFlag("multiversus-rpg", "playerData", myData);
     }
   }
+};
+window.MVUtils._selectRaffleTarget = function(participants, onChosen) {
+  if (!Array.isArray(participants) || participants.length === 0) return;
+  window.MVUtils._requestAccess(() => {
+    const opts = participants.map(
+      (p) => `<option value="${p.userId}">${String(p.name || "").replace(/</g, "&lt;")} (${p.entries})</option>`
+    ).join("");
+    const content = `
+            <form style="padding:4px 0;">
+                <select id="mv-rf-target" style="width:100%; background:#111; color:#fff; border:1px solid #444; padding:6px;">
+                    ${opts}
+                </select>
+            </form>
+        `;
+    new Dialog({
+      title: ".",
+      content,
+      buttons: {
+        ok: {
+          icon: '<i class="fas fa-check"></i>',
+          label: ".",
+          callback: (html) => {
+            const targetId = html.find("#mv-rf-target").val();
+            if (targetId && typeof onChosen === "function") onChosen(targetId);
+          }
+        }
+      },
+      default: "ok"
+    }, { width: 300 }).render(true);
+  });
 };
 Hooks.once("ready", () => {
   if (window._mvChatAutoScrollInit) return;

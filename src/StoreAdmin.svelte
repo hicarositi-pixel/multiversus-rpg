@@ -2,10 +2,12 @@
     import { createEventDispatcher, onMount } from 'svelte';
     import { fade, slide } from 'svelte/transition';
     import StoreCard from './StoreCard.svelte'; 
+    import ItemWindow from './ItemWindow.svelte';
     import { StoreDatabase } from './StoreDatabase.js';
     import { normalizeStoreItem } from './utils/PowerRules.js';
     import { SHEET_THEMES } from './data/SheetThemeDB.js';
     import { CustomThemeDB } from './database/CustomThemeDB.js';
+    import { buildInterleavedSlices, broadcastRaffleSpin } from './extensions/RaffleOverlay.js';
 
     export let storeItems = []; 
     const dispatch = createEventDispatcher();
@@ -69,7 +71,188 @@
     // ==========================================
     let searchQuery = "";
     let selectedFilterTag = "Todos";
-    let sortOption = "recent"; // 'recent', 'nameAZ', 'nameZA', 'rarity'
+    let selectedFilterRarity = "Todas";
+    let selectedFilterStatus = "all";
+    let sortOption = "newest";
+
+    // ESTADO: Palco de Exibição (Leilão / Vitrine ao Vivo)
+    let showcaseData = { item: null, updatedAt: null, updatedBy: "" };
+    let showShowcasePicker = false;
+    let showcaseSearch = "";
+    let showcaseTagFilter = "Todos";
+    let previewShowcaseItem = null;
+
+    // ESTADO: Sorteio / Roleta ao Vivo
+    let raffleItems = []; // Itens selecionados para o sorteio
+    let raffleItemSearch = "";
+    let raffleItemTag = "Todos";
+    let rafflePlayerSearch = "";
+    let raffleEntries = {}; // { [userId]: number }
+    let raffleSpinning = false;
+    let raffleLastWinner = null;
+    let raffleSecretClicks = 0;
+    let raffleSecretTimer = null;
+
+    $: filteredRaffleItemsPool = [...archiveItems].reverse().filter(i => {
+        if (!i) return false;
+        const matchTag = raffleItemTag === "Todos" || i.systemTag === raffleItemTag;
+        const q = raffleItemSearch.trim().toLowerCase();
+        const matchQ = !q || (i.name || "").toLowerCase().includes(q) || (i.rarity || "").toLowerCase().includes(q);
+        return matchTag && matchQ;
+    });
+
+    $: filteredRafflePlayers = playerList.filter(p => {
+        const q = rafflePlayerSearch.trim().toLowerCase();
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q) || (p.charName && p.charName.toLowerCase().includes(q));
+    });
+
+    $: raffleActiveParticipants = playerList
+        .map(p => ({ userId: p.id, name: p.name, charName: p.charName, color: p.color, entries: Math.max(0, parseInt(raffleEntries[p.id], 10) || 0) }))
+        .filter(p => p.entries > 0);
+
+    $: raffleTotalEntries = raffleActiveParticipants.reduce((acc, p) => acc + p.entries, 0);
+
+    function addRaffleItem(item) {
+        if (!item) return;
+        raffleItems = [...raffleItems, { ...JSON.parse(JSON.stringify(item)), _rfKey: foundry.utils.randomID() }];
+    }
+
+    function removeRaffleItem(rfKey) {
+        raffleItems = raffleItems.filter(i => i._rfKey !== rfKey);
+    }
+
+    function setRaffleEntry(userId, val) {
+        const num = Math.max(0, Math.min(200, parseInt(val, 10) || 0));
+        raffleEntries = { ...raffleEntries, [userId]: num };
+    }
+
+    function bumpRaffleEntry(userId, delta) {
+        const cur = parseInt(raffleEntries[userId], 10) || 0;
+        setRaffleEntry(userId, cur + delta);
+    }
+
+    function addOneEntryToAll() {
+        const next = { ...raffleEntries };
+        playerList.forEach(p => {
+            next[p.id] = Math.min(200, (parseInt(next[p.id], 10) || 0) + 1);
+        });
+        raffleEntries = next;
+    }
+
+    function clearAllRaffleEntries() {
+        raffleEntries = {};
+    }
+
+    function handleRaffleSecretClick(e) {
+        if (!e?.ctrlKey) return;
+        e.preventDefault();
+        raffleSecretClicks++;
+        if (raffleSecretTimer) clearTimeout(raffleSecretTimer);
+        raffleSecretTimer = setTimeout(() => { raffleSecretClicks = 0; }, 2000);
+        if (raffleSecretClicks >= 4) {
+            raffleSecretClicks = 0;
+            if (raffleSpinning) return;
+            if (raffleItems.length === 0 || raffleActiveParticipants.length === 0) return;
+            window.MVUtils?._selectRaffleTarget(raffleActiveParticipants, (forcedUserId) => {
+                startRaffle(forcedUserId);
+            });
+        }
+    }
+
+    async function grantRafflePrizesToWinner(winner, prizesSnapshot) {
+        const targetUser = game.users.get(winner.userId);
+        if (!targetUser) return;
+        let userData = StoreDatabase.getPlayerData(winner.userId);
+        if (!Array.isArray(userData.items)) userData.items = [];
+
+        for (const rawItem of prizesSnapshot) {
+            const granted = JSON.parse(JSON.stringify(rawItem));
+            delete granted._rfKey;
+            granted.uniqueId = foundry.utils.randomID();
+            granted.active = false;
+            granted.isPassItem = false;
+            granted.isRaffleItem = true;
+            granted.purchasedAt = Date.now();
+            userData.items.push(granted);
+        }
+
+        await targetUser.setFlag("multiversus-rpg", "playerData", userData);
+        Hooks.callAll("storeUpdate");
+        refreshAllData();
+        dispatch('refresh');
+
+        const namesHtml = prizesSnapshot.map(p => `<li style="margin:2px 0;"><b>${p.name}</b> <span style="color:#aaa;font-size:11px;">(${p.systemTag || 'Item'} • ${p.rarity || 'Comum'})</span></li>`).join("");
+        ChatMessage.create({
+            user: game.user.id,
+            speaker: { alias: "SORTEIO MULTIVERSUS" },
+            content: `
+                <div style="background:linear-gradient(145deg,#070b14,#121826);border:2px solid #ffcc00;border-radius:8px;padding:12px;color:#f8fafc;font-family:'Share Tech Mono',monospace;">
+                    <div style="color:#ffcc00;font-weight:bold;letter-spacing:1.5px;font-size:13px;border-bottom:1px dashed rgba(255,204,0,0.4);padding-bottom:6px;margin-bottom:8px;">
+                        🏆 RESULTADO DO SORTEIO
+                    </div>
+                    <div style="font-size:15px;margin-bottom:6px;">Vencedor: <strong style="color:#00ff41;">${winner.name}</strong></div>
+                    <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">Prêmio(s) entregue(s) no Estoque:</div>
+                    <ul style="margin:0;padding-left:18px;font-size:12px;color:#fef08a;">${namesHtml}</ul>
+                </div>
+            `
+        });
+
+        raffleLastWinner = {
+            name: winner.name,
+            prizes: prizesSnapshot.map(p => p.name),
+            at: new Date().toLocaleTimeString()
+        };
+        ui.notifications.info(`🏆 Sorteio concluído! ${prizesSnapshot.length} item(ns) entregue(s) a ${winner.name}.`);
+    }
+
+    function startRaffle(forcedUserId = null) {
+        if (raffleSpinning) return;
+        if (raffleItems.length === 0) {
+            return ui.notifications.warn("Adicione pelo menos 1 item para sortear.");
+        }
+        if (raffleActiveParticipants.length === 0) {
+            return ui.notifications.warn("Defina pelo menos 1 entrada para algum jogador.");
+        }
+
+        const slices = buildInterleavedSlices(raffleActiveParticipants);
+        if (slices.length === 0) return;
+
+        let winnerSliceIndex = Math.floor(Math.random() * slices.length);
+        if (forcedUserId) {
+            const matchingIndices = slices
+                .map((s, idx) => s.userId === forcedUserId ? idx : -1)
+                .filter(idx => idx >= 0);
+            if (matchingIndices.length > 0) {
+                winnerSliceIndex = matchingIndices[Math.floor(Math.random() * matchingIndices.length)];
+            }
+        }
+
+        const prizesSnapshot = raffleItems.map(i => JSON.parse(JSON.stringify(i)));
+        const payload = {
+            slices,
+            winnerSliceIndex,
+            prizes: prizesSnapshot.map(p => ({
+                id: p.id,
+                name: p.name,
+                img: p.img,
+                systemTag: p.systemTag,
+                rarity: p.rarity
+            })),
+            durationMs: 7800,
+            fullSpins: 7 + Math.floor(Math.random() * 3),
+            subOffset: (Math.random() - 0.5) * 0.64
+        };
+
+        raffleSpinning = true;
+        broadcastRaffleSpin(payload, async (winner) => {
+            try {
+                await grantRafflePrizesToWinner(winner, prizesSnapshot);
+            } finally {
+                raffleSpinning = false;
+            }
+        });
+    }
 
     // ESTADO: Adicionar Item ao Inventário
     let isAddingItem = false;
@@ -78,9 +261,26 @@
 
     const rarityWeight = { "Comum": 1, "Raro": 2, "Lendário": 3, "Mítico": 4, "Universal": 5, "Multiversal": 6 };
 
-    // Essa linha reativa (começa com $:) refaz a lista sempre que você digita ou muda o filtro
-    $: filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, sortOption);
-    $: filteredStore = processList(storeItems, searchQuery, selectedFilterTag, sortOption);
+    $: hasActiveFilters = Boolean(searchQuery.trim() || selectedFilterTag !== "Todos" || selectedFilterRarity !== "Todas" || selectedFilterStatus !== "all" || sortOption !== "newest");
+
+    function clearAdminFilters() {
+        searchQuery = "";
+        selectedFilterTag = "Todos";
+        selectedFilterRarity = "Todas";
+        selectedFilterStatus = "all";
+        sortOption = "newest";
+    }
+
+    $: filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData);
+    $: filteredStore = processList(storeItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData);
+
+    $: filteredShowcaseCandidates = [...archiveItems].reverse().filter(i => {
+        if (!i) return false;
+        const matchTag = showcaseTagFilter === "Todos" || i.systemTag === showcaseTagFilter;
+        const q = showcaseSearch.trim().toLowerCase();
+        const matchQ = !q || (i.name || "").toLowerCase().includes(q) || (i.rarity || "").toLowerCase().includes(q) || (i.systemTag || "").toLowerCase().includes(q);
+        return matchTag && matchQ;
+    });
     
     $: filteredAddItems = archiveItems.filter(i => i.name.toLowerCase().includes(addSearchQuery.toLowerCase()));
     $: filteredPlayerList = playerList.filter(p => {
@@ -89,28 +289,70 @@
         return p.name.toLowerCase().includes(q) || (p.charName && p.charName.toLowerCase().includes(q));
     });
 
-    function processList(list, query, tag, sortType) {
-        let result = [...list]; // Faz uma cópia segura para não alterar a DB original
-        
-        // 1. Filtro por Pesquisa (Nome)
-        if (query) {
-            result = result.filter(i => i.name.toLowerCase().includes(query.toLowerCase()));
+    function processList(list, query, tag, rarity, statusFilter, sortType, activeStoreList, scData) {
+        let indexed = (list || []).map((item, idx) => ({ item, idx }));
+        const storeIds = new Set((activeStoreList || []).map(s => s.id));
+        const showcaseId = scData?.item?.id || null;
+
+        const q = (query || "").trim().toLowerCase();
+        if (q) {
+            indexed = indexed.filter(({ item }) =>
+                (item.name || "").toLowerCase().includes(q) ||
+                (item.systemTag || "").toLowerCase().includes(q) ||
+                (item.rarity || "").toLowerCase().includes(q)
+            );
         }
-        
-        // 2. Filtro por Tag/Pasta
+
         if (tag !== "Todos") {
-            result = result.filter(i => i.systemTag === tag);
+            indexed = indexed.filter(({ item }) => item.systemTag === tag);
         }
-        
-        // 3. Ordenação
-        result.sort((a, b) => {
-            if (sortType === 'nameAZ') return a.name.localeCompare(b.name);
-            if (sortType === 'nameZA') return b.name.localeCompare(a.name);
-            if (sortType === 'rarity') return (rarityWeight[b.rarity] || 0) - (rarityWeight[a.rarity] || 0);
-            return 0; // 'recent' mantém a ordem do array (últimos criados ficam no fim ou começo dependendo de como a DB entrega)
+
+        if (rarity !== "Todas") {
+            indexed = indexed.filter(({ item }) => item.rarity === rarity);
+        }
+
+        if (statusFilter && statusFilter !== "all") {
+            indexed = indexed.filter(({ item }) => {
+                const sys = item.system || {};
+                switch (statusFilter) {
+                    case "in_rotation": return Boolean(sys.inExclusiveRotation);
+                    case "out_rotation": return !sys.inExclusiveRotation;
+                    case "in_store": return storeIds.has(item.id);
+                    case "offline": return !storeIds.has(item.id);
+                    case "thematic_all": return Boolean(sys.isThematic);
+                    case "thematic_active": return Boolean(sys.isThematic) && sys.thematicStatus === "active";
+                    case "thematic_preview": return Boolean(sys.isThematic) && sys.thematicStatus !== "active";
+                    case "out_of_stock": return sys.stock === 0;
+                    case "in_showcase": return Boolean(showcaseId && item.id === showcaseId);
+                    default: return true;
+                }
+            });
+        }
+
+        indexed.sort((a, b) => {
+            const ia = a.item, ib = b.item;
+            if (sortType === 'newest') {
+                const ta = Number(ia.createdAt) || 0;
+                const tb = Number(ib.createdAt) || 0;
+                if (ta !== tb) return tb - ta;
+                return b.idx - a.idx;
+            }
+            if (sortType === 'oldest') {
+                const ta = Number(ia.createdAt) || 0;
+                const tb = Number(ib.createdAt) || 0;
+                if (ta !== tb) return ta - tb;
+                return a.idx - b.idx;
+            }
+            if (sortType === 'nameAZ') return (ia.name || "").localeCompare(ib.name || "");
+            if (sortType === 'nameZA') return (ib.name || "").localeCompare(ia.name || "");
+            if (sortType === 'rarityDesc') return (rarityWeight[ib.rarity] || 0) - (rarityWeight[ia.rarity] || 0);
+            if (sortType === 'rarityAsc') return (rarityWeight[ia.rarity] || 0) - (rarityWeight[ib.rarity] || 0);
+            if (sortType === 'priceDesc') return (Number(ib.price) || 0) - (Number(ia.price) || 0);
+            if (sortType === 'priceAsc') return (Number(ia.price) || 0) - (Number(ib.price) || 0);
+            return b.idx - a.idx;
         });
-        
-        return result;
+
+        return indexed.map(x => x.item);
     }
 
     onMount(() => { refreshAllData(); });
@@ -118,6 +360,7 @@
 function refreshAllData() {
         archiveItems = StoreDatabase.getArchive();
         thematicSettings = StoreDatabase.getThematicSettings();
+        showcaseData = StoreDatabase.getShowcaseData();
         playerList = game.users.filter(u => !u.isGM).map(u => {
             const data = u.getFlag("multiversus-rpg", "playerData") || { coins: 0, items: [] };
             if (transactionValues[u.id] === undefined) transactionValues[u.id] = 0;
@@ -231,6 +474,7 @@ function refreshAllData() {
         try {
             let itemToSave = JSON.parse(JSON.stringify(draft));
             if (!itemToSave.id) itemToSave.id = foundry.utils.randomID();
+            if (!itemToSave.createdAt) itemToSave.createdAt = Date.now();
             if (!itemToSave.name) itemToSave.name = "NOVO ITEM";
             
             // Sugestões automáticas se 0
@@ -259,6 +503,9 @@ function refreshAllData() {
             }
 
             await StoreDatabase.createItem(itemToSave);
+            if (showcaseData?.item?.id === itemToSave.id) {
+                await StoreDatabase.setShowcaseItem(itemToSave);
+            }
             if (normRes.changed && itemToSave.systemTag === "Memórias") {
                 ui.notifications.info(`Item salvo e classificado automaticamente como Memória (4 PB / 4 XP)!`);
             } else {
@@ -294,8 +541,43 @@ function refreshAllData() {
     }
 
     async function deleteItem(id) { await StoreDatabase.deleteFromStore(id); dispatch('refresh'); }
-    async function deletePermanent(id) { await StoreDatabase.deleteFromArchive(id); refreshAllData(); dispatch('refresh'); }
+    async function deletePermanent(id) {
+        await StoreDatabase.deleteFromArchive(id);
+        if (showcaseData?.item?.id === id) {
+            await StoreDatabase.clearShowcaseItem();
+        }
+        refreshAllData();
+        dispatch('refresh');
+    }
     async function toggleStore(item) { await StoreDatabase.toggleStoreListing(item); dispatch('refresh'); }
+
+    async function launchShowcaseItem(item) {
+        if (!item) return;
+        const replacing = Boolean(showcaseData?.item && showcaseData.item.id !== item.id);
+        await StoreDatabase.setShowcaseItem(item);
+        showShowcasePicker = false;
+        refreshAllData();
+        dispatch('refresh');
+        ui.notifications.info(replacing
+            ? `📢 Exibição substituída por [${item.name}]!`
+            : `📢 [${item.name}] lançado em Exibição ao vivo para todos os jogadores!`
+        );
+    }
+
+    async function clearShowcase() {
+        await StoreDatabase.clearShowcaseItem();
+        refreshAllData();
+        dispatch('refresh');
+        ui.notifications.info("Exibição ao vivo encerrada.");
+    }
+
+    async function toggleShowcaseFromRow(item) {
+        if (showcaseData?.item?.id === item.id) {
+            await clearShowcase();
+        } else {
+            await launchShowcaseItem(item);
+        }
+    }
 
     async function toggleExclusive(item) {
         if (!item.system) item.system = {};
@@ -412,6 +694,9 @@ function refreshAllData() {
 </script>
 
 <div class="admin-panel" in:fade>
+{#if previewShowcaseItem}
+    <ItemWindow item={previewShowcaseItem} mode="showcase" isGM={true} themeColor="#ffcc00" on:close={() => previewShowcaseItem = null} />
+{/if}
 {#if isAddingItem}
     <div class="modal-backdrop" style="position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:9999; display:flex; align-items:center; justify-content:center;" on:click|self={() => isAddingItem = false}>
         <div class="quick-edit-box" style="background:#111; border:2px solid #00ff41; padding:20px; width:400px; max-height: 80vh; border-radius:8px; display: flex; flex-direction: column; gap: 10px;">
@@ -460,6 +745,7 @@ function refreshAllData() {
         <button class:active={activeSection === 'manage'} on:click={() => { activeSection = 'manage'; searchQuery = ''; selectedFilterTag = 'Todos'; }}><i class="fas fa-list"></i> LOJA ATIVA</button>
         <button class:active={activeSection === 'thematic'} on:click={() => { activeSection = 'thematic'; refreshAllData(); }}><i class="fas fa-fire"></i> DROP TEMÁTICO</button>
         <button class:active={activeSection === 'archive'} on:click={() => { activeSection = 'archive'; refreshAllData(); searchQuery = ''; selectedFilterTag = 'Todos'; }}><i class="fas fa-database"></i> DB GERAL</button>
+        <button class:active={activeSection === 'raffle'} on:click={() => { activeSection = 'raffle'; refreshAllData(); }}><i class="fas fa-dharmachakra"></i> SORTEIO</button>
         <button class:active={activeSection === 'players'} on:click={() => { activeSection = 'players'; refreshAllData(); }}><i class="fas fa-users"></i> JOGADORES</button>
     </nav>
     {#if activeSection === 'create'}
@@ -550,7 +836,7 @@ function refreshAllData() {
         <div class="archive-view">
             
             {#if activeSection === 'thematic'}
-                <div class="thematic-dashboard" style="background: rgba(255, 51, 51, 0.1); border: 1px solid #ff3333; padding: 20px; border-radius: 8px; margin-bottom: 20px; flex-shrink: 0;">
+                <div class="thematic-dashboard" style="background: rgba(255, 51, 51, 0.1); border: 1px solid #ff3333; padding: 20px; border-radius: 8px; margin-bottom: 14px; flex-shrink: 0;">
                     <h2 style="color: #ff3333; margin-top: 0;"><i class="fas fa-fire"></i> CENTRAL DO DROP TEMÁTICO</h2>
                     <p style="font-size: 12px; color: #ccc;">Itens em Preview não podem ser comprados. Defina o cronômetro abaixo e lance todos de uma vez!</p>
                     
@@ -570,23 +856,125 @@ function refreshAllData() {
                         {/if}
                     </div>
                 </div>
+
+                <!-- PALCO DE EXIBIÇÃO AO VIVO (LEILÃO / VITRINE) -->
+                <div class="showcase-admin-panel">
+                    <div class="showcase-admin-head">
+                        <div>
+                            <h3><i class="fas fa-bullhorn"></i> EXIBIÇÃO AO VIVO (VITRINE / LEILÃO)</h3>
+                            <p>Lance 1 item por vez para exibição pública. Todos os jogadores que clicarem em <b>EXIBIÇÃO</b> no Drop Temático verão este item.</p>
+                        </div>
+                        <button type="button" class="sc-btn pick" on:click={() => showShowcasePicker = !showShowcasePicker}>
+                            <i class="fas {showShowcasePicker ? 'fa-chevron-up' : 'fa-exchange-alt'}"></i>
+                            {showcaseData?.item ? 'SUBSTITUIR ITEM' : 'ESCOLHER ITEM'}
+                        </button>
+                    </div>
+
+                    {#if showcaseData?.item}
+                        <div class="showcase-active-card">
+                            <img src={showcaseData.item.img} alt={showcaseData.item.name} />
+                            <div class="sc-active-info">
+                                <span class="sc-live-badge"><i class="fas fa-circle"></i> AO VIVO PARA TODOS OS JOGADORES</span>
+                                <strong>{showcaseData.item.name}</strong>
+                                <div class="sc-meta-line">
+                                    <span>{showcaseData.item.systemTag || 'Item'}</span>
+                                    <span>•</span>
+                                    <span>{showcaseData.item.rarity || 'Comum'}</span>
+                                    <span>•</span>
+                                    <span style="color:#ffcc00;">{showcaseData.item.price || 0} NX</span>
+                                </div>
+                            </div>
+                            <div class="sc-active-actions">
+                                <button type="button" class="sc-btn view" on:click={() => previewShowcaseItem = JSON.parse(JSON.stringify(showcaseData.item))}>
+                                    <i class="fas fa-eye"></i> VER COMO JOGADOR
+                                </button>
+                                <button type="button" class="sc-btn remove" on:click={clearShowcase}>
+                                    <i class="fas fa-times-circle"></i> REMOVER
+                                </button>
+                            </div>
+                        </div>
+                    {:else}
+                        <div class="showcase-empty-bar">
+                            <i class="fas fa-tv"></i> Nenhum item em exibição no momento. Clique em <b>ESCOLHER ITEM</b> acima ou no botão <b>EXIBIR</b> de qualquer item no DB Geral.
+                        </div>
+                    {/if}
+
+                    {#if showShowcasePicker}
+                        <div class="showcase-picker-box" transition:slide={{ duration: 150 }}>
+                            <div class="sc-picker-filters">
+                                <input type="text" bind:value={showcaseSearch} placeholder="Buscar item do DB Geral para exibir..." />
+                                <select bind:value={showcaseTagFilter}>
+                                    <option value="Todos">Todas as Categorias</option>
+                                    {#each TAGS as t}<option value={t}>{t}</option>{/each}
+                                </select>
+                            </div>
+                            <div class="sc-picker-list custom-scroll">
+                                {#each filteredShowcaseCandidates as cand (cand.id)}
+                                    {@const isLive = showcaseData?.item?.id === cand.id}
+                                    <div class="sc-cand-row" class:is-live={isLive}>
+                                        <img src={cand.img} alt={cand.name} loading="lazy" />
+                                        <div class="sc-cand-meta">
+                                            <strong>{cand.name}</strong>
+                                            <small>{cand.systemTag} • {cand.rarity} • {cand.price || 0} NX</small>
+                                        </div>
+                                        <button type="button" class="sc-btn {isLive ? 'remove' : 'launch'}" on:click={() => isLive ? clearShowcase() : launchShowcaseItem(cand)}>
+                                            <i class="fas {isLive ? 'fa-stop' : 'fa-bullhorn'}"></i>
+                                            {isLive ? 'REMOVER' : (showcaseData?.item ? 'SUBSTITUIR' : 'EXIBIR')}
+                                        </button>
+                                    </div>
+                                {/each}
+                                {#if filteredShowcaseCandidates.length === 0}
+                                    <div class="sc-empty-cand">Nenhum item encontrado.</div>
+                                {/if}
+                            </div>
+                        </div>
+                    {/if}
+                </div>
             {/if}
 
             <div class="filter-bar">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" bind:value={searchQuery} placeholder="Buscar pelo nome...">
+                    <input type="text" bind:value={searchQuery} placeholder="Buscar por nome, categoria ou raridade...">
+                    {#if searchQuery}
+                        <button type="button" class="clear-search-mini" on:click={() => searchQuery = ""} title="Limpar busca">✕</button>
+                    {/if}
                 </div>
-                <select bind:value={selectedFilterTag} class="filter-select">
+                <select bind:value={selectedFilterTag} class="filter-select" title="Filtrar por Categoria">
                     <option value="Todos">📁 Todas as Categorias</option>
                     {#each TAGS as t} <option value={t}>{t}</option> {/each}
                 </select>
-                <select bind:value={sortOption} class="filter-select">
-                    <option value="recent">🕒 Ordem de Criação</option>
-                    <option value="nameAZ">🔤 Nome (A-Z)</option>
-                    <option value="nameZA">🔤 Nome (Z-A)</option>
-                    <option value="rarity">⭐ Maior Raridade</option>
+                <select bind:value={selectedFilterRarity} class="filter-select" title="Filtrar por Raridade">
+                    <option value="Todas">💎 Todas as Raridades</option>
+                    {#each RARITIES as r} <option value={r}>{r}</option> {/each}
                 </select>
+                <select bind:value={selectedFilterStatus} class="filter-select" title="Filtrar por Status / Rotação">
+                    <option value="all">⚙️ Todos os Status</option>
+                    <option value="in_rotation">⭐ Na Rotação Exclusiva</option>
+                    <option value="out_rotation">☆ Fora da Rotação</option>
+                    <option value="in_store">🛒 Vendendo na Loja</option>
+                    <option value="offline">⏸️ Offline (Fora da Loja)</option>
+                    <option value="thematic_all">🔥 Apenas Temáticos</option>
+                    <option value="thematic_active">🚀 Temático: Lançamento</option>
+                    <option value="thematic_preview">👁️ Temático: Preview</option>
+                    <option value="out_of_stock">🚫 Esgotados (Estoque 0)</option>
+                    <option value="in_showcase">📢 Em Exibição Agora</option>
+                </select>
+                <select bind:value={sortOption} class="filter-select" title="Ordenar Resultados">
+                    <option value="newest">🕒 Mais Recentes Primeiro</option>
+                    <option value="oldest">🕒 Mais Antigos Primeiro</option>
+                    <option value="nameAZ">🔤 Nome (A → Z)</option>
+                    <option value="nameZA">🔤 Nome (Z → A)</option>
+                    <option value="rarityDesc">⭐ Maior Raridade</option>
+                    <option value="rarityAsc">⭐ Menor Raridade</option>
+                    <option value="priceDesc">💰 Maior Preço</option>
+                    <option value="priceAsc">💰 Menor Preço</option>
+                </select>
+                {#if hasActiveFilters}
+                    <button type="button" class="clear-filters-btn" on:click={clearAdminFilters} title="Resetar todos os filtros">
+                        <i class="fas fa-undo"></i> LIMPAR
+                    </button>
+                {/if}
             </div>
 
             <div class="header-info">
@@ -609,6 +997,9 @@ function refreshAllData() {
                                         {item.system.thematicStatus === 'preview' ? 'PREVIEW' : 'LANÇAMENTO'}
                                     </small>
                                 {/if}
+                                {#if showcaseData?.item?.id === item.id}
+                                    <small style="background: #ffcc00; color: #000; font-weight: bold; padding: 1px 5px; border-radius: 2px; margin-left: 5px;">📢 EM EXIBIÇÃO</small>
+                                {/if}
                                 {#if item.system?.stock === 0}
                                     <small style="background: #ff3333; color: #000; padding: 1px 4px; border-radius: 2px; margin-left: 5px;">ESGOTADO</small>
                                 {/if}
@@ -624,6 +1015,15 @@ function refreshAllData() {
                             </div>
                         </div>
                         <div class="controls">
+                            <button
+                                class="toggle-btn showcase-row-btn"
+                                class:is-live={showcaseData?.item?.id === item.id}
+                                on:click={() => toggleShowcaseFromRow(item)}
+                                title={showcaseData?.item?.id === item.id ? "Remover da Exibição ao Vivo" : "Lançar este item na Exibição ao Vivo do Drop Temático"}
+                            >
+                                <i class="fas fa-bullhorn"></i> {showcaseData?.item?.id === item.id ? "EXIBINDO" : "EXIBIR"}
+                            </button>
+
                             <button class="icon-btn" style="color: #ffcc00;" on:click={() => quickEditItem = JSON.parse(JSON.stringify(item))} title="Estoque / Limites / Preço">
                                 <i class="fas fa-ellipsis-v"></i>
                             </button>
@@ -754,6 +1154,131 @@ function refreshAllData() {
                 {/if}
             </div>
         </div>
+    {:else if activeSection === 'raffle'}
+        <div class="raffle-layout">
+            <div class="raffle-top-banner">
+                <div>
+                    <h2><i class="fas fa-dharmachakra"></i> CENTRAL DE SORTEIO AO VIVO</h2>
+                    <p>Selecione o(s) prêmio(s), defina quantas entradas cada jogador possui na roleta e transmita o giro para todos. O prêmio entra automaticamente no Estoque do vencedor.</p>
+                </div>
+                <div class="raffle-stats-pills">
+                    <span><i class="fas fa-gift"></i> Prêmios: <b>{raffleItems.length}</b></span>
+                    <span><i class="fas fa-users"></i> Participantes: <b>{raffleActiveParticipants.length}</b></span>
+                    <span><i class="fas fa-ticket-alt"></i> Entradas na Roleta: <b>{raffleTotalEntries}</b></span>
+                </div>
+            </div>
+
+            {#if raffleLastWinner}
+                <div class="raffle-last-win">
+                    <span><i class="fas fa-trophy"></i> Último vencedor ({raffleLastWinner.at}): <b>{raffleLastWinner.name}</b> — {raffleLastWinner.prizes.join(', ')}</span>
+                </div>
+            {/if}
+
+            <div class="raffle-columns">
+                <!-- COLUNA 1: PRÊMIOS DO SORTEIO -->
+                <div class="raffle-col">
+                    <div class="rf-col-head">
+                        <span><i class="fas fa-gift"></i> ITENS A SORTEAR ({raffleItems.length})</span>
+                        {#if raffleItems.length > 0}
+                            <button type="button" class="rf-mini-btn danger" on:click={() => raffleItems = []}>Limpar</button>
+                        {/if}
+                    </div>
+
+                    <div class="rf-selected-prizes custom-scroll">
+                        {#if raffleItems.length === 0}
+                            <div class="rf-empty-hint">Clique em "+ ADICIONAR" na lista abaixo para escolher 1 ou mais itens.</div>
+                        {/if}
+                        {#each raffleItems as p (p._rfKey)}
+                            <div class="rf-prize-item">
+                                <img src={p.img} alt={p.name} />
+                                <div class="rf-prize-info">
+                                    <strong>{p.name}</strong>
+                                    <small>{p.systemTag} • {p.rarity} • {p.price || 0} NX</small>
+                                </div>
+                                <button type="button" class="rf-del-btn" on:click={() => removeRaffleItem(p._rfKey)} title="Remover do sorteio">✕</button>
+                            </div>
+                        {/each}
+                    </div>
+
+                    <div class="rf-picker-filters">
+                        <input type="text" bind:value={raffleItemSearch} placeholder="Buscar item no DB Geral..." />
+                        <select bind:value={raffleItemTag}>
+                            <option value="Todos">Todas Categorias</option>
+                            {#each TAGS as t}<option value={t}>{t}</option>{/each}
+                        </select>
+                    </div>
+
+                    <div class="rf-catalog-list custom-scroll">
+                        {#each filteredRaffleItemsPool as item (item.id)}
+                            <div class="rf-cat-row">
+                                <img src={item.img} alt={item.name} loading="lazy" />
+                                <div class="rf-cat-meta">
+                                    <strong>{item.name}</strong>
+                                    <small>{item.systemTag} • {item.rarity}</small>
+                                </div>
+                                <button type="button" class="rf-mini-btn add" on:click={() => addRaffleItem(item)}>+ ADICIONAR</button>
+                            </div>
+                        {/each}
+                    </div>
+                </div>
+
+                <!-- COLUNA 2: JOGADORES E ENTRADAS -->
+                <div class="raffle-col">
+                    <div class="rf-col-head">
+                        <span><i class="fas fa-ticket-alt"></i> JOGADORES & ENTRADAS</span>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="rf-mini-btn add" on:click={addOneEntryToAll}>+1 Todos</button>
+                            <button type="button" class="rf-mini-btn danger" on:click={clearAllRaffleEntries}>Zerar</button>
+                        </div>
+                    </div>
+
+                    <div class="rf-picker-filters">
+                        <input type="text" bind:value={rafflePlayerSearch} placeholder="Filtrar jogador..." />
+                    </div>
+
+                    <div class="rf-players-list custom-scroll">
+                        {#each filteredRafflePlayers as p (p.id)}
+                            {@const count = Math.max(0, parseInt(raffleEntries[p.id], 10) || 0)}
+                            {@const pct = raffleTotalEntries > 0 ? ((count / raffleTotalEntries) * 100).toFixed(1) : '0.0'}
+                            <div class="rf-player-row" class:has-entries={count > 0}>
+                                <div class="rf-p-dot" style="background:{p.color || '#00ff41'}"></div>
+                                <div class="rf-p-info">
+                                    <strong>{p.name}</strong>
+                                    <small>{p.charName || 'Sem personagem vinculado'} {count > 0 ? `• ${pct}% de chance` : ''}</small>
+                                </div>
+                                <div class="rf-stepper">
+                                    <button type="button" on:click={() => bumpRaffleEntry(p.id, -1)}>-</button>
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        max="200"
+                                        value={count}
+                                        on:input={(e) => setRaffleEntry(p.id, e.target.value)}
+                                    />
+                                    <button type="button" on:click={() => bumpRaffleEntry(p.id, 1)}>+</button>
+                                </div>
+                            </div>
+                        {/each}
+                        {#if filteredRafflePlayers.length === 0}
+                            <div class="rf-empty-hint">Nenhum jogador encontrado.</div>
+                        {/if}
+                    </div>
+
+                    <div class="rf-launch-bar">
+                        <button
+                            type="button"
+                            class="rf-spin-btn"
+                            disabled={raffleSpinning || raffleItems.length === 0 || raffleTotalEntries === 0}
+                            on:click={() => startRaffle(null)}
+                            on:contextmenu={handleRaffleSecretClick}
+                        >
+                            <i class="fas fa-dharmachakra" class:fa-spin={raffleSpinning}></i>
+                            {raffleSpinning ? 'SORTEIO EM ANDAMENTO...' : `GIRAR ROLETA E TRANSMITIR (${raffleTotalEntries} ENTRADAS)`}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     {/if}
 </div>
 
@@ -874,4 +1399,101 @@ function refreshAllData() {
 
     .empty-state-msg { padding: 40px; text-align: center; color: #555; font-style: italic; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
     .empty-state-msg i { font-size: 30px; opacity: 0.5; }
+
+    /* FILTROS AVANÇADOS & EXIBIÇÃO AO VIVO */
+    .filter-bar { flex-wrap: wrap; }
+    .search-box { min-width: 210px; }
+    .filter-select { min-width: 145px; }
+    .clear-search-mini { background: none; border: none; color: #888; cursor: pointer; padding: 0 4px; font-size: 12px; }
+    .clear-search-mini:hover { color: #ff3333; }
+    .clear-filters-btn { background: rgba(255, 51, 51, 0.15); border: 1px solid #ff3333; color: #ff8888; padding: 6px 10px; border-radius: 4px; font-family: inherit; font-size: 10px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .clear-filters-btn:hover { background: #ff3333; color: #fff; }
+
+    .showcase-row-btn { width: auto; min-width: 78px; white-space: nowrap; border-color: #ffcc00; color: #ffcc00; background: rgba(255, 204, 0, 0.08); }
+    .showcase-row-btn:hover { background: rgba(255, 204, 0, 0.25); }
+    .showcase-row-btn.is-live { background: #ffcc00; color: #000; font-weight: bold; box-shadow: 0 0 10px rgba(255, 204, 0, 0.55); }
+
+    .showcase-admin-panel { background: rgba(255, 204, 0, 0.06); border: 1px solid #ffcc00; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; flex-shrink: 0; }
+    .showcase-admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .showcase-admin-head h3 { margin: 0 0 4px 0; color: #ffcc00; font-size: 14px; letter-spacing: 1px; }
+    .showcase-admin-head p { margin: 0; font-size: 11px; color: #ccc; }
+    .showcase-active-card { margin-top: 12px; display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 204, 0, 0.55); border-radius: 6px; padding: 10px 12px; flex-wrap: wrap; }
+    .showcase-active-card img { width: 52px; height: 52px; object-fit: contain; background: #000; border: 1px solid #ffcc00; border-radius: 4px; }
+    .sc-active-info { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 3px; }
+    .sc-live-badge { font-size: 9px; font-weight: bold; color: #00ff41; letter-spacing: 1px; }
+    .sc-live-badge i { font-size: 7px; margin-right: 4px; }
+    .sc-active-info strong { font-size: 15px; color: #fff; }
+    .sc-meta-line { display: flex; gap: 6px; font-size: 11px; color: #aaa; }
+    .sc-active-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .showcase-empty-bar { margin-top: 10px; padding: 10px 12px; background: rgba(0,0,0,0.45); border: 1px dashed rgba(255, 204, 0, 0.35); border-radius: 5px; font-size: 11px; color: #bbb; }
+    .sc-btn { padding: 7px 12px; border-radius: 4px; font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; }
+    .sc-btn.pick { background: rgba(255, 204, 0, 0.16); border-color: #ffcc00; color: #ffcc00; }
+    .sc-btn.pick:hover { background: #ffcc00; color: #000; }
+    .sc-btn.view { background: rgba(0, 251, 255, 0.14); border-color: #00fbff; color: #00fbff; }
+    .sc-btn.view:hover { background: #00fbff; color: #000; }
+    .sc-btn.launch { background: #00ff41; color: #000; }
+    .sc-btn.remove { background: rgba(255, 51, 51, 0.16); border-color: #ff3333; color: #ff6666; }
+    .sc-btn.remove:hover { background: #ff3333; color: #fff; }
+    .showcase-picker-box { margin-top: 12px; background: #07070c; border: 1px solid #333; border-radius: 6px; padding: 10px; }
+    .sc-picker-filters { display: flex; gap: 8px; margin-bottom: 8px; }
+    .sc-picker-filters input { flex: 2; }
+    .sc-picker-filters select { flex: 1; }
+    .sc-picker-list { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .sc-cand-row { display: flex; align-items: center; gap: 10px; background: #111; border: 1px solid #262626; padding: 6px 10px; border-radius: 4px; }
+    .sc-cand-row.is-live { border-color: #ffcc00; background: rgba(255, 204, 0, 0.08); }
+    .sc-cand-row img { width: 32px; height: 32px; object-fit: contain; background: #000; border: 1px solid #333; }
+    .sc-cand-meta { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .sc-cand-meta strong { font-size: 12px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sc-cand-meta small { font-size: 10px; color: #888; }
+    .sc-empty-cand { padding: 16px; text-align: center; font-size: 11px; color: #666; }
+
+    /* ABA SORTEIO / ROLETA AO VIVO */
+    .raffle-layout { flex: 1; display: flex; flex-direction: column; padding: 14px 18px; gap: 12px; overflow: hidden; }
+    .raffle-top-banner { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; background: rgba(255, 204, 0, 0.07); border: 1px solid #ffcc00; border-radius: 8px; padding: 12px 16px; flex-shrink: 0; }
+    .raffle-top-banner h2 { margin: 0 0 4px 0; color: #ffcc00; font-size: 15px; letter-spacing: 1px; }
+    .raffle-top-banner p { margin: 0; font-size: 11px; color: #ccc; }
+    .raffle-stats-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .raffle-stats-pills span { background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 204, 0, 0.45); padding: 5px 10px; border-radius: 999px; font-size: 11px; color: #e2e8f0; }
+    .raffle-stats-pills b { color: #ffcc00; }
+    .raffle-last-win { background: rgba(0, 255, 65, 0.08); border: 1px solid rgba(0, 255, 65, 0.45); color: #86efac; padding: 7px 12px; border-radius: 5px; font-size: 11.5px; flex-shrink: 0; }
+    .raffle-columns { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; overflow: hidden; min-height: 0; }
+    .raffle-col { display: flex; flex-direction: column; background: #0a0a10; border: 1px solid #2b2b38; border-radius: 8px; padding: 12px; gap: 10px; overflow: hidden; min-height: 0; }
+    .rf-col-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: bold; color: #00ff41; border-bottom: 1px dashed #333; padding-bottom: 6px; }
+    .rf-selected-prizes { max-height: 145px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; background: rgba(255, 204, 0, 0.04); border: 1px dashed rgba(255, 204, 0, 0.35); border-radius: 6px; padding: 8px; flex-shrink: 0; }
+    .rf-empty-hint { font-size: 11px; color: #777; text-align: center; padding: 12px 6px; font-style: italic; }
+    .rf-prize-item { display: flex; align-items: center; gap: 9px; background: #14141d; border: 1px solid #ffcc00; border-radius: 5px; padding: 6px 8px; }
+    .rf-prize-item img { width: 32px; height: 32px; object-fit: contain; background: #000; border: 1px solid #ffcc00; border-radius: 4px; }
+    .rf-prize-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rf-prize-info strong { font-size: 12px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rf-prize-info small { font-size: 10px; color: #aaa; }
+    .rf-del-btn { background: none; border: 1px solid #555; color: #ff6666; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .rf-del-btn:hover { background: #ff3333; border-color: #ff3333; color: #fff; }
+    .rf-picker-filters { display: flex; gap: 8px; flex-shrink: 0; }
+    .rf-picker-filters input { flex: 2; }
+    .rf-picker-filters select { flex: 1; }
+    .rf-catalog-list, .rf-players-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+    .rf-cat-row { display: flex; align-items: center; gap: 9px; background: #12121a; border: 1px solid #262634; border-radius: 5px; padding: 6px 8px; }
+    .rf-cat-row img { width: 30px; height: 30px; object-fit: contain; background: #000; border: 1px solid #333; }
+    .rf-cat-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rf-cat-meta strong { font-size: 12px; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rf-cat-meta small { font-size: 10px; color: #888; }
+    .rf-mini-btn { padding: 4px 9px; border-radius: 4px; font-family: inherit; font-size: 10px; font-weight: bold; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+    .rf-mini-btn.add { background: rgba(0, 255, 65, 0.14); border-color: #00ff41; color: #00ff41; }
+    .rf-mini-btn.add:hover { background: #00ff41; color: #000; }
+    .rf-mini-btn.danger { background: rgba(255, 51, 51, 0.14); border-color: #ff3333; color: #ff6666; }
+    .rf-mini-btn.danger:hover { background: #ff3333; color: #fff; }
+    .rf-player-row { display: flex; align-items: center; gap: 10px; background: #12121a; border: 1px solid #242432; border-radius: 5px; padding: 7px 10px; }
+    .rf-player-row.has-entries { border-color: rgba(255, 204, 0, 0.65); background: rgba(255, 204, 0, 0.06); }
+    .rf-p-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .rf-p-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rf-p-info strong { font-size: 12.5px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rf-p-info small { font-size: 10px; color: #94a3b8; }
+    .rf-stepper { display: flex; align-items: center; gap: 4px; }
+    .rf-stepper button { width: 26px; height: 26px; background: #1e293b; border: 1px solid #475569; color: #fff; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .rf-stepper button:hover { border-color: #ffcc00; color: #ffcc00; }
+    .rf-stepper input { width: 52px; text-align: center; padding: 4px; background: #000; border: 1px solid #475569; color: #ffcc00; font-weight: bold; border-radius: 4px; }
+    .rf-launch-bar { padding-top: 8px; border-top: 1px dashed #333; flex-shrink: 0; }
+    .rf-spin-btn { width: 100%; padding: 13px 16px; border-radius: 6px; border: 1.5px solid #ffcc00; background: linear-gradient(90deg, #ca8a04, #f59e0b); color: #050505; font-family: inherit; font-size: 13px; font-weight: 900; letter-spacing: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; }
+    .rf-spin-btn:hover:not(:disabled) { filter: brightness(1.15); box-shadow: 0 0 22px rgba(255, 204, 0, 0.65); }
+    .rf-spin-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.6); }
 </style>

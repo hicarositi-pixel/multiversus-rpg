@@ -5,7 +5,8 @@ const KEYS = {
     ARCHIVE: "masterArchive", 
     STORE: "storeCatalog",
     SEASON: "battlePassSeason",
-    THEMATIC: "thematicStoreData" // <--- NOVA CHAVE
+    THEMATIC: "thematicStoreData", // <--- NOVA CHAVE
+    SHOWCASE: "storeShowcaseItem"
 };
 
 
@@ -40,6 +41,7 @@ export const StoreDatabase = {
         register(KEYS.STORE, []);
         register(KEYS.SEASON, { status: 'closed', startDate: null, endDate: null, name: 'Temporada 1', rewardsMap: [] });
         register(KEYS.THEMATIC, { isActive: false, closeDate: null });
+        register(KEYS.SHOWCASE, { item: null, updatedAt: null, updatedBy: "" });
     },
 
     _safeGet: (key) => {
@@ -65,6 +67,28 @@ export const StoreDatabase = {
     getArchive: () => StoreDatabase._safeGet(KEYS.ARCHIVE) || [],
     getStore: () => StoreDatabase._safeGet(KEYS.STORE) || [],
     getSeasonData: () => StoreDatabase._safeGet(KEYS.SEASON) || { status: 'closed', name: 'Temporada X' },
+    getShowcaseData: () => StoreDatabase._safeGet(KEYS.SHOWCASE) || { item: null, updatedAt: null, updatedBy: "" },
+
+    setShowcaseItem: async (item) => {
+        if (!game.user?.isGM) return;
+        const cleanItem = item ? JSON.parse(JSON.stringify(item)) : null;
+        await StoreDatabase._safeSet(KEYS.SHOWCASE, {
+            item: cleanItem,
+            updatedAt: cleanItem ? Date.now() : null,
+            updatedBy: game.user?.name || "Mestre"
+        });
+        Hooks.callAll("storeUpdate");
+    },
+
+    clearShowcaseItem: async () => {
+        if (!game.user?.isGM) return;
+        await StoreDatabase._safeSet(KEYS.SHOWCASE, {
+            item: null,
+            updatedAt: null,
+            updatedBy: ""
+        });
+        Hooks.callAll("storeUpdate");
+    },
 
     getPlayerData: (userId) => {
         const user = game.users.get(userId);

@@ -25,6 +25,7 @@
     let storeItems = [];      
     let inventoryItems = []; 
     let exclusiveItems = [];
+    let showcaseData = { item: null, updatedAt: null, updatedBy: "" };
     let selectedItem = null;
     let viewMode = 'shop';
     let nextResetFormatted = "";
@@ -110,6 +111,16 @@
         const rawInv = myData.items || [];
         inventoryItems = rawInv.map(sanitizeItem).filter(i => i);
 
+        showcaseData = StoreDatabase.getShowcaseData() || { item: null, updatedAt: null, updatedBy: "" };
+        if (viewMode === 'showcase' && selectedItem) {
+            if (showcaseData?.item) {
+                selectedItem = sanitizeItem(showcaseData.item);
+            } else {
+                selectedItem = null;
+                ui.notifications.info("A exibição deste item foi encerrada.");
+            }
+        }
+
         let eItems = await StoreDatabase.generateExclusiveStore(game.user.id);
         if (eItems) {
             exclusiveItems = eItems.map(sanitizeItem).filter(i => i && !i.purchased);
@@ -150,6 +161,15 @@
     // Ao abrir, garante que o item selecionado também esteja sanitizado (redundância segura)
     function openShopItem(item) { selectedItem = sanitizeItem(item); viewMode = 'shop'; }
     function openInventoryItem(item) { selectedItem = sanitizeItem(item); viewMode = 'inventory'; }
+    function openShowcaseItem() {
+        const fresh = StoreDatabase.getShowcaseData();
+        showcaseData = fresh || { item: null, updatedAt: null, updatedBy: "" };
+        if (!showcaseData?.item) {
+            return ui.notifications.info("Nenhum item em exibição no momento. Aguarde o Mestre lançar o próximo item.");
+        }
+        selectedItem = sanitizeItem(showcaseData.item);
+        viewMode = 'showcase';
+    }
 
     async function handleBuy(item) {
         if (!item) return;
@@ -263,6 +283,7 @@
                 </button>
                 <button class:active={activeTab === 'tematica'} on:click={() => activeTab = 'tematica'}>
                     <i class="fas fa-fire"></i> THEMATIC_DROP
+                    {#if showcaseData?.item}<span class="tab-live-dot" title="Item em Exibição ao Vivo"></span>{/if}
                 </button>
                 <button class:active={activeTab === 'exclusiva'} on:click={() => activeTab = 'exclusiva'}>
                     <i class="fas fa-star"></i> EXCLUSIVE
@@ -335,8 +356,23 @@
             {/if}
 
             {:else if activeTab === 'tematica'}
-            <div class="exclusive-header" style="margin-bottom: 10px;">
+            <div class="exclusive-header thematic-top-bar" style="margin-bottom: 12px;">
                 <span class="reset-timer"><i class="fas fa-fire"></i> COLEÇÃO LIMITADA TEMÁTICA</span>
+                <button
+                    type="button"
+                    class="showcase-open-btn"
+                    class:has-item={Boolean(showcaseData?.item)}
+                    on:click={openShowcaseItem}
+                    title={showcaseData?.item ? `Abrir Exibição: ${showcaseData.item.name}` : "Nenhum item em exibição no momento"}
+                >
+                    <i class="fas fa-bullhorn"></i>
+                    <span>EXIBIÇÃO</span>
+                    {#if showcaseData?.item}
+                        <span class="sc-pill-live">AO VIVO: {showcaseData.item.name}</span>
+                    {:else}
+                        <span class="sc-pill-idle">VAZIA</span>
+                    {/if}
+                </button>
             </div>
             <div class="items-grid">
                 {#each storeItems.filter(i => i.system?.isThematic) as item (item.id)}
@@ -508,6 +544,40 @@
         background: #fff; opacity: 0.2; transform: rotate(45deg) translateY(-100px); transition: 0s;
     }
     .reroll-btn:hover::after { transform: rotate(45deg) translateY(100px); transition: 0.5s; }
+
+    /* EXIBIÇÃO AO VIVO (THEMATIC DROP) */
+    .tab-live-dot {
+        display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+        background: #ffcc00; box-shadow: 0 0 8px #ffcc00; margin-left: 6px;
+        animation: blink 1.2s infinite;
+    }
+    .thematic-top-bar { flex-wrap: wrap; gap: 10px; }
+    .showcase-open-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 16px; border-radius: 4px; cursor: pointer;
+        font-family: inherit; font-size: 12px; font-weight: bold; letter-spacing: 1px;
+        background: rgba(255, 255, 255, 0.05); border: 1px solid #666; color: #aaa;
+        transition: all 0.2s ease;
+    }
+    .showcase-open-btn:hover { border-color: #ffcc00; color: #ffcc00; }
+    .showcase-open-btn.has-item {
+        background: linear-gradient(90deg, rgba(255, 204, 0, 0.22), rgba(255, 51, 51, 0.18));
+        border: 1.5px solid #ffcc00; color: #fff;
+        box-shadow: 0 0 16px rgba(255, 204, 0, 0.45);
+    }
+    .showcase-open-btn.has-item:hover {
+        background: #ffcc00; color: #000;
+        box-shadow: 0 0 24px rgba(255, 204, 0, 0.85);
+    }
+    .sc-pill-live {
+        background: #000; color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.65);
+        padding: 2px 7px; border-radius: 999px; font-size: 10px; max-width: 240px;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .showcase-open-btn.has-item:hover .sc-pill-live { background: #111; color: #ffcc00; }
+    .sc-pill-idle {
+        font-size: 10px; opacity: 0.7; border: 1px dashed #666; padding: 1px 6px; border-radius: 3px;
+    }
     .reroll-btn:hover { background: #ffcc00; color: #000; box-shadow: 0 0 20px #ffcc00; transform: scale(1.05); }
     .reroll-btn:active { transform: scale(0.95); }
 

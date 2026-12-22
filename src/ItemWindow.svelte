@@ -5,7 +5,7 @@
     export let item;
     export let isGM = false;
     export let themeColor = "#00ff41"; 
-    export let mode = 'shop'; // 'shop', 'inventory', 'view'
+    export let mode = 'shop'; // 'shop', 'inventory', 'view', 'showcase'
 
     const dispatch = createEventDispatcher();
     
@@ -37,7 +37,7 @@
 
         <header on:mousedown={startDrag}>
             <div class="title-block">
-                <span class="icon">Running_Process::</span> 
+                <span class="icon">{mode === 'showcase' ? '📢 EXIBIÇÃO_AO_VIVO::' : 'Running_Process::'}</span> 
                 <span class="item-name">{item.name.toUpperCase()}</span>
             </div>
             <button class="close-btn" on:click={() => dispatch('close')}>[ TERMINATE ]</button>
@@ -98,7 +98,11 @@
                         {/if}
                     
                     {:else if mode === 'inventory'}
-                        {#if !isRendered}
+                        {#if item.systemTag === 'Temas'}
+                            <button class="cyber-btn disabled" disabled style="border-color:#38bdf8; color:#38bdf8; opacity:0.95; cursor:default;">
+                                <i class="fas fa-palette"></i> TEMA ATIVO (NO ESTOQUE)
+                            </button>
+                        {:else if !isRendered}
                             {#if confirmMode === 'activate'}
                                 <div class="confirm-prompt">RENDERIZAR ITEM?</div>
                                 <div class="confirm-actions">
@@ -116,6 +120,16 @@
                             </button>
                         {/if}
                     
+                    {:else if mode === 'showcase'}
+                        {#if item.price !== undefined && item.price !== null && Number(item.price) > 0}
+                            <div class="price-display">
+                                <span class="label">VALOR_REFERÊNCIA:</span>
+                                <span class="amount">{item.price} NX</span>
+                            </div>
+                        {/if}
+                        <div class="info-tag showcase-live-tag">
+                            <i class="fas fa-bullhorn"></i> EM EXIBIÇÃO AO VIVO
+                        </div>
                     {:else if mode === 'view'}
                         <div class="info-tag">PREVIEW_MODE_ONLY</div>
                     {/if}
@@ -184,6 +198,7 @@
     .price-display .label { font-size: 10px; }
     .price-display .amount { font-size: 22px; color: #ffcc00; text-shadow: 0 0 5px #ffcc00; }
     .info-tag { text-align: center; color: #666; font-size: 10px; border: 1px dashed #333; padding: 5px; }
+    .info-tag.showcase-live-tag { color: #ffcc00; border-color: #ffcc00; background: rgba(255, 204, 0, 0.1); font-weight: bold; letter-spacing: 1px; padding: 8px; }
 
     .confirm-prompt { text-align: center; font-size: 12px; color: #ffcc00; font-weight: bold; margin-bottom: 5px; }
     .confirm-actions { display: flex; gap: 10px; }

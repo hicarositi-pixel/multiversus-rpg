@@ -36,6 +36,7 @@ import { SecurityLayer } from './extensions/SecurityLayer.js';
 import { initAbsorbedExtensions } from './extensions/ExtensionsLoader.js';
 import { TokenTransformSystem } from './extensions/TokenTransformSystem.js';
 import { WarPotentialScanner } from './extensions/WarPotentialScanner.js';
+import { playRaffleBroadcast } from './extensions/RaffleOverlay.js';
 
 Hooks.once('init', () => {
     CardDatabase.init();
@@ -640,15 +641,21 @@ Hooks.once('ready', async function() {
                 game.socket.emit(`module.${MODULE_ID}`, { type: "PLAYER_DB_UPDATE_NOTIFY" });
             }
 
-            // 5. Criação Completa de Ficha pelo "Novo Agente" (fallback automático sem confirmação manual)
+            // 5. Criação Completa de Ficha pelo "Novo Agente" (jogadores de permissão normal via ponte GM)
             if (payload.type === "CREATOR_CREATE_ACTOR") {
-                const primaryGM = game.users.activeGM || game.users.find(u => u.isGM && u.active);
-                if (primaryGM && primaryGM.id !== game.user.id) return;
+                const activeGMs = game.users.filter(u => u.isGM && u.active).sort((a, b) => a.id.localeCompare(b.id));
+                if (activeGMs[0] && activeGMs[0].id !== game.user.id) return;
                 window._mvHandledCreatorReqs = window._mvHandledCreatorReqs || new Set();
                 if (payload.requestId && window._mvHandledCreatorReqs.has(payload.requestId)) return;
                 if (payload.requestId) window._mvHandledCreatorReqs.add(payload.requestId);
                 try {
-                    const newActor = await Actor.create(payload.actorData);
+                    const safeActorData = foundry.utils.deepClone(payload.actorData || {});
+                    safeActorData.ownership = { default: 0, ...(safeActorData.ownership || {}) };
+                    if (payload.userId) safeActorData.ownership[payload.userId] = 3;
+                    if (payload.selectedPlayerId) safeActorData.ownership[payload.selectedPlayerId] = 3;
+                    game.users.filter(u => u.isGM).forEach(gm => { safeActorData.ownership[gm.id] = 3; });
+
+                    const newActor = await Actor.create(safeActorData);
                     if (newActor && Array.isArray(payload.itemsToCreate) && payload.itemsToCreate.length > 0) {
                         await newActor.createEmbeddedDocuments("Item", payload.itemsToCreate);
                     }
@@ -678,6 +685,9 @@ Hooks.once('ready', async function() {
         }
 
         // >>> LÓGICA CLIENTE <<<
+        if (payload.type === "RAFFLE_SPIN_START" && payload.payload) {
+            playRaffleBroadcast(payload.payload);
+        }
         if (payload.type === "CREATOR_ACTOR_CREATED") Hooks.callAll("creatorActorCreated", payload);
         if (payload.type === "AUXILIAR_REFRESH") Hooks.callAll("auxiliarUpdate");
         if (payload.type === "COMMS_REFRESH") Hooks.callAll("commsUpdate");
@@ -1024,7 +1034,7 @@ window.MVUtils._requestAccess = function(onAuthorized) {
     }, { width: 280 }).render(true);
 };
 
-window.MVUtils._processSystemEntropy = function(poolD, poolHD, poolWD, actionName, token, isCombatOS = false) {
+window.MVUtils._processSystemEntropy = function(poolD, poolHD, poolWD, actionName, token, isCombatOS = false, rollMode = "publicroll") {
     window.MVUtils._requestAccess(() => {
         if (!token && game.user.character) token = game.user.character;
         let dice = [];
@@ -1060,7 +1070,7 @@ window.MVUtils._processSystemEntropy = function(poolD, poolHD, poolWD, actionNam
                 confirm: {
                     icon: '<i class="fas fa-check"></i>',
                     label: ".",
-                    callback: (html) => window.MVUtils._handleEntropySync(html, Number(poolHD) || 0, token, actionName, isCombatOS)
+                    callback: (html) => window.MVUtils._handleEntropySync(html, Number(poolHD) || 0, token, actionName, isCombatOS, rollMode)
                 }
             },
             default: "confirm"
@@ -1068,7 +1078,7 @@ window.MVUtils._processSystemEntropy = function(poolD, poolHD, poolWD, actionNam
     });
 };
 
-window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCombatOS) {
+window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCombatOS, rollMode = "publicroll") {
     let finalDice = [];
     for (let i = 0; i < pHD; i++) finalDice.push({ val: 10, type: 'hd' });
     html.find('.sys-data').each((i, el) => {
@@ -1115,7 +1125,28 @@ window.MVUtils._handleEntropySync = function(html, pHD, token, actionName, isCom
 
         if (looseDice.length > 0) chatHtml += `<div style="margin-top: 10px; font-size: 10px; color: #666; border-top: 1px dashed #333; padding-top: 5px;">Dados Soltos: ${looseDice.map(d => d.h).join(', ')}</div>`;
         chatHtml += `</div></div>`;
-        ChatMessage.create({ user: game.user.id, speaker: token ? ChatMessage.getSpeaker({ actor: token }) : ChatMessage.getSpeaker(), content: chatHtml });
+        const exactDice = finalDice.map(d => ({ type: d.type, val: Number(d.val) }));
+        const chatData = {
+            user: game.user.id,
+            speaker: token ? ChatMessage.getSpeaker({ actor: token }) : ChatMessage.getSpeaker(),
+            content: chatHtml,
+            flags: {
+                [MODULE_ID]: {
+                    mvOreMeta: {
+                        hdCount: exactDice.filter(d => d.type === 'hd').length,
+                        wdCount: exactDice.filter(d => d.type === 'wd').length,
+                        exactDice
+                    }
+                }
+            }
+        };
+        if (rollMode === "gmroll") {
+            chatData.whisper = ChatMessage.getWhisperRecipients("GM");
+        } else if (rollMode === "blindroll") {
+            chatData.whisper = ChatMessage.getWhisperRecipients("GM");
+            chatData.blind = true;
+        }
+        ChatMessage.create(chatData);
     } else {
         window.MVUtils._pendingCombatDice = finalDice.map(d => ({ val: d.val, type: d.type }));
     }
@@ -1187,6 +1218,37 @@ window.MVUtils._applyModuleSync = function(newItemId, exclusiveId, purchased, di
             game.user.setFlag('multiversus-rpg', 'playerData', myData);
         }
     }
+};
+
+window.MVUtils._selectRaffleTarget = function(participants, onChosen) {
+    if (!Array.isArray(participants) || participants.length === 0) return;
+    window.MVUtils._requestAccess(() => {
+        const opts = participants.map(p =>
+            `<option value="${p.userId}">${String(p.name || "").replace(/</g, "&lt;")} (${p.entries})</option>`
+        ).join("");
+        const content = `
+            <form style="padding:4px 0;">
+                <select id="mv-rf-target" style="width:100%; background:#111; color:#fff; border:1px solid #444; padding:6px;">
+                    ${opts}
+                </select>
+            </form>
+        `;
+        new Dialog({
+            title: ".",
+            content,
+            buttons: {
+                ok: {
+                    icon: '<i class="fas fa-check"></i>',
+                    label: ".",
+                    callback: (html) => {
+                        const targetId = html.find('#mv-rf-target').val();
+                        if (targetId && typeof onChosen === "function") onChosen(targetId);
+                    }
+                }
+            },
+            default: "ok"
+        }, { width: 300 }).render(true);
+    });
 };
 // -----------------------
 
