@@ -536,7 +536,12 @@ Hooks.once('ready', async function() {
         window.multiversusMacroHUD = new MacroScanner({ target: macroRoot, props: { actor: null } });
     }
 
-    // --- SOCKETS ---
+    // --- SOCKETS & BROADCAST DO SORTEIO ---
+    Hooks.on("mvRaffleBroadcast", (data) => {
+        if (data?.payload) {
+            playRaffleBroadcast({ ...data.payload, raffleId: data.id || data.payload.raffleId, startedAt: data.startedAt || data.payload.startedAt });
+        }
+    });
     game.socket.on(`module.${MODULE_ID}`, async (payload) => {
         if (payload?.type === "THEMES_UPDATED") {
             CustomThemeDB.syncAll();
@@ -544,6 +549,14 @@ Hooks.once('ready', async function() {
         
         // >>> LÓGICA GM <<<
         if (game.user.isGM) {
+            // 0. Atualização de Estoque da Loja (garante subtração e saída de VENDENDO quando zerar)
+            if (payload.type === "updateStock" && payload.itemId) {
+                const activeGMs = game.users.filter(u => u.isGM && u.active).sort((a, b) => a.id.localeCompare(b.id));
+                if (!activeGMs[0] || activeGMs[0].id === game.user.id) {
+                    await NexusStoreDB.decreaseStock(payload.itemId);
+                }
+            }
+
             if (payload.type === "COMBAT_ADD_PASSIVE" && (!game.users.activeGM || game.users.activeGM.id === game.user.id)) {
                 const activeCombat = game.combat;
                 if (activeCombat) {

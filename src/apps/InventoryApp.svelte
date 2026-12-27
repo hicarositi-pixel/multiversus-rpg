@@ -7,7 +7,7 @@
   import EquipmentPanel from './components/EquipmentPanel.svelte';
   import CraftingApp from '../../crafting/CraftingApp.svelte';
   import { CraftDB } from '../../crafting/CraftDB.js';
-  import { StoreDatabase } from '../classes/StoreDatabase.js';
+  import { StoreDatabase } from '../StoreDatabase.js';
 
   export let actor;
   export let isLeader; 

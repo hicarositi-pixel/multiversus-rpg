@@ -3,24 +3,25 @@ import { StoreDatabase } from './StoreDatabase.js';
 const MODULE_ID = "multiversus-rpg";
 
 export const StoreSocket = {
+    _initialized: false,
     init: () => {
-        // Remove listeners antigos para evitar duplicação se o módulo reiniciar
-        game.socket.off(`module.${MODULE_ID}`);
+        if (StoreSocket._initialized) return;
+        StoreSocket._initialized = true;
 
-        console.log("MacroStore | Socket Listener Iniciado.");
-
-        // Ouve pedidos
+        // Ouve pedidos sem remover listeners de outros sistemas do módulo
         game.socket.on(`module.${MODULE_ID}`, async (payload) => {
-            // Só o GM processa
-            if (!game.user.isGM) return;
-
-            console.log("MacroStore | Pedido recebido:", payload);
+            if (!game.user?.isGM || !payload) return;
+            const activeGMs = game.users.filter(u => u.isGM && u.active).sort((a, b) => a.id.localeCompare(b.id));
+            if (activeGMs[0] && activeGMs[0].id !== game.user.id) return;
 
             if (payload.type === "buyItem") {
                 await StoreDatabase.gmProcessBuy(payload.userId, payload.item);
             }
             if (payload.type === "activateItem") {
                 await StoreDatabase.gmProcessActivation(payload.userId, payload.uniqueId);
+            }
+            if (payload.type === "updateStock" && payload.itemId) {
+                await StoreDatabase.decreaseStock(payload.itemId);
             }
         });
     },

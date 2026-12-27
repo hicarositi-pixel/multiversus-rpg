@@ -641,7 +641,7 @@ export function initModulo2FerimentosAnatomia() {
         // ====================================================================
         // 6. INJEÇÃO NA ABA DE COMBATE
         // ====================================================================
-        function renderCombatOverlays(dash, actor) {
+        function renderCombatOverlays(dash, actor, forcePanel = false) {
             if (!dash || !actor) return;
             const canvas = dash.querySelector(".canvas-area");
             const sidebar = dash.querySelector(".sidebar");
@@ -749,7 +749,8 @@ export function initModulo2FerimentosAnatomia() {
 
             // Painel Tático 3 Abas na Sidebar
             let panel = sidebar.querySelector(".mv2-tac-panel");
-            if (panel && panel.contains(document.activeElement)) return;
+            const ae = document.activeElement;
+            if (panel && !forcePanel && panel.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/i.test(ae?.tagName || "")) return;
             const activeSubTab = panel?.dataset?.subtab || "wounds";
             if (!panel) {
                 panel = document.createElement("div");
@@ -796,15 +797,20 @@ export function initModulo2FerimentosAnatomia() {
                     <button type="button" class="mv2-btn active rect" id="t-n-save" style="width:100% !important;justify-content:center;">💾 Salvar Notas</button>
                 `;
             } else if (activeSubTab === "regen") {
+                const rgCfg = actor.getFlag(NS, "mvRegenCfg") || { hpHeal: 2, wHeal: 1, note: "" };
                 bodyHtml = `
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                        <label class="mv2-field-lbl">Cura HP (membro)<input type="number" id="t-rg-hp" value="2" min="0" max="50" /></label>
-                        <label class="mv2-field-lbl">Cura Ferimentos<input type="number" id="t-rg-w" value="1" min="0" max="50" /></label>
+                        <label class="mv2-field-lbl">Cura HP (membro)<input type="number" id="t-rg-hp" value="${Number(rgCfg.hpHeal ?? 2)}" min="0" max="50" /></label>
+                        <label class="mv2-field-lbl">Cura Ferimentos<input type="number" id="t-rg-w" value="${Number(rgCfg.wHeal ?? 1)}" min="0" max="50" /></label>
                     </div>
+                    <label class="mv2-field-lbl">Regra / Notas de Regen<input type="text" id="t-rg-note" value="${esc(rgCfg.note || "")}" placeholder="Ex: 2 HP/turno, regenera membros..." /></label>
                     <div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:rgba(0,0,0,0.4);border-radius:5px;">
                         ${limbs.map((l) => `<label style="display:flex;align-items:center;gap:3px;font-size:10px;cursor:pointer;"><input type="checkbox" class="t-rg-l" value="${esc(l.id)}" checked style="width:auto;" /> ${esc(l.name)}</label>`).join("")}
                     </div>
-                    <button type="button" class="mv2-btn heal rect" id="t-rg-go" style="width:100% !important;justify-content:center;">✨ Aplicar Regen</button>
+                    <div style="display:flex;gap:5px;">
+                        <button type="button" class="mv2-btn active rect" id="t-rg-save" style="flex:1;justify-content:center;">💾 Salvar</button>
+                        <button type="button" class="mv2-btn heal rect" id="t-rg-go" style="flex:1.4;justify-content:center;">✨ Aplicar Regen</button>
+                    </div>
                 `;
             }
 
@@ -818,7 +824,12 @@ export function initModulo2FerimentosAnatomia() {
             `;
 
             panel.querySelectorAll(".mv2-tac-tab").forEach((t) => {
-                t.onclick = () => { panel.dataset.subtab = t.dataset.st; renderCombatOverlays(dash, actor); };
+                t.onclick = (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    panel.dataset.subtab = t.dataset.st;
+                    renderCombatOverlays(dash, actor, true);
+                };
             });
 
             if (activeSubTab === "wounds") {
@@ -850,9 +861,19 @@ export function initModulo2FerimentosAnatomia() {
                     ui.notifications.info("✔ Anotações de combate salvas!");
                 };
             } else if (activeSubTab === "regen") {
+                const saveRegenCfg = async (notify = false) => {
+                    const hpHeal = Math.max(0, Number(panel.querySelector("#t-rg-hp")?.value) || 0);
+                    const wHeal = Math.max(0, Number(panel.querySelector("#t-rg-w")?.value) || 0);
+                    const note = String(panel.querySelector("#t-rg-note")?.value || "");
+                    await actor.setFlag(NS, "mvRegenCfg", { hpHeal, wHeal, note });
+                    if (notify) ui.notifications.info("💾 Valores de Regeneração salvos!");
+                    return { hpHeal, wHeal };
+                };
+                const saveBtn = panel.querySelector("#t-rg-save");
+                if (saveBtn) saveBtn.onclick = () => saveRegenCfg(true);
+
                 panel.querySelector("#t-rg-go").onclick = async () => {
-                    const hpHeal = Math.max(0, Number(panel.querySelector("#t-rg-hp").value) || 0);
-                    const wHeal = Math.max(0, Number(panel.querySelector("#t-rg-w").value) || 0);
+                    const { hpHeal, wHeal } = await saveRegenCfg(false);
                     const chosen = Array.from(panel.querySelectorAll(".t-rg-l:checked")).map((c) => c.value);
                     if (!chosen.length) return ui.notifications.warn("Selecione ao menos um membro.");
 
@@ -878,7 +899,7 @@ export function initModulo2FerimentosAnatomia() {
                         await actor.setFlag(NS, WOUNDS_FLAG, nextW);
                     }
                     ui.notifications.info(`✨ Regen aplicada (+${hpHeal} HP / -${wHeal} Gravidade)!`);
-                    renderCombatOverlays(dash, actor);
+                    renderCombatOverlays(dash, actor, true);
                 };
             }
         }

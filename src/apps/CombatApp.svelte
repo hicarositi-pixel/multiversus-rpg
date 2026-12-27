@@ -12,14 +12,52 @@
     let pgRevision = 0;
     $: warPotential = (pgRevision >= 0 && actor) ? calculateWarPotential(actor) : { totalPG: 0, talentsPG: 0, intrinsicPG: 0, statsPG: 0, skillsPG: 0, breakdown: [] };
 
+    function normalizeCombatForms(rawForms) {
+        if (!Array.isArray(rawForms) || rawForms.length === 0) return null;
+        return foundry.utils.deepClone(rawForms).map(f => ({
+            ...f,
+            limbs: (f.limbs || []).map(l => ({
+                ...l,
+                trauma: Array.isArray(l.trauma) ? l.trauma : [],
+                alt: l.alt || { lar: 0, har: 0, nonPhysicalDef: false }
+            }))
+        }));
+    }
+
     let pgHooks = [];
     onMount(() => {
         const bump = (doc) => { if (!doc?.parent || doc.parent.id === actor?.id || doc.id === actor?.id) pgRevision++; };
+        const onActorUpdated = (doc) => {
+            if (!doc || doc.id !== actor?.id) return;
+            pgRevision++;
+            // Sincroniza em tempo real Mana, Formas/Membros/Dano e Galeria quando qualquer usuário/GM altera a ficha
+            const freshMana = doc.getFlag(MODULE_ID, 'currWillpower');
+            if (freshMana !== undefined && freshMana !== localMana) {
+                localMana = Number(freshMana) || 0;
+            }
+            if (!draggingNode) {
+                const freshForms = normalizeCombatForms(doc.getFlag(MODULE_ID, 'combat_forms'));
+                if (freshForms) {
+                    combatForms = freshForms;
+                    if (activeFormId !== 'gallery' && !combatForms.some(f => f.id === activeFormId)) {
+                        activeFormId = combatForms[0]?.id || 'base';
+                    }
+                }
+            }
+            const freshGallery = doc.getFlag(MODULE_ID, 'gallery');
+            if (Array.isArray(freshGallery)) {
+                const ae = document.activeElement;
+                const editingGallery = ae && ae.closest?.('.gallery-area') && /^(INPUT|TEXTAREA)$/i.test(ae.tagName);
+                if (!editingGallery) {
+                    galleryItems = foundry.utils.deepClone(freshGallery);
+                }
+            }
+        };
         pgHooks = [
             ["createItem", Hooks.on("createItem", bump)],
             ["updateItem", Hooks.on("updateItem", bump)],
             ["deleteItem", Hooks.on("deleteItem", bump)],
-            ["updateActor", Hooks.on("updateActor", bump)]
+            ["updateActor", Hooks.on("updateActor", onActorUpdated)]
         ];
     });
     onDestroy(() => {
@@ -58,9 +96,9 @@
     // 2. ENERGIA NEXUS (MANA) COM REATIVIDADE INSTANTÂNEA
     // =========================================================
     
-    // Leitura segura e reativa das flags
-    $: flags = actor?.flags?.[MODULE_ID] || {};
-    $: system = actor?.system || {};
+    // Leitura segura e reativa das flags (recalcula sempre que pgRevision sobe no updateActor)
+    $: flags = (pgRevision >= 0 && actor?.flags?.[MODULE_ID]) ? { ...actor.flags[MODULE_ID] } : {};
+    $: system = (pgRevision >= 0 && actor?.system) ? { ...actor.system } : {};
 
     $: currentXP = flags.xp || 0; 
     $: gmMode = flags.gmOverride || false;

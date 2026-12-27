@@ -251,7 +251,7 @@
             } finally {
                 raffleSpinning = false;
             }
-        });
+        }, StoreDatabase.broadcastRaffleData);
     }
 
     // ESTADO: Adicionar Item ao Inventário
@@ -271,6 +271,14 @@
         sortOption = "newest";
     }
 
+    let adminVisibleLimit = 40;
+    $: if (searchQuery !== undefined || selectedFilterTag || selectedFilterRarity || selectedFilterStatus || sortOption || activeSection) {
+        adminVisibleLimit = 40;
+    }
+    $: currentSectionItems = activeSection === 'thematic'
+        ? filteredArchive.filter(i => i.system?.isThematic)
+        : (activeSection === 'archive' ? filteredArchive : filteredStore);
+    $: pagedSectionItems = currentSectionItems.slice(0, adminVisibleLimit);
     $: filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData);
     $: filteredStore = processList(storeItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData);
 
@@ -985,7 +993,7 @@ function refreshAllData() {
             </div>
 
             <div class="items-list custom-scroll">
-                {#each (activeSection === 'thematic' ? filteredArchive.filter(i => i.system?.isThematic) : (activeSection === 'archive' ? filteredArchive : filteredStore)) as item (item.id)}
+                {#each pagedSectionItems as item (item.id)}
                     {@const inStore = storeItems.some(s => s.id === item.id)}
                     <div class="db-row" class:is-store={inStore}>
                         <img src={item.img} alt="img" loading="lazy" />
@@ -1068,7 +1076,15 @@ function refreshAllData() {
                     </div>
                 {/each}
                 
-                {#if (activeSection === 'archive' && filteredArchive.length === 0) || (activeSection === 'manage' && filteredStore.length === 0) || (activeSection === 'thematic' && filteredArchive.filter(i => i.system?.isThematic).length === 0)}
+                {#if adminVisibleLimit < currentSectionItems.length}
+                    <div style="display:flex;justify-content:center;padding:10px 0;">
+                        <button type="button" class="sc-btn pick" on:click={() => adminVisibleLimit += 40}>
+                            CARREGAR MAIS ({pagedSectionItems.length} / {currentSectionItems.length})
+                        </button>
+                    </div>
+                {/if}
+                
+                {#if currentSectionItems.length === 0}
                     <div class="empty-state-msg">
                         <i class="fas fa-ghost"></i> Nenhum item encontrado com estes filtros.
                     </div>

@@ -9722,7 +9722,7 @@ function get_each_context_7$9(ctx, list, i) {
   child_ctx[225] = constants_0;
   return child_ctx;
 }
-function get_each_context_8$7(ctx, list, i) {
+function get_each_context_8$8(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[214] = list[i];
   const constants_0 = !/*activeOriginCustom*/
@@ -9733,12 +9733,12 @@ function get_each_context_8$7(ctx, list, i) {
   child_ctx[228] = constants_0;
   return child_ctx;
 }
-function get_each_context_9$6(ctx, list, i) {
+function get_each_context_9$7(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[231] = list[i];
   return child_ctx;
 }
-function get_each_context_10$5(ctx, list, i) {
+function get_each_context_10$6(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[209] = list[i];
   return child_ctx;
@@ -10884,7 +10884,7 @@ function create_each_block_12$2(ctx) {
     }
   };
 }
-function create_if_block_28$5(ctx) {
+function create_if_block_28$6(ctx) {
   let div3;
   let div2;
   let div0;
@@ -10921,7 +10921,7 @@ function create_if_block_28$5(ctx) {
   }
   let if_block1 = (
     /*exclusividades*/
-    ctx[31].length === 0 && create_if_block_29$4()
+    ctx[31].length === 0 && create_if_block_29$5()
   );
   return {
     c() {
@@ -11034,7 +11034,7 @@ function create_if_block_28$5(ctx) {
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_29$4();
+          if_block1 = create_if_block_29$5();
           if_block1.c();
           if_block1.m(div1, null);
         }
@@ -11249,7 +11249,7 @@ function create_if_block_32$3(ctx) {
     }
   };
 }
-function create_if_block_30$3(ctx) {
+function create_if_block_30$4(ctx) {
   let div;
   let div_transition;
   let current;
@@ -11257,7 +11257,7 @@ function create_if_block_30$3(ctx) {
     if (
       /*isGM*/
       ctx2[62]
-    ) return create_if_block_31$3;
+    ) return create_if_block_31$4;
     return create_else_block_3$e;
   }
   let current_block_type = select_block_type_1(ctx);
@@ -11334,7 +11334,7 @@ function create_else_block_3$e(ctx) {
     }
   };
 }
-function create_if_block_31$3(ctx) {
+function create_if_block_31$4(ctx) {
   let textarea;
   let textarea_value_value;
   let mounted;
@@ -11433,7 +11433,7 @@ function create_each_block_11$4(key_2, ctx) {
     ctx[32][
       /*exc*/
       ctx[236].id
-    ]) && create_if_block_30$3(ctx)
+    ]) && create_if_block_30$4(ctx)
   );
   return {
     key: key_2,
@@ -11530,7 +11530,7 @@ function create_each_block_11$4(key_2, ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_30$3(ctx);
+          if_block2 = create_if_block_30$4(ctx);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(div2, null);
@@ -11555,7 +11555,7 @@ function create_each_block_11$4(key_2, ctx) {
     }
   };
 }
-function create_if_block_29$4(ctx) {
+function create_if_block_29$5(ctx) {
   let div;
   return {
     c() {
@@ -11576,7 +11576,7 @@ function create_if_block_29$4(ctx) {
     }
   };
 }
-function create_if_block_27$5(ctx) {
+function create_if_block_27$6(ctx) {
   let div3;
   let div2;
   let div0;
@@ -11596,7 +11596,7 @@ function create_if_block_27$5(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_9.length; i += 1) {
-    each_blocks[i] = create_each_block_9$6(get_each_context_9$6(ctx, each_value_9, i));
+    each_blocks[i] = create_each_block_9$7(get_each_context_9$7(ctx, each_value_9, i));
   }
   return {
     c() {
@@ -11674,11 +11674,11 @@ function create_if_block_27$5(ctx) {
         );
         let i;
         for (i = 0; i < each_value_9.length; i += 1) {
-          const child_ctx = get_each_context_9$6(ctx2, each_value_9, i);
+          const child_ctx = get_each_context_9$7(ctx2, each_value_9, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_9$6(child_ctx);
+            each_blocks[i] = create_each_block_9$7(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div1, null);
           }
@@ -11730,7 +11730,7 @@ function create_if_block_27$5(ctx) {
     }
   };
 }
-function create_each_block_10$5(ctx) {
+function create_each_block_10$6(ctx) {
   let button;
   let t0_value = (
     /*item*/
@@ -11780,7 +11780,7 @@ function create_each_block_10$5(ctx) {
     }
   };
 }
-function create_each_block_9$6(ctx) {
+function create_each_block_9$7(ctx) {
   let div;
   let t0_value = (
     /*group*/
@@ -11795,7 +11795,7 @@ function create_each_block_9$6(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_10.length; i += 1) {
-    each_blocks[i] = create_each_block_10$5(get_each_context_10$5(ctx, each_value_10, i));
+    each_blocks[i] = create_each_block_10$6(get_each_context_10$6(ctx, each_value_10, i));
   }
   return {
     c() {
@@ -11836,11 +11836,11 @@ function create_each_block_9$6(ctx) {
         );
         let i;
         for (i = 0; i < each_value_10.length; i += 1) {
-          const child_ctx = get_each_context_10$5(ctx2, each_value_10, i);
+          const child_ctx = get_each_context_10$6(ctx2, each_value_10, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_10$5(child_ctx);
+            each_blocks[i] = create_each_block_10$6(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(each_1_anchor.parentNode, each_1_anchor);
           }
@@ -11861,7 +11861,7 @@ function create_each_block_9$6(ctx) {
     }
   };
 }
-function create_if_block_22$7(ctx) {
+function create_if_block_22$8(ctx) {
   let div7;
   let div6;
   let div0;
@@ -11922,15 +11922,15 @@ function create_if_block_22$7(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_8.length; i += 1) {
-    each_blocks[i] = create_each_block_8$7(get_each_context_8$7(ctx, each_value_8, i));
+    each_blocks[i] = create_each_block_8$8(get_each_context_8$8(ctx, each_value_8, i));
   }
   let if_block0 = (!/*originData*/
   ctx[9].traits || /*originData*/
-  ctx[9].traits.length === 0) && create_if_block_25$6();
+  ctx[9].traits.length === 0) && create_if_block_25$7();
   let if_block1 = (
     /*originData*/
     ctx[9].enhancements && /*originData*/
-    ctx[9].enhancements.length > 0 && create_if_block_23$7(ctx)
+    ctx[9].enhancements.length > 0 && create_if_block_23$8(ctx)
   );
   return {
     c() {
@@ -12111,11 +12111,11 @@ function create_if_block_22$7(ctx) {
         );
         let i;
         for (i = 0; i < each_value_8.length; i += 1) {
-          const child_ctx = get_each_context_8$7(ctx2, each_value_8, i);
+          const child_ctx = get_each_context_8$8(ctx2, each_value_8, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_8$7(child_ctx);
+            each_blocks[i] = create_each_block_8$8(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div3, t17);
           }
@@ -12130,7 +12130,7 @@ function create_if_block_22$7(ctx) {
       ctx2[9].traits.length === 0) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_25$6();
+          if_block0 = create_if_block_25$7();
           if_block0.c();
           if_block0.m(div3, null);
         }
@@ -12146,7 +12146,7 @@ function create_if_block_22$7(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_23$7(ctx2);
+          if_block1 = create_if_block_23$8(ctx2);
           if_block1.c();
           if_block1.m(div5, null);
         }
@@ -12219,7 +12219,7 @@ function create_else_block_2$n(ctx) {
     }
   };
 }
-function create_if_block_26$5(ctx) {
+function create_if_block_26$6(ctx) {
   let i;
   let t_1;
   return {
@@ -12240,7 +12240,7 @@ function create_if_block_26$5(ctx) {
     }
   };
 }
-function create_each_block_8$7(ctx) {
+function create_each_block_8$8(ctx) {
   let div1;
   let div0;
   let strong;
@@ -12264,7 +12264,7 @@ function create_each_block_8$7(ctx) {
     if (
       /*isActive*/
       ctx2[228]
-    ) return create_if_block_26$5;
+    ) return create_if_block_26$6;
     return create_else_block_2$n;
   }
   let current_block_type = select_block_type_2(ctx);
@@ -12445,7 +12445,7 @@ function create_each_block_8$7(ctx) {
     }
   };
 }
-function create_if_block_25$6(ctx) {
+function create_if_block_25$7(ctx) {
   let div;
   return {
     c() {
@@ -12465,7 +12465,7 @@ function create_if_block_25$6(ctx) {
     }
   };
 }
-function create_if_block_23$7(ctx) {
+function create_if_block_23$8(ctx) {
   let div2;
   let div0;
   let span0;
@@ -12600,7 +12600,7 @@ function create_else_block_1$B(ctx) {
     }
   };
 }
-function create_if_block_24$6(ctx) {
+function create_if_block_24$7(ctx) {
   let i;
   let t_1;
   return {
@@ -12653,7 +12653,7 @@ function create_each_block_7$9(ctx) {
     if (
       /*isEnhActive*/
       ctx2[225]
-    ) return create_if_block_24$6;
+    ) return create_if_block_24$7;
     return create_else_block_1$B;
   }
   let current_block_type = select_block_type_3(ctx);
@@ -15755,16 +15755,16 @@ function create_fragment$1e(ctx) {
   );
   let if_block2 = (
     /*showExclusividades*/
-    ctx[30] && create_if_block_28$5(ctx)
+    ctx[30] && create_if_block_28$6(ctx)
   );
   let if_block3 = (
     /*showExcPicker*/
-    ctx[33] && create_if_block_27$5(ctx)
+    ctx[33] && create_if_block_27$6(ctx)
   );
   let if_block4 = (
     /*showOriginAbilitiesManager*/
     ctx[38] && /*isGM*/
-    ctx[62] && create_if_block_22$7(ctx)
+    ctx[62] && create_if_block_22$8(ctx)
   );
   let if_block5 = (
     /*activePopup*/
@@ -16960,7 +16960,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_28$5(ctx2);
+          if_block2 = create_if_block_28$6(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(div58, t2);
@@ -16983,7 +16983,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block3, 1);
           }
         } else {
-          if_block3 = create_if_block_27$5(ctx2);
+          if_block3 = create_if_block_27$6(ctx2);
           if_block3.c();
           transition_in(if_block3, 1);
           if_block3.m(div58, t3);
@@ -17007,7 +17007,7 @@ function create_fragment$1e(ctx) {
             transition_in(if_block4, 1);
           }
         } else {
-          if_block4 = create_if_block_22$7(ctx2);
+          if_block4 = create_if_block_22$8(ctx2);
           if_block4.c();
           transition_in(if_block4, 1);
           if_block4.m(div58, t4);
@@ -22185,6 +22185,236 @@ const THEME_DB$1 = {
     `
   }
 };
+const GLOBAL_UI_THEMES = {
+  terminal: {
+    label: "TERMINAL_OS",
+    icon: "fa-terminal",
+    desc: "Interface clássica de terminal verde do Multiversus.",
+    primary: "#00ff41",
+    secondary: "#00bfff",
+    bg: "#040806",
+    bgGrad: "radial-gradient(circle at center, #082012 0%, #020503 85%)",
+    panel: "rgba(6, 16, 10, 0.72)",
+    text: "#e2ffe8",
+    fontHead: "'Share Tech Mono', monospace",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "6px",
+    borderW: "2px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  chamas: {
+    label: "PROTOCOLO_INFERNO",
+    icon: "fa-fire-alt",
+    desc: "Chamas incandescentes e aço superaquecido.",
+    primary: "#ff5a1f",
+    secondary: "#ffcc00",
+    bg: "#0d0401",
+    bgGrad: "radial-gradient(circle at center, #2b0d03 0%, #080200 85%)",
+    panel: "rgba(22, 8, 3, 0.74)",
+    text: "#ffe4d1",
+    fontHead: "'Syncopate', sans-serif",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "6px",
+    borderW: "2px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  blue_magic: {
+    label: "BLUE_MAGIC",
+    icon: "fa-hat-wizard",
+    desc: "Arcanismo celeste em azul safira e ciano.",
+    primary: "#00e5ff",
+    secondary: "#3b82f6",
+    bg: "#020817",
+    bgGrad: "radial-gradient(circle at center, #061c3d 0%, #01040c 85%)",
+    panel: "rgba(5, 16, 36, 0.74)",
+    text: "#d8f8ff",
+    fontHead: "'Cinzel', serif",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "8px",
+    borderW: "1.5px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  lobby: {
+    label: "LOBBY_TECH",
+    icon: "fa-microchip",
+    desc: "Cyberpunk limpo em neon ciano e violeta.",
+    primary: "#00f3ff",
+    secondary: "#9d4edd",
+    bg: "#06060d",
+    bgGrad: "radial-gradient(circle at center, #120c2b 0%, #030308 85%)",
+    panel: "rgba(10, 12, 26, 0.74)",
+    text: "#dcfaff",
+    fontHead: "'Rajdhani', sans-serif",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "4px",
+    borderW: "1.5px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  antimatter: {
+    label: "ANTI-MATÉRIA",
+    icon: "fa-atom",
+    desc: "Ressonância quântica em magenta e púrpura abissal.",
+    primary: "#c026d3",
+    secondary: "#7c3aed",
+    bg: "#06020a",
+    bgGrad: "radial-gradient(circle at center, #260636 0%, #030105 85%)",
+    panel: "rgba(18, 6, 28, 0.76)",
+    text: "#f3e8ff",
+    fontHead: "'Orbitron', sans-serif",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "8px",
+    borderW: "1.5px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  heroking: {
+    label: "HERO KING",
+    icon: "fa-crown",
+    desc: "Majestade dourada e escarlate imperial.",
+    primary: "#fbbf24",
+    secondary: "#ef4444",
+    bg: "#0d0303",
+    bgGrad: "radial-gradient(circle at center, #2b1305 0%, #090202 85%)",
+    panel: "rgba(24, 9, 6, 0.76)",
+    text: "#fef3c7",
+    fontHead: "'Cinzel', serif",
+    fontBody: "'Rajdhani', sans-serif",
+    radius: "4px",
+    borderW: "2px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  novoimortal: {
+    label: "O NOVO IMORTAL",
+    icon: "fa-dragon",
+    desc: "Dualidade de ciano elétrico e carmesim.",
+    primary: "#00d4ff",
+    secondary: "#ff4d2e",
+    bg: "#03070d",
+    bgGrad: "radial-gradient(circle at center, #081e30 0%, #020408 85%)",
+    panel: "rgba(8, 16, 26, 0.74)",
+    text: "#f0f9ff",
+    fontHead: "'Cinzel', serif",
+    fontBody: "'Rajdhani', sans-serif",
+    radius: "6px",
+    borderW: "1.5px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  stp: {
+    label: "Só o Tempo Dirá",
+    icon: "fa-wine-glass-alt",
+    desc: "Elegância gótica em vinho carmesim e ouro envelhecido.",
+    primary: "#dc143c",
+    secondary: "#d4af37",
+    bg: "#090103",
+    bgGrad: "radial-gradient(circle at center, #2b040c 0%, #050001 85%)",
+    panel: "rgba(22, 4, 9, 0.76)",
+    text: "#f3e2e5",
+    fontHead: "'Cinzel', Georgia, serif",
+    fontBody: "'Cormorant Garamond', Georgia, serif",
+    radius: "6px",
+    borderW: "2px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  hueco_mundo: {
+    label: "Hollow",
+    icon: "fa-skull",
+    desc: "Contraste monocromático espectral e violeta.",
+    primary: "#f8fafc",
+    secondary: "#9333ea",
+    bg: "#05040a",
+    bgGrad: "radial-gradient(circle at center, #1d0c2e 0%, #030206 85%)",
+    panel: "rgba(14, 10, 24, 0.76)",
+    text: "#f1f5f9",
+    fontHead: "'Syncopate', sans-serif",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "3px",
+    borderW: "2px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  seis_olhos: {
+    label: "Infinito",
+    icon: "fa-eye",
+    desc: "Convergência do Azul e Vermelho do Infinito.",
+    primary: "#00d4ff",
+    secondary: "#ff1e42",
+    bg: "#04040b",
+    bgGrad: "radial-gradient(circle at 35% 35%, rgba(0,212,255,0.18) 0%, transparent 50%), radial-gradient(circle at 70% 65%, rgba(255,30,66,0.16) 0%, transparent 50%), #04040b",
+    panel: "rgba(8, 10, 24, 0.74)",
+    text: "#f0f9ff",
+    fontHead: "'Orbitron', sans-serif",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "6px",
+    borderW: "2px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  gameplay: {
+    label: "ARCADE",
+    icon: "fa-gamepad",
+    desc: "Retrô 16-bit / Fliperama CRT em verde neon e amarelo.",
+    primary: "#39ff14",
+    secondary: "#facc15",
+    bg: "#101522",
+    bgGrad: "radial-gradient(circle at center, #1b2542 0%, #090c14 85%)",
+    panel: "rgba(20, 26, 43, 0.78)",
+    text: "#f8fafc",
+    fontHead: "'Press Start 2P', monospace",
+    fontBody: "'VT323', monospace",
+    radius: "2px",
+    borderW: "3px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  },
+  vazio: {
+    label: "Vazio",
+    icon: "fa-ghost",
+    desc: "Abismo silencioso em prata pálida e azul-ardósia.",
+    primary: "#f1f5f9",
+    secondary: "#8ea4c8",
+    bg: "#06070c",
+    bgGrad: "radial-gradient(circle at 50% 20%, rgba(241,245,249,0.12) 0%, transparent 45%), radial-gradient(circle at center, #101422 0%, #020305 85%)",
+    panel: "rgba(11, 14, 22, 0.78)",
+    text: "#e2e8f0",
+    fontHead: "'Cinzel', Georgia, serif",
+    fontBody: "'Cormorant Garamond', Georgia, serif",
+    radius: "4px",
+    borderW: "1.5px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  }
+};
 function loadPowerThemes(forceReload = false) {
   const styleId = "multiversus-power-themes-style";
   const existing = document.getElementById(styleId);
@@ -22231,6 +22461,7 @@ const TIER_ORDER = ["cobre", "prata", "ouro", "diamante", "gambiarrite"];
 const DEFAULT_FREE_SHEET_THEMES = ["terminal", "chamas", "blue_magic", "lobby"];
 const BUILTIN_SHEET_SNAPSHOT = {};
 const BUILTIN_TALENT_SNAPSHOT = {};
+const BUILTIN_GLOBAL_UI_SNAPSHOT = {};
 function cloneDeep(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
@@ -22256,6 +22487,20 @@ function captureSnapshotsOnce() {
         minPassTier: v.minPassTier || "cobre",
         allowedUsers: Array.isArray(v.allowedUsers) ? v.allowedUsers : [],
         hideWhenLocked: Boolean(v.hideWhenLocked),
+        isBuiltin: true
+      });
+    }
+  }
+  if (Object.keys(BUILTIN_GLOBAL_UI_SNAPSHOT).length === 0) {
+    for (const [k, v] of Object.entries(GLOBAL_UI_THEMES)) {
+      BUILTIN_GLOBAL_UI_SNAPSHOT[k] = cloneDeep({
+        ...v,
+        key: k,
+        icon: v.icon || "fa-palette",
+        minPassTier: v.minPassTier || "cobre",
+        allowedUsers: Array.isArray(v.allowedUsers) ? v.allowedUsers : [],
+        hideWhenLocked: Boolean(v.hideWhenLocked),
+        extraCSS: v.extraCSS || "",
         isBuiltin: true
       });
     }
@@ -22668,10 +22913,22 @@ const CustomThemeDB = {
         }
       });
     }
+    if (!game.settings.settings.has(`${MODULE_ID$I}.customGlobalUiThemes`)) {
+      game.settings.register(MODULE_ID$I, "customGlobalUiThemes", {
+        name: "Temas Gerais de Interface Customizados e Editados",
+        scope: "world",
+        config: false,
+        type: Object,
+        default: {},
+        onChange: () => {
+          CustomThemeDB.syncAll();
+        }
+      });
+    }
     CustomThemeDB.syncAll();
   },
   syncAll() {
-    var _a, _b, _c, _d, _e;
+    var _a, _b, _c, _d, _e, _f;
     captureSnapshotsOnce();
     let savedSheets = {};
     try {
@@ -22729,12 +22986,50 @@ ${modCSS}`;
       entry.isBuiltin = false;
       THEME_DB$1[k] = entry;
     }
+    let savedGlobalUi = {};
+    try {
+      savedGlobalUi = ((_e = game.settings) == null ? void 0 : _e.get(MODULE_ID$I, "customGlobalUiThemes")) || {};
+    } catch (e) {
+      savedGlobalUi = {};
+    }
+    for (const k of Object.keys(GLOBAL_UI_THEMES)) {
+      delete GLOBAL_UI_THEMES[k];
+    }
+    for (const [k, baseTheme] of Object.entries(BUILTIN_GLOBAL_UI_SNAPSHOT)) {
+      const override = savedGlobalUi[k];
+      if (override && override._deleted) continue;
+      const merged = override ? { ...cloneDeep(baseTheme), ...cloneDeep(override), key: k, isBuiltin: true } : { ...cloneDeep(baseTheme), key: k };
+      GLOBAL_UI_THEMES[k] = merged;
+    }
+    for (const [k, customTheme] of Object.entries(savedGlobalUi)) {
+      if (BUILTIN_GLOBAL_UI_SNAPSHOT[k] || (customTheme == null ? void 0 : customTheme._deleted)) continue;
+      const entry = cloneDeep(customTheme);
+      entry.key = k;
+      entry.isBuiltin = false;
+      GLOBAL_UI_THEMES[k] = entry;
+    }
     if (typeof document !== "undefined") {
       loadPowerThemes(true);
-      const currentKey = (_e = ThemeEngine.getLastAppliedKey) == null ? void 0 : _e.call(ThemeEngine);
+      const currentKey = (_f = ThemeEngine.getLastAppliedKey) == null ? void 0 : _f.call(ThemeEngine);
       if (currentKey && SHEET_THEMES[currentKey]) {
         ThemeEngine.apply(currentKey, SHEET_THEMES[currentKey], true);
       }
+      let globalStyleEl = document.getElementById("mv-custom-global-ui-themes-css");
+      if (!globalStyleEl) {
+        globalStyleEl = document.createElement("style");
+        globalStyleEl.id = "mv-custom-global-ui-themes-css";
+        document.head.appendChild(globalStyleEl);
+      }
+      let combinedGlobalCss = "";
+      for (const [k, gt] of Object.entries(GLOBAL_UI_THEMES)) {
+        const raw = String((gt == null ? void 0 : gt.extraCSS) || "").trim();
+        if (!raw) continue;
+        combinedGlobalCss += `
+/* GLOBAL UI: ${k} */
+${raw.replace(/&/g, `body[data-mv-ui-theme="${k}"]`)}
+`;
+      }
+      globalStyleEl.textContent = combinedGlobalCss;
     }
     if (typeof Hooks !== "undefined") {
       Hooks.callAll("nexusThemesUpdated");
@@ -22748,6 +23043,10 @@ ${modCSS}`;
     CustomThemeDB.syncAll();
     return THEME_DB$1;
   },
+  getGlobalUiThemes() {
+    CustomThemeDB.syncAll();
+    return GLOBAL_UI_THEMES;
+  },
   isBuiltinSheetTheme(key) {
     captureSnapshotsOnce();
     return Boolean(BUILTIN_SHEET_SNAPSHOT[key]);
@@ -22755,6 +23054,14 @@ ${modCSS}`;
   isBuiltinTalentTheme(key) {
     captureSnapshotsOnce();
     return Boolean(BUILTIN_TALENT_SNAPSHOT[key]);
+  },
+  isBuiltinGlobalUiTheme(key) {
+    captureSnapshotsOnce();
+    return Boolean(BUILTIN_GLOBAL_UI_SNAPSHOT[key]);
+  },
+  getBuiltinGlobalUiDefault(key) {
+    captureSnapshotsOnce();
+    return BUILTIN_GLOBAL_UI_SNAPSHOT[key] ? cloneDeep(BUILTIN_GLOBAL_UI_SNAPSHOT[key]) : null;
   },
   getBuiltinSheetDefault(key) {
     captureSnapshotsOnce();
@@ -22810,6 +23117,28 @@ ${modCSS}`;
     const currentSaved = cloneDeep(game.settings.get(MODULE_ID$I, "customTalentThemes") || {});
     delete currentSaved[key];
     await game.settings.set(MODULE_ID$I, "customTalentThemes", currentSaved);
+    CustomThemeDB.syncAll();
+    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$I}`, { type: "THEMES_UPDATED" });
+  },
+  async saveGlobalUiTheme(key, themeData) {
+    var _a;
+    if (!game.user.isGM) return;
+    const cleanKey = key.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+    if (!cleanKey) return;
+    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$I, "customGlobalUiThemes") || {});
+    const dataToSave = cloneDeep(themeData);
+    dataToSave.key = cleanKey;
+    currentSaved[cleanKey] = dataToSave;
+    await game.settings.set(MODULE_ID$I, "customGlobalUiThemes", currentSaved);
+    CustomThemeDB.syncAll();
+    (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$I}`, { type: "THEMES_UPDATED" });
+  },
+  async resetOrDeleteGlobalUiTheme(key) {
+    var _a;
+    if (!game.user.isGM) return;
+    const currentSaved = cloneDeep(game.settings.get(MODULE_ID$I, "customGlobalUiThemes") || {});
+    delete currentSaved[key];
+    await game.settings.set(MODULE_ID$I, "customGlobalUiThemes", currentSaved);
     CustomThemeDB.syncAll();
     (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$I}`, { type: "THEMES_UPDATED" });
   },
@@ -28177,6 +28506,17 @@ function create_fragment$1c(ctx) {
   };
 }
 const MODULE_ID$G = "multiversus-rpg";
+function normalizeCombatForms(rawForms) {
+  if (!Array.isArray(rawForms) || rawForms.length === 0) return null;
+  return foundry.utils.deepClone(rawForms).map((f) => ({
+    ...f,
+    limbs: (f.limbs || []).map((l) => ({
+      ...l,
+      trauma: Array.isArray(l.trauma) ? l.trauma : [],
+      alt: l.alt || { lar: 0, har: 0, nonPhysicalDef: false }
+    }))
+  }));
+}
 function ensureSetting(key, defaultVal, type = Object) {
   if (!game.settings.settings.has(`${MODULE_ID$G}.${key}`)) {
     game.settings.register(MODULE_ID$G, key, {
@@ -28217,11 +28557,37 @@ function instance$1c($$self, $$props, $$invalidate) {
     const bump = (doc) => {
       if (!(doc == null ? void 0 : doc.parent) || doc.parent.id === (actor == null ? void 0 : actor.id) || doc.id === (actor == null ? void 0 : actor.id)) $$invalidate(53, pgRevision++, pgRevision);
     };
+    const onActorUpdated = (doc) => {
+      var _a, _b;
+      if (!doc || doc.id !== (actor == null ? void 0 : actor.id)) return;
+      $$invalidate(53, pgRevision++, pgRevision);
+      const freshMana = doc.getFlag(MODULE_ID$G, "currWillpower");
+      if (freshMana !== void 0 && freshMana !== localMana) {
+        $$invalidate(1, localMana = Number(freshMana) || 0);
+      }
+      if (!draggingNode) {
+        const freshForms = normalizeCombatForms(doc.getFlag(MODULE_ID$G, "combat_forms"));
+        if (freshForms) {
+          $$invalidate(3, combatForms = freshForms);
+          if (activeFormId !== "gallery" && !combatForms.some((f) => f.id === activeFormId)) {
+            $$invalidate(2, activeFormId = ((_a = combatForms[0]) == null ? void 0 : _a.id) || "base");
+          }
+        }
+      }
+      const freshGallery = doc.getFlag(MODULE_ID$G, "gallery");
+      if (Array.isArray(freshGallery)) {
+        const ae = document.activeElement;
+        const editingGallery = ae && ((_b = ae.closest) == null ? void 0 : _b.call(ae, ".gallery-area")) && /^(INPUT|TEXTAREA)$/i.test(ae.tagName);
+        if (!editingGallery) {
+          $$invalidate(9, galleryItems = foundry.utils.deepClone(freshGallery));
+        }
+      }
+    };
     pgHooks = [
       ["createItem", Hooks.on("createItem", bump)],
       ["updateItem", Hooks.on("updateItem", bump)],
       ["deleteItem", Hooks.on("deleteItem", bump)],
-      ["updateActor", Hooks.on("updateActor", bump)]
+      ["updateActor", Hooks.on("updateActor", onActorUpdated)]
     ];
   });
   onDestroy(() => {
@@ -28788,7 +29154,7 @@ function instance$1c($$self, $$props, $$invalidate) {
   const click_handler_18 = () => updateMana(-1);
   function input_input_handler_1() {
     localMana = to_number(this.value);
-    $$invalidate(1, localMana), $$invalidate(6, maxWillpower), $$invalidate(55, flags), $$invalidate(59, statCharm), $$invalidate(58, statCommand), $$invalidate(57, boughtBaseWill), $$invalidate(56, activeLevel), $$invalidate(52, actor), $$invalidate(60, system), $$invalidate(63, gmMode), $$invalidate(62, customXP), $$invalidate(61, currentXP), $$invalidate(64, customPoints);
+    $$invalidate(1, localMana), $$invalidate(6, maxWillpower), $$invalidate(55, flags), $$invalidate(59, statCharm), $$invalidate(58, statCommand), $$invalidate(57, boughtBaseWill), $$invalidate(56, activeLevel), $$invalidate(53, pgRevision), $$invalidate(52, actor), $$invalidate(60, system), $$invalidate(63, gmMode), $$invalidate(62, customXP), $$invalidate(61, currentXP), $$invalidate(64, customPoints);
   }
   const click_handler_19 = () => updateMana(1);
   function input0_input_handler_1() {
@@ -28902,13 +29268,13 @@ function instance$1c($$self, $$props, $$invalidate) {
     1) {
       $$invalidate(27, theme = (CombatThemes == null ? void 0 : CombatThemes[currentThemeKey]) || (CombatThemes == null ? void 0 : CombatThemes["nexus"]) || fallbackTheme);
     }
-    if ($$self.$$.dirty[1] & /*actor*/
-    2097152) {
-      $$invalidate(55, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$G]) || {});
+    if ($$self.$$.dirty[1] & /*pgRevision, actor*/
+    6291456) {
+      $$invalidate(55, flags = pgRevision >= 0 && ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$G]) ? { ...actor.flags[MODULE_ID$G] } : {});
     }
-    if ($$self.$$.dirty[1] & /*actor*/
-    2097152) {
-      $$invalidate(60, system = (actor == null ? void 0 : actor.system) || {});
+    if ($$self.$$.dirty[1] & /*pgRevision, actor*/
+    6291456) {
+      $$invalidate(60, system = pgRevision >= 0 && (actor == null ? void 0 : actor.system) ? { ...actor.system } : {});
     }
     if ($$self.$$.dirty[1] & /*flags*/
     16777216) {
@@ -48051,7 +48417,8 @@ const KEYS = {
   SEASON: "battlePassSeason",
   THEMATIC: "thematicStoreData",
   // <--- NOVA CHAVE
-  SHOWCASE: "storeShowcaseItem"
+  SHOWCASE: "storeShowcaseItem",
+  RAFFLE: "activeRaffleBroadcast"
 };
 const StoreDatabase$1 = {
   // --- INICIALIZAÇÃO PADRÃO ---
@@ -48069,8 +48436,9 @@ const StoreDatabase$1 = {
           config: false,
           type: Object,
           default: defaultVal,
-          onChange: () => {
+          onChange: (val) => {
             if (key === KEYS.SEASON) Hooks.callAll("passSystemUpdate");
+            else if (key === KEYS.RAFFLE) Hooks.callAll("mvRaffleBroadcast", val);
             else Hooks.callAll("storeUpdate");
           }
         });
@@ -48081,6 +48449,7 @@ const StoreDatabase$1 = {
     register(KEYS.SEASON, { status: "closed", startDate: null, endDate: null, name: "Temporada 1", rewardsMap: [] });
     register(KEYS.THEMATIC, { isActive: false, closeDate: null });
     register(KEYS.SHOWCASE, { item: null, updatedAt: null, updatedBy: "" });
+    register(KEYS.RAFFLE, { id: null, startedAt: 0, payload: null });
   },
   _safeGet: (key) => {
     try {
@@ -48124,6 +48493,15 @@ const StoreDatabase$1 = {
       updatedBy: ""
     });
     Hooks.callAll("storeUpdate");
+  },
+  broadcastRaffleData: async (payload) => {
+    var _a;
+    if (!((_a = game.user) == null ? void 0 : _a.isGM) || !payload) return;
+    await StoreDatabase$1._safeSet(KEYS.RAFFLE, {
+      id: payload.raffleId || foundry.utils.randomID(),
+      startedAt: Date.now(),
+      payload: JSON.parse(JSON.stringify(payload))
+    });
   },
   getPlayerData: (userId) => {
     const user = game.users.get(userId);
@@ -48341,6 +48719,7 @@ const StoreDatabase$1 = {
     await StoreDatabase$1._safeSet(KEYS.STORE, store);
   },
   buyItemLocal: async (itemToBuy) => {
+    var _a;
     const user = game.user;
     let userData = StoreDatabase$1.getPlayerData(user.id);
     if (userData.coins < itemToBuy.price) {
@@ -48357,8 +48736,13 @@ const StoreDatabase$1 = {
     if (!userData.items) userData.items = [];
     userData.items.push(newItem);
     await user.setFlag(MODULE_ID$C, "playerData", userData);
-    if (itemToBuy.system.stock !== -1) {
-      game.socket.emit(`module.${MODULE_ID$C}`, { type: "updateStock", itemId: itemToBuy.id });
+    const curStock = Number(((_a = itemToBuy.system) == null ? void 0 : _a.stock) ?? -1);
+    if (curStock > 0) {
+      if (game.user.isGM) {
+        await StoreDatabase$1.decreaseStock(itemToBuy.id);
+      } else {
+        game.socket.emit(`module.${MODULE_ID$C}`, { type: "updateStock", itemId: itemToBuy.id });
+      }
     }
     Hooks.callAll("nexusTransaction", user, itemToBuy);
     return { success: true, msg: `Adquirido: ${itemToBuy.name}` };
@@ -48376,8 +48760,13 @@ const StoreDatabase$1 = {
     }
     userData.coins -= eItem.price;
     eItem.purchased = true;
-    if (((_a = eItem.system) == null ? void 0 : _a.stock) !== -1) {
-      game.socket.emit(`module.${MODULE_ID$C}`, { type: "updateStock", itemId: eItem.id });
+    const exclStock = Number(((_a = eItem.system) == null ? void 0 : _a.stock) ?? -1);
+    if (exclStock > 0) {
+      if (game.user.isGM) {
+        await StoreDatabase$1.decreaseStock(eItem.id);
+      } else {
+        game.socket.emit(`module.${MODULE_ID$C}`, { type: "updateStock", itemId: eItem.id });
+      }
     }
     const newItem = {
       ...eItem,
@@ -48468,19 +48857,36 @@ const StoreDatabase$1 = {
     }
   },
   decreaseStock: async (itemId) => {
-    if (!game.user.isGM) return;
-    let archive = StoreDatabase$1.getArchive();
-    let store = StoreDatabase$1.getStore();
+    var _a;
+    if (!((_a = game.user) == null ? void 0 : _a.isGM)) return;
+    let archive = foundry.utils.deepClone(StoreDatabase$1.getArchive() || []);
+    let store = foundry.utils.deepClone(StoreDatabase$1.getStore() || []);
     let mudouAlgo = false;
-    const sIdx = store.findIndex((i) => i.id === itemId);
-    if (sIdx >= 0 && store[sIdx].system.stock > 0) {
-      store[sIdx].system.stock -= 1;
-      mudouAlgo = true;
-    }
+    let zerouEstoque = false;
     const aIdx = archive.findIndex((i) => i.id === itemId);
-    if (aIdx >= 0 && archive[aIdx].system.stock > 0) {
-      archive[aIdx].system.stock -= 1;
-      mudouAlgo = true;
+    if (aIdx >= 0) {
+      archive[aIdx].system = archive[aIdx].system || {};
+      const aStock = Number(archive[aIdx].system.stock ?? -1);
+      if (aStock > 0) {
+        archive[aIdx].system.stock = Math.max(0, aStock - 1);
+        mudouAlgo = true;
+        if (archive[aIdx].system.stock === 0) zerouEstoque = true;
+      }
+    }
+    const sIdx = store.findIndex((i) => i.id === itemId);
+    if (sIdx >= 0) {
+      store[sIdx].system = store[sIdx].system || {};
+      const sStock = Number(store[sIdx].system.stock ?? -1);
+      if (sStock > 0) {
+        const nextStock = Math.max(0, sStock - 1);
+        store[sIdx].system.stock = nextStock;
+        mudouAlgo = true;
+        if (nextStock === 0) zerouEstoque = true;
+      }
+      if (zerouEstoque || store[sIdx].system.stock === 0) {
+        store.splice(sIdx, 1);
+        mudouAlgo = true;
+      }
     }
     if (mudouAlgo) {
       await StoreDatabase$1._safeSet(KEYS.STORE, store);
@@ -57803,56 +58209,6 @@ class CraftingApp extends SvelteComponent {
     init(this, options, instance$_, create_fragment$_, safe_not_equal, { actor: 20, onClose: 0 }, null, [-1, -1]);
   }
 }
-class StoreDatabase {
-  static init() {
-    console.log("MULTIVERSUS DB | Sistema de Persistência Global Ativo");
-    window.addEventListener("beforeunload", () => {
-      this.flush();
-    });
-  }
-  /**
-   * Função Mágica de Salvamento
-   * @param {Document} doc - O Ator ou Item
-   * @param {String} path - O caminho (ex: "survival.bio.fome")
-   * @param {Any} value - O valor
-   * @param {Boolean} force - Se true, salva agora (botões). Se false, espera parar de digitar.
-   */
-  static async scheduleUpdate(doc, path, value, force = false) {
-    if (!doc || !doc.id) return;
-    const rootKeys = ["name", "img", "folder", "sort", "ownership", "prototypeToken"];
-    const fullPath = rootKeys.includes(path.split(".")[0]) ? path : `system.${path}`;
-    if (force) {
-      await doc.update({ [fullPath]: value });
-      return;
-    }
-    const docId = doc.id;
-    if (!this._queue[docId]) this._queue[docId] = { doc, updates: {} };
-    this._queue[docId].updates[fullPath] = value;
-    if (this._timers[docId]) clearTimeout(this._timers[docId]);
-    this._timers[docId] = setTimeout(() => {
-      this._commit(docId);
-    }, 800);
-  }
-  static async _commit(docId) {
-    if (!this._queue[docId]) return;
-    const { doc, updates } = this._queue[docId];
-    delete this._queue[docId];
-    delete this._timers[docId];
-    try {
-      await doc.update(updates);
-      console.log(`[DB] Auto-Save ${doc.name}:`, updates);
-    } catch (err) {
-      console.error("[DB] Falha ao salvar:", err);
-    }
-  }
-  static async flush() {
-    for (const docId of Object.keys(this._queue)) {
-      await this._commit(docId);
-    }
-  }
-}
-__publicField(StoreDatabase, "_queue", {});
-__publicField(StoreDatabase, "_timers", {});
 function get_each_context$I(ctx, list, i) {
   var _a, _b, _c;
   const child_ctx = ctx.slice();
@@ -61290,7 +61646,7 @@ function instance$Z($$self, $$props, $$invalidate) {
   function openDbImporter() {
     if (!isGM) return;
     try {
-      $$invalidate(5, storeArchive = Array.isArray(StoreDatabase.getArchive()) ? StoreDatabase.getArchive() : []);
+      $$invalidate(5, storeArchive = Array.isArray(StoreDatabase$1.getArchive()) ? StoreDatabase$1.getArchive() : []);
     } catch {
       $$invalidate(5, storeArchive = []);
     }
@@ -61905,13 +62261,13 @@ function create_if_block_2$J(ctx) {
   let if_block1 = (
     /*canEdit*/
     ctx[17] && !/*isGM*/
-    ctx[18] && create_if_block_31$2(ctx)
+    ctx[18] && create_if_block_31$3(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
       /*isGM*/
       ctx2[18]
-    ) return create_if_block_30$2;
+    ) return create_if_block_30$3;
     return create_else_block_3$8;
   }
   let current_block_type = select_block_type(ctx);
@@ -61919,7 +62275,7 @@ function create_if_block_2$J(ctx) {
   let if_block3 = (
     /*canEdit*/
     ctx[17] && !/*isGM*/
-    ctx[18] && create_if_block_29$3(ctx)
+    ctx[18] && create_if_block_29$4(ctx)
   );
   function click_handler_6() {
     return (
@@ -61935,7 +62291,7 @@ function create_if_block_2$J(ctx) {
     ctx[11][
       /*key*/
       ctx[83]
-    ] && create_if_block_22$6(ctx)
+    ] && create_if_block_22$7(ctx)
   );
   let if_block5 = (
     /*expandedStats*/
@@ -62111,7 +62467,7 @@ function create_if_block_2$J(ctx) {
         if (if_block1) {
           if_block1.p(ctx, dirty);
         } else {
-          if_block1 = create_if_block_31$2(ctx);
+          if_block1 = create_if_block_31$3(ctx);
           if_block1.c();
           if_block1.m(div3, t6);
         }
@@ -62128,7 +62484,7 @@ function create_if_block_2$J(ctx) {
         if (if_block3) {
           if_block3.p(ctx, dirty);
         } else {
-          if_block3 = create_if_block_29$3(ctx);
+          if_block3 = create_if_block_29$4(ctx);
           if_block3.c();
           if_block3.m(div3, null);
         }
@@ -62162,7 +62518,7 @@ function create_if_block_2$J(ctx) {
             transition_in(if_block4, 1);
           }
         } else {
-          if_block4 = create_if_block_22$6(ctx);
+          if_block4 = create_if_block_22$7(ctx);
           if_block4.c();
           transition_in(if_block4, 1);
           if_block4.m(div6, t10);
@@ -62451,7 +62807,7 @@ function create_if_block_33$2(ctx) {
     }
   };
 }
-function create_if_block_31$2(ctx) {
+function create_if_block_31$3(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -62524,7 +62880,7 @@ function create_else_block_3$8(ctx) {
     }
   };
 }
-function create_if_block_30$2(ctx) {
+function create_if_block_30$3(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -62591,7 +62947,7 @@ function create_if_block_30$2(ctx) {
     }
   };
 }
-function create_if_block_29$3(ctx) {
+function create_if_block_29$4(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -62629,7 +62985,7 @@ function create_if_block_29$3(ctx) {
     }
   };
 }
-function create_if_block_22$6(ctx) {
+function create_if_block_22$7(ctx) {
   let div8;
   let div7;
   let span0;
@@ -62690,27 +63046,27 @@ function create_if_block_22$6(ctx) {
   let dispose;
   let if_block0 = (
     /*canEdit*/
-    ctx[17] && create_if_block_28$4(ctx)
+    ctx[17] && create_if_block_28$5(ctx)
   );
   let if_block1 = (
     /*canEdit*/
-    ctx[17] && create_if_block_27$4(ctx)
+    ctx[17] && create_if_block_27$5(ctx)
   );
   let if_block2 = (
     /*canEdit*/
-    ctx[17] && create_if_block_26$4(ctx)
+    ctx[17] && create_if_block_26$5(ctx)
   );
   let if_block3 = (
     /*canEdit*/
-    ctx[17] && create_if_block_25$5(ctx)
+    ctx[17] && create_if_block_25$6(ctx)
   );
   let if_block4 = (
     /*canEdit*/
-    ctx[17] && create_if_block_24$5(ctx)
+    ctx[17] && create_if_block_24$6(ctx)
   );
   let if_block5 = (
     /*canEdit*/
-    ctx[17] && create_if_block_23$6(ctx)
+    ctx[17] && create_if_block_23$7(ctx)
   );
   function click_handler_13() {
     return (
@@ -62840,7 +63196,7 @@ function create_if_block_22$6(ctx) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_28$4(ctx);
+          if_block0 = create_if_block_28$5(ctx);
           if_block0.c();
           if_block0.m(div0, t4);
         }
@@ -62861,7 +63217,7 @@ function create_if_block_22$6(ctx) {
         if (if_block1) {
           if_block1.p(ctx, dirty);
         } else {
-          if_block1 = create_if_block_27$4(ctx);
+          if_block1 = create_if_block_27$5(ctx);
           if_block1.c();
           if_block1.m(div0, null);
         }
@@ -62876,7 +63232,7 @@ function create_if_block_22$6(ctx) {
         if (if_block2) {
           if_block2.p(ctx, dirty);
         } else {
-          if_block2 = create_if_block_26$4(ctx);
+          if_block2 = create_if_block_26$5(ctx);
           if_block2.c();
           if_block2.m(div2, t10);
         }
@@ -62897,7 +63253,7 @@ function create_if_block_22$6(ctx) {
         if (if_block3) {
           if_block3.p(ctx, dirty);
         } else {
-          if_block3 = create_if_block_25$5(ctx);
+          if_block3 = create_if_block_25$6(ctx);
           if_block3.c();
           if_block3.m(div2, null);
         }
@@ -62912,7 +63268,7 @@ function create_if_block_22$6(ctx) {
         if (if_block4) {
           if_block4.p(ctx, dirty);
         } else {
-          if_block4 = create_if_block_24$5(ctx);
+          if_block4 = create_if_block_24$6(ctx);
           if_block4.c();
           if_block4.m(div4, t16);
         }
@@ -62933,7 +63289,7 @@ function create_if_block_22$6(ctx) {
         if (if_block5) {
           if_block5.p(ctx, dirty);
         } else {
-          if_block5 = create_if_block_23$6(ctx);
+          if_block5 = create_if_block_23$7(ctx);
           if_block5.c();
           if_block5.m(div4, null);
         }
@@ -62976,7 +63332,7 @@ function create_if_block_22$6(ctx) {
     }
   };
 }
-function create_if_block_28$4(ctx) {
+function create_if_block_28$5(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63014,7 +63370,7 @@ function create_if_block_28$4(ctx) {
     }
   };
 }
-function create_if_block_27$4(ctx) {
+function create_if_block_27$5(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63052,7 +63408,7 @@ function create_if_block_27$4(ctx) {
     }
   };
 }
-function create_if_block_26$4(ctx) {
+function create_if_block_26$5(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63090,7 +63446,7 @@ function create_if_block_26$4(ctx) {
     }
   };
 }
-function create_if_block_25$5(ctx) {
+function create_if_block_25$6(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63128,7 +63484,7 @@ function create_if_block_25$5(ctx) {
     }
   };
 }
-function create_if_block_24$5(ctx) {
+function create_if_block_24$6(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -63166,7 +63522,7 @@ function create_if_block_24$5(ctx) {
     }
   };
 }
-function create_if_block_23$6(ctx) {
+function create_if_block_23$7(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -70127,7 +70483,7 @@ function get_each_context_1$x(ctx, list, i) {
   child_ctx[42] = list[i];
   return child_ctx;
 }
-function create_if_block_25$4(ctx) {
+function create_if_block_25$5(ctx) {
   let div;
   let label0;
   let t1;
@@ -70245,7 +70601,7 @@ function create_else_block_12(ctx) {
     }
   };
 }
-function create_if_block_24$4(ctx) {
+function create_if_block_24$5(ctx) {
   let img;
   let img_src_value;
   return {
@@ -70304,7 +70660,7 @@ function create_else_block_11(ctx) {
     }
   };
 }
-function create_if_block_23$5(ctx) {
+function create_if_block_23$6(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -70381,7 +70737,7 @@ function create_else_block_10(ctx) {
     }
   };
 }
-function create_if_block_22$5(ctx) {
+function create_if_block_22$6(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -72434,14 +72790,14 @@ function create_fragment$U(ctx) {
   let dispose;
   let if_block0 = (
     /*isEditing*/
-    ctx[1] && create_if_block_25$4(ctx)
+    ctx[1] && create_if_block_25$5(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
       /*draft*/
       ctx2[0].bodyArt || /*draft*/
       ctx2[0].img
-    ) return create_if_block_24$4;
+    ) return create_if_block_24$5;
     return create_else_block_12;
   }
   let current_block_type = select_block_type(ctx);
@@ -72450,7 +72806,7 @@ function create_fragment$U(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_23$5;
+    ) return create_if_block_23$6;
     return create_else_block_11;
   }
   let current_block_type_1 = select_block_type_1(ctx);
@@ -72459,7 +72815,7 @@ function create_fragment$U(ctx) {
     if (
       /*isEditing*/
       ctx2[1]
-    ) return create_if_block_22$5;
+    ) return create_if_block_22$6;
     return create_else_block_10;
   }
   let current_block_type_2 = select_block_type_2(ctx);
@@ -72798,7 +73154,7 @@ function create_fragment$U(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_25$4(ctx2);
+          if_block0 = create_if_block_25$5(ctx2);
           if_block0.c();
           if_block0.m(div9, t18);
         }
@@ -75350,7 +75706,7 @@ function create_if_block_1$K(ctx) {
     c() {
       div = element("div");
       div.textContent = "20% OFF";
-      attr(div, "class", "discount-badge svelte-1h1gs8");
+      attr(div, "class", "discount-badge svelte-1d6yrdj");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -75373,7 +75729,7 @@ function create_if_block$Q(ctx) {
     c() {
       span = element("span");
       t = text(t_value);
-      attr(span, "class", "original-price svelte-1h1gs8");
+      attr(span, "class", "original-price svelte-1d6yrdj");
     },
     m(target, anchor) {
       insert(target, span, anchor);
@@ -75486,21 +75842,23 @@ function create_fragment$S(ctx) {
       ctx[0].img)) attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*item*/
       ctx[0].name);
-      attr(img, "class", "svelte-1h1gs8");
-      attr(div0, "class", "scan-overlay svelte-1h1gs8");
-      attr(div1, "class", "corner-bracket svelte-1h1gs8");
-      attr(div2, "class", "holo-frame svelte-1h1gs8");
-      attr(span0, "class", "type-tag svelte-1h1gs8");
-      attr(span1, "class", "rarity-dot svelte-1h1gs8");
-      attr(div3, "class", "header svelte-1h1gs8");
-      attr(h3, "class", "name svelte-1h1gs8");
+      attr(img, "loading", "lazy");
+      attr(img, "decoding", "async");
+      attr(img, "class", "svelte-1d6yrdj");
+      attr(div0, "class", "scan-overlay svelte-1d6yrdj");
+      attr(div1, "class", "corner-bracket svelte-1d6yrdj");
+      attr(div2, "class", "holo-frame svelte-1d6yrdj");
+      attr(span0, "class", "type-tag svelte-1d6yrdj");
+      attr(span1, "class", "rarity-dot svelte-1d6yrdj");
+      attr(div3, "class", "header svelte-1d6yrdj");
+      attr(h3, "class", "name svelte-1d6yrdj");
       attr(div4, "class", "title-scroller");
-      attr(small, "class", "svelte-1h1gs8");
-      attr(span2, "class", "price svelte-1h1gs8");
-      attr(div5, "class", "action-arrow svelte-1h1gs8");
-      attr(div6, "class", "footer-info svelte-1h1gs8");
-      attr(div7, "class", "data-block svelte-1h1gs8");
-      attr(div8, "class", "matrix-card svelte-1h1gs8");
+      attr(small, "class", "svelte-1d6yrdj");
+      attr(span2, "class", "price svelte-1d6yrdj");
+      attr(div5, "class", "action-arrow svelte-1d6yrdj");
+      attr(div6, "class", "footer-info svelte-1d6yrdj");
+      attr(div7, "class", "data-block svelte-1d6yrdj");
+      attr(div8, "class", "matrix-card svelte-1d6yrdj");
       set_style(
         div8,
         "--r-color",
@@ -97754,12 +98112,12 @@ function create_if_block_4$n(ctx) {
         each_blocks[i].c();
       }
       attr(div, "class", div_class_value = "desktop-grid layout-" + /*iconLayout*/
-      ctx[11] + " svelte-12hdxgq");
+      ctx[12] + " svelte-12hdxgq");
       attr(
         div,
         "data-icon-layout",
         /*iconLayout*/
-        ctx[11]
+        ctx[12]
       );
     },
     m(target, anchor) {
@@ -97772,7 +98130,7 @@ function create_if_block_4$n(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*desktopIcons, iconLayout, customIconPositions, activeApp*/
-      134208) {
+      137280) {
         each_value_1 = ensure_array_like(
           /*desktopIcons*/
           ctx2[17]
@@ -97794,17 +98152,17 @@ function create_if_block_4$n(ctx) {
         each_blocks.length = each_value_1.length;
       }
       if (dirty[0] & /*iconLayout*/
-      2048 && div_class_value !== (div_class_value = "desktop-grid layout-" + /*iconLayout*/
-      ctx2[11] + " svelte-12hdxgq")) {
+      4096 && div_class_value !== (div_class_value = "desktop-grid layout-" + /*iconLayout*/
+      ctx2[12] + " svelte-12hdxgq")) {
         attr(div, "class", div_class_value);
       }
       if (dirty[0] & /*iconLayout*/
-      2048) {
+      4096) {
         attr(
           div,
           "data-icon-layout",
           /*iconLayout*/
-          ctx2[11]
+          ctx2[12]
         );
       }
     },
@@ -97897,7 +98255,7 @@ function create_if_block_15$9(ctx) {
       ),
       system: (
         /*system*/
-        ctx[14]
+        ctx[9]
       ),
       flags: (
         /*flags*/
@@ -97905,7 +98263,7 @@ function create_if_block_15$9(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -97923,14 +98281,14 @@ function create_if_block_15$9(ctx) {
       1) statsskillsapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*system*/
-      16384) statsskillsapp_changes.system = /*system*/
-      ctx2[14];
+      512) statsskillsapp_changes.system = /*system*/
+      ctx2[9];
       if (dirty[0] & /*flags*/
       2) statsskillsapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      4096) statsskillsapp_changes.themeColor = /*themeColor*/
-      ctx2[12];
+      8192) statsskillsapp_changes.themeColor = /*themeColor*/
+      ctx2[13];
       statsskillsapp.$set(statsskillsapp_changes);
     },
     i(local) {
@@ -97962,7 +98320,7 @@ function create_if_block_14$a(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -97983,8 +98341,8 @@ function create_if_block_14$a(ctx) {
       2) inventoryapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      4096) inventoryapp_changes.themeColor = /*themeColor*/
-      ctx2[12];
+      8192) inventoryapp_changes.themeColor = /*themeColor*/
+      ctx2[13];
       inventoryapp.$set(inventoryapp_changes);
     },
     i(local) {
@@ -98016,7 +98374,7 @@ function create_if_block_13$a(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -98037,8 +98395,8 @@ function create_if_block_13$a(ctx) {
       2) poderesapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      4096) poderesapp_changes.themeColor = /*themeColor*/
-      ctx2[12];
+      8192) poderesapp_changes.themeColor = /*themeColor*/
+      ctx2[13];
       poderesapp.$set(poderesapp_changes);
     },
     i(local) {
@@ -98113,7 +98471,7 @@ function create_if_block_11$b(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -98131,8 +98489,8 @@ function create_if_block_11$b(ctx) {
       1) bondsdossierapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*themeColor*/
-      4096) bondsdossierapp_changes.themeColor = /*themeColor*/
-      ctx2[12];
+      8192) bondsdossierapp_changes.themeColor = /*themeColor*/
+      ctx2[13];
       bondsdossierapp.$set(bondsdossierapp_changes);
     },
     i(local) {
@@ -98164,7 +98522,7 @@ function create_if_block_10$c(ctx) {
       ),
       themeStyle: (
         /*cssString*/
-        ctx[13]
+        ctx[14]
       )
     }
   });
@@ -98185,8 +98543,8 @@ function create_if_block_10$c(ctx) {
       2) testamentoapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*cssString*/
-      8192) testamentoapp_changes.themeStyle = /*cssString*/
-      ctx2[13];
+      16384) testamentoapp_changes.themeStyle = /*cssString*/
+      ctx2[14];
       testamentoapp.$set(testamentoapp_changes);
     },
     i(local) {
@@ -98254,7 +98612,7 @@ function create_if_block_8$f(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -98275,8 +98633,8 @@ function create_if_block_8$f(ctx) {
       2) survivalapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      4096) survivalapp_changes.themeColor = /*themeColor*/
-      ctx2[12];
+      8192) survivalapp_changes.themeColor = /*themeColor*/
+      ctx2[13];
       survivalapp.$set(survivalapp_changes);
     },
     i(local) {
@@ -98356,7 +98714,7 @@ function create_if_block_6$h(ctx) {
       ),
       system: (
         /*system*/
-        ctx[14]
+        ctx[9]
       ),
       flags: (
         /*flags*/
@@ -98364,7 +98722,7 @@ function create_if_block_6$h(ctx) {
       ),
       themeColor: (
         /*themeColor*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -98382,14 +98740,14 @@ function create_if_block_6$h(ctx) {
       1) profileapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*system*/
-      16384) profileapp_changes.system = /*system*/
-      ctx2[14];
+      512) profileapp_changes.system = /*system*/
+      ctx2[9];
       if (dirty[0] & /*flags*/
       2) profileapp_changes.flags = /*flags*/
       ctx2[1];
       if (dirty[0] & /*themeColor*/
-      4096) profileapp_changes.themeColor = /*themeColor*/
-      ctx2[12];
+      8192) profileapp_changes.themeColor = /*themeColor*/
+      ctx2[13];
       profileapp.$set(profileapp_changes);
     },
     i(local) {
@@ -98417,11 +98775,11 @@ function create_if_block_5$i(ctx) {
       ),
       system: (
         /*system*/
-        ctx[14]
+        ctx[9]
       ),
       themeColor: (
         /*themeColor*/
-        ctx[12]
+        ctx[13]
       )
     }
   });
@@ -98439,11 +98797,11 @@ function create_if_block_5$i(ctx) {
       1) combatapp_changes.actor = /*actor*/
       ctx2[0];
       if (dirty[0] & /*system*/
-      16384) combatapp_changes.system = /*system*/
-      ctx2[14];
+      512) combatapp_changes.system = /*system*/
+      ctx2[9];
       if (dirty[0] & /*themeColor*/
-      4096) combatapp_changes.themeColor = /*themeColor*/
-      ctx2[12];
+      8192) combatapp_changes.themeColor = /*themeColor*/
+      ctx2[13];
       combatapp.$set(combatapp_changes);
     },
     i(local) {
@@ -98517,7 +98875,7 @@ function create_each_block_1$n(ctx) {
       );
       attr(button, "style", button_style_value = getIconLayoutStyle(
         /*iconLayout*/
-        ctx[11],
+        ctx[12],
         /*idx*/
         ctx[34],
         /*desktopIcons*/
@@ -98525,7 +98883,7 @@ function create_each_block_1$n(ctx) {
         /*icon*/
         ctx[32].id,
         /*customIconPositions*/
-        ctx[10]
+        ctx[11]
       ));
       toggle_class(
         button,
@@ -98552,9 +98910,9 @@ function create_each_block_1$n(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*iconLayout, customIconPositions*/
-      3072 && button_style_value !== (button_style_value = getIconLayoutStyle(
+      6144 && button_style_value !== (button_style_value = getIconLayoutStyle(
         /*iconLayout*/
-        ctx[11],
+        ctx[12],
         /*idx*/
         ctx[34],
         /*desktopIcons*/
@@ -98562,7 +98920,7 @@ function create_each_block_1$n(ctx) {
         /*icon*/
         ctx[32].id,
         /*customIconPositions*/
-        ctx[10]
+        ctx[11]
       ))) {
         attr(button, "style", button_style_value);
       }
@@ -98895,7 +99253,7 @@ function create_fragment$G(ctx) {
       attr(div7, "class", "corner-decor bottom-right svelte-12hdxgq");
       attr(div8, "class", "wallpaper-layer svelte-12hdxgq");
       set_style(div8, "background-image", "url('" + /*wallpaperURL*/
-      ctx[9] + "')");
+      ctx[10] + "')");
       attr(div9, "class", "grid-layer svelte-12hdxgq");
       attr(div10, "class", "scanlines svelte-12hdxgq");
       attr(div11, "class", "vignette svelte-12hdxgq");
@@ -98906,7 +99264,7 @@ function create_fragment$G(ctx) {
         div13,
         "style",
         /*cssString*/
-        ctx[13]
+        ctx[14]
       );
     },
     m(target, anchor) {
@@ -98951,9 +99309,9 @@ function create_fragment$G(ctx) {
     },
     p(ctx2, dirty) {
       if (!current || dirty[0] & /*wallpaperURL*/
-      512) {
+      1024) {
         set_style(div8, "background-image", "url('" + /*wallpaperURL*/
-        ctx2[9] + "')");
+        ctx2[10] + "')");
       }
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type(ctx2);
@@ -98981,12 +99339,12 @@ function create_fragment$G(ctx) {
         attr(div13, "class", div13_class_value);
       }
       if (!current || dirty[0] & /*cssString*/
-      8192) {
+      16384) {
         attr(
           div13,
           "style",
           /*cssString*/
-          ctx2[13]
+          ctx2[14]
         );
       }
     },
@@ -99097,10 +99455,10 @@ function instance$G($$self, $$props, $$invalidate) {
     CustomThemeDB.syncAll();
     $$invalidate(18, themeRevision++, themeRevision);
     const hookId = Hooks.on("updateActor", (doc, changes) => {
+      var _a;
       if (doc.id === actor.id) {
-        if (doc.flags[MODULE_ID$s]) {
-          $$invalidate(1, flags = { ...doc.flags[MODULE_ID$s] });
-        }
+        $$invalidate(1, flags = { ...((_a = doc.flags) == null ? void 0 : _a[MODULE_ID$s]) || {} });
+        $$invalidate(9, system = { ...doc.system || {} });
       }
     });
     const themeHookId = Hooks.on("nexusThemesUpdated", () => {
@@ -99273,7 +99631,7 @@ function instance$G($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*actor*/
     1) {
-      $$invalidate(14, system = (actor == null ? void 0 : actor.system) || {});
+      $$invalidate(9, system = (actor == null ? void 0 : actor.system) || {});
     }
     if ($$self.$$.dirty[0] & /*flags*/
     2) {
@@ -99297,23 +99655,23 @@ function instance$G($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(13, cssString = Object.entries((currentThemeData == null ? void 0 : currentThemeData.vars) || {}).map(([key, value]) => `${key}: ${value};`).join(" "));
+      $$invalidate(14, cssString = Object.entries((currentThemeData == null ? void 0 : currentThemeData.vars) || {}).map(([key, value]) => `${key}: ${value};`).join(" "));
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(12, themeColor = ((_e = currentThemeData == null ? void 0 : currentThemeData.vars) == null ? void 0 : _e["--c-primary"]) || "#00ff41");
+      $$invalidate(13, themeColor = ((_e = currentThemeData == null ? void 0 : currentThemeData.vars) == null ? void 0 : _e["--c-primary"]) || "#00ff41");
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(11, iconLayout = ((_f = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _f.iconLayout) || (currentThemeData == null ? void 0 : currentThemeData.iconLayout) || "grid");
+      $$invalidate(12, iconLayout = ((_f = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _f.iconLayout) || (currentThemeData == null ? void 0 : currentThemeData.iconLayout) || "grid");
     }
     if ($$self.$$.dirty[0] & /*currentThemeData*/
     4) {
-      $$invalidate(10, customIconPositions = ((_g = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _g.customIconPositions) || (currentThemeData == null ? void 0 : currentThemeData.customIconPositions) || {});
+      $$invalidate(11, customIconPositions = ((_g = currentThemeData == null ? void 0 : currentThemeData.modularConfig) == null ? void 0 : _g.customIconPositions) || (currentThemeData == null ? void 0 : currentThemeData.customIconPositions) || {});
     }
     if ($$self.$$.dirty[0] & /*flags*/
     2) {
-      $$invalidate(9, wallpaperURL = ((_h = flags.sheetConfig) == null ? void 0 : _h.wallpaper) || "https://mir-s3-cdn-cf.behance.net/project_modules/hd/e4316a93890387.5e70ade47b737.gif");
+      $$invalidate(10, wallpaperURL = ((_h = flags.sheetConfig) == null ? void 0 : _h.wallpaper) || "https://mir-s3-cdn-cf.behance.net/project_modules/hd/e4316a93890387.5e70ade47b737.gif");
     }
     if ($$self.$$.dirty[0] & /*themeRevision, activeThemeKey*/
     786432) {
@@ -99334,12 +99692,12 @@ function instance$G($$self, $$props, $$invalidate) {
     activeApp,
     inputBuffer,
     savedPassword,
+    system,
     wallpaperURL,
     customIconPositions,
     iconLayout,
     themeColor,
     cssString,
-    system,
     openNexusMenu,
     handleKeydown,
     desktopIcons,
@@ -101237,6 +101595,7 @@ const WHEEL_PALETTE = [
   "#a855f7"
 ];
 let activeRaffleCleanup = null;
+const playedRaffleIds = /* @__PURE__ */ new Set();
 function ensureRaffleCSS() {
   if (document.getElementById("mv-raffle-overlay-css")) return;
   const style = document.createElement("style");
@@ -101518,6 +101877,18 @@ function buildInterleavedSlices(participants) {
 }
 function playRaffleBroadcast(payload, onComplete = null) {
   if (!payload || !Array.isArray(payload.slices) || payload.slices.length === 0) return;
+  const rid = payload.raffleId || null;
+  if (rid) {
+    if (playedRaffleIds.has(rid)) return;
+    playedRaffleIds.add(rid);
+    if (playedRaffleIds.size > 40) {
+      const first = playedRaffleIds.values().next().value;
+      playedRaffleIds.delete(first);
+    }
+  }
+  if (payload.startedAt && Date.now() - Number(payload.startedAt) > 25e3 && !onComplete) {
+    return;
+  }
   if (typeof activeRaffleCleanup === "function") {
     activeRaffleCleanup();
   }
@@ -101768,136 +102139,147 @@ function playRaffleBroadcast(payload, onComplete = null) {
   }
   rafId = requestAnimationFrame(frame);
 }
-function broadcastRaffleSpin(payload, onComplete = null) {
+async function broadcastRaffleSpin(payload, onComplete = null, persistFn = null) {
   var _a;
+  const stamped = {
+    ...payload,
+    raffleId: payload.raffleId || foundry.utils.randomID(),
+    startedAt: Date.now()
+  };
+  playRaffleBroadcast(stamped, onComplete);
   (_a = game.socket) == null ? void 0 : _a.emit(`module.${MODULE_ID$r}`, {
     type: "RAFFLE_SPIN_START",
-    payload
+    payload: stamped
   });
-  playRaffleBroadcast(payload, onComplete);
+  if (typeof persistFn === "function") {
+    try {
+      await persistFn(stamped);
+    } catch (_) {
+    }
+  }
 }
-function get_each_context_10$4(ctx, list, i) {
+function get_each_context_10$5(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[188] = list[i];
+  child_ctx[192] = list[i];
   const constants_0 = Math.max(0, parseInt(
     /*raffleEntries*/
-    child_ctx[18][
+    child_ctx[19][
       /*p*/
-      child_ctx[188].id
+      child_ctx[192].id
     ],
     10
   ) || 0);
-  child_ctx[191] = constants_0;
+  child_ctx[195] = constants_0;
   const constants_1 = (
     /*raffleTotalEntries*/
-    child_ctx[44] > 0 ? (
+    child_ctx[47] > 0 ? (
       /*count*/
-      (child_ctx[191] / /*raffleTotalEntries*/
-      child_ctx[44] * 100).toFixed(1)
+      (child_ctx[195] / /*raffleTotalEntries*/
+      child_ctx[47] * 100).toFixed(1)
     ) : "0.0"
   );
-  child_ctx[192] = constants_1;
+  child_ctx[196] = constants_1;
   return child_ctx;
 }
 function get_each_context_11$3(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[172] = list[i];
+  child_ctx[176] = list[i];
   return child_ctx;
 }
 function get_each_context_12$1(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[169] = list[i];
+  child_ctx[173] = list[i];
   return child_ctx;
 }
 function get_each_context_13(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[188] = list[i];
+  child_ctx[192] = list[i];
   return child_ctx;
 }
-function get_each_context_8$6(ctx, list, i) {
+function get_each_context_8$7(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[172] = list[i];
+  child_ctx[176] = list[i];
   return child_ctx;
 }
-function get_each_context_9$5(ctx, list, i) {
+function get_each_context_9$6(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[188] = list[i];
+  child_ctx[192] = list[i];
   return child_ctx;
 }
 function get_each_context_3$f(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[172] = list[i];
+  child_ctx[176] = list[i];
   const constants_0 = (
     /*storeItems*/
-    child_ctx[0].some(function func_32(...args) {
+    child_ctx[0].some(function func_12(...args) {
       return (
-        /*func_3*/
-        ctx[132](
+        /*func_1*/
+        ctx[135](
           /*item*/
-          child_ctx[172],
+          child_ctx[176],
           ...args
         )
       );
     })
   );
-  child_ctx[173] = constants_0;
+  child_ctx[177] = constants_0;
   return child_ctx;
 }
 function get_each_context_4$c(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[166] = list[i];
+  child_ctx[170] = list[i];
   return child_ctx;
 }
 function get_each_context_5$9(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[169] = list[i];
+  child_ctx[173] = list[i];
   return child_ctx;
 }
 function get_each_context_6$8(ctx, list, i) {
   var _a, _b;
   const child_ctx = ctx.slice();
-  child_ctx[180] = list[i];
+  child_ctx[184] = list[i];
   const constants_0 = (
     /*showcaseData*/
-    ((_b = (_a = child_ctx[12]) == null ? void 0 : _a.item) == null ? void 0 : _b.id) === /*cand*/
-    child_ctx[180].id
+    ((_b = (_a = child_ctx[13]) == null ? void 0 : _a.item) == null ? void 0 : _b.id) === /*cand*/
+    child_ctx[184].id
   );
-  child_ctx[181] = constants_0;
+  child_ctx[185] = constants_0;
   return child_ctx;
 }
 function get_each_context_7$7(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[169] = list[i];
+  child_ctx[173] = list[i];
   return child_ctx;
 }
 function get_each_context$q(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[163] = list[i];
+  child_ctx[167] = list[i];
   return child_ctx;
 }
 function get_each_context_1$k(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[166] = list[i];
+  child_ctx[170] = list[i];
   return child_ctx;
 }
 function get_each_context_2$g(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[169] = list[i];
+  child_ctx[173] = list[i];
   return child_ctx;
 }
 function get_each_context_14(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[172] = list[i];
+  child_ctx[176] = list[i];
   return child_ctx;
 }
-function create_if_block_36$1(ctx) {
+function create_if_block_37$1(ctx) {
   let itemwindow;
   let current;
   itemwindow = new ItemWindow({
     props: {
       item: (
         /*previewShowcaseItem*/
-        ctx[29]
+        ctx[33]
       ),
       mode: "showcase",
       isGM: true,
@@ -101907,7 +102289,7 @@ function create_if_block_36$1(ctx) {
   itemwindow.$on(
     "close",
     /*close_handler*/
-    ctx[80]
+    ctx[83]
   );
   return {
     c() {
@@ -101919,9 +102301,9 @@ function create_if_block_36$1(ctx) {
     },
     p(ctx2, dirty) {
       const itemwindow_changes = {};
-      if (dirty[0] & /*previewShowcaseItem*/
-      536870912) itemwindow_changes.item = /*previewShowcaseItem*/
-      ctx2[29];
+      if (dirty[1] & /*previewShowcaseItem*/
+      4) itemwindow_changes.item = /*previewShowcaseItem*/
+      ctx2[33];
       itemwindow.$set(itemwindow_changes);
     },
     i(local) {
@@ -101938,7 +102320,7 @@ function create_if_block_36$1(ctx) {
     }
   };
 }
-function create_if_block_34$1(ctx) {
+function create_if_block_35$1(ctx) {
   let div3;
   let div2;
   let h3;
@@ -101956,7 +102338,7 @@ function create_if_block_34$1(ctx) {
   let dispose;
   let each_value_14 = ensure_array_like(
     /*filteredAddItems*/
-    ctx[39]
+    ctx[43]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_14.length; i += 1) {
@@ -101964,7 +102346,7 @@ function create_if_block_34$1(ctx) {
   }
   let if_block = (
     /*filteredAddItems*/
-    ctx[39].length === 0 && create_if_block_35$1()
+    ctx[43].length === 0 && create_if_block_36$1()
   );
   return {
     c() {
@@ -102042,14 +102424,14 @@ function create_if_block_34$1(ctx) {
       set_input_value(
         input0,
         /*addSearchQuery*/
-        ctx[19]
+        ctx[20]
       );
       append(div0, t2);
       append(div0, input1);
       set_input_value(
         input1,
         /*addAmount*/
-        ctx[34]
+        ctx[38]
       );
       append(div2, t3);
       append(div2, div1);
@@ -102068,23 +102450,23 @@ function create_if_block_34$1(ctx) {
             input0,
             "input",
             /*input0_input_handler*/
-            ctx[81]
+            ctx[84]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler*/
-            ctx[82]
+            ctx[85]
           ),
           listen(
             button,
             "click",
             /*click_handler_1*/
-            ctx[84]
+            ctx[87]
           ),
           listen(div3, "click", self(
             /*click_handler_2*/
-            ctx[85]
+            ctx[88]
           ))
         ];
         mounted = true;
@@ -102092,29 +102474,29 @@ function create_if_block_34$1(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*addSearchQuery*/
-      524288 && input0.value !== /*addSearchQuery*/
-      ctx2[19]) {
+      1048576 && input0.value !== /*addSearchQuery*/
+      ctx2[20]) {
         set_input_value(
           input0,
           /*addSearchQuery*/
-          ctx2[19]
+          ctx2[20]
         );
       }
       if (dirty[1] & /*addAmount*/
-      8 && to_number(input1.value) !== /*addAmount*/
-      ctx2[34]) {
+      128 && to_number(input1.value) !== /*addAmount*/
+      ctx2[38]) {
         set_input_value(
           input1,
           /*addAmount*/
-          ctx2[34]
+          ctx2[38]
         );
       }
       if (dirty[1] & /*filteredAddItems*/
-      256 | dirty[2] & /*grantItemToPlayer*/
-      4096) {
+      4096 | dirty[2] & /*grantItemToPlayer*/
+      32768) {
         each_value_14 = ensure_array_like(
           /*filteredAddItems*/
-          ctx2[39]
+          ctx2[43]
         );
         let i;
         for (i = 0; i < each_value_14.length; i += 1) {
@@ -102134,11 +102516,11 @@ function create_if_block_34$1(ctx) {
       }
       if (
         /*filteredAddItems*/
-        ctx2[39].length === 0
+        ctx2[43].length === 0
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_35$1();
+          if_block = create_if_block_36$1();
           if_block.c();
           if_block.m(div1, null);
         }
@@ -102167,20 +102549,20 @@ function create_each_block_14(ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[172].name + ""
+    ctx[176].name + ""
   );
   let t1;
   let t2;
   let span1;
   let t3_value = (
     /*item*/
-    ctx[172].systemTag + ""
+    ctx[176].systemTag + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*item*/
-    ctx[172].rarity + ""
+    ctx[176].rarity + ""
   );
   let t5;
   let t6;
@@ -102190,9 +102572,9 @@ function create_each_block_14(ctx) {
   function click_handler() {
     return (
       /*click_handler*/
-      ctx[83](
+      ctx[86](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
@@ -102212,7 +102594,7 @@ function create_each_block_14(ctx) {
       t6 = space();
       i = element("i");
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) attr(img, "src", img_src_value);
+      ctx[176].img)) attr(img, "src", img_src_value);
       attr(img, "class", "item-thumb svelte-y9rzk4");
       attr(img, "loading", "lazy");
       attr(span0, "class", "i-name svelte-y9rzk4");
@@ -102245,19 +102627,19 @@ function create_each_block_14(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[1] & /*filteredAddItems*/
-      256 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) {
+      4096 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[176].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[1] & /*filteredAddItems*/
-      256 && t1_value !== (t1_value = /*item*/
-      ctx[172].name + "")) set_data(t1, t1_value);
+      4096 && t1_value !== (t1_value = /*item*/
+      ctx[176].name + "")) set_data(t1, t1_value);
       if (dirty[1] & /*filteredAddItems*/
-      256 && t3_value !== (t3_value = /*item*/
-      ctx[172].systemTag + "")) set_data(t3, t3_value);
+      4096 && t3_value !== (t3_value = /*item*/
+      ctx[176].systemTag + "")) set_data(t3, t3_value);
       if (dirty[1] & /*filteredAddItems*/
-      256 && t5_value !== (t5_value = /*item*/
-      ctx[172].rarity + "")) set_data(t5, t5_value);
+      4096 && t5_value !== (t5_value = /*item*/
+      ctx[176].rarity + "")) set_data(t5, t5_value);
     },
     d(detaching) {
       if (detaching) {
@@ -102268,7 +102650,7 @@ function create_each_block_14(ctx) {
     }
   };
 }
-function create_if_block_35$1(ctx) {
+function create_if_block_36$1(ctx) {
   let div;
   return {
     c() {
@@ -102286,14 +102668,14 @@ function create_if_block_35$1(ctx) {
     }
   };
 }
-function create_if_block_33$1(ctx) {
+function create_if_block_34$1(ctx) {
   let div4;
   let div3;
   let h3;
   let t0;
   let t1_value = (
     /*quickEditItem*/
-    ctx[27].name + ""
+    ctx[31].name + ""
   );
   let t1;
   let t2;
@@ -102387,7 +102769,7 @@ function create_if_block_33$1(ctx) {
       set_input_value(
         input0,
         /*quickEditItem*/
-        ctx[27].price
+        ctx[31].price
       );
       append(div3, t4);
       append(div3, div1);
@@ -102396,7 +102778,7 @@ function create_if_block_33$1(ctx) {
       set_input_value(
         input1,
         /*quickEditItem*/
-        ctx[27].system.stock
+        ctx[31].system.stock
       );
       append(div3, t6);
       append(div3, div2);
@@ -102409,54 +102791,54 @@ function create_if_block_33$1(ctx) {
             input0,
             "input",
             /*input0_input_handler_1*/
-            ctx[86]
+            ctx[89]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_1*/
-            ctx[87]
+            ctx[90]
           ),
           listen(
             button0,
             "click",
             /*saveQuickEdit*/
-            ctx[77]
+            ctx[80]
           ),
           listen(
             button1,
             "click",
             /*click_handler_3*/
-            ctx[88]
+            ctx[91]
           ),
           listen(div4, "click", self(
             /*click_handler_4*/
-            ctx[89]
+            ctx[92]
           ))
         ];
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*quickEditItem*/
-      134217728 && t1_value !== (t1_value = /*quickEditItem*/
-      ctx2[27].name + "")) set_data(t1, t1_value);
-      if (dirty[0] & /*quickEditItem*/
-      134217728 && to_number(input0.value) !== /*quickEditItem*/
-      ctx2[27].price) {
+      if (dirty[1] & /*quickEditItem*/
+      1 && t1_value !== (t1_value = /*quickEditItem*/
+      ctx2[31].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*quickEditItem*/
+      1 && to_number(input0.value) !== /*quickEditItem*/
+      ctx2[31].price) {
         set_input_value(
           input0,
           /*quickEditItem*/
-          ctx2[27].price
+          ctx2[31].price
         );
       }
-      if (dirty[0] & /*quickEditItem*/
-      134217728 && to_number(input1.value) !== /*quickEditItem*/
-      ctx2[27].system.stock) {
+      if (dirty[1] & /*quickEditItem*/
+      1 && to_number(input1.value) !== /*quickEditItem*/
+      ctx2[31].system.stock) {
         set_input_value(
           input1,
           /*quickEditItem*/
-          ctx2[27].system.stock
+          ctx2[31].system.stock
         );
       }
     },
@@ -102469,7 +102851,7 @@ function create_if_block_33$1(ctx) {
     }
   };
 }
-function create_if_block_28$3(ctx) {
+function create_if_block_29$3(ctx) {
   let div15;
   let div2;
   let div0;
@@ -102481,7 +102863,7 @@ function create_if_block_28$3(ctx) {
   let b0;
   let t5_value = (
     /*raffleItems*/
-    ctx[30].length + ""
+    ctx[34].length + ""
   );
   let t5;
   let t6;
@@ -102491,7 +102873,7 @@ function create_if_block_28$3(ctx) {
   let b1;
   let t8_value = (
     /*raffleActiveParticipants*/
-    ctx[21].length + ""
+    ctx[26].length + ""
   );
   let t8;
   let t9;
@@ -102510,7 +102892,7 @@ function create_if_block_28$3(ctx) {
   let t14;
   let t15_value = (
     /*raffleItems*/
-    ctx[30].length + ""
+    ctx[34].length + ""
   );
   let t15;
   let t16;
@@ -102554,8 +102936,8 @@ function create_if_block_28$3(ctx) {
   let t34;
   let t35_value = (
     /*raffleSpinning*/
-    ctx[31] ? "SORTEIO EM ANDAMENTO..." : `GIRAR ROLETA E TRANSMITIR (${/*raffleTotalEntries*/
-    ctx[44]} ENTRADAS)`
+    ctx[35] ? "SORTEIO EM ANDAMENTO..." : `GIRAR ROLETA E TRANSMITIR (${/*raffleTotalEntries*/
+    ctx[47]} ENTRADAS)`
   );
   let t35;
   let button2_disabled_value;
@@ -102563,23 +102945,23 @@ function create_if_block_28$3(ctx) {
   let dispose;
   let if_block0 = (
     /*raffleLastWinner*/
-    ctx[32] && create_if_block_32$1(ctx)
+    ctx[36] && create_if_block_33$1(ctx)
   );
   let if_block1 = (
     /*raffleItems*/
-    ctx[30].length > 0 && create_if_block_31$1(ctx)
+    ctx[34].length > 0 && create_if_block_32$1(ctx)
   );
   let if_block2 = (
     /*raffleItems*/
-    ctx[30].length === 0 && create_if_block_30$1()
+    ctx[34].length === 0 && create_if_block_31$2()
   );
   let each_value_13 = ensure_array_like(
     /*raffleItems*/
-    ctx[30]
+    ctx[34]
   );
   const get_key = (ctx2) => (
     /*p*/
-    ctx2[188]._rfKey
+    ctx2[192]._rfKey
   );
   for (let i = 0; i < each_value_13.length; i += 1) {
     let child_ctx = get_each_context_13(ctx, each_value_13, i);
@@ -102588,7 +102970,7 @@ function create_if_block_28$3(ctx) {
   }
   let each_value_12 = ensure_array_like(
     /*TAGS*/
-    ctx[48]
+    ctx[51]
   );
   let each_blocks_2 = [];
   for (let i = 0; i < each_value_12.length; i += 1) {
@@ -102596,11 +102978,11 @@ function create_if_block_28$3(ctx) {
   }
   let each_value_11 = ensure_array_like(
     /*filteredRaffleItemsPool*/
-    ctx[46]
+    ctx[49]
   );
   const get_key_1 = (ctx2) => (
     /*item*/
-    ctx2[172].id
+    ctx2[176].id
   );
   for (let i = 0; i < each_value_11.length; i += 1) {
     let child_ctx = get_each_context_11$3(ctx, each_value_11, i);
@@ -102609,20 +102991,20 @@ function create_if_block_28$3(ctx) {
   }
   let each_value_10 = ensure_array_like(
     /*filteredRafflePlayers*/
-    ctx[45]
+    ctx[48]
   );
   const get_key_2 = (ctx2) => (
     /*p*/
-    ctx2[188].id
+    ctx2[192].id
   );
   for (let i = 0; i < each_value_10.length; i += 1) {
-    let child_ctx = get_each_context_10$4(ctx, each_value_10, i);
+    let child_ctx = get_each_context_10$5(ctx, each_value_10, i);
     let key = get_key_2(child_ctx);
-    each3_lookup.set(key, each_blocks[i] = create_each_block_10$4(key, child_ctx));
+    each3_lookup.set(key, each_blocks[i] = create_each_block_10$5(key, child_ctx));
   }
   let if_block3 = (
     /*filteredRafflePlayers*/
-    ctx[45].length === 0 && create_if_block_29$2()
+    ctx[48].length === 0 && create_if_block_30$2()
   );
   return {
     c() {
@@ -102650,7 +103032,7 @@ function create_if_block_28$3(ctx) {
       b2 = element("b");
       t11 = text(
         /*raffleTotalEntries*/
-        ctx[44]
+        ctx[47]
       );
       t12 = space();
       if (if_block0) if_block0.c();
@@ -102737,10 +103119,10 @@ function create_if_block_28$3(ctx) {
       attr(select, "class", "svelte-y9rzk4");
       if (
         /*raffleItemTag*/
-        ctx[16] === void 0
+        ctx[17] === void 0
       ) add_render_callback(() => (
         /*select_change_handler_3*/
-        ctx[145].call(select)
+        ctx[149].call(select)
       ));
       attr(div5, "class", "rf-picker-filters svelte-y9rzk4");
       attr(div6, "class", "rf-catalog-list custom-scroll svelte-y9rzk4");
@@ -102762,14 +103144,14 @@ function create_if_block_28$3(ctx) {
         i6,
         "fa-spin",
         /*raffleSpinning*/
-        ctx[31]
+        ctx[35]
       );
       attr(button2, "type", "button");
       attr(button2, "class", "rf-spin-btn svelte-y9rzk4");
       button2.disabled = button2_disabled_value = /*raffleSpinning*/
-      ctx[31] || /*raffleItems*/
-      ctx[30].length === 0 || /*raffleTotalEntries*/
-      ctx[44] === 0;
+      ctx[35] || /*raffleItems*/
+      ctx[34].length === 0 || /*raffleTotalEntries*/
+      ctx[47] === 0;
       attr(div12, "class", "rf-launch-bar svelte-y9rzk4");
       attr(div13, "class", "raffle-col svelte-y9rzk4");
       attr(div14, "class", "raffle-columns svelte-y9rzk4");
@@ -102826,7 +103208,7 @@ function create_if_block_28$3(ctx) {
       set_input_value(
         input0,
         /*raffleItemSearch*/
-        ctx[15]
+        ctx[16]
       );
       append(div5, t21);
       append(div5, select);
@@ -102839,7 +103221,7 @@ function create_if_block_28$3(ctx) {
       select_option(
         select,
         /*raffleItemTag*/
-        ctx[16],
+        ctx[17],
         true
       );
       append(div7, t23);
@@ -102864,7 +103246,7 @@ function create_if_block_28$3(ctx) {
       set_input_value(
         input1,
         /*rafflePlayerSearch*/
-        ctx[17]
+        ctx[18]
       );
       append(div13, t31);
       append(div13, div11);
@@ -102887,69 +103269,69 @@ function create_if_block_28$3(ctx) {
             input0,
             "input",
             /*input0_input_handler_3*/
-            ctx[144]
+            ctx[148]
           ),
           listen(
             select,
             "change",
             /*select_change_handler_3*/
-            ctx[145]
+            ctx[149]
           ),
           listen(
             button0,
             "click",
             /*addOneEntryToAll*/
-            ctx[54]
+            ctx[57]
           ),
           listen(
             button1,
             "click",
             /*clearAllRaffleEntries*/
-            ctx[55]
+            ctx[58]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_3*/
-            ctx[147]
+            ctx[151]
           ),
           listen(
             button2,
             "click",
-            /*click_handler_36*/
-            ctx[151]
+            /*click_handler_37*/
+            ctx[155]
           ),
           listen(
             button2,
             "contextmenu",
             /*handleRaffleSecretClick*/
-            ctx[56]
+            ctx[59]
           )
         ];
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && t5_value !== (t5_value = /*raffleItems*/
-      ctx2[30].length + "")) set_data(t5, t5_value);
+      if (dirty[1] & /*raffleItems*/
+      8 && t5_value !== (t5_value = /*raffleItems*/
+      ctx2[34].length + "")) set_data(t5, t5_value);
       if (dirty[0] & /*raffleActiveParticipants*/
-      2097152 && t8_value !== (t8_value = /*raffleActiveParticipants*/
-      ctx2[21].length + "")) set_data(t8, t8_value);
+      67108864 && t8_value !== (t8_value = /*raffleActiveParticipants*/
+      ctx2[26].length + "")) set_data(t8, t8_value);
       if (dirty[1] & /*raffleTotalEntries*/
-      8192) set_data(
+      65536) set_data(
         t11,
         /*raffleTotalEntries*/
-        ctx2[44]
+        ctx2[47]
       );
       if (
         /*raffleLastWinner*/
-        ctx2[32]
+        ctx2[36]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_32$1(ctx2);
+          if_block0 = create_if_block_33$1(ctx2);
           if_block0.c();
           if_block0.m(div15, t13);
         }
@@ -102957,17 +103339,17 @@ function create_if_block_28$3(ctx) {
         if_block0.d(1);
         if_block0 = null;
       }
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && t15_value !== (t15_value = /*raffleItems*/
-      ctx2[30].length + "")) set_data(t15, t15_value);
+      if (dirty[1] & /*raffleItems*/
+      8 && t15_value !== (t15_value = /*raffleItems*/
+      ctx2[34].length + "")) set_data(t15, t15_value);
       if (
         /*raffleItems*/
-        ctx2[30].length > 0
+        ctx2[34].length > 0
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_31$1(ctx2);
+          if_block1 = create_if_block_32$1(ctx2);
           if_block1.c();
           if_block1.m(div3, null);
         }
@@ -102977,11 +103359,11 @@ function create_if_block_28$3(ctx) {
       }
       if (
         /*raffleItems*/
-        ctx2[30].length === 0
+        ctx2[34].length === 0
       ) {
         if (if_block2) ;
         else {
-          if_block2 = create_if_block_30$1();
+          if_block2 = create_if_block_31$2();
           if_block2.c();
           if_block2.m(div4, t19);
         }
@@ -102989,29 +103371,28 @@ function create_if_block_28$3(ctx) {
         if_block2.d(1);
         if_block2 = null;
       }
-      if (dirty[0] & /*raffleItems*/
-      1073741824 | dirty[1] & /*removeRaffleItem*/
-      1048576) {
+      if (dirty[1] & /*removeRaffleItem, raffleItems*/
+      8388616) {
         each_value_13 = ensure_array_like(
           /*raffleItems*/
-          ctx2[30]
+          ctx2[34]
         );
         each_blocks_3 = update_keyed_each(each_blocks_3, dirty, get_key, 1, ctx2, each_value_13, each0_lookup, div4, destroy_block, create_each_block_13, null, get_each_context_13);
       }
       if (dirty[0] & /*raffleItemSearch*/
-      32768 && input0.value !== /*raffleItemSearch*/
-      ctx2[15]) {
+      65536 && input0.value !== /*raffleItemSearch*/
+      ctx2[16]) {
         set_input_value(
           input0,
           /*raffleItemSearch*/
-          ctx2[15]
+          ctx2[16]
         );
       }
       if (dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         each_value_12 = ensure_array_like(
           /*TAGS*/
-          ctx2[48]
+          ctx2[51]
         );
         let i;
         for (i = 0; i < each_value_12.length; i += 1) {
@@ -103030,47 +103411,47 @@ function create_if_block_28$3(ctx) {
         each_blocks_2.length = each_value_12.length;
       }
       if (dirty[0] & /*raffleItemTag*/
-      65536 | dirty[1] & /*TAGS*/
-      131072) {
+      131072 | dirty[1] & /*TAGS*/
+      1048576) {
         select_option(
           select,
           /*raffleItemTag*/
-          ctx2[16]
+          ctx2[17]
         );
       }
       if (dirty[1] & /*addRaffleItem, filteredRaffleItemsPool*/
-      557056) {
+      4456448) {
         each_value_11 = ensure_array_like(
           /*filteredRaffleItemsPool*/
-          ctx2[46]
+          ctx2[49]
         );
         each_blocks_1 = update_keyed_each(each_blocks_1, dirty, get_key_1, 1, ctx2, each_value_11, each2_lookup, div6, destroy_block, create_each_block_11$3, null, get_each_context_11$3);
       }
       if (dirty[0] & /*rafflePlayerSearch*/
-      131072 && input1.value !== /*rafflePlayerSearch*/
-      ctx2[17]) {
+      262144 && input1.value !== /*rafflePlayerSearch*/
+      ctx2[18]) {
         set_input_value(
           input1,
           /*rafflePlayerSearch*/
-          ctx2[17]
+          ctx2[18]
         );
       }
       if (dirty[0] & /*raffleEntries*/
-      262144 | dirty[1] & /*filteredRafflePlayers, bumpRaffleEntry, setRaffleEntry, raffleTotalEntries*/
-      6316032) {
+      524288 | dirty[1] & /*filteredRafflePlayers, bumpRaffleEntry, setRaffleEntry, raffleTotalEntries*/
+      50528256) {
         each_value_10 = ensure_array_like(
           /*filteredRafflePlayers*/
-          ctx2[45]
+          ctx2[48]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key_2, 1, ctx2, each_value_10, each3_lookup, div11, destroy_block, create_each_block_10$4, t32, get_each_context_10$4);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key_2, 1, ctx2, each_value_10, each3_lookup, div11, destroy_block, create_each_block_10$5, t32, get_each_context_10$5);
       }
       if (
         /*filteredRafflePlayers*/
-        ctx2[45].length === 0
+        ctx2[48].length === 0
       ) {
         if (if_block3) ;
         else {
-          if_block3 = create_if_block_29$2();
+          if_block3 = create_if_block_30$2();
           if_block3.c();
           if_block3.m(div11, null);
         }
@@ -103079,24 +103460,23 @@ function create_if_block_28$3(ctx) {
         if_block3 = null;
       }
       if (dirty[1] & /*raffleSpinning*/
-      1) {
+      16) {
         toggle_class(
           i6,
           "fa-spin",
           /*raffleSpinning*/
-          ctx2[31]
+          ctx2[35]
         );
       }
       if (dirty[1] & /*raffleSpinning, raffleTotalEntries*/
-      8193 && t35_value !== (t35_value = /*raffleSpinning*/
-      ctx2[31] ? "SORTEIO EM ANDAMENTO..." : `GIRAR ROLETA E TRANSMITIR (${/*raffleTotalEntries*/
-      ctx2[44]} ENTRADAS)`)) set_data(t35, t35_value);
-      if (dirty[0] & /*raffleItems*/
-      1073741824 | dirty[1] & /*raffleSpinning, raffleTotalEntries*/
-      8193 && button2_disabled_value !== (button2_disabled_value = /*raffleSpinning*/
-      ctx2[31] || /*raffleItems*/
-      ctx2[30].length === 0 || /*raffleTotalEntries*/
-      ctx2[44] === 0)) {
+      65552 && t35_value !== (t35_value = /*raffleSpinning*/
+      ctx2[35] ? "SORTEIO EM ANDAMENTO..." : `GIRAR ROLETA E TRANSMITIR (${/*raffleTotalEntries*/
+      ctx2[47]} ENTRADAS)`)) set_data(t35, t35_value);
+      if (dirty[1] & /*raffleSpinning, raffleItems, raffleTotalEntries*/
+      65560 && button2_disabled_value !== (button2_disabled_value = /*raffleSpinning*/
+      ctx2[35] || /*raffleItems*/
+      ctx2[34].length === 0 || /*raffleTotalEntries*/
+      ctx2[47] === 0)) {
         button2.disabled = button2_disabled_value;
       }
     },
@@ -103125,7 +103505,7 @@ function create_if_block_28$3(ctx) {
     }
   };
 }
-function create_if_block_20$6(ctx) {
+function create_if_block_21$6(ctx) {
   let div4;
   let div2;
   let div0;
@@ -103144,30 +103524,30 @@ function create_if_block_20$6(ctx) {
   let dispose;
   let if_block0 = (
     /*playerSearchQuery*/
-    ctx[6] && create_if_block_27$3(ctx)
+    ctx[7] && create_if_block_28$4(ctx)
   );
   let each_value_9 = ensure_array_like(
     /*filteredPlayerList*/
-    ctx[38]
+    ctx[42]
   );
   const get_key = (ctx2) => (
     /*p*/
-    ctx2[188].id
+    ctx2[192].id
   );
   for (let i2 = 0; i2 < each_value_9.length; i2 += 1) {
-    let child_ctx = get_each_context_9$5(ctx, each_value_9, i2);
+    let child_ctx = get_each_context_9$6(ctx, each_value_9, i2);
     let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i2] = create_each_block_9$5(key, child_ctx));
+    each_1_lookup.set(key, each_blocks[i2] = create_each_block_9$6(key, child_ctx));
   }
   let if_block1 = (
     /*filteredPlayerList*/
-    ctx[38].length === 0 && create_if_block_25$3()
+    ctx[42].length === 0 && create_if_block_26$4()
   );
   function select_block_type_4(ctx2, dirty) {
     if (
       /*inspectedPlayer*/
-      ctx2[24]
-    ) return create_if_block_21$6;
+      ctx2[28]
+    ) return create_if_block_22$5;
     return create_else_block_3$4;
   }
   let current_block_type = select_block_type_4(ctx);
@@ -103212,7 +103592,7 @@ function create_if_block_20$6(ctx) {
       set_input_value(
         input,
         /*playerSearchQuery*/
-        ctx[6]
+        ctx[7]
       );
       append(div0, t1);
       if (if_block0) if_block0.m(div0, null);
@@ -103233,29 +103613,29 @@ function create_if_block_20$6(ctx) {
           input,
           "input",
           /*input_input_handler_3*/
-          ctx[133]
+          ctx[137]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*playerSearchQuery*/
-      64 && input.value !== /*playerSearchQuery*/
-      ctx2[6]) {
+      128 && input.value !== /*playerSearchQuery*/
+      ctx2[7]) {
         set_input_value(
           input,
           /*playerSearchQuery*/
-          ctx2[6]
+          ctx2[7]
         );
       }
       if (
         /*playerSearchQuery*/
-        ctx2[6]
+        ctx2[7]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_27$3(ctx2);
+          if_block0 = create_if_block_28$4(ctx2);
           if_block0.c();
           if_block0.m(div0, null);
         }
@@ -103264,22 +103644,22 @@ function create_if_block_20$6(ctx) {
         if_block0 = null;
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 | dirty[1] & /*filteredPlayerList*/
-      128 | dirty[2] & /*openInspector*/
-      2048) {
+      268435456 | dirty[1] & /*filteredPlayerList*/
+      2048 | dirty[2] & /*openInspector*/
+      16384) {
         each_value_9 = ensure_array_like(
           /*filteredPlayerList*/
-          ctx2[38]
+          ctx2[42]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_9, each_1_lookup, div1, destroy_block, create_each_block_9$5, t3, get_each_context_9$5);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_9, each_1_lookup, div1, destroy_block, create_each_block_9$6, t3, get_each_context_9$6);
       }
       if (
         /*filteredPlayerList*/
-        ctx2[38].length === 0
+        ctx2[42].length === 0
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_25$3();
+          if_block1 = create_if_block_26$4();
           if_block1.c();
           if_block1.m(div1, null);
         }
@@ -103359,17 +103739,17 @@ function create_if_block_4$l(ctx) {
   let t29;
   let t30_value = (
     /*activeSection*/
-    (ctx[22] === "thematic" ? (
+    (ctx[2] === "thematic" ? (
       /*filteredArchive*/
-      ctx[42].filter(func_1$3).length
+      ctx[24].filter(func$1).length
     ) : (
       /*activeSection*/
-      ctx[22] === "archive" ? (
+      ctx[2] === "archive" ? (
         /*filteredArchive*/
-        ctx[42].length
+        ctx[24].length
       ) : (
         /*filteredStore*/
-        ctx[41].length
+        ctx[23].length
       )
     )) + ""
   );
@@ -103379,28 +103759,20 @@ function create_if_block_4$l(ctx) {
   let each_blocks = [];
   let each2_lookup = /* @__PURE__ */ new Map();
   let t32;
-  let show_if = (
-    /*activeSection*/
-    ctx[22] === "archive" && /*filteredArchive*/
-    ctx[42].length === 0 || /*activeSection*/
-    ctx[22] === "manage" && /*filteredStore*/
-    ctx[41].length === 0 || /*activeSection*/
-    ctx[22] === "thematic" && /*filteredArchive*/
-    ctx[42].filter(func$1).length === 0
-  );
+  let t33;
   let mounted;
   let dispose;
   let if_block0 = (
     /*activeSection*/
-    ctx[22] === "thematic" && create_if_block_15$8(ctx)
+    ctx[2] === "thematic" && create_if_block_16$8(ctx)
   );
   let if_block1 = (
     /*searchQuery*/
-    ctx[7] && create_if_block_14$9(ctx)
+    ctx[8] && create_if_block_15$8(ctx)
   );
   let each_value_5 = ensure_array_like(
     /*TAGS*/
-    ctx[48]
+    ctx[51]
   );
   let each_blocks_2 = [];
   for (let i2 = 0; i2 < each_value_5.length; i2 += 1) {
@@ -103408,7 +103780,7 @@ function create_if_block_4$l(ctx) {
   }
   let each_value_4 = ensure_array_like(
     /*RARITIES*/
-    ctx[49]
+    ctx[52]
   );
   let each_blocks_1 = [];
   for (let i2 = 0; i2 < each_value_4.length; i2 += 1) {
@@ -103416,34 +103788,30 @@ function create_if_block_4$l(ctx) {
   }
   let if_block2 = (
     /*hasActiveFilters*/
-    ctx[43] && create_if_block_13$9(ctx)
+    ctx[46] && create_if_block_14$9(ctx)
   );
   let each_value_3 = ensure_array_like(
-    /*activeSection*/
-    ctx[22] === "thematic" ? (
-      /*filteredArchive*/
-      ctx[42].filter(func_2$1)
-    ) : (
-      /*activeSection*/
-      ctx[22] === "archive" ? (
-        /*filteredArchive*/
-        ctx[42]
-      ) : (
-        /*filteredStore*/
-        ctx[41]
-      )
-    )
+    /*pagedSectionItems*/
+    ctx[45]
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[172].id
+    ctx2[176].id
   );
   for (let i2 = 0; i2 < each_value_3.length; i2 += 1) {
     let child_ctx = get_each_context_3$f(ctx, each_value_3, i2);
     let key = get_key(child_ctx);
     each2_lookup.set(key, each_blocks[i2] = create_each_block_3$f(key, child_ctx));
   }
-  let if_block3 = show_if && create_if_block_5$h();
+  let if_block3 = (
+    /*adminVisibleLimit*/
+    ctx[21] < /*currentSectionItems*/
+    ctx[25].length && create_if_block_6$g(ctx)
+  );
+  let if_block4 = (
+    /*currentSectionItems*/
+    ctx[25].length === 0 && create_if_block_5$h()
+  );
   return {
     c() {
       div4 = element("div");
@@ -103524,6 +103892,8 @@ function create_if_block_4$l(ctx) {
       }
       t32 = space();
       if (if_block3) if_block3.c();
+      t33 = space();
+      if (if_block4) if_block4.c();
       attr(i, "class", "fas fa-search");
       attr(input, "type", "text");
       attr(input, "placeholder", "Buscar por nome, categoria ou raridade...");
@@ -103535,10 +103905,10 @@ function create_if_block_4$l(ctx) {
       attr(select0, "title", "Filtrar por Categoria");
       if (
         /*selectedFilterTag*/
-        ctx[8] === void 0
+        ctx[9] === void 0
       ) add_render_callback(() => (
         /*select0_change_handler_1*/
-        ctx[120].call(select0)
+        ctx[123].call(select0)
       ));
       option1.__value = "Todas";
       set_input_value(option1, option1.__value);
@@ -103546,10 +103916,10 @@ function create_if_block_4$l(ctx) {
       attr(select1, "title", "Filtrar por Raridade");
       if (
         /*selectedFilterRarity*/
-        ctx[9] === void 0
+        ctx[10] === void 0
       ) add_render_callback(() => (
         /*select1_change_handler_1*/
-        ctx[121].call(select1)
+        ctx[124].call(select1)
       ));
       option2.__value = "all";
       set_input_value(option2, option2.__value);
@@ -103575,10 +103945,10 @@ function create_if_block_4$l(ctx) {
       attr(select2, "title", "Filtrar por Status / Rotação");
       if (
         /*selectedFilterStatus*/
-        ctx[10] === void 0
+        ctx[11] === void 0
       ) add_render_callback(() => (
         /*select2_change_handler_1*/
-        ctx[122].call(select2)
+        ctx[125].call(select2)
       ));
       option12.__value = "newest";
       set_input_value(option12, option12.__value);
@@ -103600,10 +103970,10 @@ function create_if_block_4$l(ctx) {
       attr(select3, "title", "Ordenar Resultados");
       if (
         /*sortOption*/
-        ctx[11] === void 0
+        ctx[12] === void 0
       ) add_render_callback(() => (
         /*select3_change_handler*/
-        ctx[123].call(select3)
+        ctx[126].call(select3)
       ));
       attr(div1, "class", "filter-bar svelte-y9rzk4");
       attr(div2, "class", "header-info svelte-y9rzk4");
@@ -103622,7 +103992,7 @@ function create_if_block_4$l(ctx) {
       set_input_value(
         input,
         /*searchQuery*/
-        ctx[7]
+        ctx[8]
       );
       append(div0, t2);
       if (if_block1) if_block1.m(div0, null);
@@ -103637,7 +104007,7 @@ function create_if_block_4$l(ctx) {
       select_option(
         select0,
         /*selectedFilterTag*/
-        ctx[8],
+        ctx[9],
         true
       );
       append(div1, t5);
@@ -103651,7 +104021,7 @@ function create_if_block_4$l(ctx) {
       select_option(
         select1,
         /*selectedFilterRarity*/
-        ctx[9],
+        ctx[10],
         true
       );
       append(div1, t7);
@@ -103669,7 +104039,7 @@ function create_if_block_4$l(ctx) {
       select_option(
         select2,
         /*selectedFilterStatus*/
-        ctx[10],
+        ctx[11],
         true
       );
       append(div1, t18);
@@ -103685,7 +104055,7 @@ function create_if_block_4$l(ctx) {
       select_option(
         select3,
         /*sortOption*/
-        ctx[11],
+        ctx[12],
         true
       );
       append(div1, t27);
@@ -103704,37 +104074,39 @@ function create_if_block_4$l(ctx) {
       }
       append(div3, t32);
       if (if_block3) if_block3.m(div3, null);
+      append(div3, t33);
+      if (if_block4) if_block4.m(div3, null);
       if (!mounted) {
         dispose = [
           listen(
             input,
             "input",
             /*input_input_handler_2*/
-            ctx[118]
+            ctx[121]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler_1*/
-            ctx[120]
+            ctx[123]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler_1*/
-            ctx[121]
+            ctx[124]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler_1*/
-            ctx[122]
+            ctx[125]
           ),
           listen(
             select3,
             "change",
             /*select3_change_handler*/
-            ctx[123]
+            ctx[126]
           )
         ];
         mounted = true;
@@ -103743,12 +104115,12 @@ function create_if_block_4$l(ctx) {
     p(ctx2, dirty) {
       if (
         /*activeSection*/
-        ctx2[22] === "thematic"
+        ctx2[2] === "thematic"
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_15$8(ctx2);
+          if_block0 = create_if_block_16$8(ctx2);
           if_block0.c();
           if_block0.m(div4, t0);
         }
@@ -103757,22 +104129,22 @@ function create_if_block_4$l(ctx) {
         if_block0 = null;
       }
       if (dirty[0] & /*searchQuery*/
-      128 && input.value !== /*searchQuery*/
-      ctx2[7]) {
+      256 && input.value !== /*searchQuery*/
+      ctx2[8]) {
         set_input_value(
           input,
           /*searchQuery*/
-          ctx2[7]
+          ctx2[8]
         );
       }
       if (
         /*searchQuery*/
-        ctx2[7]
+        ctx2[8]
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_14$9(ctx2);
+          if_block1 = create_if_block_15$8(ctx2);
           if_block1.c();
           if_block1.m(div0, null);
         }
@@ -103781,10 +104153,10 @@ function create_if_block_4$l(ctx) {
         if_block1 = null;
       }
       if (dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         each_value_5 = ensure_array_like(
           /*TAGS*/
-          ctx2[48]
+          ctx2[51]
         );
         let i2;
         for (i2 = 0; i2 < each_value_5.length; i2 += 1) {
@@ -103803,19 +104175,19 @@ function create_if_block_4$l(ctx) {
         each_blocks_2.length = each_value_5.length;
       }
       if (dirty[0] & /*selectedFilterTag*/
-      256 | dirty[1] & /*TAGS*/
-      131072) {
+      512 | dirty[1] & /*TAGS*/
+      1048576) {
         select_option(
           select0,
           /*selectedFilterTag*/
-          ctx2[8]
+          ctx2[9]
         );
       }
       if (dirty[1] & /*RARITIES*/
-      262144) {
+      2097152) {
         each_value_4 = ensure_array_like(
           /*RARITIES*/
-          ctx2[49]
+          ctx2[52]
         );
         let i2;
         for (i2 = 0; i2 < each_value_4.length; i2 += 1) {
@@ -103834,38 +104206,38 @@ function create_if_block_4$l(ctx) {
         each_blocks_1.length = each_value_4.length;
       }
       if (dirty[0] & /*selectedFilterRarity*/
-      512 | dirty[1] & /*RARITIES*/
-      262144) {
+      1024 | dirty[1] & /*RARITIES*/
+      2097152) {
         select_option(
           select1,
           /*selectedFilterRarity*/
-          ctx2[9]
-        );
-      }
-      if (dirty[0] & /*selectedFilterStatus*/
-      1024) {
-        select_option(
-          select2,
-          /*selectedFilterStatus*/
           ctx2[10]
         );
       }
-      if (dirty[0] & /*sortOption*/
+      if (dirty[0] & /*selectedFilterStatus*/
       2048) {
+        select_option(
+          select2,
+          /*selectedFilterStatus*/
+          ctx2[11]
+        );
+      }
+      if (dirty[0] & /*sortOption*/
+      4096) {
         select_option(
           select3,
           /*sortOption*/
-          ctx2[11]
+          ctx2[12]
         );
       }
       if (
         /*hasActiveFilters*/
-        ctx2[43]
+        ctx2[46]
       ) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_13$9(ctx2);
+          if_block2 = create_if_block_14$9(ctx2);
           if_block2.c();
           if_block2.m(div1, null);
         }
@@ -103873,63 +104245,60 @@ function create_if_block_4$l(ctx) {
         if_block2.d(1);
         if_block2 = null;
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t30_value !== (t30_value = /*activeSection*/
-      (ctx2[22] === "thematic" ? (
+      if (dirty[0] & /*activeSection, filteredArchive, filteredStore*/
+      25165828 && t30_value !== (t30_value = /*activeSection*/
+      (ctx2[2] === "thematic" ? (
         /*filteredArchive*/
-        ctx2[42].filter(func_1$3).length
+        ctx2[24].filter(func$1).length
       ) : (
         /*activeSection*/
-        ctx2[22] === "archive" ? (
+        ctx2[2] === "archive" ? (
           /*filteredArchive*/
-          ctx2[42].length
+          ctx2[24].length
         ) : (
           /*filteredStore*/
-          ctx2[41].length
+          ctx2[23].length
         )
       )) + "")) set_data(t30, t30_value);
-      if (dirty[0] & /*storeItems, activeSection, quickEditItem, showcaseData*/
-      138416129 | dirty[1] & /*filteredArchive, filteredStore, editItem, TAGS*/
-      1073875968 | dirty[2] & /*deletePermanent, toggleStore, toggleExclusive, toggleThematicStatus, toggleThematicItem, toggleShowcaseFromRow*/
-      243) {
+      if (dirty[0] & /*storeItems, activeSection, showcaseData*/
+      8197 | dirty[1] & /*pagedSectionItems, quickEditItem, TAGS*/
+      1064961 | dirty[2] & /*deletePermanent, editItem, toggleStore, toggleExclusive, toggleThematicStatus, toggleThematicItem, toggleShowcaseFromRow*/
+      1948) {
         each_value_3 = ensure_array_like(
-          /*activeSection*/
-          ctx2[22] === "thematic" ? (
-            /*filteredArchive*/
-            ctx2[42].filter(func_2$1)
-          ) : (
-            /*activeSection*/
-            ctx2[22] === "archive" ? (
-              /*filteredArchive*/
-              ctx2[42]
-            ) : (
-              /*filteredStore*/
-              ctx2[41]
-            )
-          )
+          /*pagedSectionItems*/
+          ctx2[45]
         );
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_3, each2_lookup, div3, destroy_block, create_each_block_3$f, t32, get_each_context_3$f);
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) show_if = /*activeSection*/
-      ctx2[22] === "archive" && /*filteredArchive*/
-      ctx2[42].length === 0 || /*activeSection*/
-      ctx2[22] === "manage" && /*filteredStore*/
-      ctx2[41].length === 0 || /*activeSection*/
-      ctx2[22] === "thematic" && /*filteredArchive*/
-      ctx2[42].filter(func$1).length === 0;
-      if (show_if) {
-        if (if_block3) ;
-        else {
-          if_block3 = create_if_block_5$h();
+      if (
+        /*adminVisibleLimit*/
+        ctx2[21] < /*currentSectionItems*/
+        ctx2[25].length
+      ) {
+        if (if_block3) {
+          if_block3.p(ctx2, dirty);
+        } else {
+          if_block3 = create_if_block_6$g(ctx2);
           if_block3.c();
-          if_block3.m(div3, null);
+          if_block3.m(div3, t33);
         }
       } else if (if_block3) {
         if_block3.d(1);
         if_block3 = null;
+      }
+      if (
+        /*currentSectionItems*/
+        ctx2[25].length === 0
+      ) {
+        if (if_block4) ;
+        else {
+          if_block4 = create_if_block_5$h();
+          if_block4.c();
+          if_block4.m(div3, null);
+        }
+      } else if (if_block4) {
+        if_block4.d(1);
+        if_block4 = null;
       }
     },
     i: noop,
@@ -103947,6 +104316,7 @@ function create_if_block_4$l(ctx) {
         each_blocks[i2].d();
       }
       if (if_block3) if_block3.d();
+      if (if_block4) if_block4.d();
       mounted = false;
       run_all(dispose);
     }
@@ -104037,7 +104407,7 @@ function create_if_block$B(ctx) {
   let button0;
   let t49_value = (
     /*isManualMode*/
-    ctx[2] ? "MODO HTML PURO (ATIVADO)" : "MODO TEMPLATE GAMA"
+    ctx[3] ? "MODO HTML PURO (ATIVADO)" : "MODO TEMPLATE GAMA"
   );
   let t49;
   let t50;
@@ -104054,7 +104424,7 @@ function create_if_block$B(ctx) {
   let dispose;
   let each_value_2 = ensure_array_like(
     /*TAGS*/
-    ctx[48]
+    ctx[51]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_2.length; i += 1) {
@@ -104062,7 +104432,7 @@ function create_if_block$B(ctx) {
   }
   let each_value_1 = ensure_array_like(
     /*RARITIES*/
-    ctx[49]
+    ctx[52]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_1.length; i += 1) {
@@ -104080,7 +104450,7 @@ function create_if_block$B(ctx) {
         price: (
           /*draft*/
           ctx[1].price || /*suggPrice*/
-          ctx[35]
+          ctx[39]
         )
       }
     }
@@ -104091,7 +104461,7 @@ function create_if_block$B(ctx) {
   );
   function select_block_type_1(ctx2, dirty) {
     if (!/*isManualMode*/
-    ctx2[2]) return create_if_block_1$w;
+    ctx2[3]) return create_if_block_1$w;
     return create_else_block$s;
   }
   let current_block_type = select_block_type_1(ctx);
@@ -104158,7 +104528,7 @@ function create_if_block$B(ctx) {
       t23 = text("CUSTO PB (Auto: ");
       t24 = text(
         /*suggPB*/
-        ctx[20]
+        ctx[22]
       );
       t25 = text(")");
       t26 = space();
@@ -104169,7 +104539,7 @@ function create_if_block$B(ctx) {
       t28 = text("CUSTO XP (Auto: ");
       t29 = text(
         /*suggXP*/
-        ctx[36]
+        ctx[40]
       );
       t30 = text(")");
       t31 = space();
@@ -104180,7 +104550,7 @@ function create_if_block$B(ctx) {
       t33 = text("PREÇO (Auto: ");
       t34 = text(
         /*suggPrice*/
-        ctx[35]
+        ctx[39]
       );
       t35 = text(")");
       t36 = space();
@@ -104236,7 +104606,7 @@ function create_if_block$B(ctx) {
         ctx[1].systemTag === void 0
       ) add_render_callback(() => (
         /*select0_change_handler*/
-        ctx[97].call(select0)
+        ctx[100].call(select0)
       ));
       attr(div1, "class", "field svelte-y9rzk4");
       attr(label2, "class", "svelte-y9rzk4");
@@ -104246,7 +104616,7 @@ function create_if_block$B(ctx) {
         ctx[1].rarity === void 0
       ) add_render_callback(() => (
         /*select1_change_handler*/
-        ctx[98].call(select1)
+        ctx[101].call(select1)
       ));
       attr(div2, "class", "field svelte-y9rzk4");
       attr(div3, "class", "row svelte-y9rzk4");
@@ -104255,7 +104625,7 @@ function create_if_block$B(ctx) {
       attr(input1, "placeholder", "Ex: MVB-01");
       set_style(input1, "color", "#00ff41");
       input1.disabled = /*isManualMode*/
-      ctx[2];
+      ctx[3];
       attr(input1, "class", "svelte-y9rzk4");
       attr(div4, "class", "field svelte-y9rzk4");
       attr(label4, "class", "svelte-y9rzk4");
@@ -104290,7 +104660,7 @@ function create_if_block$B(ctx) {
         ctx[1].system.isThematic === void 0
       ) add_render_callback(() => (
         /*select2_change_handler*/
-        ctx[105].call(select2)
+        ctx[108].call(select2)
       ));
       attr(div11, "class", "field svelte-y9rzk4");
       attr(div12, "class", "row svelte-y9rzk4");
@@ -104306,7 +104676,7 @@ function create_if_block$B(ctx) {
         button0,
         "active",
         /*isManualMode*/
-        ctx[2]
+        ctx[3]
       );
       attr(div15, "class", "desc-header svelte-y9rzk4");
       attr(div16, "class", "editor-area");
@@ -104373,7 +104743,7 @@ function create_if_block$B(ctx) {
       set_input_value(
         input1,
         /*serialBase*/
-        ctx[5]
+        ctx[6]
       );
       append(div7, t14);
       append(div7, div5);
@@ -104474,7 +104844,7 @@ function create_if_block$B(ctx) {
       append(div18, t53);
       append(div18, div17);
       div17.innerHTML = /*previewHTML*/
-      ctx[37];
+      ctx[41];
       append(div19, t54);
       append(div19, button1);
       current = true;
@@ -104484,73 +104854,73 @@ function create_if_block$B(ctx) {
             input0,
             "input",
             /*input0_input_handler_2*/
-            ctx[96]
+            ctx[99]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler*/
-            ctx[97]
+            ctx[100]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler*/
-            ctx[98]
+            ctx[101]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_2*/
-            ctx[100]
+            ctx[103]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler*/
-            ctx[101]
+            ctx[104]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler*/
-            ctx[102]
+            ctx[105]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler*/
-            ctx[103]
+            ctx[106]
           ),
           listen(
             input5,
             "input",
             /*input5_input_handler*/
-            ctx[104]
+            ctx[107]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler*/
-            ctx[105]
+            ctx[108]
           ),
           listen(
             input6,
             "input",
             /*input6_input_handler*/
-            ctx[107]
+            ctx[110]
           ),
           listen(
             button0,
             "click",
             /*click_handler_11*/
-            ctx[108]
+            ctx[111]
           ),
           listen(
             button1,
             "click",
             /*saveItem*/
-            ctx[60]
+            ctx[63]
           )
         ];
         mounted = true;
@@ -104559,7 +104929,7 @@ function create_if_block$B(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072 && input0.value !== /*draft*/
+      1048576 && input0.value !== /*draft*/
       ctx2[1].name) {
         set_input_value(
           input0,
@@ -104568,10 +104938,10 @@ function create_if_block$B(ctx) {
         );
       }
       if (dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         each_value_2 = ensure_array_like(
           /*TAGS*/
-          ctx2[48]
+          ctx2[51]
         );
         let i;
         for (i = 0; i < each_value_2.length; i += 1) {
@@ -104591,7 +104961,7 @@ function create_if_block$B(ctx) {
       }
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         select_option(
           select0,
           /*draft*/
@@ -104599,10 +104969,10 @@ function create_if_block$B(ctx) {
         );
       }
       if (dirty[1] & /*RARITIES*/
-      262144) {
+      2097152) {
         each_value_1 = ensure_array_like(
           /*RARITIES*/
-          ctx2[49]
+          ctx2[52]
         );
         let i;
         for (i = 0; i < each_value_1.length; i += 1) {
@@ -104622,7 +104992,7 @@ function create_if_block$B(ctx) {
       }
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         select_option(
           select1,
           /*draft*/
@@ -104645,22 +105015,22 @@ function create_if_block$B(ctx) {
         if_block0 = null;
       }
       if (!current || dirty[0] & /*isManualMode*/
-      4) {
+      8) {
         input1.disabled = /*isManualMode*/
-        ctx2[2];
+        ctx2[3];
       }
       if (dirty[0] & /*serialBase*/
-      32 && input1.value !== /*serialBase*/
-      ctx2[5]) {
+      64 && input1.value !== /*serialBase*/
+      ctx2[6]) {
         set_input_value(
           input1,
           /*serialBase*/
-          ctx2[5]
+          ctx2[6]
         );
       }
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072 && input2.value !== /*draft*/
+      1048576 && input2.value !== /*draft*/
       ctx2[1].img) {
         set_input_value(
           input2,
@@ -104671,25 +105041,25 @@ function create_if_block$B(ctx) {
       const storecard_changes = {};
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*suggPrice*/
-      16) storecard_changes.item = {
+      256) storecard_changes.item = {
         .../*draft*/
         ctx2[1],
         price: (
           /*draft*/
           ctx2[1].price || /*suggPrice*/
-          ctx2[35]
+          ctx2[39]
         )
       };
       storecard.$set(storecard_changes);
       if (!current || dirty[0] & /*suggPB*/
-      1048576) set_data(
+      4194304) set_data(
         t24,
         /*suggPB*/
-        ctx2[20]
+        ctx2[22]
       );
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072 && to_number(input3.value) !== /*draft*/
+      1048576 && to_number(input3.value) !== /*draft*/
       ctx2[1].system.costPerDie) {
         set_input_value(
           input3,
@@ -104698,14 +105068,14 @@ function create_if_block$B(ctx) {
         );
       }
       if (!current || dirty[1] & /*suggXP*/
-      32) set_data(
+      512) set_data(
         t29,
         /*suggXP*/
-        ctx2[36]
+        ctx2[40]
       );
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072 && to_number(input4.value) !== /*draft*/
+      1048576 && to_number(input4.value) !== /*draft*/
       ctx2[1].system.xpCost) {
         set_input_value(
           input4,
@@ -104714,14 +105084,14 @@ function create_if_block$B(ctx) {
         );
       }
       if (!current || dirty[1] & /*suggPrice*/
-      16) set_data(
+      256) set_data(
         t34,
         /*suggPrice*/
-        ctx2[35]
+        ctx2[39]
       );
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072 && to_number(input5.value) !== /*draft*/
+      1048576 && to_number(input5.value) !== /*draft*/
       ctx2[1].price) {
         set_input_value(
           input5,
@@ -104731,7 +105101,7 @@ function create_if_block$B(ctx) {
       }
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         select_option(
           select2,
           /*draft*/
@@ -104755,7 +105125,7 @@ function create_if_block$B(ctx) {
       }
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072 && to_number(input6.value) !== /*draft*/
+      1048576 && to_number(input6.value) !== /*draft*/
       ctx2[1].system.stock) {
         set_input_value(
           input6,
@@ -104764,15 +105134,15 @@ function create_if_block$B(ctx) {
         );
       }
       if ((!current || dirty[0] & /*isManualMode*/
-      4) && t49_value !== (t49_value = /*isManualMode*/
-      ctx2[2] ? "MODO HTML PURO (ATIVADO)" : "MODO TEMPLATE GAMA")) set_data(t49, t49_value);
+      8) && t49_value !== (t49_value = /*isManualMode*/
+      ctx2[3] ? "MODO HTML PURO (ATIVADO)" : "MODO TEMPLATE GAMA")) set_data(t49, t49_value);
       if (!current || dirty[0] & /*isManualMode*/
-      4) {
+      8) {
         toggle_class(
           button0,
           "active",
           /*isManualMode*/
-          ctx2[2]
+          ctx2[3]
         );
       }
       if (current_block_type === (current_block_type = select_block_type_1(ctx2)) && if_block2) {
@@ -104786,8 +105156,8 @@ function create_if_block$B(ctx) {
         }
       }
       if (!current || dirty[1] & /*previewHTML*/
-      64) div17.innerHTML = /*previewHTML*/
-      ctx2[37];
+      1024) div17.innerHTML = /*previewHTML*/
+      ctx2[41];
     },
     i(local) {
       if (current) return;
@@ -104813,27 +105183,27 @@ function create_if_block$B(ctx) {
     }
   };
 }
-function create_if_block_32$1(ctx) {
+function create_if_block_33$1(ctx) {
   let div;
   let span;
   let i;
   let t0;
   let t1_value = (
     /*raffleLastWinner*/
-    ctx[32].at + ""
+    ctx[36].at + ""
   );
   let t1;
   let t2;
   let b;
   let t3_value = (
     /*raffleLastWinner*/
-    ctx[32].name + ""
+    ctx[36].name + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*raffleLastWinner*/
-    ctx[32].prizes.join(", ") + ""
+    ctx[36].prizes.join(", ") + ""
   );
   let t5;
   return {
@@ -104865,14 +105235,14 @@ function create_if_block_32$1(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[1] & /*raffleLastWinner*/
-      2 && t1_value !== (t1_value = /*raffleLastWinner*/
-      ctx2[32].at + "")) set_data(t1, t1_value);
+      32 && t1_value !== (t1_value = /*raffleLastWinner*/
+      ctx2[36].at + "")) set_data(t1, t1_value);
       if (dirty[1] & /*raffleLastWinner*/
-      2 && t3_value !== (t3_value = /*raffleLastWinner*/
-      ctx2[32].name + "")) set_data(t3, t3_value);
+      32 && t3_value !== (t3_value = /*raffleLastWinner*/
+      ctx2[36].name + "")) set_data(t3, t3_value);
       if (dirty[1] & /*raffleLastWinner*/
-      2 && t5_value !== (t5_value = /*raffleLastWinner*/
-      ctx2[32].prizes.join(", ") + "")) set_data(t5, t5_value);
+      32 && t5_value !== (t5_value = /*raffleLastWinner*/
+      ctx2[36].prizes.join(", ") + "")) set_data(t5, t5_value);
     },
     d(detaching) {
       if (detaching) {
@@ -104881,7 +105251,7 @@ function create_if_block_32$1(ctx) {
     }
   };
 }
-function create_if_block_31$1(ctx) {
+function create_if_block_32$1(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -104898,8 +105268,8 @@ function create_if_block_31$1(ctx) {
         dispose = listen(
           button,
           "click",
-          /*click_handler_31*/
-          ctx[142]
+          /*click_handler_32*/
+          ctx[146]
         );
         mounted = true;
       }
@@ -104914,7 +105284,7 @@ function create_if_block_31$1(ctx) {
     }
   };
 }
-function create_if_block_30$1(ctx) {
+function create_if_block_31$2(ctx) {
   let div;
   return {
     c() {
@@ -104942,26 +105312,26 @@ function create_each_block_13(key_1, ctx) {
   let strong;
   let t1_value = (
     /*p*/
-    ctx[188].name + ""
+    ctx[192].name + ""
   );
   let t1;
   let t2;
   let small;
   let t3_value = (
     /*p*/
-    ctx[188].systemTag + ""
+    ctx[192].systemTag + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*p*/
-    ctx[188].rarity + ""
+    ctx[192].rarity + ""
   );
   let t5;
   let t6;
   let t7_value = (
     /*p*/
-    (ctx[188].price || 0) + ""
+    (ctx[192].price || 0) + ""
   );
   let t7;
   let t8;
@@ -104970,12 +105340,12 @@ function create_each_block_13(key_1, ctx) {
   let t11;
   let mounted;
   let dispose;
-  function click_handler_32() {
+  function click_handler_33() {
     return (
-      /*click_handler_32*/
-      ctx[143](
+      /*click_handler_33*/
+      ctx[147](
         /*p*/
-        ctx[188]
+        ctx[192]
       )
     );
   }
@@ -105002,9 +105372,9 @@ function create_each_block_13(key_1, ctx) {
       button.textContent = "✕";
       t11 = space();
       if (!src_url_equal(img.src, img_src_value = /*p*/
-      ctx[188].img)) attr(img, "src", img_src_value);
+      ctx[192].img)) attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*p*/
-      ctx[188].name);
+      ctx[192].name);
       attr(img, "class", "svelte-y9rzk4");
       attr(strong, "class", "svelte-y9rzk4");
       attr(small, "class", "svelte-y9rzk4");
@@ -105034,34 +105404,34 @@ function create_each_block_13(key_1, ctx) {
       append(div1, button);
       append(div1, t11);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_32);
+        dispose = listen(button, "click", click_handler_33);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && !src_url_equal(img.src, img_src_value = /*p*/
-      ctx[188].img)) {
+      if (dirty[1] & /*raffleItems*/
+      8 && !src_url_equal(img.src, img_src_value = /*p*/
+      ctx[192].img)) {
         attr(img, "src", img_src_value);
       }
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && img_alt_value !== (img_alt_value = /*p*/
-      ctx[188].name)) {
+      if (dirty[1] & /*raffleItems*/
+      8 && img_alt_value !== (img_alt_value = /*p*/
+      ctx[192].name)) {
         attr(img, "alt", img_alt_value);
       }
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && t1_value !== (t1_value = /*p*/
-      ctx[188].name + "")) set_data(t1, t1_value);
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && t3_value !== (t3_value = /*p*/
-      ctx[188].systemTag + "")) set_data(t3, t3_value);
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && t5_value !== (t5_value = /*p*/
-      ctx[188].rarity + "")) set_data(t5, t5_value);
-      if (dirty[0] & /*raffleItems*/
-      1073741824 && t7_value !== (t7_value = /*p*/
-      (ctx[188].price || 0) + "")) set_data(t7, t7_value);
+      if (dirty[1] & /*raffleItems*/
+      8 && t1_value !== (t1_value = /*p*/
+      ctx[192].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*raffleItems*/
+      8 && t3_value !== (t3_value = /*p*/
+      ctx[192].systemTag + "")) set_data(t3, t3_value);
+      if (dirty[1] & /*raffleItems*/
+      8 && t5_value !== (t5_value = /*p*/
+      ctx[192].rarity + "")) set_data(t5, t5_value);
+      if (dirty[1] & /*raffleItems*/
+      8 && t7_value !== (t7_value = /*p*/
+      (ctx[192].price || 0) + "")) set_data(t7, t7_value);
     },
     d(detaching) {
       if (detaching) {
@@ -105076,7 +105446,7 @@ function create_each_block_12$1(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[169] + ""
+    ctx[173] + ""
   );
   let t_1;
   return {
@@ -105084,7 +105454,7 @@ function create_each_block_12$1(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[169];
+      ctx[173];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -105109,20 +105479,20 @@ function create_each_block_11$3(key_1, ctx) {
   let strong;
   let t1_value = (
     /*item*/
-    ctx[172].name + ""
+    ctx[176].name + ""
   );
   let t1;
   let t2;
   let small;
   let t3_value = (
     /*item*/
-    ctx[172].systemTag + ""
+    ctx[176].systemTag + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*item*/
-    ctx[172].rarity + ""
+    ctx[176].rarity + ""
   );
   let t5;
   let t6;
@@ -105130,12 +105500,12 @@ function create_each_block_11$3(key_1, ctx) {
   let t8;
   let mounted;
   let dispose;
-  function click_handler_33() {
+  function click_handler_34() {
     return (
-      /*click_handler_33*/
-      ctx[146](
+      /*click_handler_34*/
+      ctx[150](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
@@ -105159,9 +105529,9 @@ function create_each_block_11$3(key_1, ctx) {
       button.textContent = "+ ADICIONAR";
       t8 = space();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) attr(img, "src", img_src_value);
+      ctx[176].img)) attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*item*/
-      ctx[172].name);
+      ctx[176].name);
       attr(img, "loading", "lazy");
       attr(img, "class", "svelte-y9rzk4");
       attr(strong, "class", "svelte-y9rzk4");
@@ -105188,31 +105558,31 @@ function create_each_block_11$3(key_1, ctx) {
       append(div1, button);
       append(div1, t8);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_33);
+        dispose = listen(button, "click", click_handler_34);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[1] & /*filteredRaffleItemsPool*/
-      32768 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) {
+      262144 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[176].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[1] & /*filteredRaffleItemsPool*/
-      32768 && img_alt_value !== (img_alt_value = /*item*/
-      ctx[172].name)) {
+      262144 && img_alt_value !== (img_alt_value = /*item*/
+      ctx[176].name)) {
         attr(img, "alt", img_alt_value);
       }
       if (dirty[1] & /*filteredRaffleItemsPool*/
-      32768 && t1_value !== (t1_value = /*item*/
-      ctx[172].name + "")) set_data(t1, t1_value);
+      262144 && t1_value !== (t1_value = /*item*/
+      ctx[176].name + "")) set_data(t1, t1_value);
       if (dirty[1] & /*filteredRaffleItemsPool*/
-      32768 && t3_value !== (t3_value = /*item*/
-      ctx[172].systemTag + "")) set_data(t3, t3_value);
+      262144 && t3_value !== (t3_value = /*item*/
+      ctx[176].systemTag + "")) set_data(t3, t3_value);
       if (dirty[1] & /*filteredRaffleItemsPool*/
-      32768 && t5_value !== (t5_value = /*item*/
-      ctx[172].rarity + "")) set_data(t5, t5_value);
+      262144 && t5_value !== (t5_value = /*item*/
+      ctx[176].rarity + "")) set_data(t5, t5_value);
     },
     d(detaching) {
       if (detaching) {
@@ -105223,7 +105593,7 @@ function create_each_block_11$3(key_1, ctx) {
     }
   };
 }
-function create_each_block_10$4(key_1, ctx) {
+function create_each_block_10$5(key_1, ctx) {
   let div3;
   let div0;
   let t0;
@@ -105231,21 +105601,21 @@ function create_each_block_10$4(key_1, ctx) {
   let strong;
   let t1_value = (
     /*p*/
-    ctx[188].name + ""
+    ctx[192].name + ""
   );
   let t1;
   let t2;
   let small;
   let t3_value = (
     /*p*/
-    (ctx[188].charName || "Sem personagem vinculado") + ""
+    (ctx[192].charName || "Sem personagem vinculado") + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*count*/
-    ctx[191] > 0 ? `• ${/*pct*/
-    ctx[192]}% de chance` : ""
+    ctx[195] > 0 ? `• ${/*pct*/
+    ctx[196]}% de chance` : ""
   );
   let t5;
   let t6;
@@ -105258,31 +105628,31 @@ function create_each_block_10$4(key_1, ctx) {
   let button1;
   let mounted;
   let dispose;
-  function click_handler_34() {
+  function click_handler_35() {
     return (
-      /*click_handler_34*/
-      ctx[148](
+      /*click_handler_35*/
+      ctx[152](
         /*p*/
-        ctx[188]
+        ctx[192]
       )
     );
   }
   function input_handler(...args) {
     return (
       /*input_handler*/
-      ctx[149](
+      ctx[153](
         /*p*/
-        ctx[188],
+        ctx[192],
         ...args
       )
     );
   }
-  function click_handler_35() {
+  function click_handler_36() {
     return (
-      /*click_handler_35*/
-      ctx[150](
+      /*click_handler_36*/
+      ctx[154](
         /*p*/
-        ctx[188]
+        ctx[192]
       )
     );
   }
@@ -105315,7 +105685,7 @@ function create_each_block_10$4(key_1, ctx) {
         div0,
         "background",
         /*p*/
-        ctx[188].color || "#00ff41"
+        ctx[192].color || "#00ff41"
       );
       attr(strong, "class", "svelte-y9rzk4");
       attr(small, "class", "svelte-y9rzk4");
@@ -105326,7 +105696,7 @@ function create_each_block_10$4(key_1, ctx) {
       attr(input, "min", "0");
       attr(input, "max", "200");
       input.value = input_value_value = /*count*/
-      ctx[191];
+      ctx[195];
       attr(input, "class", "svelte-y9rzk4");
       attr(button1, "type", "button");
       attr(button1, "class", "svelte-y9rzk4");
@@ -105336,7 +105706,7 @@ function create_each_block_10$4(key_1, ctx) {
         div3,
         "has-entries",
         /*count*/
-        ctx[191] > 0
+        ctx[195] > 0
       );
       this.first = div3;
     },
@@ -105361,9 +105731,9 @@ function create_each_block_10$4(key_1, ctx) {
       append(div2, button1);
       if (!mounted) {
         dispose = [
-          listen(button0, "click", click_handler_34),
+          listen(button0, "click", click_handler_35),
           listen(input, "input", input_handler),
-          listen(button1, "click", click_handler_35)
+          listen(button1, "click", click_handler_36)
         ];
         mounted = true;
       }
@@ -105371,39 +105741,39 @@ function create_each_block_10$4(key_1, ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[1] & /*filteredRafflePlayers*/
-      16384) {
+      131072) {
         set_style(
           div0,
           "background",
           /*p*/
-          ctx[188].color || "#00ff41"
+          ctx[192].color || "#00ff41"
         );
       }
       if (dirty[1] & /*filteredRafflePlayers*/
-      16384 && t1_value !== (t1_value = /*p*/
-      ctx[188].name + "")) set_data(t1, t1_value);
+      131072 && t1_value !== (t1_value = /*p*/
+      ctx[192].name + "")) set_data(t1, t1_value);
       if (dirty[1] & /*filteredRafflePlayers*/
-      16384 && t3_value !== (t3_value = /*p*/
-      (ctx[188].charName || "Sem personagem vinculado") + "")) set_data(t3, t3_value);
+      131072 && t3_value !== (t3_value = /*p*/
+      (ctx[192].charName || "Sem personagem vinculado") + "")) set_data(t3, t3_value);
       if (dirty[0] & /*raffleEntries*/
-      262144 | dirty[1] & /*filteredRafflePlayers, raffleTotalEntries*/
-      24576 && t5_value !== (t5_value = /*count*/
-      ctx[191] > 0 ? `• ${/*pct*/
-      ctx[192]}% de chance` : "")) set_data(t5, t5_value);
+      524288 | dirty[1] & /*filteredRafflePlayers, raffleTotalEntries*/
+      196608 && t5_value !== (t5_value = /*count*/
+      ctx[195] > 0 ? `• ${/*pct*/
+      ctx[196]}% de chance` : "")) set_data(t5, t5_value);
       if (dirty[0] & /*raffleEntries*/
-      262144 | dirty[1] & /*filteredRafflePlayers*/
-      16384 && input_value_value !== (input_value_value = /*count*/
-      ctx[191]) && input.value !== input_value_value) {
+      524288 | dirty[1] & /*filteredRafflePlayers*/
+      131072 && input_value_value !== (input_value_value = /*count*/
+      ctx[195]) && input.value !== input_value_value) {
         input.value = input_value_value;
       }
       if (dirty[0] & /*raffleEntries*/
-      262144 | dirty[1] & /*filteredRafflePlayers*/
-      16384) {
+      524288 | dirty[1] & /*filteredRafflePlayers*/
+      131072) {
         toggle_class(
           div3,
           "has-entries",
           /*count*/
-          ctx[191] > 0
+          ctx[195] > 0
         );
       }
     },
@@ -105416,7 +105786,7 @@ function create_each_block_10$4(key_1, ctx) {
     }
   };
 }
-function create_if_block_29$2(ctx) {
+function create_if_block_30$2(ctx) {
   let div;
   return {
     c() {
@@ -105434,7 +105804,7 @@ function create_if_block_29$2(ctx) {
     }
   };
 }
-function create_if_block_27$3(ctx) {
+function create_if_block_28$4(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -105451,8 +105821,8 @@ function create_if_block_27$3(ctx) {
         dispose = listen(
           button,
           "click",
-          /*click_handler_24*/
-          ctx[134]
+          /*click_handler_25*/
+          ctx[138]
         );
         mounted = true;
       }
@@ -105467,11 +105837,11 @@ function create_if_block_27$3(ctx) {
     }
   };
 }
-function create_if_block_26$3(ctx) {
+function create_if_block_27$4(ctx) {
   let span;
   let t_1_value = (
     /*p*/
-    ctx[188].charName + ""
+    ctx[192].charName + ""
   );
   let t_1;
   return {
@@ -105486,8 +105856,8 @@ function create_if_block_26$3(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[1] & /*filteredPlayerList*/
-      128 && t_1_value !== (t_1_value = /*p*/
-      ctx2[188].charName + "")) set_data(t_1, t_1_value);
+      2048 && t_1_value !== (t_1_value = /*p*/
+      ctx2[192].charName + "")) set_data(t_1, t_1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -105496,7 +105866,7 @@ function create_if_block_26$3(ctx) {
     }
   };
 }
-function create_each_block_9$5(key_1, ctx) {
+function create_each_block_9$6(key_1, ctx) {
   let div2;
   let div0;
   let t0;
@@ -105504,7 +105874,7 @@ function create_each_block_9$5(key_1, ctx) {
   let span0;
   let t1_value = (
     /*p*/
-    ctx[188].name + ""
+    ctx[192].name + ""
   );
   let t1;
   let t2;
@@ -105512,7 +105882,7 @@ function create_each_block_9$5(key_1, ctx) {
   let span1;
   let t4_value = (
     /*p*/
-    ctx[188].coins + ""
+    ctx[192].coins + ""
   );
   let t4;
   let t5;
@@ -105520,14 +105890,14 @@ function create_each_block_9$5(key_1, ctx) {
   let dispose;
   let if_block = (
     /*p*/
-    ctx[188].charName && create_if_block_26$3(ctx)
+    ctx[192].charName && create_if_block_27$4(ctx)
   );
-  function click_handler_25() {
+  function click_handler_26() {
     return (
-      /*click_handler_25*/
-      ctx[135](
+      /*click_handler_26*/
+      ctx[139](
         /*p*/
-        ctx[188]
+        ctx[192]
       )
     );
   }
@@ -105553,7 +105923,7 @@ function create_each_block_9$5(key_1, ctx) {
         div0,
         "background",
         /*p*/
-        ctx[188].color
+        ctx[192].color
       );
       attr(span0, "class", "p-name svelte-y9rzk4");
       attr(div1, "class", "p-ident svelte-y9rzk4");
@@ -105563,8 +105933,8 @@ function create_each_block_9$5(key_1, ctx) {
         div2,
         "active",
         /*inspectedPlayer*/
-        ((_a = ctx[24]) == null ? void 0 : _a.id) === /*p*/
-        ctx[188].id
+        ((_a = ctx[28]) == null ? void 0 : _a.id) === /*p*/
+        ctx[192].id
       );
       this.first = div2;
     },
@@ -105582,7 +105952,7 @@ function create_each_block_9$5(key_1, ctx) {
       append(span1, t4);
       append(span1, t5);
       if (!mounted) {
-        dispose = listen(div2, "click", click_handler_25);
+        dispose = listen(div2, "click", click_handler_26);
         mounted = true;
       }
     },
@@ -105590,25 +105960,25 @@ function create_each_block_9$5(key_1, ctx) {
       var _a;
       ctx = new_ctx;
       if (dirty[1] & /*filteredPlayerList*/
-      128) {
+      2048) {
         set_style(
           div0,
           "background",
           /*p*/
-          ctx[188].color
+          ctx[192].color
         );
       }
       if (dirty[1] & /*filteredPlayerList*/
-      128 && t1_value !== (t1_value = /*p*/
-      ctx[188].name + "")) set_data(t1, t1_value);
+      2048 && t1_value !== (t1_value = /*p*/
+      ctx[192].name + "")) set_data(t1, t1_value);
       if (
         /*p*/
-        ctx[188].charName
+        ctx[192].charName
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_26$3(ctx);
+          if_block = create_if_block_27$4(ctx);
           if_block.c();
           if_block.m(div1, null);
         }
@@ -105617,17 +105987,17 @@ function create_each_block_9$5(key_1, ctx) {
         if_block = null;
       }
       if (dirty[1] & /*filteredPlayerList*/
-      128 && t4_value !== (t4_value = /*p*/
-      ctx[188].coins + "")) set_data(t4, t4_value);
+      2048 && t4_value !== (t4_value = /*p*/
+      ctx[192].coins + "")) set_data(t4, t4_value);
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 | dirty[1] & /*filteredPlayerList*/
-      128) {
+      268435456 | dirty[1] & /*filteredPlayerList*/
+      2048) {
         toggle_class(
           div2,
           "active",
           /*inspectedPlayer*/
-          ((_a = ctx[24]) == null ? void 0 : _a.id) === /*p*/
-          ctx[188].id
+          ((_a = ctx[28]) == null ? void 0 : _a.id) === /*p*/
+          ctx[192].id
         );
       }
     },
@@ -105641,7 +106011,7 @@ function create_each_block_9$5(key_1, ctx) {
     }
   };
 }
-function create_if_block_25$3(ctx) {
+function create_if_block_26$4(ctx) {
   let div;
   return {
     c() {
@@ -105678,12 +106048,12 @@ function create_else_block_3$4(ctx) {
     }
   };
 }
-function create_if_block_21$6(ctx) {
+function create_if_block_22$5(ctx) {
   let div2;
   let h2;
   let t0_value = (
     /*inspectedPlayer*/
-    ctx[24].name.toUpperCase() + ""
+    ctx[28].name.toUpperCase() + ""
   );
   let t0;
   let t1;
@@ -105691,7 +106061,7 @@ function create_if_block_21$6(ctx) {
   let span0;
   let t2_value = (
     /*inspectedPlayer*/
-    ctx[24].coins + ""
+    ctx[28].coins + ""
   );
   let t2;
   let t3;
@@ -105711,7 +106081,7 @@ function create_if_block_21$6(ctx) {
   let t11;
   let t12_value = (
     /*inspectedPlayer*/
-    ctx[24].inventory.length + ""
+    ctx[28].inventory.length + ""
   );
   let t12;
   let t13;
@@ -105724,15 +106094,15 @@ function create_if_block_21$6(ctx) {
   let dispose;
   let if_block = (
     /*inspectedPlayer*/
-    ctx[24].inventory.length === 0 && create_if_block_24$3()
+    ctx[28].inventory.length === 0 && create_if_block_25$4()
   );
   let each_value_8 = ensure_array_like(
     /*inspectedPlayer*/
-    ctx[24].inventory
+    ctx[28].inventory
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_8.length; i += 1) {
-    each_blocks[i] = create_each_block_8$6(get_each_context_8$6(ctx, each_value_8, i));
+    each_blocks[i] = create_each_block_8$7(get_each_context_8$7(ctx, each_value_8, i));
   }
   return {
     c() {
@@ -105813,9 +106183,9 @@ function create_if_block_21$6(ctx) {
       set_input_value(
         input,
         /*transactionValues*/
-        ctx[23][
+        ctx[27][
           /*inspectedPlayer*/
-          ctx[24].id
+          ctx[28].id
         ]
       );
       append(div0, t5);
@@ -105848,31 +106218,31 @@ function create_if_block_21$6(ctx) {
             input,
             "input",
             /*input_input_handler_4*/
-            ctx[136]
+            ctx[140]
           ),
           listen(
             button0,
             "click",
-            /*click_handler_26*/
-            ctx[137]
+            /*click_handler_27*/
+            ctx[141]
           ),
           listen(
             button1,
             "click",
-            /*click_handler_27*/
-            ctx[138]
+            /*click_handler_28*/
+            ctx[142]
           ),
           listen(
             button2,
             "click",
-            /*click_handler_28*/
-            ctx[139]
+            /*click_handler_29*/
+            ctx[143]
           ),
           listen(
             button3,
             "click",
-            /*click_handler_29*/
-            ctx[140]
+            /*click_handler_30*/
+            ctx[144]
           )
         ];
         mounted = true;
@@ -105880,36 +106250,36 @@ function create_if_block_21$6(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 && t0_value !== (t0_value = /*inspectedPlayer*/
-      ctx2[24].name.toUpperCase() + "")) set_data(t0, t0_value);
+      268435456 && t0_value !== (t0_value = /*inspectedPlayer*/
+      ctx2[28].name.toUpperCase() + "")) set_data(t0, t0_value);
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 && t2_value !== (t2_value = /*inspectedPlayer*/
-      ctx2[24].coins + "")) set_data(t2, t2_value);
+      268435456 && t2_value !== (t2_value = /*inspectedPlayer*/
+      ctx2[28].coins + "")) set_data(t2, t2_value);
       if (dirty[0] & /*transactionValues, inspectedPlayer*/
-      25165824 && to_number(input.value) !== /*transactionValues*/
-      ctx2[23][
+      402653184 && to_number(input.value) !== /*transactionValues*/
+      ctx2[27][
         /*inspectedPlayer*/
-        ctx2[24].id
+        ctx2[28].id
       ]) {
         set_input_value(
           input,
           /*transactionValues*/
-          ctx2[23][
+          ctx2[27][
             /*inspectedPlayer*/
-            ctx2[24].id
+            ctx2[28].id
           ]
         );
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 && t12_value !== (t12_value = /*inspectedPlayer*/
-      ctx2[24].inventory.length + "")) set_data(t12, t12_value);
+      268435456 && t12_value !== (t12_value = /*inspectedPlayer*/
+      ctx2[28].inventory.length + "")) set_data(t12, t12_value);
       if (
         /*inspectedPlayer*/
-        ctx2[24].inventory.length === 0
+        ctx2[28].inventory.length === 0
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_24$3();
+          if_block = create_if_block_25$4();
           if_block.c();
           if_block.m(div4, t17);
         }
@@ -105918,19 +106288,19 @@ function create_if_block_21$6(ctx) {
         if_block = null;
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 | dirty[2] & /*removeItemFromPlayer*/
-      1024) {
+      268435456 | dirty[2] & /*removeItemFromPlayer*/
+      8192) {
         each_value_8 = ensure_array_like(
           /*inspectedPlayer*/
-          ctx2[24].inventory
+          ctx2[28].inventory
         );
         let i;
         for (i = 0; i < each_value_8.length; i += 1) {
-          const child_ctx = get_each_context_8$6(ctx2, each_value_8, i);
+          const child_ctx = get_each_context_8$7(ctx2, each_value_8, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
           } else {
-            each_blocks[i] = create_each_block_8$6(child_ctx);
+            each_blocks[i] = create_each_block_8$7(child_ctx);
             each_blocks[i].c();
             each_blocks[i].m(div4, null);
           }
@@ -105954,7 +106324,7 @@ function create_if_block_21$6(ctx) {
     }
   };
 }
-function create_if_block_24$3(ctx) {
+function create_if_block_25$4(ctx) {
   let div;
   return {
     c() {
@@ -105972,7 +106342,7 @@ function create_if_block_24$3(ctx) {
     }
   };
 }
-function create_if_block_23$4(ctx) {
+function create_if_block_24$4(ctx) {
   let small;
   return {
     c() {
@@ -105990,7 +106360,7 @@ function create_if_block_23$4(ctx) {
     }
   };
 }
-function create_if_block_22$4(ctx) {
+function create_if_block_23$5(ctx) {
   let span;
   return {
     c() {
@@ -106008,7 +106378,7 @@ function create_if_block_22$4(ctx) {
     }
   };
 }
-function create_each_block_8$6(ctx) {
+function create_each_block_8$7(ctx) {
   let div1;
   let img;
   let img_src_value;
@@ -106017,7 +106387,7 @@ function create_each_block_8$6(ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[172].name + ""
+    ctx[176].name + ""
   );
   let t1;
   let t2;
@@ -106025,13 +106395,13 @@ function create_each_block_8$6(ctx) {
   let span1;
   let t4_value = (
     /*item*/
-    ctx[172].systemTag + ""
+    ctx[176].systemTag + ""
   );
   let t4;
   let t5;
   let t6_value = (
     /*item*/
-    ctx[172].rarity + ""
+    ctx[176].rarity + ""
   );
   let t6;
   let t7;
@@ -106042,18 +106412,18 @@ function create_each_block_8$6(ctx) {
   let dispose;
   let if_block0 = (
     /*item*/
-    ctx[172].isPassItem && create_if_block_23$4()
+    ctx[176].isPassItem && create_if_block_24$4()
   );
   let if_block1 = (
     /*item*/
-    ctx[172].active && create_if_block_22$4()
+    ctx[176].active && create_if_block_23$5()
   );
-  function click_handler_30() {
+  function click_handler_31() {
     return (
-      /*click_handler_30*/
-      ctx[141](
+      /*click_handler_31*/
+      ctx[145](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
@@ -106079,7 +106449,7 @@ function create_each_block_8$6(ctx) {
       button.innerHTML = `<i class="fas fa-trash"></i>`;
       t9 = space();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) attr(img, "src", img_src_value);
+      ctx[176].img)) attr(img, "src", img_src_value);
       attr(img, "class", "item-thumb svelte-y9rzk4");
       attr(img, "loading", "lazy");
       attr(span0, "class", "i-name svelte-y9rzk4");
@@ -106092,7 +106462,7 @@ function create_each_block_8$6(ctx) {
         div1,
         "is-pass",
         /*item*/
-        ctx[172].isPassItem
+        ctx[176].isPassItem
       );
     },
     m(target, anchor) {
@@ -106115,27 +106485,27 @@ function create_each_block_8$6(ctx) {
       append(div1, button);
       append(div1, t9);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_30);
+        dispose = listen(button, "click", click_handler_31);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) {
+      268435456 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[176].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 && t1_value !== (t1_value = /*item*/
-      ctx[172].name + "")) set_data(t1, t1_value);
+      268435456 && t1_value !== (t1_value = /*item*/
+      ctx[176].name + "")) set_data(t1, t1_value);
       if (
         /*item*/
-        ctx[172].isPassItem
+        ctx[176].isPassItem
       ) {
         if (if_block0) ;
         else {
-          if_block0 = create_if_block_23$4();
+          if_block0 = create_if_block_24$4();
           if_block0.c();
           if_block0.m(span0, null);
         }
@@ -106144,18 +106514,18 @@ function create_each_block_8$6(ctx) {
         if_block0 = null;
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 && t4_value !== (t4_value = /*item*/
-      ctx[172].systemTag + "")) set_data(t4, t4_value);
+      268435456 && t4_value !== (t4_value = /*item*/
+      ctx[176].systemTag + "")) set_data(t4, t4_value);
       if (dirty[0] & /*inspectedPlayer*/
-      16777216 && t6_value !== (t6_value = /*item*/
-      ctx[172].rarity + "")) set_data(t6, t6_value);
+      268435456 && t6_value !== (t6_value = /*item*/
+      ctx[176].rarity + "")) set_data(t6, t6_value);
       if (
         /*item*/
-        ctx[172].active
+        ctx[176].active
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_22$4();
+          if_block1 = create_if_block_23$5();
           if_block1.c();
           if_block1.m(div0, null);
         }
@@ -106164,12 +106534,12 @@ function create_each_block_8$6(ctx) {
         if_block1 = null;
       }
       if (dirty[0] & /*inspectedPlayer*/
-      16777216) {
+      268435456) {
         toggle_class(
           div1,
           "is-pass",
           /*item*/
-          ctx[172].isPassItem
+          ctx[176].isPassItem
         );
       }
     },
@@ -106184,7 +106554,7 @@ function create_each_block_8$6(ctx) {
     }
   };
 }
-function create_if_block_15$8(ctx) {
+function create_if_block_16$8(ctx) {
   var _a;
   let div2;
   let h2;
@@ -106208,7 +106578,7 @@ function create_if_block_15$8(ctx) {
   let t14;
   let t15_value = (
     /*showcaseData*/
-    ((_a = ctx[12]) == null ? void 0 : _a.item) ? "SUBSTITUIR ITEM" : "ESCOLHER ITEM"
+    ((_a = ctx[13]) == null ? void 0 : _a.item) ? "SUBSTITUIR ITEM" : "ESCOLHER ITEM"
   );
   let t15;
   let t16;
@@ -106218,8 +106588,8 @@ function create_if_block_15$8(ctx) {
   function select_block_type_2(ctx2, dirty) {
     if (
       /*thematicSettings*/
-      ctx2[25].isActive
-    ) return create_if_block_19$6;
+      ctx2[29].isActive
+    ) return create_if_block_20$6;
     return create_else_block_2$6;
   }
   let current_block_type = select_block_type_2(ctx);
@@ -106228,15 +106598,15 @@ function create_if_block_15$8(ctx) {
     var _a2;
     if (
       /*showcaseData*/
-      (_a2 = ctx2[12]) == null ? void 0 : _a2.item
-    ) return create_if_block_18$7;
+      (_a2 = ctx2[13]) == null ? void 0 : _a2.item
+    ) return create_if_block_19$6;
     return create_else_block_1$f;
   }
   let current_block_type_1 = select_block_type_3(ctx);
   let if_block1 = current_block_type_1(ctx);
   let if_block2 = (
     /*showShowcasePicker*/
-    ctx[28] && create_if_block_16$8(ctx)
+    ctx[32] && create_if_block_17$8(ctx)
   );
   return {
     c() {
@@ -106292,7 +106662,7 @@ function create_if_block_15$8(ctx) {
       set_style(div2, "margin-bottom", "14px");
       set_style(div2, "flex-shrink", "0");
       attr(i2, "class", i2_class_value = "fas " + /*showShowcasePicker*/
-      (ctx[28] ? "fa-chevron-up" : "fa-exchange-alt"));
+      (ctx[32] ? "fa-chevron-up" : "fa-exchange-alt"));
       attr(button, "type", "button");
       attr(button, "class", "sc-btn pick svelte-y9rzk4");
       attr(div4, "class", "showcase-admin-head svelte-y9rzk4");
@@ -106312,7 +106682,7 @@ function create_if_block_15$8(ctx) {
       set_input_value(
         input,
         /*thematicDateInput*/
-        ctx[26]
+        ctx[30]
       );
       append(div1, t6);
       if_block0.m(div1, null);
@@ -106335,13 +106705,13 @@ function create_if_block_15$8(ctx) {
             input,
             "input",
             /*input_input_handler*/
-            ctx[112]
+            ctx[115]
           ),
           listen(
             button,
             "click",
             /*click_handler_12*/
-            ctx[113]
+            ctx[116]
           )
         ];
         mounted = true;
@@ -106350,11 +106720,11 @@ function create_if_block_15$8(ctx) {
     p(ctx2, dirty) {
       var _a2;
       if (dirty[0] & /*thematicDateInput*/
-      67108864) {
+      1073741824) {
         set_input_value(
           input,
           /*thematicDateInput*/
-          ctx2[26]
+          ctx2[30]
         );
       }
       if (current_block_type === (current_block_type = select_block_type_2(ctx2)) && if_block0) {
@@ -106367,14 +106737,14 @@ function create_if_block_15$8(ctx) {
           if_block0.m(div1, null);
         }
       }
-      if (dirty[0] & /*showShowcasePicker*/
-      268435456 && i2_class_value !== (i2_class_value = "fas " + /*showShowcasePicker*/
-      (ctx2[28] ? "fa-chevron-up" : "fa-exchange-alt"))) {
+      if (dirty[1] & /*showShowcasePicker*/
+      2 && i2_class_value !== (i2_class_value = "fas " + /*showShowcasePicker*/
+      (ctx2[32] ? "fa-chevron-up" : "fa-exchange-alt"))) {
         attr(i2, "class", i2_class_value);
       }
       if (dirty[0] & /*showcaseData*/
-      4096 && t15_value !== (t15_value = /*showcaseData*/
-      ((_a2 = ctx2[12]) == null ? void 0 : _a2.item) ? "SUBSTITUIR ITEM" : "ESCOLHER ITEM")) set_data(t15, t15_value);
+      8192 && t15_value !== (t15_value = /*showcaseData*/
+      ((_a2 = ctx2[13]) == null ? void 0 : _a2.item) ? "SUBSTITUIR ITEM" : "ESCOLHER ITEM")) set_data(t15, t15_value);
       if (current_block_type_1 === (current_block_type_1 = select_block_type_3(ctx2)) && if_block1) {
         if_block1.p(ctx2, dirty);
       } else {
@@ -106387,16 +106757,16 @@ function create_if_block_15$8(ctx) {
       }
       if (
         /*showShowcasePicker*/
-        ctx2[28]
+        ctx2[32]
       ) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
-          if (dirty[0] & /*showShowcasePicker*/
-          268435456) {
+          if (dirty[1] & /*showShowcasePicker*/
+          2) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_16$8(ctx2);
+          if_block2 = create_if_block_17$8(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(div5, null);
@@ -106443,7 +106813,7 @@ function create_else_block_2$6(ctx) {
           button,
           "click",
           /*launchThematicDrop*/
-          ctx[75]
+          ctx[78]
         );
         mounted = true;
       }
@@ -106458,7 +106828,7 @@ function create_else_block_2$6(ctx) {
     }
   };
 }
-function create_if_block_19$6(ctx) {
+function create_if_block_20$6(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -106479,7 +106849,7 @@ function create_if_block_19$6(ctx) {
           button,
           "click",
           /*stopThematicDrop*/
-          ctx[76]
+          ctx[79]
         );
         mounted = true;
       }
@@ -106513,7 +106883,7 @@ function create_else_block_1$f(ctx) {
     }
   };
 }
-function create_if_block_18$7(ctx) {
+function create_if_block_19$6(ctx) {
   let div3;
   let img;
   let img_src_value;
@@ -106525,7 +106895,7 @@ function create_if_block_18$7(ctx) {
   let strong;
   let t3_value = (
     /*showcaseData*/
-    ctx[12].item.name + ""
+    ctx[13].item.name + ""
   );
   let t3;
   let t4;
@@ -106533,7 +106903,7 @@ function create_if_block_18$7(ctx) {
   let span1;
   let t5_value = (
     /*showcaseData*/
-    (ctx[12].item.systemTag || "Item") + ""
+    (ctx[13].item.systemTag || "Item") + ""
   );
   let t5;
   let t6;
@@ -106542,7 +106912,7 @@ function create_if_block_18$7(ctx) {
   let span3;
   let t9_value = (
     /*showcaseData*/
-    (ctx[12].item.rarity || "Comum") + ""
+    (ctx[13].item.rarity || "Comum") + ""
   );
   let t9;
   let t10;
@@ -106551,7 +106921,7 @@ function create_if_block_18$7(ctx) {
   let span5;
   let t13_value = (
     /*showcaseData*/
-    (ctx[12].item.price || 0) + ""
+    (ctx[13].item.price || 0) + ""
   );
   let t13;
   let t14;
@@ -106598,9 +106968,9 @@ function create_if_block_18$7(ctx) {
       button1 = element("button");
       button1.innerHTML = `<i class="fas fa-times-circle"></i> REMOVER`;
       if (!src_url_equal(img.src, img_src_value = /*showcaseData*/
-      ctx[12].item.img)) attr(img, "src", img_src_value);
+      ctx[13].item.img)) attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*showcaseData*/
-      ctx[12].item.name);
+      ctx[13].item.name);
       attr(img, "class", "svelte-y9rzk4");
       attr(span0, "class", "sc-live-badge svelte-y9rzk4");
       attr(strong, "class", "svelte-y9rzk4");
@@ -106649,13 +107019,13 @@ function create_if_block_18$7(ctx) {
             button0,
             "click",
             /*click_handler_13*/
-            ctx[114]
+            ctx[117]
           ),
           listen(
             button1,
             "click",
             /*clearShowcase*/
-            ctx[65]
+            ctx[68]
           )
         ];
         mounted = true;
@@ -106663,27 +107033,27 @@ function create_if_block_18$7(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*showcaseData*/
-      4096 && !src_url_equal(img.src, img_src_value = /*showcaseData*/
-      ctx2[12].item.img)) {
+      8192 && !src_url_equal(img.src, img_src_value = /*showcaseData*/
+      ctx2[13].item.img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[0] & /*showcaseData*/
-      4096 && img_alt_value !== (img_alt_value = /*showcaseData*/
-      ctx2[12].item.name)) {
+      8192 && img_alt_value !== (img_alt_value = /*showcaseData*/
+      ctx2[13].item.name)) {
         attr(img, "alt", img_alt_value);
       }
       if (dirty[0] & /*showcaseData*/
-      4096 && t3_value !== (t3_value = /*showcaseData*/
-      ctx2[12].item.name + "")) set_data(t3, t3_value);
+      8192 && t3_value !== (t3_value = /*showcaseData*/
+      ctx2[13].item.name + "")) set_data(t3, t3_value);
       if (dirty[0] & /*showcaseData*/
-      4096 && t5_value !== (t5_value = /*showcaseData*/
-      (ctx2[12].item.systemTag || "Item") + "")) set_data(t5, t5_value);
+      8192 && t5_value !== (t5_value = /*showcaseData*/
+      (ctx2[13].item.systemTag || "Item") + "")) set_data(t5, t5_value);
       if (dirty[0] & /*showcaseData*/
-      4096 && t9_value !== (t9_value = /*showcaseData*/
-      (ctx2[12].item.rarity || "Comum") + "")) set_data(t9, t9_value);
+      8192 && t9_value !== (t9_value = /*showcaseData*/
+      (ctx2[13].item.rarity || "Comum") + "")) set_data(t9, t9_value);
       if (dirty[0] & /*showcaseData*/
-      4096 && t13_value !== (t13_value = /*showcaseData*/
-      (ctx2[12].item.price || 0) + "")) set_data(t13, t13_value);
+      8192 && t13_value !== (t13_value = /*showcaseData*/
+      (ctx2[13].item.price || 0) + "")) set_data(t13, t13_value);
     },
     d(detaching) {
       if (detaching) {
@@ -106694,7 +107064,7 @@ function create_if_block_18$7(ctx) {
     }
   };
 }
-function create_if_block_16$8(ctx) {
+function create_if_block_17$8(ctx) {
   let div2;
   let div0;
   let input;
@@ -106712,7 +107082,7 @@ function create_if_block_16$8(ctx) {
   let dispose;
   let each_value_7 = ensure_array_like(
     /*TAGS*/
-    ctx[48]
+    ctx[51]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_7.length; i += 1) {
@@ -106720,11 +107090,11 @@ function create_if_block_16$8(ctx) {
   }
   let each_value_6 = ensure_array_like(
     /*filteredShowcaseCandidates*/
-    ctx[40]
+    ctx[44]
   );
   const get_key = (ctx2) => (
     /*cand*/
-    ctx2[180].id
+    ctx2[184].id
   );
   for (let i = 0; i < each_value_6.length; i += 1) {
     let child_ctx = get_each_context_6$8(ctx, each_value_6, i);
@@ -106733,7 +107103,7 @@ function create_if_block_16$8(ctx) {
   }
   let if_block = (
     /*filteredShowcaseCandidates*/
-    ctx[40].length === 0 && create_if_block_17$8()
+    ctx[44].length === 0 && create_if_block_18$7()
   );
   return {
     c() {
@@ -106762,10 +107132,10 @@ function create_if_block_16$8(ctx) {
       attr(select, "class", "svelte-y9rzk4");
       if (
         /*showcaseTagFilter*/
-        ctx[14] === void 0
+        ctx[15] === void 0
       ) add_render_callback(() => (
         /*select_change_handler_2*/
-        ctx[116].call(select)
+        ctx[119].call(select)
       ));
       attr(div0, "class", "sc-picker-filters svelte-y9rzk4");
       attr(div1, "class", "sc-picker-list custom-scroll svelte-y9rzk4");
@@ -106778,7 +107148,7 @@ function create_if_block_16$8(ctx) {
       set_input_value(
         input,
         /*showcaseSearch*/
-        ctx[13]
+        ctx[14]
       );
       append(div0, t0);
       append(div0, select);
@@ -106791,7 +107161,7 @@ function create_if_block_16$8(ctx) {
       select_option(
         select,
         /*showcaseTagFilter*/
-        ctx[14],
+        ctx[15],
         true
       );
       append(div2, t2);
@@ -106810,13 +107180,13 @@ function create_if_block_16$8(ctx) {
             input,
             "input",
             /*input_input_handler_1*/
-            ctx[115]
+            ctx[118]
           ),
           listen(
             select,
             "change",
             /*select_change_handler_2*/
-            ctx[116]
+            ctx[119]
           )
         ];
         mounted = true;
@@ -106824,19 +107194,19 @@ function create_if_block_16$8(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*showcaseSearch*/
-      8192 && input.value !== /*showcaseSearch*/
-      ctx2[13]) {
+      16384 && input.value !== /*showcaseSearch*/
+      ctx2[14]) {
         set_input_value(
           input,
           /*showcaseSearch*/
-          ctx2[13]
+          ctx2[14]
         );
       }
       if (dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         each_value_7 = ensure_array_like(
           /*TAGS*/
-          ctx2[48]
+          ctx2[51]
         );
         let i;
         for (i = 0; i < each_value_7.length; i += 1) {
@@ -106855,31 +107225,31 @@ function create_if_block_16$8(ctx) {
         each_blocks_1.length = each_value_7.length;
       }
       if (dirty[0] & /*showcaseTagFilter*/
-      16384 | dirty[1] & /*TAGS*/
-      131072) {
+      32768 | dirty[1] & /*TAGS*/
+      1048576) {
         select_option(
           select,
           /*showcaseTagFilter*/
-          ctx2[14]
+          ctx2[15]
         );
       }
       if (dirty[0] & /*showcaseData*/
-      4096 | dirty[1] & /*filteredShowcaseCandidates*/
-      512 | dirty[2] & /*clearShowcase, launchShowcaseItem*/
-      12) {
+      8192 | dirty[1] & /*filteredShowcaseCandidates*/
+      8192 | dirty[2] & /*clearShowcase, launchShowcaseItem*/
+      96) {
         each_value_6 = ensure_array_like(
           /*filteredShowcaseCandidates*/
-          ctx2[40]
+          ctx2[44]
         );
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_6, each1_lookup, div1, destroy_block, create_each_block_6$8, t3, get_each_context_6$8);
       }
       if (
         /*filteredShowcaseCandidates*/
-        ctx2[40].length === 0
+        ctx2[44].length === 0
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_17$8();
+          if_block = create_if_block_18$7();
           if_block.c();
           if_block.m(div1, null);
         }
@@ -106925,7 +107295,7 @@ function create_each_block_7$7(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[169] + ""
+    ctx[173] + ""
   );
   let t_1;
   return {
@@ -106933,7 +107303,7 @@ function create_each_block_7$7(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[169];
+      ctx[173];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -106959,26 +107329,26 @@ function create_each_block_6$8(key_1, ctx) {
   let strong;
   let t1_value = (
     /*cand*/
-    ctx[180].name + ""
+    ctx[184].name + ""
   );
   let t1;
   let t2;
   let small;
   let t3_value = (
     /*cand*/
-    ctx[180].systemTag + ""
+    ctx[184].systemTag + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*cand*/
-    ctx[180].rarity + ""
+    ctx[184].rarity + ""
   );
   let t5;
   let t6;
   let t7_value = (
     /*cand*/
-    (ctx[180].price || 0) + ""
+    (ctx[184].price || 0) + ""
   );
   let t7;
   let t8;
@@ -106989,9 +107359,9 @@ function create_each_block_6$8(key_1, ctx) {
   let t10;
   let t11_value = (
     /*isLive*/
-    ctx[181] ? "REMOVER" : (
+    ctx[185] ? "REMOVER" : (
       /*showcaseData*/
-      ((_a = ctx[12]) == null ? void 0 : _a.item) ? "SUBSTITUIR" : "EXIBIR"
+      ((_a = ctx[13]) == null ? void 0 : _a.item) ? "SUBSTITUIR" : "EXIBIR"
     )
   );
   let t11;
@@ -107001,11 +107371,11 @@ function create_each_block_6$8(key_1, ctx) {
   function click_handler_14() {
     return (
       /*click_handler_14*/
-      ctx[117](
+      ctx[120](
         /*isLive*/
-        ctx[181],
+        ctx[185],
         /*cand*/
-        ctx[180]
+        ctx[184]
       )
     );
   }
@@ -107033,25 +107403,25 @@ function create_each_block_6$8(key_1, ctx) {
       t10 = space();
       t11 = text(t11_value);
       if (!src_url_equal(img.src, img_src_value = /*cand*/
-      ctx[180].img)) attr(img, "src", img_src_value);
+      ctx[184].img)) attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*cand*/
-      ctx[180].name);
+      ctx[184].name);
       attr(img, "loading", "lazy");
       attr(img, "class", "svelte-y9rzk4");
       attr(strong, "class", "svelte-y9rzk4");
       attr(small, "class", "svelte-y9rzk4");
       attr(div0, "class", "sc-cand-meta svelte-y9rzk4");
       attr(i, "class", i_class_value = "fas " + /*isLive*/
-      (ctx[181] ? "fa-stop" : "fa-bullhorn"));
+      (ctx[185] ? "fa-stop" : "fa-bullhorn"));
       attr(button, "type", "button");
       attr(button, "class", button_class_value = "sc-btn " + /*isLive*/
-      (ctx[181] ? "remove" : "launch") + " svelte-y9rzk4");
+      (ctx[185] ? "remove" : "launch") + " svelte-y9rzk4");
       attr(div1, "class", "sc-cand-row svelte-y9rzk4");
       toggle_class(
         div1,
         "is-live",
         /*isLive*/
-        ctx[181]
+        ctx[185]
       );
       this.first = div1;
     },
@@ -107084,54 +107454,54 @@ function create_each_block_6$8(key_1, ctx) {
       var _a2;
       ctx = new_ctx;
       if (dirty[1] & /*filteredShowcaseCandidates*/
-      512 && !src_url_equal(img.src, img_src_value = /*cand*/
-      ctx[180].img)) {
+      8192 && !src_url_equal(img.src, img_src_value = /*cand*/
+      ctx[184].img)) {
         attr(img, "src", img_src_value);
       }
       if (dirty[1] & /*filteredShowcaseCandidates*/
-      512 && img_alt_value !== (img_alt_value = /*cand*/
-      ctx[180].name)) {
+      8192 && img_alt_value !== (img_alt_value = /*cand*/
+      ctx[184].name)) {
         attr(img, "alt", img_alt_value);
       }
       if (dirty[1] & /*filteredShowcaseCandidates*/
-      512 && t1_value !== (t1_value = /*cand*/
-      ctx[180].name + "")) set_data(t1, t1_value);
+      8192 && t1_value !== (t1_value = /*cand*/
+      ctx[184].name + "")) set_data(t1, t1_value);
       if (dirty[1] & /*filteredShowcaseCandidates*/
-      512 && t3_value !== (t3_value = /*cand*/
-      ctx[180].systemTag + "")) set_data(t3, t3_value);
+      8192 && t3_value !== (t3_value = /*cand*/
+      ctx[184].systemTag + "")) set_data(t3, t3_value);
       if (dirty[1] & /*filteredShowcaseCandidates*/
-      512 && t5_value !== (t5_value = /*cand*/
-      ctx[180].rarity + "")) set_data(t5, t5_value);
+      8192 && t5_value !== (t5_value = /*cand*/
+      ctx[184].rarity + "")) set_data(t5, t5_value);
       if (dirty[1] & /*filteredShowcaseCandidates*/
-      512 && t7_value !== (t7_value = /*cand*/
-      (ctx[180].price || 0) + "")) set_data(t7, t7_value);
+      8192 && t7_value !== (t7_value = /*cand*/
+      (ctx[184].price || 0) + "")) set_data(t7, t7_value);
       if (dirty[0] & /*showcaseData*/
-      4096 | dirty[1] & /*filteredShowcaseCandidates*/
-      512 && i_class_value !== (i_class_value = "fas " + /*isLive*/
-      (ctx[181] ? "fa-stop" : "fa-bullhorn"))) {
+      8192 | dirty[1] & /*filteredShowcaseCandidates*/
+      8192 && i_class_value !== (i_class_value = "fas " + /*isLive*/
+      (ctx[185] ? "fa-stop" : "fa-bullhorn"))) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*showcaseData*/
-      4096 | dirty[1] & /*filteredShowcaseCandidates*/
-      512 && t11_value !== (t11_value = /*isLive*/
-      ctx[181] ? "REMOVER" : (
+      8192 | dirty[1] & /*filteredShowcaseCandidates*/
+      8192 && t11_value !== (t11_value = /*isLive*/
+      ctx[185] ? "REMOVER" : (
         /*showcaseData*/
-        ((_a2 = ctx[12]) == null ? void 0 : _a2.item) ? "SUBSTITUIR" : "EXIBIR"
+        ((_a2 = ctx[13]) == null ? void 0 : _a2.item) ? "SUBSTITUIR" : "EXIBIR"
       ))) set_data(t11, t11_value);
       if (dirty[0] & /*showcaseData*/
-      4096 | dirty[1] & /*filteredShowcaseCandidates*/
-      512 && button_class_value !== (button_class_value = "sc-btn " + /*isLive*/
-      (ctx[181] ? "remove" : "launch") + " svelte-y9rzk4")) {
+      8192 | dirty[1] & /*filteredShowcaseCandidates*/
+      8192 && button_class_value !== (button_class_value = "sc-btn " + /*isLive*/
+      (ctx[185] ? "remove" : "launch") + " svelte-y9rzk4")) {
         attr(button, "class", button_class_value);
       }
       if (dirty[0] & /*showcaseData*/
-      4096 | dirty[1] & /*filteredShowcaseCandidates*/
-      512) {
+      8192 | dirty[1] & /*filteredShowcaseCandidates*/
+      8192) {
         toggle_class(
           div1,
           "is-live",
           /*isLive*/
-          ctx[181]
+          ctx[185]
         );
       }
     },
@@ -107144,7 +107514,7 @@ function create_each_block_6$8(key_1, ctx) {
     }
   };
 }
-function create_if_block_17$8(ctx) {
+function create_if_block_18$7(ctx) {
   let div;
   return {
     c() {
@@ -107162,7 +107532,7 @@ function create_if_block_17$8(ctx) {
     }
   };
 }
-function create_if_block_14$9(ctx) {
+function create_if_block_15$8(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -107181,7 +107551,7 @@ function create_if_block_14$9(ctx) {
           button,
           "click",
           /*click_handler_15*/
-          ctx[119]
+          ctx[122]
         );
         mounted = true;
       }
@@ -107200,7 +107570,7 @@ function create_each_block_5$9(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[169] + ""
+    ctx[173] + ""
   );
   let t_1;
   return {
@@ -107208,7 +107578,7 @@ function create_each_block_5$9(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[169];
+      ctx[173];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -107227,7 +107597,7 @@ function create_each_block_4$c(ctx) {
   let option;
   let t_1_value = (
     /*r*/
-    ctx[166] + ""
+    ctx[170] + ""
   );
   let t_1;
   return {
@@ -107235,7 +107605,7 @@ function create_each_block_4$c(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*r*/
-      ctx[166];
+      ctx[170];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -107250,7 +107620,7 @@ function create_each_block_4$c(ctx) {
     }
   };
 }
-function create_if_block_13$9(ctx) {
+function create_if_block_14$9(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -107269,7 +107639,7 @@ function create_if_block_13$9(ctx) {
           button,
           "click",
           /*clearAdminFilters*/
-          ctx[58]
+          ctx[61]
         );
         mounted = true;
       }
@@ -107284,11 +107654,11 @@ function create_if_block_13$9(ctx) {
     }
   };
 }
-function create_if_block_12$9(ctx) {
+function create_if_block_13$9(ctx) {
   let small;
   let t_1_value = (
     /*item*/
-    ctx[172].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO"
+    ctx[176].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO"
   );
   let t_1;
   return {
@@ -107306,10 +107676,9 @@ function create_if_block_12$9(ctx) {
       append(small, t_1);
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t_1_value !== (t_1_value = /*item*/
-      ctx2[172].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO")) set_data(t_1, t_1_value);
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t_1_value !== (t_1_value = /*item*/
+      ctx2[176].system.thematicStatus === "preview" ? "PREVIEW" : "LANÇAMENTO")) set_data(t_1, t_1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -107318,7 +107687,7 @@ function create_if_block_12$9(ctx) {
     }
   };
 }
-function create_if_block_11$a(ctx) {
+function create_if_block_12$9(ctx) {
   let small;
   return {
     c() {
@@ -107341,7 +107710,7 @@ function create_if_block_11$a(ctx) {
     }
   };
 }
-function create_if_block_10$b(ctx) {
+function create_if_block_11$a(ctx) {
   let small;
   return {
     c() {
@@ -107363,7 +107732,7 @@ function create_if_block_10$b(ctx) {
     }
   };
 }
-function create_if_block_9$c(ctx) {
+function create_if_block_10$b(ctx) {
   let i;
   return {
     c() {
@@ -107383,14 +107752,14 @@ function create_if_block_9$c(ctx) {
     }
   };
 }
-function create_if_block_7$g(ctx) {
+function create_if_block_8$e(ctx) {
   var _a, _b;
   let button;
   let i;
   let t0;
   let t1_value = (
     /*item*/
-    ((_a = ctx[172].system) == null ? void 0 : _a.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO"
+    ((_a = ctx[176].system) == null ? void 0 : _a.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO"
   );
   let t1;
   let t2;
@@ -107400,15 +107769,15 @@ function create_if_block_7$g(ctx) {
   function click_handler_18() {
     return (
       /*click_handler_18*/
-      ctx[126](
+      ctx[129](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
   let if_block = (
     /*item*/
-    ((_b = ctx[172].system) == null ? void 0 : _b.isThematic) && create_if_block_8$e(ctx)
+    ((_b = ctx[176].system) == null ? void 0 : _b.isThematic) && create_if_block_9$c(ctx)
   );
   return {
     c() {
@@ -107429,19 +107798,19 @@ function create_if_block_7$g(ctx) {
         button,
         "border-color",
         /*item*/
-        ((_a2 = ctx[172].system) == null ? void 0 : _a2.isThematic) ? "#ff3333" : "#555"
+        ((_a2 = ctx[176].system) == null ? void 0 : _a2.isThematic) ? "#ff3333" : "#555"
       );
       set_style(
         button,
         "background",
         /*item*/
-        ((_b2 = ctx[172].system) == null ? void 0 : _b2.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
+        ((_b2 = ctx[176].system) == null ? void 0 : _b2.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
       );
       set_style(
         button,
         "color",
         /*item*/
-        ((_c = ctx[172].system) == null ? void 0 : _c.isThematic) ? "#ff5555" : "#888"
+        ((_c = ctx[176].system) == null ? void 0 : _c.isThematic) ? "#ff5555" : "#888"
       );
       attr(button, "title", "Alternar Item Temático? (Sim / Não)");
     },
@@ -107461,48 +107830,44 @@ function create_if_block_7$g(ctx) {
     p(new_ctx, dirty) {
       var _a2, _b2, _c, _d, _e;
       ctx = new_ctx;
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t1_value !== (t1_value = /*item*/
-      ((_a2 = ctx[172].system) == null ? void 0 : _a2.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO")) set_data(t1, t1_value);
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t1_value !== (t1_value = /*item*/
+      ((_a2 = ctx[176].system) == null ? void 0 : _a2.isThematic) ? "TEMÁTICO: SIM" : "TEMÁTICO: NÃO")) set_data(t1, t1_value);
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button,
           "border-color",
           /*item*/
-          ((_b2 = ctx[172].system) == null ? void 0 : _b2.isThematic) ? "#ff3333" : "#555"
+          ((_b2 = ctx[176].system) == null ? void 0 : _b2.isThematic) ? "#ff3333" : "#555"
         );
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button,
           "background",
           /*item*/
-          ((_c = ctx[172].system) == null ? void 0 : _c.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
+          ((_c = ctx[176].system) == null ? void 0 : _c.isThematic) ? "rgba(255, 51, 51, 0.2)" : "#1a1a1a"
         );
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button,
           "color",
           /*item*/
-          ((_d = ctx[172].system) == null ? void 0 : _d.isThematic) ? "#ff5555" : "#888"
+          ((_d = ctx[176].system) == null ? void 0 : _d.isThematic) ? "#ff5555" : "#888"
         );
       }
       if (
         /*item*/
-        (_e = ctx[172].system) == null ? void 0 : _e.isThematic
+        (_e = ctx[176].system) == null ? void 0 : _e.isThematic
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_8$e(ctx);
+          if_block = create_if_block_9$c(ctx);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -107523,7 +107888,7 @@ function create_if_block_7$g(ctx) {
     }
   };
 }
-function create_if_block_8$e(ctx) {
+function create_if_block_9$c(ctx) {
   var _a;
   let button;
   let i;
@@ -107531,7 +107896,7 @@ function create_if_block_8$e(ctx) {
   let t0;
   let t1_value = (
     /*item*/
-    ((_a = ctx[172].system) == null ? void 0 : _a.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW"
+    ((_a = ctx[176].system) == null ? void 0 : _a.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW"
   );
   let t1;
   let mounted;
@@ -107539,9 +107904,9 @@ function create_if_block_8$e(ctx) {
   function click_handler_19() {
     return (
       /*click_handler_19*/
-      ctx[127](
+      ctx[130](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
@@ -107553,7 +107918,7 @@ function create_if_block_8$e(ctx) {
       t0 = space();
       t1 = text(t1_value);
       attr(i, "class", i_class_value = "fas " + /*item*/
-      (((_a2 = ctx[172].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"));
+      (((_a2 = ctx[176].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"));
       attr(button, "class", "toggle-btn svelte-y9rzk4");
       set_style(button, "width", "auto");
       set_style(button, "min-width", "96px");
@@ -107562,19 +107927,19 @@ function create_if_block_8$e(ctx) {
         button,
         "border-color",
         /*item*/
-        ((_b = ctx[172].system) == null ? void 0 : _b.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+        ((_b = ctx[176].system) == null ? void 0 : _b.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
       );
       set_style(
         button,
         "background",
         /*item*/
-        ((_c = ctx[172].system) == null ? void 0 : _c.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
+        ((_c = ctx[176].system) == null ? void 0 : _c.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
       );
       set_style(
         button,
         "color",
         /*item*/
-        ((_d = ctx[172].system) == null ? void 0 : _d.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+        ((_d = ctx[176].system) == null ? void 0 : _d.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
       );
       attr(button, "title", "Alternar Status Temático (Preview / Lançamento)");
     },
@@ -107591,44 +107956,39 @@ function create_if_block_8$e(ctx) {
     p(new_ctx, dirty) {
       var _a2, _b, _c, _d, _e;
       ctx = new_ctx;
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && i_class_value !== (i_class_value = "fas " + /*item*/
-      (((_a2 = ctx[172].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"))) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && i_class_value !== (i_class_value = "fas " + /*item*/
+      (((_a2 = ctx[176].system) == null ? void 0 : _a2.thematicStatus) === "active" ? "fa-rocket" : "fa-eye"))) {
         attr(i, "class", i_class_value);
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t1_value !== (t1_value = /*item*/
-      ((_b = ctx[172].system) == null ? void 0 : _b.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW")) set_data(t1, t1_value);
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t1_value !== (t1_value = /*item*/
+      ((_b = ctx[176].system) == null ? void 0 : _b.thematicStatus) === "active" ? "LANÇAMENTO" : "PREVIEW")) set_data(t1, t1_value);
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button,
           "border-color",
           /*item*/
-          ((_c = ctx[172].system) == null ? void 0 : _c.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+          ((_c = ctx[176].system) == null ? void 0 : _c.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
         );
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button,
           "background",
           /*item*/
-          ((_d = ctx[172].system) == null ? void 0 : _d.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
+          ((_d = ctx[176].system) == null ? void 0 : _d.thematicStatus) === "active" ? "rgba(0, 255, 65, 0.15)" : "rgba(255, 204, 0, 0.15)"
         );
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button,
           "color",
           /*item*/
-          ((_e = ctx[172].system) == null ? void 0 : _e.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
+          ((_e = ctx[176].system) == null ? void 0 : _e.thematicStatus) === "active" ? "#00ff41" : "#ffcc00"
         );
       }
     },
@@ -107641,16 +108001,16 @@ function create_if_block_8$e(ctx) {
     }
   };
 }
-function create_if_block_6$g(ctx) {
+function create_if_block_7$g(ctx) {
   let button;
   let mounted;
   let dispose;
   function click_handler_23() {
     return (
       /*click_handler_23*/
-      ctx[131](
+      ctx[134](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
@@ -107690,7 +108050,7 @@ function create_each_block_3$f(key_1, ctx) {
   let span0;
   let t1_value = (
     /*item*/
-    ctx[172].name + ""
+    ctx[176].name + ""
   );
   let t1;
   let t2;
@@ -107701,20 +108061,20 @@ function create_each_block_3$f(key_1, ctx) {
   let span1;
   let t6_value = (
     /*item*/
-    ctx[172].systemTag + ""
+    ctx[176].systemTag + ""
   );
   let t6;
   let t7;
   let show_if = !/*TAGS*/
-  ctx[48].includes(
+  ctx[51].includes(
     /*item*/
-    ctx[172].systemTag
+    ctx[176].systemTag
   );
   let t8;
   let span2;
   let t9_value = (
     /*item*/
-    ctx[172].rarity + ""
+    ctx[176].rarity + ""
   );
   let t9;
   let span2_class_value;
@@ -107725,8 +108085,8 @@ function create_each_block_3$f(key_1, ctx) {
   let t11;
   let t12_value = (
     /*showcaseData*/
-    ((_b = (_a = ctx[12]) == null ? void 0 : _a.item) == null ? void 0 : _b.id) === /*item*/
-    ctx[172].id ? "EXIBINDO" : "EXIBIR"
+    ((_b = (_a = ctx[13]) == null ? void 0 : _a.item) == null ? void 0 : _b.id) === /*item*/
+    ctx[176].id ? "EXIBINDO" : "EXIBIR"
   );
   let t12;
   let button0_title_value;
@@ -107739,7 +108099,7 @@ function create_each_block_3$f(key_1, ctx) {
   let t16;
   let t17_value = (
     /*item*/
-    ((_c = ctx[172].system) == null ? void 0 : _c.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)"
+    ((_c = ctx[176].system) == null ? void 0 : _c.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)"
   );
   let t17;
   let button2_class_value;
@@ -107747,7 +108107,7 @@ function create_each_block_3$f(key_1, ctx) {
   let button3;
   let t19_value = (
     /*inStore*/
-    ctx[173] ? "VENDENDO" : "OFFLINE"
+    ctx[177] ? "VENDENDO" : "OFFLINE"
   );
   let t19;
   let t20;
@@ -107757,72 +108117,72 @@ function create_each_block_3$f(key_1, ctx) {
   let dispose;
   let if_block0 = (
     /*item*/
-    ((_d = ctx[172].system) == null ? void 0 : _d.isThematic) && create_if_block_12$9(ctx)
+    ((_d = ctx[176].system) == null ? void 0 : _d.isThematic) && create_if_block_13$9(ctx)
   );
   let if_block1 = (
     /*showcaseData*/
-    ((_f = (_e = ctx[12]) == null ? void 0 : _e.item) == null ? void 0 : _f.id) === /*item*/
-    ctx[172].id && create_if_block_11$a()
+    ((_f = (_e = ctx[13]) == null ? void 0 : _e.item) == null ? void 0 : _f.id) === /*item*/
+    ctx[176].id && create_if_block_12$9()
   );
   let if_block2 = (
     /*item*/
-    ((_g = ctx[172].system) == null ? void 0 : _g.stock) === 0 && create_if_block_10$b()
+    ((_g = ctx[176].system) == null ? void 0 : _g.stock) === 0 && create_if_block_11$a()
   );
-  let if_block3 = show_if && create_if_block_9$c();
+  let if_block3 = show_if && create_if_block_10$b();
   function click_handler_16() {
     return (
       /*click_handler_16*/
-      ctx[124](
+      ctx[127](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
   function click_handler_17() {
     return (
       /*click_handler_17*/
-      ctx[125](
+      ctx[128](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
   let if_block4 = (
     /*activeSection*/
-    (ctx[22] === "archive" || /*activeSection*/
-    ctx[22] === "thematic") && create_if_block_7$g(ctx)
+    (ctx[2] === "archive" || /*activeSection*/
+    ctx[2] === "thematic") && create_if_block_8$e(ctx)
   );
   function click_handler_20() {
     return (
       /*click_handler_20*/
-      ctx[128](
+      ctx[131](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
   function click_handler_21() {
     return (
       /*click_handler_21*/
-      ctx[129](
+      ctx[132](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
   function click_handler_22() {
     return (
       /*click_handler_22*/
-      ctx[130](
+      ctx[133](
         /*item*/
-        ctx[172]
+        ctx[176]
       )
     );
   }
   let if_block5 = (
     /*activeSection*/
-    (ctx[22] === "archive" || /*activeSection*/
-    ctx[22] === "thematic") && create_if_block_6$g(ctx)
+    (ctx[2] === "archive" || /*activeSection*/
+    ctx[2] === "thematic") && create_if_block_7$g(ctx)
   );
   return {
     key: key_1,
@@ -107875,34 +108235,34 @@ function create_each_block_3$f(key_1, ctx) {
       t21 = space();
       if (if_block5) if_block5.c();
       if (!src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) attr(img, "src", img_src_value);
+      ctx[176].img)) attr(img, "src", img_src_value);
       attr(img, "alt", "img");
       attr(img, "loading", "lazy");
       attr(img, "class", "svelte-y9rzk4");
       attr(span0, "class", "name");
       attr(span1, "class", "meta tag svelte-y9rzk4");
       attr(span2, "class", span2_class_value = "meta rarity " + /*item*/
-      ctx[172].rarity.toLowerCase() + " svelte-y9rzk4");
+      ctx[176].rarity.toLowerCase() + " svelte-y9rzk4");
       attr(div0, "class", "tags-row svelte-y9rzk4");
       attr(div1, "class", "info svelte-y9rzk4");
       attr(i0, "class", "fas fa-bullhorn");
       attr(button0, "class", "toggle-btn showcase-row-btn svelte-y9rzk4");
       attr(button0, "title", button0_title_value = /*showcaseData*/
-      ((_b2 = (_a2 = ctx[12]) == null ? void 0 : _a2.item) == null ? void 0 : _b2.id) === /*item*/
-      ctx[172].id ? "Remover da Exibição ao Vivo" : "Lançar este item na Exibição ao Vivo do Drop Temático");
+      ((_b2 = (_a2 = ctx[13]) == null ? void 0 : _a2.item) == null ? void 0 : _b2.id) === /*item*/
+      ctx[176].id ? "Remover da Exibição ao Vivo" : "Lançar este item na Exibição ao Vivo do Drop Temático");
       toggle_class(
         button0,
         "is-live",
         /*showcaseData*/
-        ((_d2 = (_c2 = ctx[12]) == null ? void 0 : _c2.item) == null ? void 0 : _d2.id) === /*item*/
-        ctx[172].id
+        ((_d2 = (_c2 = ctx[13]) == null ? void 0 : _c2.item) == null ? void 0 : _d2.id) === /*item*/
+        ctx[176].id
       );
       attr(button1, "class", "icon-btn svelte-y9rzk4");
       set_style(button1, "color", "#ffcc00");
       attr(button1, "title", "Estoque / Limites / Preço");
       attr(i2, "class", "fas fa-star");
       attr(button2, "class", button2_class_value = "toggle-btn " + /*item*/
-      (((_e2 = ctx[172].system) == null ? void 0 : _e2.inExclusiveRotation) ? "active" : "") + " svelte-y9rzk4");
+      (((_e2 = ctx[176].system) == null ? void 0 : _e2.inExclusiveRotation) ? "active" : "") + " svelte-y9rzk4");
       set_style(button2, "width", "auto");
       set_style(button2, "min-width", "90px");
       set_style(button2, "white-space", "nowrap");
@@ -107911,13 +108271,13 @@ function create_each_block_3$f(key_1, ctx) {
         button2,
         "background",
         /*item*/
-        ((_f2 = ctx[172].system) == null ? void 0 : _f2.inExclusiveRotation) ? "#00ff41" : "#333"
+        ((_f2 = ctx[176].system) == null ? void 0 : _f2.inExclusiveRotation) ? "#00ff41" : "#333"
       );
       set_style(
         button2,
         "color",
         /*item*/
-        ((_g2 = ctx[172].system) == null ? void 0 : _g2.inExclusiveRotation) ? "#000" : "#fff"
+        ((_g2 = ctx[176].system) == null ? void 0 : _g2.inExclusiveRotation) ? "#000" : "#fff"
       );
       attr(button2, "title", "Rotação Exclusiva");
       attr(button3, "class", "toggle-btn svelte-y9rzk4");
@@ -107925,7 +108285,7 @@ function create_each_block_3$f(key_1, ctx) {
         button3,
         "active",
         /*inStore*/
-        ctx[173]
+        ctx[177]
       );
       attr(button4, "class", "icon-btn svelte-y9rzk4");
       attr(button4, "title", "Editar");
@@ -107935,7 +108295,7 @@ function create_each_block_3$f(key_1, ctx) {
         div3,
         "is-store",
         /*inStore*/
-        ctx[173]
+        ctx[177]
       );
       this.first = div3;
     },
@@ -107997,24 +108357,22 @@ function create_each_block_3$f(key_1, ctx) {
     p(new_ctx, dirty) {
       var _a2, _b2, _c2, _d2, _e2, _f2, _g2, _h, _i, _j, _k, _l, _m, _n;
       ctx = new_ctx;
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && !src_url_equal(img.src, img_src_value = /*item*/
-      ctx[172].img)) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && !src_url_equal(img.src, img_src_value = /*item*/
+      ctx[176].img)) {
         attr(img, "src", img_src_value);
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t1_value !== (t1_value = /*item*/
-      ctx[172].name + "")) set_data(t1, t1_value);
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t1_value !== (t1_value = /*item*/
+      ctx[176].name + "")) set_data(t1, t1_value);
       if (
         /*item*/
-        (_a2 = ctx[172].system) == null ? void 0 : _a2.isThematic
+        (_a2 = ctx[176].system) == null ? void 0 : _a2.isThematic
       ) {
         if (if_block0) {
           if_block0.p(ctx, dirty);
         } else {
-          if_block0 = create_if_block_12$9(ctx);
+          if_block0 = create_if_block_13$9(ctx);
           if_block0.c();
           if_block0.m(span0, t3);
         }
@@ -108024,12 +108382,12 @@ function create_each_block_3$f(key_1, ctx) {
       }
       if (
         /*showcaseData*/
-        ((_c2 = (_b2 = ctx[12]) == null ? void 0 : _b2.item) == null ? void 0 : _c2.id) === /*item*/
-        ctx[172].id
+        ((_c2 = (_b2 = ctx[13]) == null ? void 0 : _b2.item) == null ? void 0 : _c2.id) === /*item*/
+        ctx[176].id
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_11$a();
+          if_block1 = create_if_block_12$9();
           if_block1.c();
           if_block1.m(span0, t4);
         }
@@ -108039,11 +108397,11 @@ function create_each_block_3$f(key_1, ctx) {
       }
       if (
         /*item*/
-        ((_d2 = ctx[172].system) == null ? void 0 : _d2.stock) === 0
+        ((_d2 = ctx[176].system) == null ? void 0 : _d2.stock) === 0
       ) {
         if (if_block2) ;
         else {
-          if_block2 = create_if_block_10$b();
+          if_block2 = create_if_block_11$a();
           if_block2.c();
           if_block2.m(span0, null);
         }
@@ -108051,21 +108409,19 @@ function create_each_block_3$f(key_1, ctx) {
         if_block2.d(1);
         if_block2 = null;
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t6_value !== (t6_value = /*item*/
-      ctx[172].systemTag + "")) set_data(t6, t6_value);
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) show_if = !/*TAGS*/
-      ctx[48].includes(
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t6_value !== (t6_value = /*item*/
+      ctx[176].systemTag + "")) set_data(t6, t6_value);
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) show_if = !/*TAGS*/
+      ctx[51].includes(
         /*item*/
-        ctx[172].systemTag
+        ctx[176].systemTag
       );
       if (show_if) {
         if (if_block3) ;
         else {
-          if_block3 = create_if_block_9$c();
+          if_block3 = create_if_block_10$b();
           if_block3.c();
           if_block3.m(span1, null);
         }
@@ -108073,48 +108429,46 @@ function create_each_block_3$f(key_1, ctx) {
         if_block3.d(1);
         if_block3 = null;
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t9_value !== (t9_value = /*item*/
-      ctx[172].rarity + "")) set_data(t9, t9_value);
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && span2_class_value !== (span2_class_value = "meta rarity " + /*item*/
-      ctx[172].rarity.toLowerCase() + " svelte-y9rzk4")) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t9_value !== (t9_value = /*item*/
+      ctx[176].rarity + "")) set_data(t9, t9_value);
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && span2_class_value !== (span2_class_value = "meta rarity " + /*item*/
+      ctx[176].rarity.toLowerCase() + " svelte-y9rzk4")) {
         attr(span2, "class", span2_class_value);
       }
-      if (dirty[0] & /*showcaseData, activeSection*/
-      4198400 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t12_value !== (t12_value = /*showcaseData*/
-      ((_f2 = (_e2 = ctx[12]) == null ? void 0 : _e2.item) == null ? void 0 : _f2.id) === /*item*/
-      ctx[172].id ? "EXIBINDO" : "EXIBIR")) set_data(t12, t12_value);
-      if (dirty[0] & /*showcaseData, activeSection*/
-      4198400 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && button0_title_value !== (button0_title_value = /*showcaseData*/
-      ((_h = (_g2 = ctx[12]) == null ? void 0 : _g2.item) == null ? void 0 : _h.id) === /*item*/
-      ctx[172].id ? "Remover da Exibição ao Vivo" : "Lançar este item na Exibição ao Vivo do Drop Temático")) {
+      if (dirty[0] & /*showcaseData*/
+      8192 | dirty[1] & /*pagedSectionItems*/
+      16384 && t12_value !== (t12_value = /*showcaseData*/
+      ((_f2 = (_e2 = ctx[13]) == null ? void 0 : _e2.item) == null ? void 0 : _f2.id) === /*item*/
+      ctx[176].id ? "EXIBINDO" : "EXIBIR")) set_data(t12, t12_value);
+      if (dirty[0] & /*showcaseData*/
+      8192 | dirty[1] & /*pagedSectionItems*/
+      16384 && button0_title_value !== (button0_title_value = /*showcaseData*/
+      ((_h = (_g2 = ctx[13]) == null ? void 0 : _g2.item) == null ? void 0 : _h.id) === /*item*/
+      ctx[176].id ? "Remover da Exibição ao Vivo" : "Lançar este item na Exibição ao Vivo do Drop Temático")) {
         attr(button0, "title", button0_title_value);
       }
-      if (dirty[0] & /*showcaseData, activeSection*/
-      4198400 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[0] & /*showcaseData*/
+      8192 | dirty[1] & /*pagedSectionItems*/
+      16384) {
         toggle_class(
           button0,
           "is-live",
           /*showcaseData*/
-          ((_j = (_i = ctx[12]) == null ? void 0 : _i.item) == null ? void 0 : _j.id) === /*item*/
-          ctx[172].id
+          ((_j = (_i = ctx[13]) == null ? void 0 : _i.item) == null ? void 0 : _j.id) === /*item*/
+          ctx[176].id
         );
       }
       if (
         /*activeSection*/
-        ctx[22] === "archive" || /*activeSection*/
-        ctx[22] === "thematic"
+        ctx[2] === "archive" || /*activeSection*/
+        ctx[2] === "thematic"
       ) {
         if (if_block4) {
           if_block4.p(ctx, dirty);
         } else {
-          if_block4 = create_if_block_7$g(ctx);
+          if_block4 = create_if_block_8$e(ctx);
           if_block4.c();
           if_block4.m(div2, t15);
         }
@@ -108122,59 +108476,55 @@ function create_each_block_3$f(key_1, ctx) {
         if_block4.d(1);
         if_block4 = null;
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t17_value !== (t17_value = /*item*/
-      ((_k = ctx[172].system) == null ? void 0 : _k.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)")) set_data(t17, t17_value);
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && button2_class_value !== (button2_class_value = "toggle-btn " + /*item*/
-      (((_l = ctx[172].system) == null ? void 0 : _l.inExclusiveRotation) ? "active" : "") + " svelte-y9rzk4")) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t17_value !== (t17_value = /*item*/
+      ((_k = ctx[176].system) == null ? void 0 : _k.inExclusiveRotation) ? "NA ROTAÇÃO" : "FORA (ROT)")) set_data(t17, t17_value);
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && button2_class_value !== (button2_class_value = "toggle-btn " + /*item*/
+      (((_l = ctx[176].system) == null ? void 0 : _l.inExclusiveRotation) ? "active" : "") + " svelte-y9rzk4")) {
         attr(button2, "class", button2_class_value);
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button2,
           "background",
           /*item*/
-          ((_m = ctx[172].system) == null ? void 0 : _m.inExclusiveRotation) ? "#00ff41" : "#333"
+          ((_m = ctx[176].system) == null ? void 0 : _m.inExclusiveRotation) ? "#00ff41" : "#333"
         );
       }
-      if (dirty[0] & /*activeSection*/
-      4194304 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384) {
         set_style(
           button2,
           "color",
           /*item*/
-          ((_n = ctx[172].system) == null ? void 0 : _n.inExclusiveRotation) ? "#000" : "#fff"
+          ((_n = ctx[176].system) == null ? void 0 : _n.inExclusiveRotation) ? "#000" : "#fff"
         );
       }
-      if (dirty[0] & /*storeItems, activeSection*/
-      4194305 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072 && t19_value !== (t19_value = /*inStore*/
-      ctx[173] ? "VENDENDO" : "OFFLINE")) set_data(t19, t19_value);
-      if (dirty[0] & /*storeItems, activeSection*/
-      4194305 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[0] & /*storeItems*/
+      1 | dirty[1] & /*pagedSectionItems*/
+      16384 && t19_value !== (t19_value = /*inStore*/
+      ctx[177] ? "VENDENDO" : "OFFLINE")) set_data(t19, t19_value);
+      if (dirty[0] & /*storeItems*/
+      1 | dirty[1] & /*pagedSectionItems*/
+      16384) {
         toggle_class(
           button3,
           "active",
           /*inStore*/
-          ctx[173]
+          ctx[177]
         );
       }
       if (
         /*activeSection*/
-        ctx[22] === "archive" || /*activeSection*/
-        ctx[22] === "thematic"
+        ctx[2] === "archive" || /*activeSection*/
+        ctx[2] === "thematic"
       ) {
         if (if_block5) {
           if_block5.p(ctx, dirty);
         } else {
-          if_block5 = create_if_block_6$g(ctx);
+          if_block5 = create_if_block_7$g(ctx);
           if_block5.c();
           if_block5.m(div2, null);
         }
@@ -108182,14 +108532,14 @@ function create_each_block_3$f(key_1, ctx) {
         if_block5.d(1);
         if_block5 = null;
       }
-      if (dirty[0] & /*storeItems, activeSection*/
-      4194305 | dirty[1] & /*filteredArchive, filteredStore*/
-      3072) {
+      if (dirty[0] & /*storeItems*/
+      1 | dirty[1] & /*pagedSectionItems*/
+      16384) {
         toggle_class(
           div3,
           "is-store",
           /*inStore*/
-          ctx[173]
+          ctx[177]
         );
       }
     },
@@ -108205,6 +108555,74 @@ function create_each_block_3$f(key_1, ctx) {
       if (if_block5) if_block5.d();
       mounted = false;
       run_all(dispose);
+    }
+  };
+}
+function create_if_block_6$g(ctx) {
+  let div;
+  let button;
+  let t0;
+  let t1_value = (
+    /*pagedSectionItems*/
+    ctx[45].length + ""
+  );
+  let t1;
+  let t2;
+  let t3_value = (
+    /*currentSectionItems*/
+    ctx[25].length + ""
+  );
+  let t3;
+  let t4;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      div = element("div");
+      button = element("button");
+      t0 = text("CARREGAR MAIS (");
+      t1 = text(t1_value);
+      t2 = text(" / ");
+      t3 = text(t3_value);
+      t4 = text(")");
+      attr(button, "type", "button");
+      attr(button, "class", "sc-btn pick svelte-y9rzk4");
+      set_style(div, "display", "flex");
+      set_style(div, "justify-content", "center");
+      set_style(div, "padding", "10px 0");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, button);
+      append(button, t0);
+      append(button, t1);
+      append(button, t2);
+      append(button, t3);
+      append(button, t4);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_24*/
+          ctx[136]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[1] & /*pagedSectionItems*/
+      16384 && t1_value !== (t1_value = /*pagedSectionItems*/
+      ctx2[45].length + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*currentSectionItems*/
+      33554432 && t3_value !== (t3_value = /*currentSectionItems*/
+      ctx2[25].length + "")) set_data(t3, t3_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      mounted = false;
+      dispose();
     }
   };
 }
@@ -108230,7 +108648,7 @@ function create_each_block_2$g(ctx) {
   let option;
   let t_1_value = (
     /*t*/
-    ctx[169] + ""
+    ctx[173] + ""
   );
   let t_1;
   return {
@@ -108238,7 +108656,7 @@ function create_each_block_2$g(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*t*/
-      ctx[169];
+      ctx[173];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -108257,7 +108675,7 @@ function create_each_block_1$k(ctx) {
   let option;
   let t_1_value = (
     /*r*/
-    ctx[166] + ""
+    ctx[170] + ""
   );
   let t_1;
   return {
@@ -108265,7 +108683,7 @@ function create_each_block_1$k(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*r*/
-      ctx[166];
+      ctx[170];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -108290,7 +108708,7 @@ function create_if_block_3$r(ctx) {
   let dispose;
   let each_value = ensure_array_like(
     /*availableSheetThemes*/
-    ctx[47]
+    ctx[50]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value.length; i += 1) {
@@ -108318,7 +108736,7 @@ function create_if_block_3$r(ctx) {
         ctx[1].system.themeKey === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[99].call(select)
+        ctx[102].call(select)
       ));
       attr(div, "class", "field svelte-y9rzk4");
     },
@@ -108344,17 +108762,17 @@ function create_if_block_3$r(ctx) {
           select,
           "change",
           /*select_change_handler*/
-          ctx[99]
+          ctx[102]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[1] & /*availableSheetThemes*/
-      65536) {
+      524288) {
         each_value = ensure_array_like(
           /*availableSheetThemes*/
-          ctx2[47]
+          ctx2[50]
         );
         let i;
         for (i = 0; i < each_value.length; i += 1) {
@@ -108374,7 +108792,7 @@ function create_if_block_3$r(ctx) {
       }
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         select_option(
           select,
           /*draft*/
@@ -108396,13 +108814,13 @@ function create_each_block$q(ctx) {
   let option;
   let t0_value = (
     /*st*/
-    ctx[163].label + ""
+    ctx[167].label + ""
   );
   let t0;
   let t1;
   let t2_value = (
     /*st*/
-    ctx[163].key + ""
+    ctx[167].key + ""
   );
   let t2;
   let t3;
@@ -108415,7 +108833,7 @@ function create_each_block$q(ctx) {
       t2 = text(t2_value);
       t3 = text(")");
       option.__value = option_value_value = /*st*/
-      ctx[163].key;
+      ctx[167].key;
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -108427,14 +108845,14 @@ function create_each_block$q(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[1] & /*availableSheetThemes*/
-      65536 && t0_value !== (t0_value = /*st*/
-      ctx2[163].label + "")) set_data(t0, t0_value);
+      524288 && t0_value !== (t0_value = /*st*/
+      ctx2[167].label + "")) set_data(t0, t0_value);
       if (dirty[1] & /*availableSheetThemes*/
-      65536 && t2_value !== (t2_value = /*st*/
-      ctx2[163].key + "")) set_data(t2, t2_value);
+      524288 && t2_value !== (t2_value = /*st*/
+      ctx2[167].key + "")) set_data(t2, t2_value);
       if (dirty[1] & /*availableSheetThemes*/
-      65536 && option_value_value !== (option_value_value = /*st*/
-      ctx2[163].key)) {
+      524288 && option_value_value !== (option_value_value = /*st*/
+      ctx2[167].key)) {
         option.__value = option_value_value;
         set_input_value(option, option.__value);
       }
@@ -108477,7 +108895,7 @@ function create_if_block_2$t(ctx) {
         ctx[1].system.thematicStatus === void 0
       ) add_render_callback(() => (
         /*select_change_handler_1*/
-        ctx[106].call(select)
+        ctx[109].call(select)
       ));
       attr(div, "class", "field svelte-y9rzk4");
     },
@@ -108499,7 +108917,7 @@ function create_if_block_2$t(ctx) {
           select,
           "change",
           /*select_change_handler_1*/
-          ctx[106]
+          ctx[109]
         );
         mounted = true;
       }
@@ -108507,7 +108925,7 @@ function create_if_block_2$t(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         select_option(
           select,
           /*draft*/
@@ -108558,7 +108976,7 @@ function create_else_block$s(ctx) {
           textarea,
           "input",
           /*textarea_input_handler*/
-          ctx[111]
+          ctx[114]
         );
         mounted = true;
       }
@@ -108566,7 +108984,7 @@ function create_else_block$s(ctx) {
     p(ctx2, dirty) {
       if (dirty[0] & /*draft*/
       2 | dirty[1] & /*TAGS*/
-      131072) {
+      1048576) {
         set_input_value(
           textarea,
           /*draft*/
@@ -108625,7 +109043,7 @@ function create_if_block_1$w(ctx) {
       set_input_value(
         textarea0,
         /*simpleDesc*/
-        ctx[3]
+        ctx[4]
       );
       insert(target, t2, anchor);
       insert(target, div1, anchor);
@@ -108635,7 +109053,7 @@ function create_if_block_1$w(ctx) {
       set_input_value(
         textarea1,
         /*simpleWarn*/
-        ctx[4]
+        ctx[5]
       );
       if (!mounted) {
         dispose = [
@@ -108643,13 +109061,13 @@ function create_if_block_1$w(ctx) {
             textarea0,
             "input",
             /*textarea0_input_handler*/
-            ctx[109]
+            ctx[112]
           ),
           listen(
             textarea1,
             "input",
             /*textarea1_input_handler*/
-            ctx[110]
+            ctx[113]
           )
         ];
         mounted = true;
@@ -108657,19 +109075,19 @@ function create_if_block_1$w(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*simpleDesc*/
-      8) {
+      16) {
         set_input_value(
           textarea0,
           /*simpleDesc*/
-          ctx2[3]
+          ctx2[4]
         );
       }
       if (dirty[0] & /*simpleWarn*/
-      16) {
+      32) {
         set_input_value(
           textarea1,
           /*simpleWarn*/
-          ctx2[4]
+          ctx2[5]
         );
       }
     },
@@ -108710,36 +109128,36 @@ function create_fragment$D(ctx) {
   let dispose;
   let if_block0 = (
     /*previewShowcaseItem*/
-    ctx[29] && create_if_block_36$1(ctx)
+    ctx[33] && create_if_block_37$1(ctx)
   );
   let if_block1 = (
     /*isAddingItem*/
-    ctx[33] && create_if_block_34$1(ctx)
+    ctx[37] && create_if_block_35$1(ctx)
   );
   let if_block2 = (
     /*quickEditItem*/
-    ctx[27] && create_if_block_33$1(ctx)
+    ctx[31] && create_if_block_34$1(ctx)
   );
-  const if_block_creators = [create_if_block$B, create_if_block_4$l, create_if_block_20$6, create_if_block_28$3];
+  const if_block_creators = [create_if_block$B, create_if_block_4$l, create_if_block_21$6, create_if_block_29$3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
       /*activeSection*/
-      ctx2[22] === "create"
+      ctx2[2] === "create"
     ) return 0;
     if (
       /*activeSection*/
-      ctx2[22] === "manage" || /*activeSection*/
-      ctx2[22] === "archive" || /*activeSection*/
-      ctx2[22] === "thematic"
+      ctx2[2] === "manage" || /*activeSection*/
+      ctx2[2] === "archive" || /*activeSection*/
+      ctx2[2] === "thematic"
     ) return 1;
     if (
       /*activeSection*/
-      ctx2[22] === "players"
+      ctx2[2] === "players"
     ) return 2;
     if (
       /*activeSection*/
-      ctx2[22] === "raffle"
+      ctx2[2] === "raffle"
     ) return 3;
     return -1;
   }
@@ -108780,42 +109198,42 @@ function create_fragment$D(ctx) {
         button0,
         "active",
         /*activeSection*/
-        ctx[22] === "create"
+        ctx[2] === "create"
       );
       attr(button1, "class", "svelte-y9rzk4");
       toggle_class(
         button1,
         "active",
         /*activeSection*/
-        ctx[22] === "manage"
+        ctx[2] === "manage"
       );
       attr(button2, "class", "svelte-y9rzk4");
       toggle_class(
         button2,
         "active",
         /*activeSection*/
-        ctx[22] === "thematic"
+        ctx[2] === "thematic"
       );
       attr(button3, "class", "svelte-y9rzk4");
       toggle_class(
         button3,
         "active",
         /*activeSection*/
-        ctx[22] === "archive"
+        ctx[2] === "archive"
       );
       attr(button4, "class", "svelte-y9rzk4");
       toggle_class(
         button4,
         "active",
         /*activeSection*/
-        ctx[22] === "raffle"
+        ctx[2] === "raffle"
       );
       attr(button5, "class", "svelte-y9rzk4");
       toggle_class(
         button5,
         "active",
         /*activeSection*/
-        ctx[22] === "players"
+        ctx[2] === "players"
       );
       attr(nav, "class", "admin-nav svelte-y9rzk4");
       attr(div, "class", "admin-panel svelte-y9rzk4");
@@ -108851,37 +109269,37 @@ function create_fragment$D(ctx) {
             button0,
             "click",
             /*click_handler_5*/
-            ctx[90]
+            ctx[93]
           ),
           listen(
             button1,
             "click",
             /*click_handler_6*/
-            ctx[91]
+            ctx[94]
           ),
           listen(
             button2,
             "click",
             /*click_handler_7*/
-            ctx[92]
+            ctx[95]
           ),
           listen(
             button3,
             "click",
             /*click_handler_8*/
-            ctx[93]
+            ctx[96]
           ),
           listen(
             button4,
             "click",
             /*click_handler_9*/
-            ctx[94]
+            ctx[97]
           ),
           listen(
             button5,
             "click",
             /*click_handler_10*/
-            ctx[95]
+            ctx[98]
           )
         ];
         mounted = true;
@@ -108890,16 +109308,16 @@ function create_fragment$D(ctx) {
     p(ctx2, dirty) {
       if (
         /*previewShowcaseItem*/
-        ctx2[29]
+        ctx2[33]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
-          if (dirty[0] & /*previewShowcaseItem*/
-          536870912) {
+          if (dirty[1] & /*previewShowcaseItem*/
+          4) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_36$1(ctx2);
+          if_block0 = create_if_block_37$1(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div, t0);
@@ -108913,12 +109331,12 @@ function create_fragment$D(ctx) {
       }
       if (
         /*isAddingItem*/
-        ctx2[33]
+        ctx2[37]
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_34$1(ctx2);
+          if_block1 = create_if_block_35$1(ctx2);
           if_block1.c();
           if_block1.m(div, t1);
         }
@@ -108928,12 +109346,12 @@ function create_fragment$D(ctx) {
       }
       if (
         /*quickEditItem*/
-        ctx2[27]
+        ctx2[31]
       ) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_33$1(ctx2);
+          if_block2 = create_if_block_34$1(ctx2);
           if_block2.c();
           if_block2.m(div, t2);
         }
@@ -108942,57 +109360,57 @@ function create_fragment$D(ctx) {
         if_block2 = null;
       }
       if (!current || dirty[0] & /*activeSection*/
-      4194304) {
+      4) {
         toggle_class(
           button0,
           "active",
           /*activeSection*/
-          ctx2[22] === "create"
+          ctx2[2] === "create"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4194304) {
+      4) {
         toggle_class(
           button1,
           "active",
           /*activeSection*/
-          ctx2[22] === "manage"
+          ctx2[2] === "manage"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4194304) {
+      4) {
         toggle_class(
           button2,
           "active",
           /*activeSection*/
-          ctx2[22] === "thematic"
+          ctx2[2] === "thematic"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4194304) {
+      4) {
         toggle_class(
           button3,
           "active",
           /*activeSection*/
-          ctx2[22] === "archive"
+          ctx2[2] === "archive"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4194304) {
+      4) {
         toggle_class(
           button4,
           "active",
           /*activeSection*/
-          ctx2[22] === "raffle"
+          ctx2[2] === "raffle"
         );
       }
       if (!current || dirty[0] & /*activeSection*/
-      4194304) {
+      4) {
         toggle_class(
           button5,
           "active",
           /*activeSection*/
-          ctx2[22] === "players"
+          ctx2[2] === "players"
         );
       }
       let previous_block_index = current_block_type_index;
@@ -109116,14 +109534,6 @@ const func$1 = (i) => {
   var _a;
   return (_a = i.system) == null ? void 0 : _a.isThematic;
 };
-const func_1$3 = (i) => {
-  var _a;
-  return (_a = i.system) == null ? void 0 : _a.isThematic;
-};
-const func_2$1 = (i) => {
-  var _a;
-  return (_a = i.system) == null ? void 0 : _a.isThematic;
-};
 function instance$D($$self, $$props, $$invalidate) {
   let availableSheetThemes;
   let filteredRaffleItemsPool;
@@ -109131,6 +109541,8 @@ function instance$D($$self, $$props, $$invalidate) {
   let raffleActiveParticipants;
   let raffleTotalEntries;
   let hasActiveFilters;
+  let currentSectionItems;
+  let pagedSectionItems;
   let filteredArchive;
   let filteredStore;
   let filteredShowcaseCandidates;
@@ -109280,7 +109692,7 @@ function instance$D($$self, $$props, $$invalidate) {
   let raffleSecretTimer = null;
   function addRaffleItem(item) {
     if (!item) return;
-    $$invalidate(30, raffleItems = [
+    $$invalidate(34, raffleItems = [
       ...raffleItems,
       {
         ...JSON.parse(JSON.stringify(item)),
@@ -109289,11 +109701,11 @@ function instance$D($$self, $$props, $$invalidate) {
     ]);
   }
   function removeRaffleItem(rfKey) {
-    $$invalidate(30, raffleItems = raffleItems.filter((i) => i._rfKey !== rfKey));
+    $$invalidate(34, raffleItems = raffleItems.filter((i) => i._rfKey !== rfKey));
   }
   function setRaffleEntry(userId, val) {
     const num = Math.max(0, Math.min(200, parseInt(val, 10) || 0));
-    $$invalidate(18, raffleEntries = { ...raffleEntries, [userId]: num });
+    $$invalidate(19, raffleEntries = { ...raffleEntries, [userId]: num });
   }
   function bumpRaffleEntry(userId, delta) {
     const cur = parseInt(raffleEntries[userId], 10) || 0;
@@ -109304,10 +109716,10 @@ function instance$D($$self, $$props, $$invalidate) {
     playerList.forEach((p) => {
       next[p.id] = Math.min(200, (parseInt(next[p.id], 10) || 0) + 1);
     });
-    $$invalidate(18, raffleEntries = next);
+    $$invalidate(19, raffleEntries = next);
   }
   function clearAllRaffleEntries() {
-    $$invalidate(18, raffleEntries = {});
+    $$invalidate(19, raffleEntries = {});
   }
   function handleRaffleSecretClick(e) {
     var _a;
@@ -109364,7 +109776,7 @@ function instance$D($$self, $$props, $$invalidate) {
                 </div>
             `
     });
-    $$invalidate(32, raffleLastWinner = {
+    $$invalidate(36, raffleLastWinner = {
       name: winner.name,
       prizes: prizesSnapshot.map((p) => p.name),
       at: (/* @__PURE__ */ new Date()).toLocaleTimeString()
@@ -109403,14 +109815,18 @@ function instance$D($$self, $$props, $$invalidate) {
       fullSpins: 7 + Math.floor(Math.random() * 3),
       subOffset: (Math.random() - 0.5) * 0.64
     };
-    $$invalidate(31, raffleSpinning = true);
-    broadcastRaffleSpin(payload, async (winner) => {
-      try {
-        await grantRafflePrizesToWinner(winner, prizesSnapshot);
-      } finally {
-        $$invalidate(31, raffleSpinning = false);
-      }
-    });
+    $$invalidate(35, raffleSpinning = true);
+    broadcastRaffleSpin(
+      payload,
+      async (winner) => {
+        try {
+          await grantRafflePrizesToWinner(winner, prizesSnapshot);
+        } finally {
+          $$invalidate(35, raffleSpinning = false);
+        }
+      },
+      StoreDatabase$1.broadcastRaffleData
+    );
   }
   let isAddingItem = false;
   let addSearchQuery = "";
@@ -109424,12 +109840,13 @@ function instance$D($$self, $$props, $$invalidate) {
     "Multiversal": 6
   };
   function clearAdminFilters() {
-    $$invalidate(7, searchQuery = "");
-    $$invalidate(8, selectedFilterTag = "Todos");
-    $$invalidate(9, selectedFilterRarity = "Todas");
-    $$invalidate(10, selectedFilterStatus = "all");
-    $$invalidate(11, sortOption = "newest");
+    $$invalidate(8, searchQuery = "");
+    $$invalidate(9, selectedFilterTag = "Todos");
+    $$invalidate(10, selectedFilterRarity = "Todas");
+    $$invalidate(11, selectedFilterStatus = "all");
+    $$invalidate(12, sortOption = "newest");
   }
+  let adminVisibleLimit = 40;
   function processList(list, query, tag, rarity, statusFilter, sortType, activeStoreList, scData) {
     var _a;
     let indexed = (list || []).map((item, idx) => ({ item, idx }));
@@ -109500,13 +109917,13 @@ function instance$D($$self, $$props, $$invalidate) {
     refreshAllData();
   });
   function refreshAllData() {
-    $$invalidate(79, archiveItems = StoreDatabase$1.getArchive());
-    $$invalidate(25, thematicSettings = StoreDatabase$1.getThematicSettings());
-    $$invalidate(12, showcaseData = StoreDatabase$1.getShowcaseData());
-    $$invalidate(78, playerList = game.users.filter((u) => !u.isGM).map((u) => {
+    $$invalidate(82, archiveItems = StoreDatabase$1.getArchive());
+    $$invalidate(29, thematicSettings = StoreDatabase$1.getThematicSettings());
+    $$invalidate(13, showcaseData = StoreDatabase$1.getShowcaseData());
+    $$invalidate(81, playerList = game.users.filter((u) => !u.isGM).map((u) => {
       var _a;
       const data = u.getFlag("multiversus-rpg", "playerData") || { coins: 0, items: [] };
-      if (transactionValues[u.id] === void 0) $$invalidate(23, transactionValues[u.id] = 0, transactionValues);
+      if (transactionValues[u.id] === void 0) $$invalidate(27, transactionValues[u.id] = 0, transactionValues);
       return {
         id: u.id,
         name: u.name,
@@ -109518,7 +109935,7 @@ function instance$D($$self, $$props, $$invalidate) {
     }));
     if (inspectedPlayer) {
       const fresh = playerList.find((p) => p.id === inspectedPlayer.id);
-      if (fresh) $$invalidate(24, inspectedPlayer = fresh);
+      if (fresh) $$invalidate(28, inspectedPlayer = fresh);
     }
   }
   async function saveItem() {
@@ -109566,22 +109983,22 @@ function instance$D($$self, $$props, $$invalidate) {
   }
   function resetForm() {
     $$invalidate(1, draft = JSON.parse(JSON.stringify(emptyItem)));
-    $$invalidate(3, simpleDesc = "");
-    $$invalidate(4, simpleWarn = "");
-    $$invalidate(5, serialBase = "V2-00");
-    $$invalidate(2, isManualMode = false);
+    $$invalidate(4, simpleDesc = "");
+    $$invalidate(5, simpleWarn = "");
+    $$invalidate(6, serialBase = "V2-00");
+    $$invalidate(3, isManualMode = false);
   }
   function editItem(item) {
     $$invalidate(1, draft = JSON.parse(JSON.stringify(item)));
     if (draft.system.isManual) {
-      $$invalidate(2, isManualMode = true);
+      $$invalidate(3, isManualMode = true);
     } else {
-      $$invalidate(2, isManualMode = false);
-      $$invalidate(3, simpleDesc = draft.system.rawDesc || "");
-      $$invalidate(4, simpleWarn = draft.system.rawWarn || "");
-      $$invalidate(5, serialBase = draft.system.serialBase || "V2-00");
+      $$invalidate(3, isManualMode = false);
+      $$invalidate(4, simpleDesc = draft.system.rawDesc || "");
+      $$invalidate(5, simpleWarn = draft.system.rawWarn || "");
+      $$invalidate(6, serialBase = draft.system.serialBase || "V2-00");
     }
-    $$invalidate(22, activeSection = "create");
+    $$invalidate(2, activeSection = "create");
   }
   async function deletePermanent(id) {
     var _a;
@@ -109600,7 +110017,7 @@ function instance$D($$self, $$props, $$invalidate) {
     if (!item) return;
     const replacing = Boolean((showcaseData == null ? void 0 : showcaseData.item) && showcaseData.item.id !== item.id);
     await StoreDatabase$1.setShowcaseItem(item);
-    $$invalidate(28, showShowcasePicker = false);
+    $$invalidate(32, showShowcasePicker = false);
     refreshAllData();
     dispatch2("refresh");
     ui.notifications.info(replacing ? `📢 Exibição substituída por [${item.name}]!` : `📢 [${item.name}] lançado em Exibição ao vivo para todos os jogadores!`);
@@ -109654,7 +110071,7 @@ function instance$D($$self, $$props, $$invalidate) {
     const amount = transactionValues[userId];
     if (!amount || amount <= 0) return;
     await StoreDatabase$1.adminModifyCoins(userId, amount, mode);
-    $$invalidate(23, transactionValues[userId] = 0, transactionValues);
+    $$invalidate(27, transactionValues[userId] = 0, transactionValues);
     setTimeout(refreshAllData, 200);
   }
   async function rerollStore(userId) {
@@ -109672,7 +110089,7 @@ function instance$D($$self, $$props, $$invalidate) {
     refreshAllData();
   }
   function openInspector(player) {
-    $$invalidate(24, inspectedPlayer = player);
+    $$invalidate(28, inspectedPlayer = player);
   }
   async function grantItemToPlayer(item) {
     if (!inspectedPlayer) return;
@@ -109689,8 +110106,8 @@ function instance$D($$self, $$props, $$invalidate) {
     await user.setFlag("multiversus-rpg", "playerData", userData);
     ui.notifications.info(`${addAmount}x ${item.name} adicionado(s) ao inventário.`);
     refreshAllData();
-    $$invalidate(33, isAddingItem = false);
-    $$invalidate(34, addAmount = 1);
+    $$invalidate(37, isAddingItem = false);
+    $$invalidate(38, addAmount = 1);
   }
   async function launchThematicDrop() {
     if (!thematicDateInput) return ui.notifications.warn("Defina a data e hora de encerramento primeiro!");
@@ -109708,223 +110125,224 @@ function instance$D($$self, $$props, $$invalidate) {
   async function saveQuickEdit() {
     if (quickEditItem) {
       await StoreDatabase$1.createItem(quickEditItem);
-      $$invalidate(27, quickEditItem = null);
+      $$invalidate(31, quickEditItem = null);
       ui.notifications.info("Estoque/Limites atualizados!");
       refreshAllData();
     }
   }
-  const close_handler = () => $$invalidate(29, previewShowcaseItem = null);
+  const close_handler = () => $$invalidate(33, previewShowcaseItem = null);
   function input0_input_handler() {
     addSearchQuery = this.value;
-    $$invalidate(19, addSearchQuery);
+    $$invalidate(20, addSearchQuery);
   }
   function input1_input_handler() {
     addAmount = to_number(this.value);
-    $$invalidate(34, addAmount);
+    $$invalidate(38, addAmount);
   }
   const click_handler = (item) => grantItemToPlayer(item);
-  const click_handler_1 = () => $$invalidate(33, isAddingItem = false);
-  const click_handler_2 = () => $$invalidate(33, isAddingItem = false);
+  const click_handler_1 = () => $$invalidate(37, isAddingItem = false);
+  const click_handler_2 = () => $$invalidate(37, isAddingItem = false);
   function input0_input_handler_1() {
     quickEditItem.price = to_number(this.value);
-    $$invalidate(27, quickEditItem);
+    $$invalidate(31, quickEditItem);
   }
   function input1_input_handler_1() {
     quickEditItem.system.stock = to_number(this.value);
-    $$invalidate(27, quickEditItem);
+    $$invalidate(31, quickEditItem);
   }
-  const click_handler_3 = () => $$invalidate(27, quickEditItem = null);
-  const click_handler_4 = () => $$invalidate(27, quickEditItem = null);
+  const click_handler_3 = () => $$invalidate(31, quickEditItem = null);
+  const click_handler_4 = () => $$invalidate(31, quickEditItem = null);
   const click_handler_5 = () => {
-    $$invalidate(22, activeSection = "create");
+    $$invalidate(2, activeSection = "create");
   };
   const click_handler_6 = () => {
-    $$invalidate(22, activeSection = "manage");
-    $$invalidate(7, searchQuery = "");
-    $$invalidate(8, selectedFilterTag = "Todos");
+    $$invalidate(2, activeSection = "manage");
+    $$invalidate(8, searchQuery = "");
+    $$invalidate(9, selectedFilterTag = "Todos");
   };
   const click_handler_7 = () => {
-    $$invalidate(22, activeSection = "thematic");
+    $$invalidate(2, activeSection = "thematic");
     refreshAllData();
   };
   const click_handler_8 = () => {
-    $$invalidate(22, activeSection = "archive");
+    $$invalidate(2, activeSection = "archive");
     refreshAllData();
-    $$invalidate(7, searchQuery = "");
-    $$invalidate(8, selectedFilterTag = "Todos");
+    $$invalidate(8, searchQuery = "");
+    $$invalidate(9, selectedFilterTag = "Todos");
   };
   const click_handler_9 = () => {
-    $$invalidate(22, activeSection = "raffle");
+    $$invalidate(2, activeSection = "raffle");
     refreshAllData();
   };
   const click_handler_10 = () => {
-    $$invalidate(22, activeSection = "players");
+    $$invalidate(2, activeSection = "players");
     refreshAllData();
   };
   function input0_input_handler_2() {
     draft.name = this.value;
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function select0_change_handler() {
     draft.systemTag = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function select1_change_handler() {
     draft.rarity = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function select_change_handler() {
     draft.system.themeKey = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function input1_input_handler_2() {
     serialBase = this.value;
-    $$invalidate(5, serialBase);
+    $$invalidate(6, serialBase);
   }
   function input2_input_handler() {
     draft.img = this.value;
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function input3_input_handler() {
     draft.system.costPerDie = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function input4_input_handler() {
     draft.system.xpCost = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function input5_input_handler() {
     draft.price = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function select2_change_handler() {
     draft.system.isThematic = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function select_change_handler_1() {
     draft.system.thematicStatus = select_value(this);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function input6_input_handler() {
     draft.system.stock = to_number(this.value);
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
-  const click_handler_11 = () => $$invalidate(2, isManualMode = !isManualMode);
+  const click_handler_11 = () => $$invalidate(3, isManualMode = !isManualMode);
   function textarea0_input_handler() {
     simpleDesc = this.value;
-    $$invalidate(3, simpleDesc);
+    $$invalidate(4, simpleDesc);
   }
   function textarea1_input_handler() {
     simpleWarn = this.value;
-    $$invalidate(4, simpleWarn);
+    $$invalidate(5, simpleWarn);
   }
   function textarea_input_handler() {
     draft.system.description = this.value;
     $$invalidate(1, draft);
-    $$invalidate(48, TAGS);
+    $$invalidate(51, TAGS);
   }
   function input_input_handler() {
     thematicDateInput = this.value;
-    $$invalidate(26, thematicDateInput);
+    $$invalidate(30, thematicDateInput);
   }
-  const click_handler_12 = () => $$invalidate(28, showShowcasePicker = !showShowcasePicker);
-  const click_handler_13 = () => $$invalidate(29, previewShowcaseItem = JSON.parse(JSON.stringify(showcaseData.item)));
+  const click_handler_12 = () => $$invalidate(32, showShowcasePicker = !showShowcasePicker);
+  const click_handler_13 = () => $$invalidate(33, previewShowcaseItem = JSON.parse(JSON.stringify(showcaseData.item)));
   function input_input_handler_1() {
     showcaseSearch = this.value;
-    $$invalidate(13, showcaseSearch);
+    $$invalidate(14, showcaseSearch);
   }
   function select_change_handler_2() {
     showcaseTagFilter = select_value(this);
-    $$invalidate(14, showcaseTagFilter);
-    $$invalidate(48, TAGS);
+    $$invalidate(15, showcaseTagFilter);
+    $$invalidate(51, TAGS);
   }
   const click_handler_14 = (isLive, cand) => isLive ? clearShowcase() : launchShowcaseItem(cand);
   function input_input_handler_2() {
     searchQuery = this.value;
-    $$invalidate(7, searchQuery);
+    $$invalidate(8, searchQuery);
   }
-  const click_handler_15 = () => $$invalidate(7, searchQuery = "");
+  const click_handler_15 = () => $$invalidate(8, searchQuery = "");
   function select0_change_handler_1() {
     selectedFilterTag = select_value(this);
-    $$invalidate(8, selectedFilterTag);
-    $$invalidate(48, TAGS);
+    $$invalidate(9, selectedFilterTag);
+    $$invalidate(51, TAGS);
   }
   function select1_change_handler_1() {
     selectedFilterRarity = select_value(this);
-    $$invalidate(9, selectedFilterRarity);
-    $$invalidate(49, RARITIES);
+    $$invalidate(10, selectedFilterRarity);
+    $$invalidate(52, RARITIES);
   }
   function select2_change_handler_1() {
     selectedFilterStatus = select_value(this);
-    $$invalidate(10, selectedFilterStatus);
+    $$invalidate(11, selectedFilterStatus);
   }
   function select3_change_handler() {
     sortOption = select_value(this);
-    $$invalidate(11, sortOption);
+    $$invalidate(12, sortOption);
   }
   const click_handler_16 = (item) => toggleShowcaseFromRow(item);
-  const click_handler_17 = (item) => $$invalidate(27, quickEditItem = JSON.parse(JSON.stringify(item)));
+  const click_handler_17 = (item) => $$invalidate(31, quickEditItem = JSON.parse(JSON.stringify(item)));
   const click_handler_18 = (item) => toggleThematicItem(item);
   const click_handler_19 = (item) => toggleThematicStatus(item);
   const click_handler_20 = (item) => toggleExclusive(item);
   const click_handler_21 = (item) => toggleStore(item);
   const click_handler_22 = (item) => editItem(item);
   const click_handler_23 = (item) => deletePermanent(item.id);
-  const func_32 = (item, s) => s.id === item.id;
+  const func_12 = (item, s) => s.id === item.id;
+  const click_handler_24 = () => $$invalidate(21, adminVisibleLimit += 40);
   function input_input_handler_3() {
     playerSearchQuery = this.value;
-    $$invalidate(6, playerSearchQuery);
+    $$invalidate(7, playerSearchQuery);
   }
-  const click_handler_24 = () => $$invalidate(6, playerSearchQuery = "");
-  const click_handler_25 = (p) => openInspector(p);
+  const click_handler_25 = () => $$invalidate(7, playerSearchQuery = "");
+  const click_handler_26 = (p) => openInspector(p);
   function input_input_handler_4() {
     transactionValues[inspectedPlayer.id] = to_number(this.value);
-    $$invalidate(23, transactionValues);
+    $$invalidate(27, transactionValues);
   }
-  const click_handler_26 = () => modifyCoins(inspectedPlayer.id, "add");
-  const click_handler_27 = () => modifyCoins(inspectedPlayer.id, "remove");
-  const click_handler_28 = () => rerollStore(inspectedPlayer.id);
-  const click_handler_29 = () => $$invalidate(33, isAddingItem = true);
-  const click_handler_30 = (item) => removeItemFromPlayer(item.uniqueId);
-  const click_handler_31 = () => $$invalidate(30, raffleItems = []);
-  const click_handler_32 = (p) => removeRaffleItem(p._rfKey);
+  const click_handler_27 = () => modifyCoins(inspectedPlayer.id, "add");
+  const click_handler_28 = () => modifyCoins(inspectedPlayer.id, "remove");
+  const click_handler_29 = () => rerollStore(inspectedPlayer.id);
+  const click_handler_30 = () => $$invalidate(37, isAddingItem = true);
+  const click_handler_31 = (item) => removeItemFromPlayer(item.uniqueId);
+  const click_handler_32 = () => $$invalidate(34, raffleItems = []);
+  const click_handler_33 = (p) => removeRaffleItem(p._rfKey);
   function input0_input_handler_3() {
     raffleItemSearch = this.value;
-    $$invalidate(15, raffleItemSearch);
+    $$invalidate(16, raffleItemSearch);
   }
   function select_change_handler_3() {
     raffleItemTag = select_value(this);
-    $$invalidate(16, raffleItemTag);
-    $$invalidate(48, TAGS);
+    $$invalidate(17, raffleItemTag);
+    $$invalidate(51, TAGS);
   }
-  const click_handler_33 = (item) => addRaffleItem(item);
+  const click_handler_34 = (item) => addRaffleItem(item);
   function input1_input_handler_3() {
     rafflePlayerSearch = this.value;
-    $$invalidate(17, rafflePlayerSearch);
+    $$invalidate(18, rafflePlayerSearch);
   }
-  const click_handler_34 = (p) => bumpRaffleEntry(p.id, -1);
+  const click_handler_35 = (p) => bumpRaffleEntry(p.id, -1);
   const input_handler = (p, e) => setRaffleEntry(p.id, e.target.value);
-  const click_handler_35 = (p) => bumpRaffleEntry(p.id, 1);
-  const click_handler_36 = () => startRaffle(null);
+  const click_handler_36 = (p) => bumpRaffleEntry(p.id, 1);
+  const click_handler_37 = () => startRaffle(null);
   $$self.$$set = ($$props2) => {
     if ("storeItems" in $$props2) $$invalidate(0, storeItems = $$props2.storeItems);
   };
   $$self.$$.update = () => {
     if ($$self.$$.dirty[0] & /*raffleItemTag, raffleItemSearch*/
-    98304 | $$self.$$.dirty[2] & /*archiveItems*/
-    131072) {
-      $$invalidate(46, filteredRaffleItemsPool = [...archiveItems].reverse().filter((i) => {
+    196608 | $$self.$$.dirty[2] & /*archiveItems*/
+    1048576) {
+      $$invalidate(49, filteredRaffleItemsPool = [...archiveItems].reverse().filter((i) => {
         if (!i) return false;
         const matchTag = raffleItemTag === "Todos" || i.systemTag === raffleItemTag;
         const q = raffleItemSearch.trim().toLowerCase();
@@ -109933,18 +110351,18 @@ function instance$D($$self, $$props, $$invalidate) {
       }));
     }
     if ($$self.$$.dirty[0] & /*rafflePlayerSearch*/
-    131072 | $$self.$$.dirty[2] & /*playerList*/
-    65536) {
-      $$invalidate(45, filteredRafflePlayers = playerList.filter((p) => {
+    262144 | $$self.$$.dirty[2] & /*playerList*/
+    524288) {
+      $$invalidate(48, filteredRafflePlayers = playerList.filter((p) => {
         const q = rafflePlayerSearch.trim().toLowerCase();
         if (!q) return true;
         return p.name.toLowerCase().includes(q) || p.charName && p.charName.toLowerCase().includes(q);
       }));
     }
     if ($$self.$$.dirty[0] & /*raffleEntries*/
-    262144 | $$self.$$.dirty[2] & /*playerList*/
-    65536) {
-      $$invalidate(21, raffleActiveParticipants = playerList.map((p) => ({
+    524288 | $$self.$$.dirty[2] & /*playerList*/
+    524288) {
+      $$invalidate(26, raffleActiveParticipants = playerList.map((p) => ({
         userId: p.id,
         name: p.name,
         charName: p.charName,
@@ -109953,26 +110371,43 @@ function instance$D($$self, $$props, $$invalidate) {
       })).filter((p) => p.entries > 0));
     }
     if ($$self.$$.dirty[0] & /*raffleActiveParticipants*/
-    2097152) {
-      $$invalidate(44, raffleTotalEntries = raffleActiveParticipants.reduce((acc, p) => acc + p.entries, 0));
+    67108864) {
+      $$invalidate(47, raffleTotalEntries = raffleActiveParticipants.reduce((acc, p) => acc + p.entries, 0));
     }
     if ($$self.$$.dirty[0] & /*searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption*/
-    3968) {
-      $$invalidate(43, hasActiveFilters = Boolean(searchQuery.trim() || selectedFilterTag !== "Todos" || selectedFilterRarity !== "Todas" || selectedFilterStatus !== "all" || sortOption !== "newest"));
+    7936) {
+      $$invalidate(46, hasActiveFilters = Boolean(searchQuery.trim() || selectedFilterTag !== "Todos" || selectedFilterRarity !== "Todas" || selectedFilterStatus !== "all" || sortOption !== "newest"));
+    }
+    if ($$self.$$.dirty[0] & /*searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, activeSection*/
+    7940) {
+      if (searchQuery !== void 0 || selectedFilterTag || selectedFilterRarity || selectedFilterStatus || sortOption || activeSection) {
+        $$invalidate(21, adminVisibleLimit = 40);
+      }
     }
     if ($$self.$$.dirty[0] & /*searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData*/
-    8065 | $$self.$$.dirty[2] & /*archiveItems*/
-    131072) {
-      $$invalidate(42, filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData));
+    16129 | $$self.$$.dirty[2] & /*archiveItems*/
+    1048576) {
+      $$invalidate(24, filteredArchive = processList(archiveItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData));
     }
     if ($$self.$$.dirty[0] & /*storeItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, showcaseData*/
-    8065) {
-      $$invalidate(41, filteredStore = processList(storeItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData));
+    16129) {
+      $$invalidate(23, filteredStore = processList(storeItems, searchQuery, selectedFilterTag, selectedFilterRarity, selectedFilterStatus, sortOption, storeItems, showcaseData));
+    }
+    if ($$self.$$.dirty[0] & /*activeSection, filteredArchive, filteredStore*/
+    25165828) {
+      $$invalidate(25, currentSectionItems = activeSection === "thematic" ? filteredArchive.filter((i) => {
+        var _a;
+        return (_a = i.system) == null ? void 0 : _a.isThematic;
+      }) : activeSection === "archive" ? filteredArchive : filteredStore);
+    }
+    if ($$self.$$.dirty[0] & /*currentSectionItems, adminVisibleLimit*/
+    35651584) {
+      $$invalidate(45, pagedSectionItems = currentSectionItems.slice(0, adminVisibleLimit));
     }
     if ($$self.$$.dirty[0] & /*showcaseTagFilter, showcaseSearch*/
-    24576 | $$self.$$.dirty[2] & /*archiveItems*/
-    131072) {
-      $$invalidate(40, filteredShowcaseCandidates = [...archiveItems].reverse().filter((i) => {
+    49152 | $$self.$$.dirty[2] & /*archiveItems*/
+    1048576) {
+      $$invalidate(44, filteredShowcaseCandidates = [...archiveItems].reverse().filter((i) => {
         if (!i) return false;
         const matchTag = showcaseTagFilter === "Todos" || i.systemTag === showcaseTagFilter;
         const q = showcaseSearch.trim().toLowerCase();
@@ -109981,14 +110416,14 @@ function instance$D($$self, $$props, $$invalidate) {
       }));
     }
     if ($$self.$$.dirty[0] & /*addSearchQuery*/
-    524288 | $$self.$$.dirty[2] & /*archiveItems*/
-    131072) {
-      $$invalidate(39, filteredAddItems = archiveItems.filter((i) => i.name.toLowerCase().includes(addSearchQuery.toLowerCase())));
+    1048576 | $$self.$$.dirty[2] & /*archiveItems*/
+    1048576) {
+      $$invalidate(43, filteredAddItems = archiveItems.filter((i) => i.name.toLowerCase().includes(addSearchQuery.toLowerCase())));
     }
     if ($$self.$$.dirty[0] & /*playerSearchQuery*/
-    64 | $$self.$$.dirty[2] & /*playerList*/
-    65536) {
-      $$invalidate(38, filteredPlayerList = playerList.filter((p) => {
+    128 | $$self.$$.dirty[2] & /*playerList*/
+    524288) {
+      $$invalidate(42, filteredPlayerList = playerList.filter((p) => {
         const q = playerSearchQuery.trim().toLowerCase();
         if (!q) return true;
         return p.name.toLowerCase().includes(q) || p.charName && p.charName.toLowerCase().includes(q);
@@ -109996,7 +110431,7 @@ function instance$D($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*draft*/
     2) {
-      $$invalidate(20, suggPB = (() => {
+      $$invalidate(22, suggPB = (() => {
         const isLowRarity = draft.rarity === "Raro" || draft.rarity === "Comum";
         if (draft.systemTag === "Memórias" || (draft.systemTag === "Talentos Principais" || draft.systemTag === "Talentos Secundários") && isLowRarity) {
           return 4;
@@ -110012,7 +110447,7 @@ function instance$D($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*draft*/
     2) {
-      $$invalidate(36, suggXP = (() => {
+      $$invalidate(40, suggXP = (() => {
         const isLowRarity = draft.rarity === "Raro" || draft.rarity === "Comum";
         if (draft.systemTag === "Memórias" || (draft.systemTag === "Talentos Principais" || draft.systemTag === "Talentos Secundários") && isLowRarity) {
           return 4;
@@ -110024,8 +110459,8 @@ function instance$D($$self, $$props, $$invalidate) {
       })());
     }
     if ($$self.$$.dirty[0] & /*draft, suggPB*/
-    1048578) {
-      $$invalidate(35, suggPrice = (() => {
+    4194306) {
+      $$invalidate(39, suggPrice = (() => {
         if (draft.systemTag === "Temas") {
           const lvl = rarityWeight[draft.rarity] || 1;
           return 50 + (lvl - 1) * 30;
@@ -110037,11 +110472,11 @@ function instance$D($$self, $$props, $$invalidate) {
       })());
     }
     if ($$self.$$.dirty[0] & /*isManualMode, draft, simpleDesc, simpleWarn, serialBase*/
-    62) {
-      $$invalidate(37, previewHTML = isManualMode ? draft.system.description : generateHTML(simpleDesc, simpleWarn, serialBase, draft.name, draft.rarity, draft.systemTag));
+    122) {
+      $$invalidate(41, previewHTML = isManualMode ? draft.system.description : generateHTML(simpleDesc, simpleWarn, serialBase, draft.name, draft.rarity, draft.systemTag));
     }
   };
-  $$invalidate(47, availableSheetThemes = (() => {
+  $$invalidate(50, availableSheetThemes = (() => {
     try {
       CustomThemeDB.syncAll();
     } catch {
@@ -110054,6 +110489,7 @@ function instance$D($$self, $$props, $$invalidate) {
   return [
     storeItems,
     draft,
+    activeSection,
     isManualMode,
     simpleDesc,
     simpleWarn,
@@ -110072,9 +110508,12 @@ function instance$D($$self, $$props, $$invalidate) {
     rafflePlayerSearch,
     raffleEntries,
     addSearchQuery,
+    adminVisibleLimit,
     suggPB,
+    filteredStore,
+    filteredArchive,
+    currentSectionItems,
     raffleActiveParticipants,
-    activeSection,
     transactionValues,
     inspectedPlayer,
     thematicSettings,
@@ -110093,8 +110532,7 @@ function instance$D($$self, $$props, $$invalidate) {
     filteredPlayerList,
     filteredAddItems,
     filteredShowcaseCandidates,
-    filteredStore,
-    filteredArchive,
+    pagedSectionItems,
     hasActiveFilters,
     raffleTotalEntries,
     filteredRafflePlayers,
@@ -110184,26 +110622,27 @@ function instance$D($$self, $$props, $$invalidate) {
     click_handler_21,
     click_handler_22,
     click_handler_23,
-    func_32,
-    input_input_handler_3,
+    func_12,
     click_handler_24,
+    input_input_handler_3,
     click_handler_25,
-    input_input_handler_4,
     click_handler_26,
+    input_input_handler_4,
     click_handler_27,
     click_handler_28,
     click_handler_29,
     click_handler_30,
     click_handler_31,
     click_handler_32,
+    click_handler_33,
     input0_input_handler_3,
     select_change_handler_3,
-    click_handler_33,
-    input1_input_handler_3,
     click_handler_34,
-    input_handler,
+    input1_input_handler_3,
     click_handler_35,
-    click_handler_36
+    input_handler,
+    click_handler_36,
+    click_handler_37
   ];
 }
 class StoreAdmin extends SvelteComponent {
@@ -110214,17 +110653,23 @@ class StoreAdmin extends SvelteComponent {
 }
 const MODULE_ID$q = "multiversus-rpg";
 const StoreSocket = {
+  _initialized: false,
   init: () => {
-    game.socket.off(`module.${MODULE_ID$q}`);
-    console.log("MacroStore | Socket Listener Iniciado.");
+    if (StoreSocket._initialized) return;
+    StoreSocket._initialized = true;
     game.socket.on(`module.${MODULE_ID$q}`, async (payload) => {
-      if (!game.user.isGM) return;
-      console.log("MacroStore | Pedido recebido:", payload);
+      var _a;
+      if (!((_a = game.user) == null ? void 0 : _a.isGM) || !payload) return;
+      const activeGMs = game.users.filter((u) => u.isGM && u.active).sort((a, b) => a.id.localeCompare(b.id));
+      if (activeGMs[0] && activeGMs[0].id !== game.user.id) return;
       if (payload.type === "buyItem") {
         await StoreDatabase$1.gmProcessBuy(payload.userId, payload.item);
       }
       if (payload.type === "activateItem") {
         await StoreDatabase$1.gmProcessActivation(payload.userId, payload.uniqueId);
+      }
+      if (payload.type === "updateStock" && payload.itemId) {
+        await StoreDatabase$1.decreaseStock(payload.itemId);
       }
     });
   },
@@ -110263,76 +110708,76 @@ const StoreSocket = {
 const { Boolean: Boolean_1, window: window_1$4 } = globals;
 function get_each_context_4$b(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[58] = list[i];
+  child_ctx[69] = list[i];
   return child_ctx;
 }
 function get_each_context_3$e(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[58] = list[i];
+  child_ctx[69] = list[i];
   return child_ctx;
 }
 function get_each_context_1$j(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[58] = list[i];
+  child_ctx[69] = list[i];
   return child_ctx;
 }
 function get_each_context_2$f(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[58] = list[i];
+  child_ctx[69] = list[i];
   return child_ctx;
 }
 function get_each_context$p(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[58] = list[i];
+  child_ctx[69] = list[i];
   return child_ctx;
 }
 function get_each_context_5$8(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[69] = list[i];
+  child_ctx[80] = list[i];
   return child_ctx;
 }
 function get_each_context_6$7(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[72] = list[i];
+  child_ctx[83] = list[i];
   return child_ctx;
 }
-function create_if_block_21$5(ctx) {
+function create_if_block_23$4(ctx) {
   let itemwindow;
   let current;
   itemwindow = new ItemWindow({
     props: {
       item: (
         /*selectedItem*/
-        ctx[11]
+        ctx[16]
       ),
       mode: (
         /*viewMode*/
-        ctx[12]
+        ctx[17]
       ),
       isGM: (
         /*isGM*/
-        ctx[19]
+        ctx[25]
       ),
       themeColor: (
         /*themeColor*/
-        ctx[17]
+        ctx[23]
       )
     }
   });
   itemwindow.$on(
     "close",
     /*close_handler*/
-    ctx[36]
+    ctx[44]
   );
   itemwindow.$on(
     "buy",
     /*buy_handler*/
-    ctx[37]
+    ctx[45]
   );
   itemwindow.$on(
     "activate",
     /*activate_handler*/
-    ctx[38]
+    ctx[46]
   );
   return {
     c() {
@@ -110345,14 +110790,14 @@ function create_if_block_21$5(ctx) {
     p(ctx2, dirty) {
       const itemwindow_changes = {};
       if (dirty[0] & /*selectedItem*/
-      2048) itemwindow_changes.item = /*selectedItem*/
-      ctx2[11];
+      65536) itemwindow_changes.item = /*selectedItem*/
+      ctx2[16];
       if (dirty[0] & /*viewMode*/
-      4096) itemwindow_changes.mode = /*viewMode*/
-      ctx2[12];
-      if (dirty[0] & /*themeColor*/
-      131072) itemwindow_changes.themeColor = /*themeColor*/
+      131072) itemwindow_changes.mode = /*viewMode*/
       ctx2[17];
+      if (dirty[0] & /*themeColor*/
+      8388608) itemwindow_changes.themeColor = /*themeColor*/
+      ctx2[23];
       itemwindow.$set(itemwindow_changes);
     },
     i(local) {
@@ -110369,12 +110814,12 @@ function create_if_block_21$5(ctx) {
     }
   };
 }
-function create_if_block_20$5(ctx) {
+function create_if_block_22$4(ctx) {
   let button;
   let t0;
   let t1_value = (
     /*activeTab*/
-    ctx[7] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN"
+    ctx[1] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN"
   );
   let t1;
   let t2;
@@ -110386,12 +110831,12 @@ function create_if_block_20$5(ctx) {
       t0 = text("[");
       t1 = text(t1_value);
       t2 = text("]");
-      attr(button, "class", "gm-btn svelte-xh173a");
+      attr(button, "class", "gm-btn svelte-32hrbr");
       toggle_class(
         button,
         "active",
         /*activeTab*/
-        ctx[7] === "admin"
+        ctx[1] === "admin"
       );
     },
     m(target, anchor) {
@@ -110404,22 +110849,22 @@ function create_if_block_20$5(ctx) {
           button,
           "click",
           /*toggleAdminMode*/
-          ctx[27]
+          ctx[34]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*activeTab*/
-      128 && t1_value !== (t1_value = /*activeTab*/
-      ctx2[7] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN")) set_data(t1, t1_value);
+      2 && t1_value !== (t1_value = /*activeTab*/
+      ctx2[1] === "admin" ? "EXIT_ROOT" : "SUDO_ADMIN")) set_data(t1, t1_value);
       if (dirty[0] & /*activeTab*/
-      128) {
+      2) {
         toggle_class(
           button,
           "active",
           /*activeTab*/
-          ctx2[7] === "admin"
+          ctx2[1] === "admin"
         );
       }
     },
@@ -110432,7 +110877,7 @@ function create_if_block_20$5(ctx) {
     }
   };
 }
-function create_if_block_16$7(ctx) {
+function create_if_block_18$6(ctx) {
   var _a;
   let div2;
   let div1;
@@ -110476,11 +110921,11 @@ function create_if_block_16$7(ctx) {
   let dispose;
   let if_block = (
     /*showcaseData*/
-    ((_a = ctx[10]) == null ? void 0 : _a.item) && create_if_block_19$5()
+    ((_a = ctx[15]) == null ? void 0 : _a.item) && create_if_block_21$5()
   );
   let each_value_6 = ensure_array_like(
     /*RARITIES*/
-    ctx[21]
+    ctx[27]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_6.length; i += 1) {
@@ -110488,7 +110933,7 @@ function create_if_block_16$7(ctx) {
   }
   let each_value_5 = ensure_array_like(
     /*TAGS*/
-    ctx[20]
+    ctx[26]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_5.length; i += 1) {
@@ -110507,7 +110952,7 @@ function create_if_block_16$7(ctx) {
       span1 = element("span");
       t3 = text(
         /*userCoins*/
-        ctx[8]
+        ctx[13]
       );
       t4 = space();
       span2 = element("span");
@@ -110552,70 +110997,70 @@ function create_if_block_16$7(ctx) {
       t21 = space();
       button4 = element("button");
       button4.textContent = "ALL_DATA";
-      attr(span0, "class", "label svelte-xh173a");
-      attr(i0, "class", "fas fa-coins spin svelte-xh173a");
+      attr(span0, "class", "label svelte-32hrbr");
+      attr(i0, "class", "fas fa-coins spin svelte-32hrbr");
       attr(span1, "class", "numbers");
       attr(span2, "class", "unit");
-      attr(div0, "class", "value-box svelte-xh173a");
-      attr(div1, "class", "wallet-display svelte-xh173a");
-      attr(button0, "class", "svelte-xh173a");
+      attr(div0, "class", "value-box svelte-32hrbr");
+      attr(div1, "class", "wallet-display svelte-32hrbr");
+      attr(button0, "class", "svelte-32hrbr");
       toggle_class(
         button0,
         "active",
         /*activeTab*/
-        ctx[7] === "mercado"
+        ctx[1] === "mercado"
       );
       attr(i2, "class", "fas fa-fire");
-      attr(button1, "class", "svelte-xh173a");
+      attr(button1, "class", "svelte-32hrbr");
       toggle_class(
         button1,
         "active",
         /*activeTab*/
-        ctx[7] === "tematica"
+        ctx[1] === "tematica"
       );
-      attr(button2, "class", "svelte-xh173a");
+      attr(button2, "class", "svelte-32hrbr");
       toggle_class(
         button2,
         "active",
         /*activeTab*/
-        ctx[7] === "exclusiva"
+        ctx[1] === "exclusiva"
       );
-      attr(button3, "class", "svelte-xh173a");
+      attr(button3, "class", "svelte-32hrbr");
       toggle_class(
         button3,
         "active",
         /*activeTab*/
-        ctx[7] === "inventario"
+        ctx[1] === "inventario"
       );
-      attr(nav, "class", "cyber-tabs svelte-xh173a");
-      attr(div2, "class", "hud-top svelte-xh173a");
-      attr(span3, "class", "prompt svelte-xh173a");
+      attr(nav, "class", "cyber-tabs svelte-32hrbr");
+      attr(div2, "class", "hud-top svelte-32hrbr");
+      attr(span3, "class", "prompt svelte-32hrbr");
       attr(input, "type", "text");
       attr(input, "placeholder", "Search database...");
       attr(input, "spellcheck", "false");
-      attr(input, "class", "svelte-xh173a");
-      attr(div3, "class", "deco-line svelte-xh173a");
-      attr(div4, "class", "input-group svelte-xh173a");
+      attr(input, "class", "svelte-32hrbr");
+      attr(div3, "class", "deco-line svelte-32hrbr");
+      attr(div4, "class", "input-group svelte-32hrbr");
       option.__value = "Todas";
       set_input_value(option, option.__value);
-      attr(select, "class", "cyber-select svelte-xh173a");
+      attr(select, "class", "cyber-select svelte-32hrbr");
       if (
         /*selectedRarity*/
-        ctx[4] === void 0
+        ctx[5] === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[45].call(select)
+        ctx[53].call(select)
       ));
-      attr(section, "class", "command-bar svelte-xh173a");
-      attr(button4, "class", "cyber-chip svelte-xh173a");
+      attr(section, "class", "command-bar svelte-32hrbr");
+      attr(button4, "class", "cyber-chip svelte-32hrbr");
       toggle_class(
         button4,
         "selected",
         /*selectedTag*/
-        ctx[1] === "Todos"
+        ctx[2] === "Todos"
       );
-      attr(div5, "class", "scroll-track svelte-xh173a");
-      attr(div6, "class", "tags-row svelte-xh173a");
+      attr(div5, "class", "scroll-track svelte-32hrbr");
+      attr(div6, "class", "tags-row svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
@@ -110650,7 +111095,7 @@ function create_if_block_16$7(ctx) {
       set_input_value(
         input,
         /*searchQuery*/
-        ctx[2]
+        ctx[3]
       );
       append(div4, t17);
       append(div4, div3);
@@ -110665,7 +111110,7 @@ function create_if_block_16$7(ctx) {
       select_option(
         select,
         /*selectedRarity*/
-        ctx[4],
+        ctx[5],
         true
       );
       insert(target, t20, anchor);
@@ -110684,43 +111129,43 @@ function create_if_block_16$7(ctx) {
             button0,
             "click",
             /*click_handler_1*/
-            ctx[40]
+            ctx[48]
           ),
           listen(
             button1,
             "click",
             /*click_handler_2*/
-            ctx[41]
+            ctx[49]
           ),
           listen(
             button2,
             "click",
             /*click_handler_3*/
-            ctx[42]
+            ctx[50]
           ),
           listen(
             button3,
             "click",
             /*click_handler_4*/
-            ctx[43]
+            ctx[51]
           ),
           listen(
             input,
             "input",
             /*input_input_handler*/
-            ctx[44]
+            ctx[52]
           ),
           listen(
             select,
             "change",
             /*select_change_handler*/
-            ctx[45]
+            ctx[53]
           ),
           listen(
             button4,
             "click",
             /*click_handler_6*/
-            ctx[47]
+            ctx[55]
           )
         ];
         mounted = true;
@@ -110729,27 +111174,27 @@ function create_if_block_16$7(ctx) {
     p(ctx2, dirty) {
       var _a2;
       if (dirty[0] & /*userCoins*/
-      256) set_data(
+      8192) set_data(
         t3,
         /*userCoins*/
-        ctx2[8]
+        ctx2[13]
       );
       if (dirty[0] & /*activeTab*/
-      128) {
+      2) {
         toggle_class(
           button0,
           "active",
           /*activeTab*/
-          ctx2[7] === "mercado"
+          ctx2[1] === "mercado"
         );
       }
       if (
         /*showcaseData*/
-        (_a2 = ctx2[10]) == null ? void 0 : _a2.item
+        (_a2 = ctx2[15]) == null ? void 0 : _a2.item
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_19$5();
+          if_block = create_if_block_21$5();
           if_block.c();
           if_block.m(button1, null);
         }
@@ -110758,46 +111203,46 @@ function create_if_block_16$7(ctx) {
         if_block = null;
       }
       if (dirty[0] & /*activeTab*/
-      128) {
+      2) {
         toggle_class(
           button1,
           "active",
           /*activeTab*/
-          ctx2[7] === "tematica"
+          ctx2[1] === "tematica"
         );
       }
       if (dirty[0] & /*activeTab*/
-      128) {
+      2) {
         toggle_class(
           button2,
           "active",
           /*activeTab*/
-          ctx2[7] === "exclusiva"
+          ctx2[1] === "exclusiva"
         );
       }
       if (dirty[0] & /*activeTab*/
-      128) {
+      2) {
         toggle_class(
           button3,
           "active",
           /*activeTab*/
-          ctx2[7] === "inventario"
+          ctx2[1] === "inventario"
         );
       }
       if (dirty[0] & /*searchQuery*/
-      4 && input.value !== /*searchQuery*/
-      ctx2[2]) {
+      8 && input.value !== /*searchQuery*/
+      ctx2[3]) {
         set_input_value(
           input,
           /*searchQuery*/
-          ctx2[2]
+          ctx2[3]
         );
       }
       if (dirty[0] & /*RARITIES*/
-      2097152) {
+      134217728) {
         each_value_6 = ensure_array_like(
           /*RARITIES*/
-          ctx2[21]
+          ctx2[27]
         );
         let i;
         for (i = 0; i < each_value_6.length; i += 1) {
@@ -110816,18 +111261,18 @@ function create_if_block_16$7(ctx) {
         each_blocks_1.length = each_value_6.length;
       }
       if (dirty[0] & /*selectedRarity, RARITIES*/
-      2097168) {
+      134217760) {
         select_option(
           select,
           /*selectedRarity*/
-          ctx2[4]
+          ctx2[5]
         );
       }
       if (dirty[0] & /*selectedTag, TAGS*/
-      1048578) {
+      67108868) {
         each_value_5 = ensure_array_like(
           /*TAGS*/
-          ctx2[20]
+          ctx2[26]
         );
         let i;
         for (i = 0; i < each_value_5.length; i += 1) {
@@ -110846,12 +111291,12 @@ function create_if_block_16$7(ctx) {
         each_blocks.length = each_value_5.length;
       }
       if (dirty[0] & /*selectedTag*/
-      2) {
+      4) {
         toggle_class(
           button4,
           "selected",
           /*selectedTag*/
-          ctx2[1] === "Todos"
+          ctx2[2] === "Todos"
         );
       }
     },
@@ -110871,12 +111316,12 @@ function create_if_block_16$7(ctx) {
     }
   };
 }
-function create_if_block_19$5(ctx) {
+function create_if_block_21$5(ctx) {
   let span;
   return {
     c() {
       span = element("span");
-      attr(span, "class", "tab-live-dot svelte-xh173a");
+      attr(span, "class", "tab-live-dot svelte-32hrbr");
       attr(span, "title", "Item em Exibição ao Vivo");
     },
     m(target, anchor) {
@@ -110889,11 +111334,11 @@ function create_if_block_19$5(ctx) {
     }
   };
 }
-function create_if_block_18$6(ctx) {
+function create_if_block_20$5(ctx) {
   let option;
   let t_value = (
     /*r*/
-    ctx[72].toUpperCase() + ""
+    ctx[83].toUpperCase() + ""
   );
   let t;
   return {
@@ -110901,7 +111346,7 @@ function create_if_block_18$6(ctx) {
       option = element("option");
       t = text(t_value);
       option.__value = /*r*/
-      ctx[72];
+      ctx[83];
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -110920,7 +111365,7 @@ function create_each_block_6$7(ctx) {
   let if_block_anchor;
   let if_block = (
     /*r*/
-    ctx[72] !== "Todas" && create_if_block_18$6(ctx)
+    ctx[83] !== "Todas" && create_if_block_20$5(ctx)
   );
   return {
     c() {
@@ -110934,7 +111379,7 @@ function create_each_block_6$7(ctx) {
     p(ctx2, dirty) {
       if (
         /*r*/
-        ctx2[72] !== "Todas"
+        ctx2[83] !== "Todas"
       ) if_block.p(ctx2, dirty);
     },
     d(detaching) {
@@ -110945,16 +111390,16 @@ function create_each_block_6$7(ctx) {
     }
   };
 }
-function create_if_block_17$7(ctx) {
+function create_if_block_19$5(ctx) {
   let button;
   let mounted;
   let dispose;
   function click_handler_5() {
     return (
       /*click_handler_5*/
-      ctx[46](
+      ctx[54](
         /*tag*/
-        ctx[69]
+        ctx[80]
       )
     );
   }
@@ -110962,14 +111407,14 @@ function create_if_block_17$7(ctx) {
     c() {
       button = element("button");
       button.textContent = `${/*tag*/
-      ctx[69].toUpperCase()}`;
-      attr(button, "class", "cyber-chip svelte-xh173a");
+      ctx[80].toUpperCase()}`;
+      attr(button, "class", "cyber-chip svelte-32hrbr");
       toggle_class(
         button,
         "selected",
         /*selectedTag*/
-        ctx[1] === /*tag*/
-        ctx[69]
+        ctx[2] === /*tag*/
+        ctx[80]
       );
     },
     m(target, anchor) {
@@ -110982,13 +111427,13 @@ function create_if_block_17$7(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*selectedTag, TAGS*/
-      1048578) {
+      67108868) {
         toggle_class(
           button,
           "selected",
           /*selectedTag*/
-          ctx[1] === /*tag*/
-          ctx[69]
+          ctx[2] === /*tag*/
+          ctx[80]
         );
       }
     },
@@ -111005,7 +111450,7 @@ function create_each_block_5$8(ctx) {
   let if_block_anchor;
   let if_block = (
     /*tag*/
-    ctx[69] !== "Todos" && create_if_block_17$7(ctx)
+    ctx[80] !== "Todos" && create_if_block_19$5(ctx)
   );
   return {
     c() {
@@ -111019,7 +111464,7 @@ function create_each_block_5$8(ctx) {
     p(ctx2, dirty) {
       if (
         /*tag*/
-        ctx2[69] !== "Todos"
+        ctx2[80] !== "Todos"
       ) if_block.p(ctx2, dirty);
     },
     d(detaching) {
@@ -111030,19 +111475,19 @@ function create_each_block_5$8(ctx) {
     }
   };
 }
-function create_if_block_15$7(ctx) {
+function create_if_block_17$7(ctx) {
   let storeadmin;
   let current;
   storeadmin = new StoreAdmin({
     props: { storeItems: (
       /*storeItems*/
-      ctx[5]
+      ctx[6]
     ) }
   });
   storeadmin.$on(
     "refresh",
     /*refreshData*/
-    ctx[22]
+    ctx[29]
   );
   return {
     c() {
@@ -111055,8 +111500,8 @@ function create_if_block_15$7(ctx) {
     p(ctx2, dirty) {
       const storeadmin_changes = {};
       if (dirty[0] & /*storeItems*/
-      32) storeadmin_changes.storeItems = /*storeItems*/
-      ctx2[5];
+      64) storeadmin_changes.storeItems = /*storeItems*/
+      ctx2[6];
       storeadmin.$set(storeadmin_changes);
     },
     i(local) {
@@ -111073,7 +111518,7 @@ function create_if_block_15$7(ctx) {
     }
   };
 }
-function create_if_block_9$b(ctx) {
+function create_if_block_11$9(ctx) {
   let div0;
   let i;
   let t0;
@@ -111083,17 +111528,19 @@ function create_if_block_9$b(ctx) {
   let span;
   let t3_value = (
     /*filteredInventoryItems*/
-    ctx[15].length + ""
+    ctx[10].length + ""
   );
   let t3;
   let t4;
   let t5_value = (
     /*inventoryItems*/
-    ctx[6].length + ""
+    ctx[7].length + ""
   );
   let t5;
   let t6;
   let div1;
+  let each_blocks = [];
+  let each_1_lookup = /* @__PURE__ */ new Map();
   let t7;
   let if_block1_anchor;
   let current;
@@ -111101,22 +111548,25 @@ function create_if_block_9$b(ctx) {
   let dispose;
   let if_block0 = (
     /*stashSearch*/
-    ctx[3] && create_if_block_14$8(ctx)
+    ctx[4] && create_if_block_16$7(ctx)
   );
   let each_value_4 = ensure_array_like(
-    /*filteredInventoryItems*/
-    ctx[15]
+    /*pagedInventoryItems*/
+    ctx[20]
   );
-  let each_blocks = [];
+  const get_key = (ctx2) => (
+    /*item*/
+    ctx2[69].uniqueId || /*item*/
+    ctx2[69].id
+  );
   for (let i2 = 0; i2 < each_value_4.length; i2 += 1) {
-    each_blocks[i2] = create_each_block_4$b(get_each_context_4$b(ctx, each_value_4, i2));
+    let child_ctx = get_each_context_4$b(ctx, each_value_4, i2);
+    let key = get_key(child_ctx);
+    each_1_lookup.set(key, each_blocks[i2] = create_each_block_4$b(key, child_ctx));
   }
-  const out = (i2) => transition_out(each_blocks[i2], 1, 1, () => {
-    each_blocks[i2] = null;
-  });
   let if_block1 = (
     /*filteredInventoryItems*/
-    ctx[15].length === 0 && create_if_block_10$a()
+    ctx[10].length === 0 && create_if_block_12$8()
   );
   return {
     c() {
@@ -111139,14 +111589,14 @@ function create_if_block_9$b(ctx) {
       t7 = space();
       if (if_block1) if_block1.c();
       if_block1_anchor = empty();
-      attr(i, "class", "fas fa-search svelte-xh173a");
+      attr(i, "class", "fas fa-search svelte-32hrbr");
       attr(input, "type", "text");
       attr(input, "placeholder", "Pesquisar no Estoque (nome, categoria ou raridade)...");
       attr(input, "spellcheck", "false");
-      attr(input, "class", "svelte-xh173a");
-      attr(span, "class", "stash-count svelte-xh173a");
-      attr(div0, "class", "stash-search-bar svelte-xh173a");
-      attr(div1, "class", "items-grid svelte-xh173a");
+      attr(input, "class", "svelte-32hrbr");
+      attr(span, "class", "stash-count svelte-32hrbr");
+      attr(div0, "class", "stash-search-bar svelte-32hrbr");
+      attr(div1, "class", "items-grid svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -111156,7 +111606,7 @@ function create_if_block_9$b(ctx) {
       set_input_value(
         input,
         /*stashSearch*/
-        ctx[3]
+        ctx[4]
       );
       append(div0, t1);
       if (if_block0) if_block0.m(div0, null);
@@ -111181,29 +111631,29 @@ function create_if_block_9$b(ctx) {
           input,
           "input",
           /*input_input_handler_1*/
-          ctx[52]
+          ctx[62]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*stashSearch*/
-      8 && input.value !== /*stashSearch*/
-      ctx2[3]) {
+      16 && input.value !== /*stashSearch*/
+      ctx2[4]) {
         set_input_value(
           input,
           /*stashSearch*/
-          ctx2[3]
+          ctx2[4]
         );
       }
       if (
         /*stashSearch*/
-        ctx2[3]
+        ctx2[4]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_14$8(ctx2);
+          if_block0 = create_if_block_16$7(ctx2);
           if_block0.c();
           if_block0.m(div0, t2);
         }
@@ -111212,43 +111662,29 @@ function create_if_block_9$b(ctx) {
         if_block0 = null;
       }
       if ((!current || dirty[0] & /*filteredInventoryItems*/
-      32768) && t3_value !== (t3_value = /*filteredInventoryItems*/
-      ctx2[15].length + "")) set_data(t3, t3_value);
+      1024) && t3_value !== (t3_value = /*filteredInventoryItems*/
+      ctx2[10].length + "")) set_data(t3, t3_value);
       if ((!current || dirty[0] & /*inventoryItems*/
-      64) && t5_value !== (t5_value = /*inventoryItems*/
-      ctx2[6].length + "")) set_data(t5, t5_value);
-      if (dirty[0] & /*filteredInventoryItems, openInventoryItem*/
-      536903680) {
+      128) && t5_value !== (t5_value = /*inventoryItems*/
+      ctx2[7].length + "")) set_data(t5, t5_value);
+      if (dirty[0] & /*pagedInventoryItems*/
+      1048576 | dirty[1] & /*openInventoryItem*/
+      32) {
         each_value_4 = ensure_array_like(
-          /*filteredInventoryItems*/
-          ctx2[15]
+          /*pagedInventoryItems*/
+          ctx2[20]
         );
-        let i2;
-        for (i2 = 0; i2 < each_value_4.length; i2 += 1) {
-          const child_ctx = get_each_context_4$b(ctx2, each_value_4, i2);
-          if (each_blocks[i2]) {
-            each_blocks[i2].p(child_ctx, dirty);
-            transition_in(each_blocks[i2], 1);
-          } else {
-            each_blocks[i2] = create_each_block_4$b(child_ctx);
-            each_blocks[i2].c();
-            transition_in(each_blocks[i2], 1);
-            each_blocks[i2].m(div1, null);
-          }
-        }
         group_outros();
-        for (i2 = each_value_4.length; i2 < each_blocks.length; i2 += 1) {
-          out(i2);
-        }
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_4, each_1_lookup, div1, outro_and_destroy_block, create_each_block_4$b, null, get_each_context_4$b);
         check_outros();
       }
       if (
         /*filteredInventoryItems*/
-        ctx2[15].length === 0
+        ctx2[10].length === 0
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_10$a();
+          if_block1 = create_if_block_12$8();
           if_block1.c();
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
         }
@@ -111265,7 +111701,6 @@ function create_if_block_9$b(ctx) {
       current = true;
     },
     o(local) {
-      each_blocks = each_blocks.filter(Boolean_1);
       for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
         transition_out(each_blocks[i2]);
       }
@@ -111280,14 +111715,16 @@ function create_if_block_9$b(ctx) {
         detach(if_block1_anchor);
       }
       if (if_block0) if_block0.d();
-      destroy_each(each_blocks, detaching);
+      for (let i2 = 0; i2 < each_blocks.length; i2 += 1) {
+        each_blocks[i2].d();
+      }
       if (if_block1) if_block1.d(detaching);
       mounted = false;
       dispose();
     }
   };
 }
-function create_if_block_5$g(ctx) {
+function create_if_block_6$f(ctx) {
   let div0;
   let span0;
   let t1;
@@ -111302,11 +111739,8 @@ function create_if_block_5$g(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let t6;
-  let show_if = (
-    /*storeItems*/
-    ctx[5].filter(func_1$2).length === 0
-  );
-  let if_block1_anchor;
+  let t7;
+  let if_block2_anchor;
   let current;
   let mounted;
   let dispose;
@@ -111314,26 +111748,34 @@ function create_if_block_5$g(ctx) {
     var _a;
     if (
       /*showcaseData*/
-      (_a = ctx2[10]) == null ? void 0 : _a.item
-    ) return create_if_block_8$d;
+      (_a = ctx2[15]) == null ? void 0 : _a.item
+    ) return create_if_block_10$a;
     return create_else_block_1$e;
   }
   let current_block_type = select_block_type_2(ctx);
   let if_block0 = current_block_type(ctx);
   let each_value_3 = ensure_array_like(
-    /*storeItems*/
-    ctx[5].filter(func_5)
+    /*pagedThematicItems*/
+    ctx[21]
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[58].id
+    ctx2[69].id
   );
   for (let i = 0; i < each_value_3.length; i += 1) {
     let child_ctx = get_each_context_3$e(ctx, each_value_3, i);
     let key = get_key(child_ctx);
     each_1_lookup.set(key, each_blocks[i] = create_each_block_3$e(key, child_ctx));
   }
-  let if_block1 = show_if && create_if_block_6$f();
+  let if_block1 = (
+    /*visibleThematicLimit*/
+    ctx[9] < /*thematicStoreItems*/
+    ctx[11].length && create_if_block_8$d(ctx)
+  );
+  let if_block2 = (
+    /*thematicStoreItems*/
+    ctx[11].length === 0 && create_if_block_7$f()
+  );
   return {
     c() {
       var _a, _b;
@@ -111355,21 +111797,23 @@ function create_if_block_5$g(ctx) {
       }
       t6 = space();
       if (if_block1) if_block1.c();
-      if_block1_anchor = empty();
-      attr(span0, "class", "reset-timer svelte-xh173a");
+      t7 = space();
+      if (if_block2) if_block2.c();
+      if_block2_anchor = empty();
+      attr(span0, "class", "reset-timer svelte-32hrbr");
       attr(i1, "class", "fas fa-bullhorn");
       attr(button, "type", "button");
-      attr(button, "class", "showcase-open-btn svelte-xh173a");
+      attr(button, "class", "showcase-open-btn svelte-32hrbr");
       attr(button, "title", button_title_value = /*showcaseData*/
-      ((_a = ctx[10]) == null ? void 0 : _a.item) ? `Abrir Exibição: ${/*showcaseData*/
-      ctx[10].item.name}` : "Nenhum item em exibição no momento");
+      ((_a = ctx[15]) == null ? void 0 : _a.item) ? `Abrir Exibição: ${/*showcaseData*/
+      ctx[15].item.name}` : "Nenhum item em exibição no momento");
       toggle_class(button, "has-item", Boolean(
         /*showcaseData*/
-        (_b = ctx[10]) == null ? void 0 : _b.item
+        (_b = ctx[15]) == null ? void 0 : _b.item
       ));
-      attr(div0, "class", "exclusive-header thematic-top-bar svelte-xh173a");
+      attr(div0, "class", "exclusive-header thematic-top-bar svelte-32hrbr");
       set_style(div0, "margin-bottom", "12px");
-      attr(div1, "class", "items-grid svelte-xh173a");
+      attr(div1, "class", "items-grid svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -111390,14 +111834,16 @@ function create_if_block_5$g(ctx) {
       }
       insert(target, t6, anchor);
       if (if_block1) if_block1.m(target, anchor);
-      insert(target, if_block1_anchor, anchor);
+      insert(target, t7, anchor);
+      if (if_block2) if_block2.m(target, anchor);
+      insert(target, if_block2_anchor, anchor);
       current = true;
       if (!mounted) {
         dispose = listen(
           button,
           "click",
           /*openShowcaseItem*/
-          ctx[30]
+          ctx[37]
         );
         mounted = true;
       }
@@ -111415,41 +111861,58 @@ function create_if_block_5$g(ctx) {
         }
       }
       if (!current || dirty[0] & /*showcaseData*/
-      1024 && button_title_value !== (button_title_value = /*showcaseData*/
-      ((_a = ctx2[10]) == null ? void 0 : _a.item) ? `Abrir Exibição: ${/*showcaseData*/
-      ctx2[10].item.name}` : "Nenhum item em exibição no momento")) {
+      32768 && button_title_value !== (button_title_value = /*showcaseData*/
+      ((_a = ctx2[15]) == null ? void 0 : _a.item) ? `Abrir Exibição: ${/*showcaseData*/
+      ctx2[15].item.name}` : "Nenhum item em exibição no momento")) {
         attr(button, "title", button_title_value);
       }
       if (!current || dirty[0] & /*showcaseData*/
-      1024) {
+      32768) {
         toggle_class(button, "has-item", Boolean(
           /*showcaseData*/
-          (_b = ctx2[10]) == null ? void 0 : _b.item
+          (_b = ctx2[15]) == null ? void 0 : _b.item
         ));
       }
-      if (dirty[0] & /*storeItems, isGM, openShopItem*/
-      268959776) {
+      if (dirty[0] & /*pagedThematicItems, isGM*/
+      35651584 | dirty[1] & /*openShopItem*/
+      16) {
         each_value_3 = ensure_array_like(
-          /*storeItems*/
-          ctx2[5].filter(func_5)
+          /*pagedThematicItems*/
+          ctx2[21]
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_3, each_1_lookup, div1, outro_and_destroy_block, create_each_block_3$e, null, get_each_context_3$e);
         check_outros();
       }
-      if (dirty[0] & /*storeItems*/
-      32) show_if = /*storeItems*/
-      ctx2[5].filter(func_1$2).length === 0;
-      if (show_if) {
-        if (if_block1) ;
-        else {
-          if_block1 = create_if_block_6$f();
+      if (
+        /*visibleThematicLimit*/
+        ctx2[9] < /*thematicStoreItems*/
+        ctx2[11].length
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block_8$d(ctx2);
           if_block1.c();
-          if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
+          if_block1.m(t7.parentNode, t7);
         }
       } else if (if_block1) {
         if_block1.d(1);
         if_block1 = null;
+      }
+      if (
+        /*thematicStoreItems*/
+        ctx2[11].length === 0
+      ) {
+        if (if_block2) ;
+        else {
+          if_block2 = create_if_block_7$f();
+          if_block2.c();
+          if_block2.m(if_block2_anchor.parentNode, if_block2_anchor);
+        }
+      } else if (if_block2) {
+        if_block2.d(1);
+        if_block2 = null;
       }
     },
     i(local) {
@@ -111471,19 +111934,21 @@ function create_if_block_5$g(ctx) {
         detach(t5);
         detach(div1);
         detach(t6);
-        detach(if_block1_anchor);
+        detach(t7);
+        detach(if_block2_anchor);
       }
       if_block0.d();
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
       if (if_block1) if_block1.d(detaching);
+      if (if_block2) if_block2.d(detaching);
       mounted = false;
       dispose();
     }
   };
 }
-function create_if_block_2$s(ctx) {
+function create_if_block_3$q(ctx) {
   let div;
   let span;
   let t0;
@@ -111497,12 +111962,12 @@ function create_if_block_2$s(ctx) {
   let current;
   let mounted;
   let dispose;
-  const if_block_creators = [create_if_block_3$q, create_else_block$r];
+  const if_block_creators = [create_if_block_4$k, create_else_block$r];
   const if_blocks = [];
   function select_block_type_1(ctx2, dirty) {
     if (
       /*exclusiveItems*/
-      ctx2[9].length > 0
+      ctx2[14].length > 0
     ) return 0;
     return 1;
   }
@@ -111515,7 +111980,7 @@ function create_if_block_2$s(ctx) {
       t0 = text("NEXT_RESET: ");
       t1 = text(
         /*nextResetFormatted*/
-        ctx[13]
+        ctx[18]
       );
       t2 = space();
       button = element("button");
@@ -111523,9 +111988,9 @@ function create_if_block_2$s(ctx) {
       t4 = space();
       if_block.c();
       if_block_anchor = empty();
-      attr(span, "class", "reset-timer svelte-xh173a");
-      attr(button, "class", "reroll-btn svelte-xh173a");
-      attr(div, "class", "exclusive-header svelte-xh173a");
+      attr(span, "class", "reset-timer svelte-32hrbr");
+      attr(button, "class", "reroll-btn svelte-32hrbr");
+      attr(div, "class", "exclusive-header svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -111543,17 +112008,17 @@ function create_if_block_2$s(ctx) {
           button,
           "click",
           /*rerollStore*/
-          ctx[23]
+          ctx[30]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (!current || dirty[0] & /*nextResetFormatted*/
-      8192) set_data(
+      262144) set_data(
         t1,
         /*nextResetFormatted*/
-        ctx2[13]
+        ctx2[18]
       );
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type_1(ctx2);
@@ -111601,25 +112066,31 @@ function create_if_block$A(ctx) {
   let div;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
-  let t;
-  let if_block_anchor;
+  let t0;
+  let t1;
+  let if_block1_anchor;
   let current;
   let each_value = ensure_array_like(
-    /*filteredStoreItems*/
-    ctx[16]
+    /*pagedStoreItems*/
+    ctx[22]
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[58].id
+    ctx2[69].id
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context$p(ctx, each_value, i);
     let key = get_key(child_ctx);
     each_1_lookup.set(key, each_blocks[i] = create_each_block$p(key, child_ctx));
   }
-  let if_block = (
+  let if_block0 = (
+    /*visibleMarketLimit*/
+    ctx[8] < /*filteredStoreItems*/
+    ctx[12].length && create_if_block_2$s(ctx)
+  );
+  let if_block1 = (
     /*filteredStoreItems*/
-    ctx[16].length === 0 && create_if_block_1$v()
+    ctx[12].length === 0 && create_if_block_1$v()
   );
   return {
     c() {
@@ -111627,10 +112098,12 @@ function create_if_block$A(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      t = space();
-      if (if_block) if_block.c();
-      if_block_anchor = empty();
-      attr(div, "class", "items-grid svelte-xh173a");
+      t0 = space();
+      if (if_block0) if_block0.c();
+      t1 = space();
+      if (if_block1) if_block1.c();
+      if_block1_anchor = empty();
+      attr(div, "class", "items-grid svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -111639,35 +112112,54 @@ function create_if_block$A(ctx) {
           each_blocks[i].m(div, null);
         }
       }
-      insert(target, t, anchor);
-      if (if_block) if_block.m(target, anchor);
-      insert(target, if_block_anchor, anchor);
+      insert(target, t0, anchor);
+      if (if_block0) if_block0.m(target, anchor);
+      insert(target, t1, anchor);
+      if (if_block1) if_block1.m(target, anchor);
+      insert(target, if_block1_anchor, anchor);
       current = true;
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*filteredStoreItems, isGM, openShopItem*/
-      269025280) {
+      if (dirty[0] & /*pagedStoreItems, isGM*/
+      37748736 | dirty[1] & /*openShopItem*/
+      16) {
         each_value = ensure_array_like(
-          /*filteredStoreItems*/
-          ctx2[16]
+          /*pagedStoreItems*/
+          ctx2[22]
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div, outro_and_destroy_block, create_each_block$p, null, get_each_context$p);
         check_outros();
       }
       if (
-        /*filteredStoreItems*/
-        ctx2[16].length === 0
+        /*visibleMarketLimit*/
+        ctx2[8] < /*filteredStoreItems*/
+        ctx2[12].length
       ) {
-        if (if_block) ;
-        else {
-          if_block = create_if_block_1$v();
-          if_block.c();
-          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
+        } else {
+          if_block0 = create_if_block_2$s(ctx2);
+          if_block0.c();
+          if_block0.m(t1.parentNode, t1);
         }
-      } else if (if_block) {
-        if_block.d(1);
-        if_block = null;
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
+      if (
+        /*filteredStoreItems*/
+        ctx2[12].length === 0
+      ) {
+        if (if_block1) ;
+        else {
+          if_block1 = create_if_block_1$v();
+          if_block1.c();
+          if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
       }
     },
     i(local) {
@@ -111686,17 +112178,19 @@ function create_if_block$A(ctx) {
     d(detaching) {
       if (detaching) {
         detach(div);
-        detach(t);
-        detach(if_block_anchor);
+        detach(t0);
+        detach(t1);
+        detach(if_block1_anchor);
       }
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
-      if (if_block) if_block.d(detaching);
+      if (if_block0) if_block0.d(detaching);
+      if (if_block1) if_block1.d(detaching);
     }
   };
 }
-function create_if_block_14$8(ctx) {
+function create_if_block_16$7(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -111705,7 +112199,7 @@ function create_if_block_14$8(ctx) {
       button = element("button");
       button.textContent = "✕";
       attr(button, "type", "button");
-      attr(button, "class", "stash-clear-btn svelte-xh173a");
+      attr(button, "class", "stash-clear-btn svelte-32hrbr");
       attr(button, "title", "Limpar pesquisa");
     },
     m(target, anchor) {
@@ -111714,8 +112208,8 @@ function create_if_block_14$8(ctx) {
         dispose = listen(
           button,
           "click",
-          /*click_handler_11*/
-          ctx[53]
+          /*click_handler_13*/
+          ctx[63]
         );
         mounted = true;
       }
@@ -111730,13 +112224,13 @@ function create_if_block_14$8(ctx) {
     }
   };
 }
-function create_if_block_13$8(ctx) {
+function create_if_block_15$7(ctx) {
   let div;
   return {
     c() {
       div = element("div");
-      div.innerHTML = `<span class="blink svelte-xh173a">RENDER_ACTIVE</span>`;
-      attr(div, "class", "active-overlay svelte-xh173a");
+      div.innerHTML = `<span class="blink svelte-32hrbr">RENDER_ACTIVE</span>`;
+      attr(div, "class", "active-overlay svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -111748,13 +112242,13 @@ function create_if_block_13$8(ctx) {
     }
   };
 }
-function create_if_block_12$8(ctx) {
+function create_if_block_14$8(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.innerHTML = `<i class="fas fa-palette"></i> TEMA ATIVO`;
-      attr(div, "class", "theme-stash-badge svelte-xh173a");
+      attr(div, "class", "theme-stash-badge svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -111766,13 +112260,13 @@ function create_if_block_12$8(ctx) {
     }
   };
 }
-function create_if_block_11$9(ctx) {
+function create_if_block_13$8(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "PASSE_DATA";
-      attr(div, "class", "pass-tag-indicator svelte-xh173a");
+      attr(div, "class", "pass-tag-indicator svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -111784,44 +112278,46 @@ function create_if_block_11$9(ctx) {
     }
   };
 }
-function create_each_block_4$b(ctx) {
+function create_each_block_4$b(key_1, ctx) {
   let div;
   let storecard;
   let t0;
   let t1;
   let t2;
   let current;
-  function click_handler_12() {
+  function click_handler_14() {
     return (
-      /*click_handler_12*/
-      ctx[54](
+      /*click_handler_14*/
+      ctx[64](
         /*item*/
-        ctx[58]
+        ctx[69]
       )
     );
   }
   storecard = new StoreCard({ props: { item: (
     /*item*/
-    ctx[58]
+    ctx[69]
   ) } });
-  storecard.$on("click", click_handler_12);
+  storecard.$on("click", click_handler_14);
   function select_block_type_3(ctx2, dirty) {
     if (
       /*item*/
-      ctx2[58].systemTag === "Temas"
-    ) return create_if_block_12$8;
+      ctx2[69].systemTag === "Temas"
+    ) return create_if_block_14$8;
     if (
       /*item*/
-      ctx2[58].active
-    ) return create_if_block_13$8;
+      ctx2[69].active
+    ) return create_if_block_15$7;
   }
   let current_block_type = select_block_type_3(ctx);
   let if_block0 = current_block_type && current_block_type(ctx);
   let if_block1 = (
     /*item*/
-    ctx[58].isPassItem && create_if_block_11$9()
+    ctx[69].isPassItem && create_if_block_13$8()
   );
   return {
+    key: key_1,
+    first: null,
     c() {
       div = element("div");
       create_component(storecard.$$.fragment);
@@ -111830,25 +112326,26 @@ function create_each_block_4$b(ctx) {
       t1 = space();
       if (if_block1) if_block1.c();
       t2 = space();
-      attr(div, "class", "inv-slot svelte-xh173a");
+      attr(div, "class", "inv-slot svelte-32hrbr");
       toggle_class(
         div,
         "active",
         /*item*/
-        ctx[58].active
+        ctx[69].active
       );
       toggle_class(
         div,
         "pass-reward",
         /*item*/
-        ctx[58].isPassItem
+        ctx[69].isPassItem
       );
       toggle_class(
         div,
         "theme-owned",
         /*item*/
-        ctx[58].systemTag === "Temas"
+        ctx[69].systemTag === "Temas"
       );
+      this.first = div;
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -111863,9 +112360,9 @@ function create_each_block_4$b(ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       const storecard_changes = {};
-      if (dirty[0] & /*filteredInventoryItems*/
-      32768) storecard_changes.item = /*item*/
-      ctx[58];
+      if (dirty[0] & /*pagedInventoryItems*/
+      1048576) storecard_changes.item = /*item*/
+      ctx[69];
       storecard.$set(storecard_changes);
       if (current_block_type !== (current_block_type = select_block_type_3(ctx))) {
         if (if_block0) if_block0.d(1);
@@ -111877,11 +112374,11 @@ function create_each_block_4$b(ctx) {
       }
       if (
         /*item*/
-        ctx[58].isPassItem
+        ctx[69].isPassItem
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_11$9();
+          if_block1 = create_if_block_13$8();
           if_block1.c();
           if_block1.m(div, t2);
         }
@@ -111889,31 +112386,31 @@ function create_each_block_4$b(ctx) {
         if_block1.d(1);
         if_block1 = null;
       }
-      if (!current || dirty[0] & /*filteredInventoryItems*/
-      32768) {
+      if (!current || dirty[0] & /*pagedInventoryItems*/
+      1048576) {
         toggle_class(
           div,
           "active",
           /*item*/
-          ctx[58].active
+          ctx[69].active
         );
       }
-      if (!current || dirty[0] & /*filteredInventoryItems*/
-      32768) {
+      if (!current || dirty[0] & /*pagedInventoryItems*/
+      1048576) {
         toggle_class(
           div,
           "pass-reward",
           /*item*/
-          ctx[58].isPassItem
+          ctx[69].isPassItem
         );
       }
-      if (!current || dirty[0] & /*filteredInventoryItems*/
-      32768) {
+      if (!current || dirty[0] & /*pagedInventoryItems*/
+      1048576) {
         toggle_class(
           div,
           "theme-owned",
           /*item*/
-          ctx[58].systemTag === "Temas"
+          ctx[69].systemTag === "Temas"
         );
       }
     },
@@ -111938,13 +112435,13 @@ function create_each_block_4$b(ctx) {
     }
   };
 }
-function create_if_block_10$a(ctx) {
+function create_if_block_12$8(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "STORAGE_EMPTY";
-      attr(div, "class", "empty-state svelte-xh173a");
+      attr(div, "class", "empty-state svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -111962,7 +112459,7 @@ function create_else_block_1$e(ctx) {
     c() {
       span = element("span");
       span.textContent = "VAZIA";
-      attr(span, "class", "sc-pill-idle svelte-xh173a");
+      attr(span, "class", "sc-pill-idle svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, span, anchor);
@@ -111975,12 +112472,12 @@ function create_else_block_1$e(ctx) {
     }
   };
 }
-function create_if_block_8$d(ctx) {
+function create_if_block_10$a(ctx) {
   let span;
   let t0;
   let t1_value = (
     /*showcaseData*/
-    ctx[10].item.name + ""
+    ctx[15].item.name + ""
   );
   let t1;
   return {
@@ -111988,7 +112485,7 @@ function create_if_block_8$d(ctx) {
       span = element("span");
       t0 = text("AO VIVO: ");
       t1 = text(t1_value);
-      attr(span, "class", "sc-pill-live svelte-xh173a");
+      attr(span, "class", "sc-pill-live svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, span, anchor);
@@ -111997,8 +112494,8 @@ function create_if_block_8$d(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*showcaseData*/
-      1024 && t1_value !== (t1_value = /*showcaseData*/
-      ctx2[10].item.name + "")) set_data(t1, t1_value);
+      32768 && t1_value !== (t1_value = /*showcaseData*/
+      ctx2[15].item.name + "")) set_data(t1, t1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -112007,13 +112504,13 @@ function create_if_block_8$d(ctx) {
     }
   };
 }
-function create_if_block_7$f(ctx) {
+function create_if_block_9$b(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.innerHTML = `<i class="fas fa-eye"></i> MODO PREVIEW`;
-      attr(div, "class", "overlay lock svelte-xh173a");
+      attr(div, "class", "overlay lock svelte-32hrbr");
       set_style(div, "background", "rgba(0,0,0,0.7)");
       set_style(div, "pointer-events", "none");
       set_style(div, "border", "1px dashed #ffcc00");
@@ -112036,12 +112533,12 @@ function create_each_block_3$e(key_1, ctx) {
   let t0;
   let t1;
   let current;
-  function click_handler_10() {
+  function click_handler_11() {
     return (
-      /*click_handler_10*/
-      ctx[51](
+      /*click_handler_11*/
+      ctx[60](
         /*item*/
-        ctx[58]
+        ctx[69]
       )
     );
   }
@@ -112049,18 +112546,18 @@ function create_each_block_3$e(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[58]
+        ctx[69]
       ),
       isGM: (
         /*isGM*/
-        ctx[19]
+        ctx[25]
       )
     }
   });
-  storecard.$on("click", click_handler_10);
+  storecard.$on("click", click_handler_11);
   let if_block = (
     /*item*/
-    ((_a = ctx[58].system) == null ? void 0 : _a.thematicStatus) === "preview" && create_if_block_7$f()
+    ((_a = ctx[69].system) == null ? void 0 : _a.thematicStatus) === "preview" && create_if_block_9$b()
   );
   return {
     key: key_1,
@@ -112071,7 +112568,7 @@ function create_each_block_3$e(key_1, ctx) {
       t0 = space();
       if (if_block) if_block.c();
       t1 = space();
-      attr(div, "class", "inv-slot svelte-xh173a");
+      attr(div, "class", "inv-slot svelte-32hrbr");
       this.first = div;
     },
     m(target, anchor) {
@@ -112086,17 +112583,17 @@ function create_each_block_3$e(key_1, ctx) {
       var _a2;
       ctx = new_ctx;
       const storecard_changes = {};
-      if (dirty[0] & /*storeItems*/
-      32) storecard_changes.item = /*item*/
-      ctx[58];
+      if (dirty[0] & /*pagedThematicItems*/
+      2097152) storecard_changes.item = /*item*/
+      ctx[69];
       storecard.$set(storecard_changes);
       if (
         /*item*/
-        ((_a2 = ctx[58].system) == null ? void 0 : _a2.thematicStatus) === "preview"
+        ((_a2 = ctx[69].system) == null ? void 0 : _a2.thematicStatus) === "preview"
       ) {
         if (if_block) ;
         else {
-          if_block = create_if_block_7$f();
+          if_block = create_if_block_9$b();
           if_block.c();
           if_block.m(div, t1);
         }
@@ -112123,13 +112620,79 @@ function create_each_block_3$e(key_1, ctx) {
     }
   };
 }
-function create_if_block_6$f(ctx) {
+function create_if_block_8$d(ctx) {
+  let div;
+  let button;
+  let t0;
+  let t1_value = (
+    /*pagedThematicItems*/
+    ctx[21].length + ""
+  );
+  let t1;
+  let t2;
+  let t3_value = (
+    /*thematicStoreItems*/
+    ctx[11].length + ""
+  );
+  let t3;
+  let t4;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      div = element("div");
+      button = element("button");
+      t0 = text("CARREGAR MAIS (");
+      t1 = text(t1_value);
+      t2 = text(" / ");
+      t3 = text(t3_value);
+      t4 = text(")");
+      attr(button, "type", "button");
+      attr(button, "class", "load-more-btn svelte-32hrbr");
+      attr(div, "class", "load-more-wrap svelte-32hrbr");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, button);
+      append(button, t0);
+      append(button, t1);
+      append(button, t2);
+      append(button, t3);
+      append(button, t4);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_12*/
+          ctx[61]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*pagedThematicItems*/
+      2097152 && t1_value !== (t1_value = /*pagedThematicItems*/
+      ctx2[21].length + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*thematicStoreItems*/
+      2048 && t3_value !== (t3_value = /*thematicStoreItems*/
+      ctx2[11].length + "")) set_data(t3, t3_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_7$f(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "NO_THEMATIC_DATA";
-      attr(div, "class", "empty-state svelte-xh173a");
+      attr(div, "class", "empty-state svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -112147,7 +112710,7 @@ function create_else_block$r(ctx) {
     c() {
       div = element("div");
       div.textContent = "NO_EXCLUSIVE_DATA";
-      attr(div, "class", "empty-state svelte-xh173a");
+      attr(div, "class", "empty-state svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -112162,25 +112725,25 @@ function create_else_block$r(ctx) {
     }
   };
 }
-function create_if_block_3$q(ctx) {
+function create_if_block_4$k(ctx) {
   let div1;
   let show_if = (
     /*exclusiveItems*/
-    ctx[9].some(func)
+    ctx[14].some(func)
   );
   let t;
   let div0;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let current;
-  let if_block = show_if && create_if_block_4$k(ctx);
+  let if_block = show_if && create_if_block_5$g(ctx);
   let each_value_1 = ensure_array_like(
     /*exclusiveItems*/
-    ctx[9].filter(func_3$1)
+    ctx[14].filter(func_2)
   );
   const get_key = (ctx2) => (
     /*item*/
-    ctx2[58].exclusiveId
+    ctx2[69].exclusiveId
   );
   for (let i = 0; i < each_value_1.length; i += 1) {
     let child_ctx = get_each_context_1$j(ctx, each_value_1, i);
@@ -112196,10 +112759,10 @@ function create_if_block_3$q(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div0, "class", "exclusive-regular-grid items-grid svelte-xh173a");
-      attr(div1, "class", "exclusive-layout svelte-xh173a");
+      attr(div0, "class", "exclusive-regular-grid items-grid svelte-32hrbr");
+      attr(div1, "class", "exclusive-layout svelte-32hrbr");
       toggle_class(div1, "no-featured", !/*exclusiveItems*/
-      ctx[9].some(func_4$1));
+      ctx[14].some(func_3$1));
     },
     m(target, anchor) {
       insert(target, div1, anchor);
@@ -112215,17 +112778,17 @@ function create_if_block_3$q(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*exclusiveItems*/
-      512) show_if = /*exclusiveItems*/
-      ctx2[9].some(func);
+      16384) show_if = /*exclusiveItems*/
+      ctx2[14].some(func);
       if (show_if) {
         if (if_block) {
           if_block.p(ctx2, dirty);
           if (dirty[0] & /*exclusiveItems*/
-          512) {
+          16384) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_4$k(ctx2);
+          if_block = create_if_block_5$g(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div1, t);
@@ -112237,21 +112800,21 @@ function create_if_block_3$q(ctx) {
         });
         check_outros();
       }
-      if (dirty[0] & /*exclusiveItems, isGM, openShopItem*/
-      268960256 | dirty[1] & /*handleStoreCardContext*/
-      4) {
+      if (dirty[0] & /*exclusiveItems, isGM*/
+      33570816 | dirty[1] & /*openShopItem, handleStoreCardContext*/
+      528) {
         each_value_1 = ensure_array_like(
           /*exclusiveItems*/
-          ctx2[9].filter(func_3$1)
+          ctx2[14].filter(func_2)
         );
         group_outros();
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_1, each_1_lookup, div0, outro_and_destroy_block, create_each_block_1$j, null, get_each_context_1$j);
         check_outros();
       }
       if (!current || dirty[0] & /*exclusiveItems*/
-      512) {
+      16384) {
         toggle_class(div1, "no-featured", !/*exclusiveItems*/
-        ctx2[9].some(func_4$1));
+        ctx2[14].some(func_3$1));
       }
     },
     i(local) {
@@ -112280,12 +112843,12 @@ function create_if_block_3$q(ctx) {
     }
   };
 }
-function create_if_block_4$k(ctx) {
+function create_if_block_5$g(ctx) {
   let div;
   let current;
   let each_value_2 = ensure_array_like(
     /*exclusiveItems*/
-    ctx[9].filter(func_2)
+    ctx[14].filter(func_1$2)
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_2.length; i += 1) {
@@ -112300,7 +112863,7 @@ function create_if_block_4$k(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "exclusive-featured svelte-xh173a");
+      attr(div, "class", "exclusive-featured svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -112312,12 +112875,12 @@ function create_if_block_4$k(ctx) {
       current = true;
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*exclusiveItems, isGM, openShopItem*/
-      268960256 | dirty[1] & /*handleStoreCardContext*/
-      4) {
+      if (dirty[0] & /*exclusiveItems, isGM*/
+      33570816 | dirty[1] & /*openShopItem, handleStoreCardContext*/
+      528) {
         each_value_2 = ensure_array_like(
           /*exclusiveItems*/
-          ctx2[9].filter(func_2)
+          ctx2[14].filter(func_1$2)
         );
         let i;
         for (i = 0; i < each_value_2.length; i += 1) {
@@ -112364,12 +112927,12 @@ function create_if_block_4$k(ctx) {
 function create_each_block_2$f(ctx) {
   let storecard;
   let current;
-  function click_handler_8() {
+  function click_handler_9() {
     return (
-      /*click_handler_8*/
-      ctx[49](
+      /*click_handler_9*/
+      ctx[58](
         /*item*/
-        ctx[58]
+        ctx[69]
       )
     );
   }
@@ -112377,20 +112940,20 @@ function create_each_block_2$f(ctx) {
     props: {
       item: (
         /*item*/
-        ctx[58]
+        ctx[69]
       ),
       isGM: (
         /*isGM*/
-        ctx[19]
+        ctx[25]
       ),
       featured: true
     }
   });
-  storecard.$on("click", click_handler_8);
+  storecard.$on("click", click_handler_9);
   storecard.$on(
     "contextmenu",
     /*handleStoreCardContext*/
-    ctx[33]
+    ctx[40]
   );
   return {
     c() {
@@ -112404,8 +112967,8 @@ function create_each_block_2$f(ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*exclusiveItems*/
-      512) storecard_changes.item = /*item*/
-      ctx[58];
+      16384) storecard_changes.item = /*item*/
+      ctx[69];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -112426,12 +112989,12 @@ function create_each_block_1$j(key_1, ctx) {
   let first;
   let storecard;
   let current;
-  function click_handler_9() {
+  function click_handler_10() {
     return (
-      /*click_handler_9*/
-      ctx[50](
+      /*click_handler_10*/
+      ctx[59](
         /*item*/
-        ctx[58]
+        ctx[69]
       )
     );
   }
@@ -112439,19 +113002,19 @@ function create_each_block_1$j(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[58]
+        ctx[69]
       ),
       isGM: (
         /*isGM*/
-        ctx[19]
+        ctx[25]
       )
     }
   });
-  storecard.$on("click", click_handler_9);
+  storecard.$on("click", click_handler_10);
   storecard.$on(
     "contextmenu",
     /*handleStoreCardContext*/
-    ctx[33]
+    ctx[40]
   );
   return {
     key: key_1,
@@ -112470,8 +113033,8 @@ function create_each_block_1$j(key_1, ctx) {
       ctx = new_ctx;
       const storecard_changes = {};
       if (dirty[0] & /*exclusiveItems*/
-      512) storecard_changes.item = /*item*/
-      ctx[58];
+      16384) storecard_changes.item = /*item*/
+      ctx[69];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -112498,9 +113061,9 @@ function create_each_block$p(key_1, ctx) {
   function click_handler_7() {
     return (
       /*click_handler_7*/
-      ctx[48](
+      ctx[56](
         /*item*/
-        ctx[58]
+        ctx[69]
       )
     );
   }
@@ -112508,11 +113071,11 @@ function create_each_block$p(key_1, ctx) {
     props: {
       item: (
         /*item*/
-        ctx[58]
+        ctx[69]
       ),
       isGM: (
         /*isGM*/
-        ctx[19]
+        ctx[25]
       )
     }
   });
@@ -112533,9 +113096,9 @@ function create_each_block$p(key_1, ctx) {
     p(new_ctx, dirty) {
       ctx = new_ctx;
       const storecard_changes = {};
-      if (dirty[0] & /*filteredStoreItems*/
-      65536) storecard_changes.item = /*item*/
-      ctx[58];
+      if (dirty[0] & /*pagedStoreItems*/
+      4194304) storecard_changes.item = /*item*/
+      ctx[69];
       storecard.$set(storecard_changes);
     },
     i(local) {
@@ -112555,13 +113118,79 @@ function create_each_block$p(key_1, ctx) {
     }
   };
 }
+function create_if_block_2$s(ctx) {
+  let div;
+  let button;
+  let t0;
+  let t1_value = (
+    /*pagedStoreItems*/
+    ctx[22].length + ""
+  );
+  let t1;
+  let t2;
+  let t3_value = (
+    /*filteredStoreItems*/
+    ctx[12].length + ""
+  );
+  let t3;
+  let t4;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      div = element("div");
+      button = element("button");
+      t0 = text("CARREGAR MAIS (");
+      t1 = text(t1_value);
+      t2 = text(" / ");
+      t3 = text(t3_value);
+      t4 = text(")");
+      attr(button, "type", "button");
+      attr(button, "class", "load-more-btn svelte-32hrbr");
+      attr(div, "class", "load-more-wrap svelte-32hrbr");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, button);
+      append(button, t0);
+      append(button, t1);
+      append(button, t2);
+      append(button, t3);
+      append(button, t4);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_8*/
+          ctx[57]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*pagedStoreItems*/
+      4194304 && t1_value !== (t1_value = /*pagedStoreItems*/
+      ctx2[22].length + "")) set_data(t1, t1_value);
+      if (dirty[0] & /*filteredStoreItems*/
+      4096 && t3_value !== (t3_value = /*filteredStoreItems*/
+      ctx2[12].length + "")) set_data(t3, t3_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
 function create_if_block_1$v(ctx) {
   let div;
   return {
     c() {
       div = element("div");
       div.textContent = "NO_DATA_FOUND";
-      attr(div, "class", "empty-state svelte-xh173a");
+      attr(div, "class", "empty-state svelte-32hrbr");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -112608,7 +113237,7 @@ function create_fragment$C(ctx) {
   let t13;
   let t14_value = (
     /*filteredInventoryItems*/
-    ctx[15].length + ""
+    ctx[10].length + ""
   );
   let t14;
   let t15;
@@ -112620,45 +113249,45 @@ function create_fragment$C(ctx) {
   let dispose;
   let if_block0 = (
     /*selectedItem*/
-    ctx[11] && create_if_block_21$5(ctx)
+    ctx[16] && create_if_block_23$4(ctx)
   );
   let if_block1 = (
     /*isGM*/
-    ctx[19] && create_if_block_20$5(ctx)
+    ctx[25] && create_if_block_22$4(ctx)
   );
   let if_block2 = (
     /*activeTab*/
-    ctx[7] !== "admin" && create_if_block_16$7(ctx)
+    ctx[1] !== "admin" && create_if_block_18$6(ctx)
   );
   const if_block_creators = [
     create_if_block$A,
-    create_if_block_2$s,
-    create_if_block_5$g,
-    create_if_block_9$b,
-    create_if_block_15$7
+    create_if_block_3$q,
+    create_if_block_6$f,
+    create_if_block_11$9,
+    create_if_block_17$7
   ];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
       /*activeTab*/
-      ctx2[7] === "mercado"
+      ctx2[1] === "mercado"
     ) return 0;
     if (
       /*activeTab*/
-      ctx2[7] === "exclusiva"
+      ctx2[1] === "exclusiva"
     ) return 1;
     if (
       /*activeTab*/
-      ctx2[7] === "tematica"
+      ctx2[1] === "tematica"
     ) return 2;
     if (
       /*activeTab*/
-      ctx2[7] === "inventario"
+      ctx2[1] === "inventario"
     ) return 3;
     if (
       /*activeTab*/
-      ctx2[7] === "admin" && /*isGM*/
-      ctx2[19]
+      ctx2[1] === "admin" && /*isGM*/
+      ctx2[25]
     ) return 4;
     return -1;
   }
@@ -112702,37 +113331,37 @@ function create_fragment$C(ctx) {
       t15 = text(" OBJECTS LOADED");
       t16 = space();
       div6 = element("div");
-      attr(div0, "class", "crt-lines svelte-xh173a");
-      attr(div1, "class", "hex-grid svelte-xh173a");
-      attr(div2, "class", "scanline svelte-xh173a");
-      attr(span0, "class", "blinking-cursor svelte-xh173a");
-      attr(div3, "class", "sys-info svelte-xh173a");
-      attr(button, "class", "close-btn svelte-xh173a");
-      attr(div4, "class", "win-controls svelte-xh173a");
-      attr(header, "class", "svelte-xh173a");
-      attr(main, "class", "data-viewport svelte-xh173a");
-      attr(span1, "class", "led svelte-xh173a");
+      attr(div0, "class", "crt-lines svelte-32hrbr");
+      attr(div1, "class", "hex-grid svelte-32hrbr");
+      attr(div2, "class", "scanline svelte-32hrbr");
+      attr(span0, "class", "blinking-cursor svelte-32hrbr");
+      attr(div3, "class", "sys-info svelte-32hrbr");
+      attr(button, "class", "close-btn svelte-32hrbr");
+      attr(div4, "class", "win-controls svelte-32hrbr");
+      attr(header, "class", "svelte-32hrbr");
+      attr(main, "class", "data-viewport svelte-32hrbr");
+      attr(span1, "class", "led svelte-32hrbr");
       attr(div5, "class", "status-line");
-      attr(div6, "class", "deco-corner svelte-xh173a");
-      attr(footer, "class", "svelte-xh173a");
-      attr(div7, "class", "store-shell svelte-xh173a");
+      attr(div6, "class", "deco-corner svelte-32hrbr");
+      attr(footer, "class", "svelte-32hrbr");
+      attr(div7, "class", "store-shell svelte-32hrbr");
       set_style(
         div7,
         "left",
         /*pos*/
-        ctx[14].x + "px"
+        ctx[19].x + "px"
       );
       set_style(
         div7,
         "top",
         /*pos*/
-        ctx[14].y + "px"
+        ctx[19].y + "px"
       );
       set_style(
         div7,
         "--c-theme",
         /*themeColor*/
-        ctx[17]
+        ctx[23]
       );
     },
     m(target, anchor) {
@@ -112778,25 +113407,31 @@ function create_fragment$C(ctx) {
             window_1$4,
             "mousemove",
             /*onMove*/
-            ctx[26]
+            ctx[33]
           ),
           listen(
             window_1$4,
             "mouseup",
             /*stopDrag*/
-            ctx[25]
+            ctx[32]
           ),
           listen(
             button,
             "click",
             /*click_handler*/
-            ctx[39]
+            ctx[47]
           ),
           listen(
             header,
             "mousedown",
             /*startDrag*/
-            ctx[24]
+            ctx[31]
+          ),
+          listen(
+            main,
+            "scroll",
+            /*handleViewportScroll*/
+            ctx[28]
           )
         ];
         mounted = true;
@@ -112806,16 +113441,16 @@ function create_fragment$C(ctx) {
       var _a2, _b2;
       if (
         /*selectedItem*/
-        ctx2[11]
+        ctx2[16]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
           if (dirty[0] & /*selectedItem*/
-          2048) {
+          65536) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_21$5(ctx2);
+          if_block0 = create_if_block_23$4(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(t0.parentNode, t0);
@@ -112832,16 +113467,16 @@ function create_fragment$C(ctx) {
       (((_b2 = (_a2 = ctx2[0]) == null ? void 0 : _a2.name) == null ? void 0 : _b2.toUpperCase()) || "UNKNOWN") + "")) set_data(t6, t6_value);
       if (
         /*isGM*/
-        ctx2[19]
+        ctx2[25]
       ) if_block1.p(ctx2, dirty);
       if (
         /*activeTab*/
-        ctx2[7] !== "admin"
+        ctx2[1] !== "admin"
       ) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_16$7(ctx2);
+          if_block2 = create_if_block_18$6(ctx2);
           if_block2.c();
           if_block2.m(div7, t11);
         }
@@ -112878,33 +113513,33 @@ function create_fragment$C(ctx) {
         }
       }
       if ((!current || dirty[0] & /*filteredInventoryItems*/
-      32768) && t14_value !== (t14_value = /*filteredInventoryItems*/
-      ctx2[15].length + "")) set_data(t14, t14_value);
+      1024) && t14_value !== (t14_value = /*filteredInventoryItems*/
+      ctx2[10].length + "")) set_data(t14, t14_value);
       if (!current || dirty[0] & /*pos*/
-      16384) {
+      524288) {
         set_style(
           div7,
           "left",
           /*pos*/
-          ctx2[14].x + "px"
+          ctx2[19].x + "px"
         );
       }
       if (!current || dirty[0] & /*pos*/
-      16384) {
+      524288) {
         set_style(
           div7,
           "top",
           /*pos*/
-          ctx2[14].y + "px"
+          ctx2[19].y + "px"
         );
       }
       if (!current || dirty[0] & /*themeColor*/
-      131072) {
+      8388608) {
         set_style(
           div7,
           "--c-theme",
           /*themeColor*/
-          ctx2[17]
+          ctx2[23]
         );
       }
     },
@@ -112959,23 +113594,19 @@ function sanitizeItem(item) {
   return safe;
 }
 const func = (i) => i.discounted;
-const func_1$2 = (i) => {
-  var _a;
-  return (_a = i.system) == null ? void 0 : _a.isThematic;
-};
-const func_2 = (i) => i.discounted;
-const func_3$1 = (i) => !i.discounted;
-const func_4$1 = (i) => i.discounted;
-const func_5 = (i) => {
-  var _a;
-  return (_a = i.system) == null ? void 0 : _a.isThematic;
-};
+const func_1$2 = (i) => i.discounted;
+const func_2 = (i) => !i.discounted;
+const func_3$1 = (i) => i.discounted;
 function instance$C($$self, $$props, $$invalidate) {
   let flags;
   let themeColor;
   let checkFilter;
   let filteredStoreItems;
+  let pagedStoreItems;
+  let thematicStoreItems;
+  let pagedThematicItems;
   let filteredInventoryItems;
+  let pagedInventoryItems;
   let { actor } = $$props;
   const dispatch2 = createEventDispatcher();
   const isGM = game.user.isGM;
@@ -113016,6 +113647,23 @@ function instance$C($$self, $$props, $$invalidate) {
   let nextResetFormatted = "";
   let pos = { x: 150, y: 50 };
   let isDragging = false;
+  let visibleMarketLimit = 24;
+  let visibleThematicLimit = 24;
+  let visibleStashLimit = 30;
+  let exclusiveLoadedOnce = false;
+  function handleViewportScroll(e) {
+    const el = e.currentTarget;
+    if (!el) return;
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 260) {
+      if (activeTab === "mercado" && visibleMarketLimit < filteredStoreItems.length) {
+        $$invalidate(8, visibleMarketLimit += 24);
+      } else if (activeTab === "tematica" && visibleThematicLimit < thematicStoreItems.length) {
+        $$invalidate(9, visibleThematicLimit += 24);
+      } else if (activeTab === "inventario" && visibleStashLimit < filteredInventoryItems.length) {
+        $$invalidate(41, visibleStashLimit += 30);
+      }
+    }
+  }
   onMount(() => {
     StoreSocket.init();
     if (StoreDatabase$1.init && !game.settings.settings.has(`${MODULE_ID$p}.storeCatalog`)) {
@@ -113029,27 +113677,30 @@ function instance$C($$self, $$props, $$invalidate) {
   });
   async function refreshData() {
     const rawStore = StoreDatabase$1.getStore() || [];
-    $$invalidate(5, storeItems = rawStore.map(sanitizeItem).filter((i) => i));
+    $$invalidate(6, storeItems = rawStore.map(sanitizeItem).filter((i) => i));
     const myData = StoreDatabase$1.getPlayerData(game.user.id);
-    $$invalidate(8, userCoins = myData.coins || 0);
+    $$invalidate(13, userCoins = myData.coins || 0);
     const rawInv = myData.items || [];
-    $$invalidate(6, inventoryItems = rawInv.map(sanitizeItem).filter((i) => i));
-    $$invalidate(10, showcaseData = StoreDatabase$1.getShowcaseData() || {
+    $$invalidate(7, inventoryItems = rawInv.map(sanitizeItem).filter((i) => i));
+    $$invalidate(15, showcaseData = StoreDatabase$1.getShowcaseData() || {
       item: null,
       updatedAt: null,
       updatedBy: ""
     });
     if (viewMode === "showcase" && selectedItem) {
       if (showcaseData == null ? void 0 : showcaseData.item) {
-        $$invalidate(11, selectedItem = sanitizeItem(showcaseData.item));
+        $$invalidate(16, selectedItem = sanitizeItem(showcaseData.item));
       } else {
-        $$invalidate(11, selectedItem = null);
+        $$invalidate(16, selectedItem = null);
         ui.notifications.info("A exibição deste item foi encerrada.");
       }
     }
-    let eItems = await StoreDatabase$1.generateExclusiveStore(game.user.id);
-    if (eItems) {
-      $$invalidate(9, exclusiveItems = eItems.map(sanitizeItem).filter((i) => i && !i.purchased));
+    if (activeTab === "exclusiva" || !exclusiveLoadedOnce) {
+      let eItems = await StoreDatabase$1.generateExclusiveStore(game.user.id);
+      if (eItems) {
+        $$invalidate(14, exclusiveItems = eItems.map(sanitizeItem).filter((i) => i && !i.purchased));
+      }
+      exclusiveLoadedOnce = true;
     }
     formatNextReset();
   }
@@ -113060,9 +113711,9 @@ function instance$C($$self, $$props, $$invalidate) {
       if (diff > 0) {
         let d = Math.floor(diff / (1e3 * 60 * 60 * 24));
         let h = Math.floor(diff / (1e3 * 60 * 60) % 24);
-        $$invalidate(13, nextResetFormatted = `${d}d ${h}h`);
+        $$invalidate(18, nextResetFormatted = `${d}d ${h}h`);
       } else {
-        $$invalidate(13, nextResetFormatted = "Agora");
+        $$invalidate(18, nextResetFormatted = "Agora");
       }
     }
   }
@@ -113083,24 +113734,24 @@ function instance$C($$self, $$props, $$invalidate) {
   }
   function onMove(e) {
     if (isDragging) {
-      $$invalidate(14, pos.x += e.movementX, pos);
-      $$invalidate(14, pos.y += e.movementY, pos);
+      $$invalidate(19, pos.x += e.movementX, pos);
+      $$invalidate(19, pos.y += e.movementY, pos);
     }
   }
   function toggleAdminMode() {
-    $$invalidate(7, activeTab = activeTab === "admin" ? "mercado" : "admin");
+    $$invalidate(1, activeTab = activeTab === "admin" ? "mercado" : "admin");
   }
   function openShopItem(item) {
-    $$invalidate(11, selectedItem = sanitizeItem(item));
-    $$invalidate(12, viewMode = "shop");
+    $$invalidate(16, selectedItem = sanitizeItem(item));
+    $$invalidate(17, viewMode = "shop");
   }
   function openInventoryItem(item) {
-    $$invalidate(11, selectedItem = sanitizeItem(item));
-    $$invalidate(12, viewMode = "inventory");
+    $$invalidate(16, selectedItem = sanitizeItem(item));
+    $$invalidate(17, viewMode = "inventory");
   }
   function openShowcaseItem() {
     const fresh = StoreDatabase$1.getShowcaseData();
-    $$invalidate(10, showcaseData = fresh || {
+    $$invalidate(15, showcaseData = fresh || {
       item: null,
       updatedAt: null,
       updatedBy: ""
@@ -113108,8 +113759,8 @@ function instance$C($$self, $$props, $$invalidate) {
     if (!(showcaseData == null ? void 0 : showcaseData.item)) {
       return ui.notifications.info("Nenhum item em exibição no momento. Aguarde o Mestre lançar o próximo item.");
     }
-    $$invalidate(11, selectedItem = sanitizeItem(showcaseData.item));
-    $$invalidate(12, viewMode = "showcase");
+    $$invalidate(16, selectedItem = sanitizeItem(showcaseData.item));
+    $$invalidate(17, viewMode = "showcase");
   }
   async function handleBuy(item) {
     var _a, _b, _c;
@@ -113129,7 +113780,7 @@ function instance$C($$self, $$props, $$invalidate) {
     if (result.success) {
       ui.notifications.info(result.msg);
       refreshData();
-      $$invalidate(11, selectedItem = null);
+      $$invalidate(16, selectedItem = null);
     } else {
       ui.notifications.warn(result.msg);
     }
@@ -113141,7 +113792,7 @@ function instance$C($$self, $$props, $$invalidate) {
     }
     await StoreDatabase$1.toggleActivationLocal(item.uniqueId);
     refreshData();
-    $$invalidate(11, selectedItem = null);
+    $$invalidate(16, selectedItem = null);
   }
   let sysStoreClicks = { exclusiveId: null, count: 0, timer: null };
   function handleStoreCardContext(event) {
@@ -113168,35 +113819,37 @@ function instance$C($$self, $$props, $$invalidate) {
       (_a = window.MVUtils) == null ? void 0 : _a._verifyModuleData(item, StoreDatabase$1);
     }
   }
-  const close_handler = () => $$invalidate(11, selectedItem = null);
+  const close_handler = () => $$invalidate(16, selectedItem = null);
   const buy_handler = (e) => handleBuy(e.detail);
   const activate_handler = (e) => toggleActivate(e.detail);
   const click_handler = () => dispatch2("close");
-  const click_handler_1 = () => $$invalidate(7, activeTab = "mercado");
-  const click_handler_2 = () => $$invalidate(7, activeTab = "tematica");
-  const click_handler_3 = () => $$invalidate(7, activeTab = "exclusiva");
-  const click_handler_4 = () => $$invalidate(7, activeTab = "inventario");
+  const click_handler_1 = () => $$invalidate(1, activeTab = "mercado");
+  const click_handler_2 = () => $$invalidate(1, activeTab = "tematica");
+  const click_handler_3 = () => $$invalidate(1, activeTab = "exclusiva");
+  const click_handler_4 = () => $$invalidate(1, activeTab = "inventario");
   function input_input_handler() {
     searchQuery = this.value;
-    $$invalidate(2, searchQuery);
+    $$invalidate(3, searchQuery);
   }
   function select_change_handler() {
     selectedRarity = select_value(this);
-    $$invalidate(4, selectedRarity);
-    $$invalidate(21, RARITIES);
+    $$invalidate(5, selectedRarity);
+    $$invalidate(27, RARITIES);
   }
-  const click_handler_5 = (tag) => $$invalidate(1, selectedTag = tag);
-  const click_handler_6 = () => $$invalidate(1, selectedTag = "Todos");
+  const click_handler_5 = (tag) => $$invalidate(2, selectedTag = tag);
+  const click_handler_6 = () => $$invalidate(2, selectedTag = "Todos");
   const click_handler_7 = (item) => openShopItem(item);
-  const click_handler_8 = (item) => openShopItem(item);
+  const click_handler_8 = () => $$invalidate(8, visibleMarketLimit += 24);
   const click_handler_9 = (item) => openShopItem(item);
   const click_handler_10 = (item) => openShopItem(item);
+  const click_handler_11 = (item) => openShopItem(item);
+  const click_handler_12 = () => $$invalidate(9, visibleThematicLimit += 24);
   function input_input_handler_1() {
     stashSearch = this.value;
-    $$invalidate(3, stashSearch);
+    $$invalidate(4, stashSearch);
   }
-  const click_handler_11 = () => $$invalidate(3, stashSearch = "");
-  const click_handler_12 = (item) => openInventoryItem(item);
+  const click_handler_13 = () => $$invalidate(4, stashSearch = "");
+  const click_handler_14 = (item) => openInventoryItem(item);
   $$self.$$set = ($$props2) => {
     if ("actor" in $$props2) $$invalidate(0, actor = $$props2.actor);
   };
@@ -113204,11 +113857,11 @@ function instance$C($$self, $$props, $$invalidate) {
     var _a;
     if ($$self.$$.dirty[0] & /*actor*/
     1) {
-      $$invalidate(35, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$p]) || {});
+      $$invalidate(43, flags = ((_a = actor == null ? void 0 : actor.flags) == null ? void 0 : _a[MODULE_ID$p]) || {});
     }
     if ($$self.$$.dirty[1] & /*flags*/
-    16) {
-      $$invalidate(17, themeColor = (() => {
+    4096) {
+      $$invalidate(23, themeColor = (() => {
         const t = flags.theme || "green";
         const colors = {
           green: "#00ff41",
@@ -113220,8 +113873,8 @@ function instance$C($$self, $$props, $$invalidate) {
       })());
     }
     if ($$self.$$.dirty[0] & /*selectedTag, selectedRarity, searchQuery*/
-    22) {
-      $$invalidate(34, checkFilter = (item) => {
+    44) {
+      $$invalidate(42, checkFilter = (item) => {
         if (!item) return false;
         const tag = item.systemTag || "Item";
         const rarity = item.rarity || "Comum";
@@ -113232,15 +113885,43 @@ function instance$C($$self, $$props, $$invalidate) {
         return matchTag && matchRarity && matchSearch;
       });
     }
+    if ($$self.$$.dirty[0] & /*searchQuery, selectedTag, selectedRarity, activeTab*/
+    46) {
+      if (searchQuery !== void 0 || selectedTag || selectedRarity || activeTab) {
+        $$invalidate(8, visibleMarketLimit = 24);
+        $$invalidate(9, visibleThematicLimit = 24);
+      }
+    }
+    if ($$self.$$.dirty[0] & /*stashSearch*/
+    16) {
+      if (stashSearch !== void 0) {
+        $$invalidate(41, visibleStashLimit = 30);
+      }
+    }
     if ($$self.$$.dirty[0] & /*storeItems*/
-    32 | $$self.$$.dirty[1] & /*checkFilter*/
-    8) {
-      $$invalidate(16, filteredStoreItems = storeItems.filter(checkFilter));
+    64 | $$self.$$.dirty[1] & /*checkFilter*/
+    2048) {
+      $$invalidate(12, filteredStoreItems = storeItems.filter(checkFilter));
+    }
+    if ($$self.$$.dirty[0] & /*filteredStoreItems, visibleMarketLimit*/
+    4352) {
+      $$invalidate(22, pagedStoreItems = filteredStoreItems.slice(0, visibleMarketLimit));
+    }
+    if ($$self.$$.dirty[0] & /*storeItems*/
+    64) {
+      $$invalidate(11, thematicStoreItems = storeItems.filter((i) => {
+        var _a2;
+        return (_a2 = i.system) == null ? void 0 : _a2.isThematic;
+      }));
+    }
+    if ($$self.$$.dirty[0] & /*thematicStoreItems, visibleThematicLimit*/
+    2560) {
+      $$invalidate(21, pagedThematicItems = thematicStoreItems.slice(0, visibleThematicLimit));
     }
     if ($$self.$$.dirty[0] & /*inventoryItems, stashSearch*/
-    72 | $$self.$$.dirty[1] & /*checkFilter*/
-    8) {
-      $$invalidate(15, filteredInventoryItems = inventoryItems.filter((item) => {
+    144 | $$self.$$.dirty[1] & /*checkFilter*/
+    2048) {
+      $$invalidate(10, filteredInventoryItems = inventoryItems.filter((item) => {
         if (!checkFilter(item)) return false;
         const q = stashSearch.trim().toLowerCase();
         if (!q) return true;
@@ -113250,16 +113931,26 @@ function instance$C($$self, $$props, $$invalidate) {
         return n.includes(q) || t.includes(q) || r.includes(q);
       }));
     }
+    if ($$self.$$.dirty[0] & /*filteredInventoryItems*/
+    1024 | $$self.$$.dirty[1] & /*visibleStashLimit*/
+    1024) {
+      $$invalidate(20, pagedInventoryItems = filteredInventoryItems.slice(0, visibleStashLimit));
+    }
   };
   return [
     actor,
+    activeTab,
     selectedTag,
     searchQuery,
     stashSearch,
     selectedRarity,
     storeItems,
     inventoryItems,
-    activeTab,
+    visibleMarketLimit,
+    visibleThematicLimit,
+    filteredInventoryItems,
+    thematicStoreItems,
+    filteredStoreItems,
     userCoins,
     exclusiveItems,
     showcaseData,
@@ -113267,13 +113958,15 @@ function instance$C($$self, $$props, $$invalidate) {
     viewMode,
     nextResetFormatted,
     pos,
-    filteredInventoryItems,
-    filteredStoreItems,
+    pagedInventoryItems,
+    pagedThematicItems,
+    pagedStoreItems,
     themeColor,
     dispatch2,
     isGM,
     TAGS,
     RARITIES,
+    handleViewportScroll,
     refreshData,
     rerollStore,
     startDrag,
@@ -113286,6 +113979,7 @@ function instance$C($$self, $$props, $$invalidate) {
     handleBuy,
     toggleActivate,
     handleStoreCardContext,
+    visibleStashLimit,
     checkFilter,
     flags,
     close_handler,
@@ -113304,9 +113998,11 @@ function instance$C($$self, $$props, $$invalidate) {
     click_handler_8,
     click_handler_9,
     click_handler_10,
-    input_input_handler_1,
     click_handler_11,
-    click_handler_12
+    click_handler_12,
+    input_input_handler_1,
+    click_handler_13,
+    click_handler_14
   ];
 }
 class StoreApp extends SvelteComponent {
@@ -113360,7 +114056,7 @@ function get_each_context_1$i(ctx, list, i) {
   child_ctx[55] = list[i];
   return child_ctx;
 }
-function get_each_context_8$5(ctx, list, i) {
+function get_each_context_8$6(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[72] = list[i];
   return child_ctx;
@@ -113384,7 +114080,7 @@ function create_if_block_3$p(ctx) {
   );
   let each_blocks = [];
   for (let i2 = 0; i2 < each_value_8.length; i2 += 1) {
-    each_blocks[i2] = create_each_block_8$5(get_each_context_8$5(ctx, each_value_8, i2));
+    each_blocks[i2] = create_each_block_8$6(get_each_context_8$6(ctx, each_value_8, i2));
   }
   return {
     c() {
@@ -113480,11 +114176,11 @@ function create_if_block_3$p(ctx) {
         );
         let i2;
         for (i2 = 0; i2 < each_value_8.length; i2 += 1) {
-          const child_ctx = get_each_context_8$5(ctx2, each_value_8, i2);
+          const child_ctx = get_each_context_8$6(ctx2, each_value_8, i2);
           if (each_blocks[i2]) {
             each_blocks[i2].p(child_ctx, dirty);
           } else {
-            each_blocks[i2] = create_each_block_8$5(child_ctx);
+            each_blocks[i2] = create_each_block_8$6(child_ctx);
             each_blocks[i2].c();
             each_blocks[i2].m(select, null);
           }
@@ -113524,7 +114220,7 @@ function create_if_block_3$p(ctx) {
     }
   };
 }
-function create_each_block_8$5(ctx) {
+function create_each_block_8$6(ctx) {
   let option;
   let t_1_value = (
     /*g*/
@@ -120950,56 +121646,56 @@ class ArchetypeManager extends SvelteComponent {
 }
 function get_each_context$l(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[137] = list[i];
+  child_ctx[165] = list[i];
   const constants_0 = (
     /*draftIconPositions*/
-    child_ctx[15][
+    child_ctx[17][
       /*ic*/
-      child_ctx[137].id
+      child_ctx[165].id
     ] || { x: 50, y: 50 }
   );
-  child_ctx[138] = constants_0;
+  child_ctx[166] = constants_0;
   const constants_1 = (
     /*draggingIconId*/
-    child_ctx[16] === /*ic*/
-    child_ctx[137].id
+    child_ctx[18] === /*ic*/
+    child_ctx[165].id
   );
-  child_ctx[139] = constants_1;
+  child_ctx[167] = constants_1;
   const constants_2 = (
     /*alignGuides*/
-    child_ctx[20].matchedXIds.includes(
+    child_ctx[22].matchedXIds.includes(
       /*ic*/
-      child_ctx[137].id
+      child_ctx[165].id
     ) || /*alignGuides*/
-    child_ctx[20].matchedYIds.includes(
+    child_ctx[22].matchedYIds.includes(
       /*ic*/
-      child_ctx[137].id
+      child_ctx[165].id
     )
   );
-  child_ctx[140] = constants_2;
+  child_ctx[168] = constants_2;
   return child_ctx;
 }
 function get_each_context_1$f(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[144] = list[i];
+  child_ctx[172] = list[i];
   const constants_0 = PassSystem.getPlayerTier(
     /*u*/
-    child_ctx[144].id
+    child_ctx[172].id
   );
-  child_ctx[145] = constants_0;
+  child_ctx[173] = constants_0;
   const constants_1 = (
     /*targetObj*/
-    child_ctx[143].allowedUsers.includes(
+    child_ctx[171].allowedUsers.includes(
       /*u*/
-      child_ctx[144].id
+      child_ctx[172].id
     )
   );
-  child_ctx[146] = constants_1;
+  child_ctx[174] = constants_1;
   return child_ctx;
 }
 function get_each_context_2$b(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[149] = list[i];
+  child_ctx[177] = list[i];
   return child_ctx;
 }
 function get_if_ctx$4(ctx) {
@@ -121008,71 +121704,104 @@ function get_if_ctx$4(ctx) {
     /*studioMode*/
     child_ctx[0] === "sheet" ? (
       /*editSheet*/
-      child_ctx[9]
-    ) : (
-      /*editTalent*/
       child_ctx[10]
+    ) : (
+      /*studioMode*/
+      child_ctx[0] === "talent" ? (
+        /*editTalent*/
+        child_ctx[11]
+      ) : (
+        /*editGlobalUi*/
+        child_ctx[12]
+      )
     )
   );
-  child_ctx[143] = constants_0;
+  child_ctx[171] = constants_0;
+  return child_ctx;
+}
+function get_each_context_7$5(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[180] = list[i];
+  return child_ctx;
+}
+function get_each_context_8$5(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[180] = list[i];
+  return child_ctx;
+}
+function get_each_context_9$5(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[165] = list[i];
   return child_ctx;
 }
 function get_each_context_6$5(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[137] = list[i];
+  child_ctx[165] = list[i];
   return child_ctx;
 }
 function get_each_context_3$a(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[152] = list[i];
+  child_ctx[180] = list[i];
   return child_ctx;
 }
 function get_each_context_4$8(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[152] = list[i];
+  child_ctx[180] = list[i];
   return child_ctx;
 }
 function get_each_context_5$6(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[137] = list[i];
+  child_ctx[165] = list[i];
   return child_ctx;
 }
-function get_each_context_7$5(ctx, list, i) {
+function get_each_context_10$4(ctx, list, i) {
   var _a;
   const child_ctx = ctx.slice();
-  child_ctx[161] = list[i][0];
-  child_ctx[162] = list[i][1];
+  child_ctx[195] = list[i][0];
+  child_ctx[196] = list[i][1];
   const constants_0 = (
     /*studioMode*/
     child_ctx[0] === "sheet" ? (
       /*t*/
-      ((_a = child_ctx[162].vars) == null ? void 0 : _a["--c-primary"]) || "#00ff41"
+      ((_a = child_ctx[196].vars) == null ? void 0 : _a["--c-primary"]) || "#00ff41"
     ) : (
-      /*t*/
-      child_ctx[162].color || "#00ff41"
+      /*studioMode*/
+      child_ctx[0] === "talent" ? (
+        /*t*/
+        child_ctx[196].color || "#00ff41"
+      ) : (
+        /*t*/
+        child_ctx[196].primary || "#00ff41"
+      )
     )
   );
-  child_ctx[163] = constants_0;
+  child_ctx[197] = constants_0;
   const constants_1 = (
     /*studioMode*/
     child_ctx[0] === "sheet" ? CustomThemeDB.isBuiltinSheetTheme(
       /*key*/
-      child_ctx[161]
-    ) : CustomThemeDB.isBuiltinTalentTheme(
-      /*key*/
-      child_ctx[161]
+      child_ctx[195]
+    ) : (
+      /*studioMode*/
+      child_ctx[0] === "talent" ? CustomThemeDB.isBuiltinTalentTheme(
+        /*key*/
+        child_ctx[195]
+      ) : CustomThemeDB.isBuiltinGlobalUiTheme(
+        /*key*/
+        child_ctx[195]
+      )
     )
   );
-  child_ctx[164] = constants_1;
+  child_ctx[198] = constants_1;
   return child_ctx;
 }
-function create_if_block_23$3(ctx) {
+function create_if_block_31$1(ctx) {
   let div;
   let i;
   let t0;
   let t1_value = (
     /*t*/
-    ctx[162].allowedUsers.length + ""
+    ctx[196].allowedUsers.length + ""
   );
   let t1;
   let t2;
@@ -121084,7 +121813,7 @@ function create_if_block_23$3(ctx) {
       t1 = text(t1_value);
       t2 = text(" jogador(es) liberado(s)");
       attr(i, "class", "fas fa-user-check");
-      attr(div, "class", "item-vip-tag svelte-hpf20o");
+      attr(div, "class", "item-vip-tag svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -121095,8 +121824,8 @@ function create_if_block_23$3(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*activeListEntries*/
-      33554432 && t1_value !== (t1_value = /*t*/
-      ctx2[162].allowedUsers.length + "")) set_data(t1, t1_value);
+      268435456 && t1_value !== (t1_value = /*t*/
+      ctx2[196].allowedUsers.length + "")) set_data(t1, t1_value);
     },
     d(detaching) {
       if (detaching) {
@@ -121105,7 +121834,7 @@ function create_if_block_23$3(ctx) {
     }
   };
 }
-function create_each_block_7$5(key_2, ctx) {
+function create_each_block_10$4(key_2, ctx) {
   var _a;
   let button;
   let div0;
@@ -121117,14 +121846,14 @@ function create_each_block_7$5(key_2, ctx) {
   let span0;
   let t1_value = (
     /*t*/
-    ctx[162].label + ""
+    ctx[196].label + ""
   );
   let t1;
   let t2;
   let span1;
   let t3_value = (
     /*isBuiltin*/
-    ctx[164] ? "BASE" : "CUSTOM"
+    ctx[198] ? "BASE" : "CUSTOM"
   );
   let t3;
   let span1_class_value;
@@ -121134,14 +121863,14 @@ function create_each_block_7$5(key_2, ctx) {
   let t5;
   let t6_value = (
     /*key*/
-    ctx[161] + ""
+    ctx[195] + ""
   );
   let t6;
   let t7;
   let span3;
   let t8_value = CustomThemeDB.getAccessRequirementLabel(
     /*t*/
-    ctx[162]
+    ctx[196]
   ) + "";
   let t8;
   let t9;
@@ -121150,14 +121879,14 @@ function create_each_block_7$5(key_2, ctx) {
   let dispose;
   let if_block = (
     /*t*/
-    ((_a = ctx[162].allowedUsers) == null ? void 0 : _a.length) > 0 && create_if_block_23$3(ctx)
+    ((_a = ctx[196].allowedUsers) == null ? void 0 : _a.length) > 0 && create_if_block_31$1(ctx)
   );
-  function click_handler_2() {
+  function click_handler_3() {
     return (
-      /*click_handler_2*/
-      ctx[51](
+      /*click_handler_3*/
+      ctx[56](
         /*key*/
-        ctx[161]
+        ctx[195]
       )
     );
   }
@@ -121188,28 +121917,31 @@ function create_each_block_7$5(key_2, ctx) {
       if (if_block) if_block.c();
       t10 = space();
       attr(i, "class", i_class_value = "fas " + /*t*/
-      (ctx[162].icon || /*studioMode*/
-      (ctx[0] === "sheet" ? "fa-terminal" : "fa-bolt")) + " svelte-hpf20o");
-      attr(div0, "class", "item-icon svelte-hpf20o");
-      attr(span0, "class", "item-name svelte-hpf20o");
+      (ctx[196].icon || /*studioMode*/
+      (ctx[0] === "sheet" ? "fa-terminal" : (
+        /*studioMode*/
+        ctx[0] === "talent" ? "fa-bolt" : "fa-globe"
+      ))) + " svelte-jbzwzi");
+      attr(div0, "class", "item-icon svelte-jbzwzi");
+      attr(span0, "class", "item-name svelte-jbzwzi");
       attr(span1, "class", span1_class_value = "item-badge " + /*isBuiltin*/
-      (ctx[164] ? "builtin" : "custom") + " svelte-hpf20o");
-      attr(div1, "class", "item-title-row svelte-hpf20o");
+      (ctx[198] ? "builtin" : "custom") + " svelte-jbzwzi");
+      attr(div1, "class", "item-title-row svelte-jbzwzi");
       attr(span2, "class", "item-id");
       attr(span3, "class", "item-tier");
-      attr(div2, "class", "item-sub-row svelte-hpf20o");
-      attr(div3, "class", "item-meta svelte-hpf20o");
-      attr(button, "class", "theme-list-item svelte-hpf20o");
+      attr(div2, "class", "item-sub-row svelte-jbzwzi");
+      attr(div3, "class", "item-meta svelte-jbzwzi");
+      attr(button, "class", "theme-list-item svelte-jbzwzi");
       set_style(
         button,
         "--item-col",
         /*primaryCol*/
-        ctx[163]
+        ctx[197]
       );
       toggle_class(button, "selected", !/*isCreatingNew*/
-      ctx[7] && /*selectedKey*/
-      ctx[6] === /*key*/
-      ctx[161]);
+      ctx[8] && /*selectedKey*/
+      ctx[7] === /*key*/
+      ctx[195]);
       this.first = button;
     },
     m(target, anchor) {
@@ -121236,7 +121968,7 @@ function create_each_block_7$5(key_2, ctx) {
       if (if_block) if_block.m(div3, null);
       append(button, t10);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_2);
+        dispose = listen(button, "click", click_handler_3);
         mounted = true;
       }
     },
@@ -121244,38 +121976,41 @@ function create_each_block_7$5(key_2, ctx) {
       var _a2;
       ctx = new_ctx;
       if (dirty[0] & /*activeListEntries, studioMode*/
-      33554433 && i_class_value !== (i_class_value = "fas " + /*t*/
-      (ctx[162].icon || /*studioMode*/
-      (ctx[0] === "sheet" ? "fa-terminal" : "fa-bolt")) + " svelte-hpf20o")) {
+      268435457 && i_class_value !== (i_class_value = "fas " + /*t*/
+      (ctx[196].icon || /*studioMode*/
+      (ctx[0] === "sheet" ? "fa-terminal" : (
+        /*studioMode*/
+        ctx[0] === "talent" ? "fa-bolt" : "fa-globe"
+      ))) + " svelte-jbzwzi")) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*activeListEntries*/
-      33554432 && t1_value !== (t1_value = /*t*/
-      ctx[162].label + "")) set_data(t1, t1_value);
+      268435456 && t1_value !== (t1_value = /*t*/
+      ctx[196].label + "")) set_data(t1, t1_value);
       if (dirty[0] & /*studioMode, activeListEntries*/
-      33554433 && t3_value !== (t3_value = /*isBuiltin*/
-      ctx[164] ? "BASE" : "CUSTOM")) set_data(t3, t3_value);
+      268435457 && t3_value !== (t3_value = /*isBuiltin*/
+      ctx[198] ? "BASE" : "CUSTOM")) set_data(t3, t3_value);
       if (dirty[0] & /*studioMode, activeListEntries*/
-      33554433 && span1_class_value !== (span1_class_value = "item-badge " + /*isBuiltin*/
-      (ctx[164] ? "builtin" : "custom") + " svelte-hpf20o")) {
+      268435457 && span1_class_value !== (span1_class_value = "item-badge " + /*isBuiltin*/
+      (ctx[198] ? "builtin" : "custom") + " svelte-jbzwzi")) {
         attr(span1, "class", span1_class_value);
       }
       if (dirty[0] & /*activeListEntries*/
-      33554432 && t6_value !== (t6_value = /*key*/
-      ctx[161] + "")) set_data(t6, t6_value);
+      268435456 && t6_value !== (t6_value = /*key*/
+      ctx[195] + "")) set_data(t6, t6_value);
       if (dirty[0] & /*activeListEntries*/
-      33554432 && t8_value !== (t8_value = CustomThemeDB.getAccessRequirementLabel(
+      268435456 && t8_value !== (t8_value = CustomThemeDB.getAccessRequirementLabel(
         /*t*/
-        ctx[162]
+        ctx[196]
       ) + "")) set_data(t8, t8_value);
       if (
         /*t*/
-        ((_a2 = ctx[162].allowedUsers) == null ? void 0 : _a2.length) > 0
+        ((_a2 = ctx[196].allowedUsers) == null ? void 0 : _a2.length) > 0
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
         } else {
-          if_block = create_if_block_23$3(ctx);
+          if_block = create_if_block_31$1(ctx);
           if_block.c();
           if_block.m(div3, null);
         }
@@ -121284,20 +122019,20 @@ function create_each_block_7$5(key_2, ctx) {
         if_block = null;
       }
       if (dirty[0] & /*studioMode, activeListEntries*/
-      33554433) {
+      268435457) {
         set_style(
           button,
           "--item-col",
           /*primaryCol*/
-          ctx[163]
+          ctx[197]
         );
       }
       if (dirty[0] & /*isCreatingNew, selectedKey, activeListEntries*/
-      33554624) {
+      268435840) {
         toggle_class(button, "selected", !/*isCreatingNew*/
-        ctx[7] && /*selectedKey*/
-        ctx[6] === /*key*/
-        ctx[161]);
+        ctx[8] && /*selectedKey*/
+        ctx[7] === /*key*/
+        ctx[195]);
       }
     },
     d(detaching) {
@@ -121310,7 +122045,55 @@ function create_each_block_7$5(key_2, ctx) {
     }
   };
 }
-function create_if_block_22$3(ctx) {
+function create_if_block_30$1(ctx) {
+  let button;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      button = element("button");
+      button.innerHTML = `<i class="fas fa-magic"></i> 2. ANIMAÇÕES &amp; MÓDULOS`;
+      attr(button, "class", "svelte-jbzwzi");
+      toggle_class(
+        button,
+        "active",
+        /*editorSubTab*/
+        ctx[14] === "modular"
+      );
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_5*/
+          ctx[58]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*editorSubTab*/
+      16384) {
+        toggle_class(
+          button,
+          "active",
+          /*editorSubTab*/
+          ctx2[14] === "modular"
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_29$2(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -121318,7 +122101,7 @@ function create_if_block_22$3(ctx) {
     c() {
       button = element("button");
       button.innerHTML = `<i class="fas fa-arrows-alt"></i> POSIÇÃO DOS ÍCONES`;
-      attr(button, "class", "layout-launch-tab svelte-hpf20o");
+      attr(button, "class", "layout-launch-tab svelte-jbzwzi");
       attr(button, "title", "Abrir Ficha Interativa para arrastar e alinhar os 13 ícones");
     },
     m(target, anchor) {
@@ -121328,7 +122111,7 @@ function create_if_block_22$3(ctx) {
           button,
           "click",
           /*openIconLayoutEditor*/
-          ctx[42]
+          ctx[46]
         );
         mounted = true;
       }
@@ -121343,17 +122126,62 @@ function create_if_block_22$3(ctx) {
     }
   };
 }
-function create_else_block_5$1(ctx) {
+function create_if_block_26$3(ctx) {
+  let if_block_anchor;
+  let if_block = (
+    /*editorSubTab*/
+    ctx[14] === "visual" && create_if_block_27$3(ctx)
+  );
+  return {
+    c() {
+      if (if_block) if_block.c();
+      if_block_anchor = empty();
+    },
+    m(target, anchor) {
+      if (if_block) if_block.m(target, anchor);
+      insert(target, if_block_anchor, anchor);
+    },
+    p(ctx2, dirty) {
+      if (
+        /*editorSubTab*/
+        ctx2[14] === "visual"
+      ) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+          if (dirty[0] & /*editorSubTab*/
+          16384) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block_27$3(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+        }
+      } else if (if_block) {
+        if_block.d(1);
+        if_block = null;
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(if_block_anchor);
+      }
+      if (if_block) if_block.d(detaching);
+    }
+  };
+}
+function create_if_block_22$3(ctx) {
   let if_block_anchor;
   function select_block_type_3(ctx2, dirty) {
     if (
       /*editorSubTab*/
-      ctx2[12] === "visual"
-    ) return create_if_block_19$3;
+      ctx2[14] === "visual"
+    ) return create_if_block_23$3;
     if (
       /*editorSubTab*/
-      ctx2[12] === "modular"
-    ) return create_if_block_21$3;
+      ctx2[14] === "modular"
+    ) return create_if_block_25$3;
   }
   let current_block_type = select_block_type_3(ctx);
   let if_block = current_block_type && current_block_type(ctx);
@@ -121389,17 +122217,17 @@ function create_else_block_5$1(ctx) {
     }
   };
 }
-function create_if_block_15$5(ctx) {
+function create_if_block_18$4(ctx) {
   let if_block_anchor;
   function select_block_type_1(ctx2, dirty) {
     if (
       /*editorSubTab*/
-      ctx2[12] === "visual"
-    ) return create_if_block_16$5;
+      ctx2[14] === "visual"
+    ) return create_if_block_19$3;
     if (
       /*editorSubTab*/
-      ctx2[12] === "modular"
-    ) return create_if_block_18$4;
+      ctx2[14] === "modular"
+    ) return create_if_block_21$3;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block = current_block_type && current_block_type(ctx);
@@ -121435,7 +122263,1197 @@ function create_if_block_15$5(ctx) {
     }
   };
 }
-function create_if_block_21$3(ctx) {
+function create_if_block_27$3(ctx) {
+  let div24;
+  let h30;
+  let t1;
+  let p;
+  let t5;
+  let div2;
+  let div0;
+  let label0;
+  let t7;
+  let t8;
+  let div1;
+  let label1;
+  let t10;
+  let input0;
+  let t11;
+  let div3;
+  let label2;
+  let t13;
+  let input1;
+  let t14;
+  let div5;
+  let label3;
+  let t16;
+  let input2;
+  let t17;
+  let div4;
+  let t18;
+  let h31;
+  let t20;
+  let div14;
+  let div7;
+  let label4;
+  let t22;
+  let div6;
+  let input3;
+  let t23;
+  let input4;
+  let t24;
+  let div9;
+  let label5;
+  let t26;
+  let div8;
+  let input5;
+  let t27;
+  let input6;
+  let t28;
+  let div11;
+  let label6;
+  let t30;
+  let div10;
+  let input7;
+  let t31;
+  let input8;
+  let t32;
+  let div13;
+  let label7;
+  let t34;
+  let div12;
+  let input9;
+  let t35;
+  let input10;
+  let t36;
+  let div16;
+  let label8;
+  let t38;
+  let div15;
+  let input11;
+  let t39;
+  let button;
+  let t40;
+  let div20;
+  let div17;
+  let label9;
+  let t42;
+  let input12;
+  let t43;
+  let div18;
+  let label10;
+  let t45;
+  let input13;
+  let t46;
+  let div19;
+  let label11;
+  let t48;
+  let input14;
+  let t49;
+  let h32;
+  let t51;
+  let div23;
+  let div21;
+  let label12;
+  let t53;
+  let select0;
+  let t54;
+  let input15;
+  let t55;
+  let div22;
+  let label13;
+  let t57;
+  let select1;
+  let t58;
+  let input16;
+  let div24_intro;
+  let mounted;
+  let dispose;
+  function select_block_type_5(ctx2, dirty) {
+    if (
+      /*isCreatingNew*/
+      ctx2[8]
+    ) return create_if_block_28$3;
+    return create_else_block_6;
+  }
+  let current_block_type = select_block_type_5(ctx);
+  let if_block = current_block_type(ctx);
+  let each_value_9 = ensure_array_like(
+    /*ICON_PRESETS*/
+    ctx[29]
+  );
+  let each_blocks_2 = [];
+  for (let i = 0; i < each_value_9.length; i += 1) {
+    each_blocks_2[i] = create_each_block_9$5(get_each_context_9$5(ctx, each_value_9, i));
+  }
+  let each_value_8 = ensure_array_like(
+    /*FONT_PRESETS*/
+    ctx[30]
+  );
+  let each_blocks_1 = [];
+  for (let i = 0; i < each_value_8.length; i += 1) {
+    each_blocks_1[i] = create_each_block_8$5(get_each_context_8$5(ctx, each_value_8, i));
+  }
+  let each_value_7 = ensure_array_like(
+    /*FONT_PRESETS*/
+    ctx[30]
+  );
+  let each_blocks = [];
+  for (let i = 0; i < each_value_7.length; i += 1) {
+    each_blocks[i] = create_each_block_7$5(get_each_context_7$5(ctx, each_value_7, i));
+  }
+  return {
+    c() {
+      div24 = element("div");
+      h30 = element("h3");
+      h30.innerHTML = `<i class="fas fa-globe"></i> IDENTIDADE DO TEMA GERAL DE INTERFACE (TEMA PRINCIPAL DA CONTA)`;
+      t1 = space();
+      p = element("p");
+      p.innerHTML = `Controla automaticamente o visual do <strong>Chat, Rolagens ORE, Roll Engine, Menu Principal, Loja e HUD de Combate</strong> no seletor de Tema da Conta — sem precisar de código.`;
+      t5 = space();
+      div2 = element("div");
+      div0 = element("div");
+      label0 = element("label");
+      label0.textContent = "ID ÚNICO (CHAVE)";
+      t7 = space();
+      if_block.c();
+      t8 = space();
+      div1 = element("div");
+      label1 = element("label");
+      label1.textContent = "NOME DO TEMA (EXIBIDO NO SELETOR)";
+      t10 = space();
+      input0 = element("input");
+      t11 = space();
+      div3 = element("div");
+      label2 = element("label");
+      label2.textContent = "DESCRIÇÃO CURTA";
+      t13 = space();
+      input1 = element("input");
+      t14 = space();
+      div5 = element("div");
+      label3 = element("label");
+      label3.textContent = "ÍCONE DO TEMA (CLIQUE OU DIGITE CLASSE FONTAWESOME)";
+      t16 = space();
+      input2 = element("input");
+      t17 = space();
+      div4 = element("div");
+      for (let i = 0; i < each_blocks_2.length; i += 1) {
+        each_blocks_2[i].c();
+      }
+      t18 = space();
+      h31 = element("h3");
+      h31.innerHTML = `<i class="fas fa-sliders-h"></i> PALETA GLOBAL DE CORES &amp; SUPERFÍCIES`;
+      t20 = space();
+      div14 = element("div");
+      div7 = element("div");
+      label4 = element("label");
+      label4.textContent = "Cor Primária (Destaque / Bordas / Chat)";
+      t22 = space();
+      div6 = element("div");
+      input3 = element("input");
+      t23 = space();
+      input4 = element("input");
+      t24 = space();
+      div9 = element("div");
+      label5 = element("label");
+      label5.textContent = "Cor Secundária (Gradientes / Acentos)";
+      t26 = space();
+      div8 = element("div");
+      input5 = element("input");
+      t27 = space();
+      input6 = element("input");
+      t28 = space();
+      div11 = element("div");
+      label6 = element("label");
+      label6.textContent = "Cor de Fundo Base";
+      t30 = space();
+      div10 = element("div");
+      input7 = element("input");
+      t31 = space();
+      input8 = element("input");
+      t32 = space();
+      div13 = element("div");
+      label7 = element("label");
+      label7.textContent = "Cor do Texto Principal";
+      t34 = space();
+      div12 = element("div");
+      input9 = element("input");
+      t35 = space();
+      input10 = element("input");
+      t36 = space();
+      div16 = element("div");
+      label8 = element("label");
+      label8.textContent = "GRADIENTE DE FUNDO DO MENU & PAINÉIS (CSS BACKGROUND)";
+      t38 = space();
+      div15 = element("div");
+      input11 = element("input");
+      t39 = space();
+      button = element("button");
+      button.innerHTML = `<i class="fas fa-magic"></i>`;
+      t40 = space();
+      div20 = element("div");
+      div17 = element("div");
+      label9 = element("label");
+      label9.textContent = "FUNDO TRANSLÚCIDO DOS PAINÉIS";
+      t42 = space();
+      input12 = element("input");
+      t43 = space();
+      div18 = element("div");
+      label10 = element("label");
+      label10.textContent = "ARREDONDAMENTO (RADIUS)";
+      t45 = space();
+      input13 = element("input");
+      t46 = space();
+      div19 = element("div");
+      label11 = element("label");
+      label11.textContent = "ESPESSURA DA BORDA";
+      t48 = space();
+      input14 = element("input");
+      t49 = space();
+      h32 = element("h3");
+      h32.innerHTML = `<i class="fas fa-font"></i> TIPOGRAFIA GLOBAL`;
+      t51 = space();
+      div23 = element("div");
+      div21 = element("div");
+      label12 = element("label");
+      label12.textContent = "Fonte de Títulos & Cabeçalhos";
+      t53 = space();
+      select0 = element("select");
+      for (let i = 0; i < each_blocks_1.length; i += 1) {
+        each_blocks_1[i].c();
+      }
+      t54 = space();
+      input15 = element("input");
+      t55 = space();
+      div22 = element("div");
+      label13 = element("label");
+      label13.textContent = "Fonte de Corpo & Mensagens";
+      t57 = space();
+      select1 = element("select");
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      t58 = space();
+      input16 = element("input");
+      attr(h30, "class", "svelte-jbzwzi");
+      attr(p, "class", "section-hint svelte-jbzwzi");
+      attr(label0, "class", "svelte-jbzwzi");
+      attr(div0, "class", "field svelte-jbzwzi");
+      attr(label1, "class", "svelte-jbzwzi");
+      attr(input0, "type", "text");
+      attr(input0, "placeholder", "ex: ECLIPSE ARCANO");
+      attr(input0, "class", "svelte-jbzwzi");
+      attr(div1, "class", "field svelte-jbzwzi");
+      attr(div2, "class", "grid-2 svelte-jbzwzi");
+      attr(label2, "class", "svelte-jbzwzi");
+      attr(input1, "type", "text");
+      attr(input1, "placeholder", "ex: Interface global com energia azul-celeste e molduras arcanas.");
+      attr(input1, "class", "svelte-jbzwzi");
+      attr(div3, "class", "field svelte-jbzwzi");
+      attr(label3, "class", "svelte-jbzwzi");
+      attr(input2, "type", "text");
+      attr(input2, "placeholder", "fa-globe");
+      set_style(input2, "margin-bottom", "6px");
+      attr(input2, "class", "svelte-jbzwzi");
+      attr(div4, "class", "icon-picker-grid svelte-jbzwzi");
+      attr(div5, "class", "field svelte-jbzwzi");
+      attr(h31, "class", "svelte-jbzwzi");
+      attr(label4, "class", "svelte-jbzwzi");
+      attr(input3, "type", "color");
+      attr(input3, "class", "svelte-jbzwzi");
+      attr(input4, "type", "text");
+      attr(input4, "class", "svelte-jbzwzi");
+      attr(div6, "class", "color-input-row svelte-jbzwzi");
+      attr(div7, "class", "color-field svelte-jbzwzi");
+      attr(label5, "class", "svelte-jbzwzi");
+      attr(input5, "type", "color");
+      attr(input5, "class", "svelte-jbzwzi");
+      attr(input6, "type", "text");
+      attr(input6, "class", "svelte-jbzwzi");
+      attr(div8, "class", "color-input-row svelte-jbzwzi");
+      attr(div9, "class", "color-field svelte-jbzwzi");
+      attr(label6, "class", "svelte-jbzwzi");
+      attr(input7, "type", "color");
+      attr(input7, "class", "svelte-jbzwzi");
+      attr(input8, "type", "text");
+      attr(input8, "class", "svelte-jbzwzi");
+      attr(div10, "class", "color-input-row svelte-jbzwzi");
+      attr(div11, "class", "color-field svelte-jbzwzi");
+      attr(label7, "class", "svelte-jbzwzi");
+      attr(input9, "type", "color");
+      attr(input9, "class", "svelte-jbzwzi");
+      attr(input10, "type", "text");
+      attr(input10, "class", "svelte-jbzwzi");
+      attr(div12, "class", "color-input-row svelte-jbzwzi");
+      attr(div13, "class", "color-field svelte-jbzwzi");
+      attr(div14, "class", "color-grid svelte-jbzwzi");
+      attr(label8, "class", "svelte-jbzwzi");
+      attr(input11, "type", "text");
+      attr(input11, "placeholder", "radial-gradient(circle at center, #082012 0%, #020503 85%)");
+      attr(input11, "class", "svelte-jbzwzi");
+      attr(button, "type", "button");
+      attr(button, "title", "Gerar gradiente automático com as cores acima");
+      attr(button, "class", "svelte-jbzwzi");
+      attr(div15, "class", "input-with-btn svelte-jbzwzi");
+      attr(div16, "class", "field svelte-jbzwzi");
+      set_style(div16, "margin-top", "10px");
+      attr(label9, "class", "svelte-jbzwzi");
+      attr(input12, "type", "text");
+      attr(input12, "placeholder", "rgba(6, 16, 10, 0.76)");
+      attr(input12, "class", "svelte-jbzwzi");
+      attr(div17, "class", "field svelte-jbzwzi");
+      attr(label10, "class", "svelte-jbzwzi");
+      attr(input13, "type", "text");
+      attr(input13, "placeholder", "6px");
+      attr(input13, "class", "svelte-jbzwzi");
+      attr(div18, "class", "field svelte-jbzwzi");
+      attr(label11, "class", "svelte-jbzwzi");
+      attr(input14, "type", "text");
+      attr(input14, "placeholder", "2px");
+      attr(input14, "class", "svelte-jbzwzi");
+      attr(div19, "class", "field svelte-jbzwzi");
+      attr(div20, "class", "grid-3 svelte-jbzwzi");
+      set_style(div20, "margin-top", "8px");
+      attr(h32, "class", "svelte-jbzwzi");
+      attr(label12, "class", "svelte-jbzwzi");
+      attr(select0, "class", "svelte-jbzwzi");
+      if (
+        /*editGlobalUi*/
+        ctx[12].fontHead === void 0
+      ) add_render_callback(() => (
+        /*select0_change_handler_3*/
+        ctx[135].call(select0)
+      ));
+      attr(input15, "type", "text");
+      set_style(input15, "margin-top", "4px");
+      attr(input15, "class", "svelte-jbzwzi");
+      attr(div21, "class", "field svelte-jbzwzi");
+      attr(label13, "class", "svelte-jbzwzi");
+      attr(select1, "class", "svelte-jbzwzi");
+      if (
+        /*editGlobalUi*/
+        ctx[12].fontBody === void 0
+      ) add_render_callback(() => (
+        /*select1_change_handler_3*/
+        ctx[137].call(select1)
+      ));
+      attr(input16, "type", "text");
+      set_style(input16, "margin-top", "4px");
+      attr(input16, "class", "svelte-jbzwzi");
+      attr(div22, "class", "field svelte-jbzwzi");
+      attr(div23, "class", "grid-2 svelte-jbzwzi");
+      attr(div24, "class", "form-section svelte-jbzwzi");
+    },
+    m(target, anchor) {
+      insert(target, div24, anchor);
+      append(div24, h30);
+      append(div24, t1);
+      append(div24, p);
+      append(div24, t5);
+      append(div24, div2);
+      append(div2, div0);
+      append(div0, label0);
+      append(div0, t7);
+      if_block.m(div0, null);
+      append(div2, t8);
+      append(div2, div1);
+      append(div1, label1);
+      append(div1, t10);
+      append(div1, input0);
+      set_input_value(
+        input0,
+        /*editGlobalUi*/
+        ctx[12].label
+      );
+      append(div24, t11);
+      append(div24, div3);
+      append(div3, label2);
+      append(div3, t13);
+      append(div3, input1);
+      set_input_value(
+        input1,
+        /*editGlobalUi*/
+        ctx[12].desc
+      );
+      append(div24, t14);
+      append(div24, div5);
+      append(div5, label3);
+      append(div5, t16);
+      append(div5, input2);
+      set_input_value(
+        input2,
+        /*editGlobalUi*/
+        ctx[12].icon
+      );
+      append(div5, t17);
+      append(div5, div4);
+      for (let i = 0; i < each_blocks_2.length; i += 1) {
+        if (each_blocks_2[i]) {
+          each_blocks_2[i].m(div4, null);
+        }
+      }
+      append(div24, t18);
+      append(div24, h31);
+      append(div24, t20);
+      append(div24, div14);
+      append(div14, div7);
+      append(div7, label4);
+      append(div7, t22);
+      append(div7, div6);
+      append(div6, input3);
+      set_input_value(
+        input3,
+        /*editGlobalUi*/
+        ctx[12].primary
+      );
+      append(div6, t23);
+      append(div6, input4);
+      set_input_value(
+        input4,
+        /*editGlobalUi*/
+        ctx[12].primary
+      );
+      append(div14, t24);
+      append(div14, div9);
+      append(div9, label5);
+      append(div9, t26);
+      append(div9, div8);
+      append(div8, input5);
+      set_input_value(
+        input5,
+        /*editGlobalUi*/
+        ctx[12].secondary
+      );
+      append(div8, t27);
+      append(div8, input6);
+      set_input_value(
+        input6,
+        /*editGlobalUi*/
+        ctx[12].secondary
+      );
+      append(div14, t28);
+      append(div14, div11);
+      append(div11, label6);
+      append(div11, t30);
+      append(div11, div10);
+      append(div10, input7);
+      set_input_value(
+        input7,
+        /*editGlobalUi*/
+        ctx[12].bg
+      );
+      append(div10, t31);
+      append(div10, input8);
+      set_input_value(
+        input8,
+        /*editGlobalUi*/
+        ctx[12].bg
+      );
+      append(div14, t32);
+      append(div14, div13);
+      append(div13, label7);
+      append(div13, t34);
+      append(div13, div12);
+      append(div12, input9);
+      set_input_value(
+        input9,
+        /*editGlobalUi*/
+        ctx[12].text
+      );
+      append(div12, t35);
+      append(div12, input10);
+      set_input_value(
+        input10,
+        /*editGlobalUi*/
+        ctx[12].text
+      );
+      append(div24, t36);
+      append(div24, div16);
+      append(div16, label8);
+      append(div16, t38);
+      append(div16, div15);
+      append(div15, input11);
+      set_input_value(
+        input11,
+        /*editGlobalUi*/
+        ctx[12].bgGrad
+      );
+      append(div15, t39);
+      append(div15, button);
+      append(div24, t40);
+      append(div24, div20);
+      append(div20, div17);
+      append(div17, label9);
+      append(div17, t42);
+      append(div17, input12);
+      set_input_value(
+        input12,
+        /*editGlobalUi*/
+        ctx[12].panel
+      );
+      append(div20, t43);
+      append(div20, div18);
+      append(div18, label10);
+      append(div18, t45);
+      append(div18, input13);
+      set_input_value(
+        input13,
+        /*editGlobalUi*/
+        ctx[12].radius
+      );
+      append(div20, t46);
+      append(div20, div19);
+      append(div19, label11);
+      append(div19, t48);
+      append(div19, input14);
+      set_input_value(
+        input14,
+        /*editGlobalUi*/
+        ctx[12].borderW
+      );
+      append(div24, t49);
+      append(div24, h32);
+      append(div24, t51);
+      append(div24, div23);
+      append(div23, div21);
+      append(div21, label12);
+      append(div21, t53);
+      append(div21, select0);
+      for (let i = 0; i < each_blocks_1.length; i += 1) {
+        if (each_blocks_1[i]) {
+          each_blocks_1[i].m(select0, null);
+        }
+      }
+      select_option(
+        select0,
+        /*editGlobalUi*/
+        ctx[12].fontHead,
+        true
+      );
+      append(div21, t54);
+      append(div21, input15);
+      set_input_value(
+        input15,
+        /*editGlobalUi*/
+        ctx[12].fontHead
+      );
+      append(div23, t55);
+      append(div23, div22);
+      append(div22, label13);
+      append(div22, t57);
+      append(div22, select1);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(select1, null);
+        }
+      }
+      select_option(
+        select1,
+        /*editGlobalUi*/
+        ctx[12].fontBody,
+        true
+      );
+      append(div22, t58);
+      append(div22, input16);
+      set_input_value(
+        input16,
+        /*editGlobalUi*/
+        ctx[12].fontBody
+      );
+      if (!mounted) {
+        dispose = [
+          listen(
+            input0,
+            "input",
+            /*input0_input_handler_3*/
+            ctx[119]
+          ),
+          listen(
+            input1,
+            "input",
+            /*input1_input_handler_5*/
+            ctx[120]
+          ),
+          listen(
+            input2,
+            "input",
+            /*input2_input_handler_3*/
+            ctx[121]
+          ),
+          listen(
+            input3,
+            "input",
+            /*input3_input_handler_3*/
+            ctx[123]
+          ),
+          listen(
+            input4,
+            "input",
+            /*input4_input_handler_3*/
+            ctx[124]
+          ),
+          listen(
+            input5,
+            "input",
+            /*input5_input_handler_2*/
+            ctx[125]
+          ),
+          listen(
+            input6,
+            "input",
+            /*input6_input_handler_2*/
+            ctx[126]
+          ),
+          listen(
+            input7,
+            "input",
+            /*input7_input_handler_2*/
+            ctx[127]
+          ),
+          listen(
+            input8,
+            "input",
+            /*input8_input_handler_2*/
+            ctx[128]
+          ),
+          listen(
+            input9,
+            "input",
+            /*input9_input_handler_2*/
+            ctx[129]
+          ),
+          listen(
+            input10,
+            "input",
+            /*input10_input_handler_2*/
+            ctx[130]
+          ),
+          listen(
+            input11,
+            "input",
+            /*input11_input_handler_2*/
+            ctx[131]
+          ),
+          listen(
+            button,
+            "click",
+            /*autoGenerateGlobalBgGrad*/
+            ctx[32]
+          ),
+          listen(
+            input12,
+            "input",
+            /*input12_input_handler_2*/
+            ctx[132]
+          ),
+          listen(
+            input13,
+            "input",
+            /*input13_input_handler_2*/
+            ctx[133]
+          ),
+          listen(
+            input14,
+            "input",
+            /*input14_input_handler_1*/
+            ctx[134]
+          ),
+          listen(
+            select0,
+            "change",
+            /*select0_change_handler_3*/
+            ctx[135]
+          ),
+          listen(
+            input15,
+            "input",
+            /*input15_input_handler*/
+            ctx[136]
+          ),
+          listen(
+            select1,
+            "change",
+            /*select1_change_handler_3*/
+            ctx[137]
+          ),
+          listen(
+            input16,
+            "input",
+            /*input16_input_handler*/
+            ctx[138]
+          )
+        ];
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (current_block_type === (current_block_type = select_block_type_5(ctx2)) && if_block) {
+        if_block.p(ctx2, dirty);
+      } else {
+        if_block.d(1);
+        if_block = current_block_type(ctx2);
+        if (if_block) {
+          if_block.c();
+          if_block.m(div0, null);
+        }
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input0.value !== /*editGlobalUi*/
+      ctx2[12].label) {
+        set_input_value(
+          input0,
+          /*editGlobalUi*/
+          ctx2[12].label
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input1.value !== /*editGlobalUi*/
+      ctx2[12].desc) {
+        set_input_value(
+          input1,
+          /*editGlobalUi*/
+          ctx2[12].desc
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input2.value !== /*editGlobalUi*/
+      ctx2[12].icon) {
+        set_input_value(
+          input2,
+          /*editGlobalUi*/
+          ctx2[12].icon
+        );
+      }
+      if (dirty[0] & /*ICON_PRESETS, editGlobalUi*/
+      536875008) {
+        each_value_9 = ensure_array_like(
+          /*ICON_PRESETS*/
+          ctx2[29]
+        );
+        let i;
+        for (i = 0; i < each_value_9.length; i += 1) {
+          const child_ctx = get_each_context_9$5(ctx2, each_value_9, i);
+          if (each_blocks_2[i]) {
+            each_blocks_2[i].p(child_ctx, dirty);
+          } else {
+            each_blocks_2[i] = create_each_block_9$5(child_ctx);
+            each_blocks_2[i].c();
+            each_blocks_2[i].m(div4, null);
+          }
+        }
+        for (; i < each_blocks_2.length; i += 1) {
+          each_blocks_2[i].d(1);
+        }
+        each_blocks_2.length = each_value_9.length;
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        set_input_value(
+          input3,
+          /*editGlobalUi*/
+          ctx2[12].primary
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input4.value !== /*editGlobalUi*/
+      ctx2[12].primary) {
+        set_input_value(
+          input4,
+          /*editGlobalUi*/
+          ctx2[12].primary
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        set_input_value(
+          input5,
+          /*editGlobalUi*/
+          ctx2[12].secondary
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input6.value !== /*editGlobalUi*/
+      ctx2[12].secondary) {
+        set_input_value(
+          input6,
+          /*editGlobalUi*/
+          ctx2[12].secondary
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        set_input_value(
+          input7,
+          /*editGlobalUi*/
+          ctx2[12].bg
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input8.value !== /*editGlobalUi*/
+      ctx2[12].bg) {
+        set_input_value(
+          input8,
+          /*editGlobalUi*/
+          ctx2[12].bg
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        set_input_value(
+          input9,
+          /*editGlobalUi*/
+          ctx2[12].text
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input10.value !== /*editGlobalUi*/
+      ctx2[12].text) {
+        set_input_value(
+          input10,
+          /*editGlobalUi*/
+          ctx2[12].text
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input11.value !== /*editGlobalUi*/
+      ctx2[12].bgGrad) {
+        set_input_value(
+          input11,
+          /*editGlobalUi*/
+          ctx2[12].bgGrad
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input12.value !== /*editGlobalUi*/
+      ctx2[12].panel) {
+        set_input_value(
+          input12,
+          /*editGlobalUi*/
+          ctx2[12].panel
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input13.value !== /*editGlobalUi*/
+      ctx2[12].radius) {
+        set_input_value(
+          input13,
+          /*editGlobalUi*/
+          ctx2[12].radius
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input14.value !== /*editGlobalUi*/
+      ctx2[12].borderW) {
+        set_input_value(
+          input14,
+          /*editGlobalUi*/
+          ctx2[12].borderW
+        );
+      }
+      if (dirty[0] & /*FONT_PRESETS*/
+      1073741824) {
+        each_value_8 = ensure_array_like(
+          /*FONT_PRESETS*/
+          ctx2[30]
+        );
+        let i;
+        for (i = 0; i < each_value_8.length; i += 1) {
+          const child_ctx = get_each_context_8$5(ctx2, each_value_8, i);
+          if (each_blocks_1[i]) {
+            each_blocks_1[i].p(child_ctx, dirty);
+          } else {
+            each_blocks_1[i] = create_each_block_8$5(child_ctx);
+            each_blocks_1[i].c();
+            each_blocks_1[i].m(select0, null);
+          }
+        }
+        for (; i < each_blocks_1.length; i += 1) {
+          each_blocks_1[i].d(1);
+        }
+        each_blocks_1.length = each_value_8.length;
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        select_option(
+          select0,
+          /*editGlobalUi*/
+          ctx2[12].fontHead
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input15.value !== /*editGlobalUi*/
+      ctx2[12].fontHead) {
+        set_input_value(
+          input15,
+          /*editGlobalUi*/
+          ctx2[12].fontHead
+        );
+      }
+      if (dirty[0] & /*FONT_PRESETS*/
+      1073741824) {
+        each_value_7 = ensure_array_like(
+          /*FONT_PRESETS*/
+          ctx2[30]
+        );
+        let i;
+        for (i = 0; i < each_value_7.length; i += 1) {
+          const child_ctx = get_each_context_7$5(ctx2, each_value_7, i);
+          if (each_blocks[i]) {
+            each_blocks[i].p(child_ctx, dirty);
+          } else {
+            each_blocks[i] = create_each_block_7$5(child_ctx);
+            each_blocks[i].c();
+            each_blocks[i].m(select1, null);
+          }
+        }
+        for (; i < each_blocks.length; i += 1) {
+          each_blocks[i].d(1);
+        }
+        each_blocks.length = each_value_7.length;
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        select_option(
+          select1,
+          /*editGlobalUi*/
+          ctx2[12].fontBody
+        );
+      }
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && input16.value !== /*editGlobalUi*/
+      ctx2[12].fontBody) {
+        set_input_value(
+          input16,
+          /*editGlobalUi*/
+          ctx2[12].fontBody
+        );
+      }
+    },
+    i(local) {
+      if (local) {
+        if (!div24_intro) {
+          add_render_callback(() => {
+            div24_intro = create_in_transition(div24, fade, { duration: 120 });
+            div24_intro.start();
+          });
+        }
+      }
+    },
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(div24);
+      }
+      if_block.d();
+      destroy_each(each_blocks_2, detaching);
+      destroy_each(each_blocks_1, detaching);
+      destroy_each(each_blocks, detaching);
+      mounted = false;
+      run_all(dispose);
+    }
+  };
+}
+function create_else_block_6(ctx) {
+  let input;
+  return {
+    c() {
+      input = element("input");
+      attr(input, "type", "text");
+      input.value = /*selectedKey*/
+      ctx[7];
+      input.disabled = true;
+      attr(input, "class", "svelte-jbzwzi");
+    },
+    m(target, anchor) {
+      insert(target, input, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*selectedKey*/
+      128 && input.value !== /*selectedKey*/
+      ctx2[7]) {
+        input.value = /*selectedKey*/
+        ctx2[7];
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(input);
+      }
+    }
+  };
+}
+function create_if_block_28$3(ctx) {
+  let input;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      input = element("input");
+      attr(input, "type", "text");
+      attr(input, "placeholder", "ex: eclipse_arcano");
+      attr(input, "class", "svelte-jbzwzi");
+    },
+    m(target, anchor) {
+      insert(target, input, anchor);
+      set_input_value(
+        input,
+        /*newKeyInput*/
+        ctx[9]
+      );
+      if (!mounted) {
+        dispose = listen(
+          input,
+          "input",
+          /*input_input_handler_2*/
+          ctx[118]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*newKeyInput*/
+      512 && input.value !== /*newKeyInput*/
+      ctx2[9]) {
+        set_input_value(
+          input,
+          /*newKeyInput*/
+          ctx2[9]
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(input);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_each_block_9$5(ctx) {
+  let button;
+  let i;
+  let t_1;
+  let mounted;
+  let dispose;
+  function click_handler_10() {
+    return (
+      /*click_handler_10*/
+      ctx[122](
+        /*ic*/
+        ctx[165]
+      )
+    );
+  }
+  return {
+    c() {
+      button = element("button");
+      i = element("i");
+      t_1 = space();
+      attr(i, "class", "fas " + /*ic*/
+      ctx[165] + " svelte-jbzwzi");
+      attr(button, "type", "button");
+      attr(button, "class", "icon-pick-btn svelte-jbzwzi");
+      attr(
+        button,
+        "title",
+        /*ic*/
+        ctx[165]
+      );
+      toggle_class(
+        button,
+        "active",
+        /*editGlobalUi*/
+        ctx[12].icon === /*ic*/
+        ctx[165]
+      );
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      append(button, i);
+      append(button, t_1);
+      if (!mounted) {
+        dispose = listen(button, "click", click_handler_10);
+        mounted = true;
+      }
+    },
+    p(new_ctx, dirty) {
+      ctx = new_ctx;
+      if (dirty[0] & /*editGlobalUi, ICON_PRESETS*/
+      536875008) {
+        toggle_class(
+          button,
+          "active",
+          /*editGlobalUi*/
+          ctx[12].icon === /*ic*/
+          ctx[165]
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(button);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_each_block_8$5(ctx) {
+  let option;
+  let t_1_value = (
+    /*fp*/
+    ctx[180].label + ""
+  );
+  let t_1;
+  return {
+    c() {
+      option = element("option");
+      t_1 = text(t_1_value);
+      option.__value = /*fp*/
+      ctx[180].val;
+      set_input_value(option, option.__value);
+    },
+    m(target, anchor) {
+      insert(target, option, anchor);
+      append(option, t_1);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(option);
+      }
+    }
+  };
+}
+function create_each_block_7$5(ctx) {
+  let option;
+  let t_1_value = (
+    /*fp*/
+    ctx[180].label + ""
+  );
+  let t_1;
+  return {
+    c() {
+      option = element("option");
+      t_1 = text(t_1_value);
+      option.__value = /*fp*/
+      ctx[180].val;
+      set_input_value(option, option.__value);
+    },
+    m(target, anchor) {
+      insert(target, option, anchor);
+      append(option, t_1);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(option);
+      }
+    }
+  };
+}
+function create_if_block_25$3(ctx) {
   let div25;
   let div1;
   let div0;
@@ -121581,7 +123599,7 @@ function create_if_block_21$3(ctx) {
       div25 = element("div");
       div1 = element("div");
       div0 = element("div");
-      div0.innerHTML = `<strong class="svelte-hpf20o"><i class="fas fa-Sliders-h"></i> CONSTRUTOR MODULAR DE CARD DE TALENTO</strong> <p class="svelte-hpf20o">Configure cores, texturas, formato do ícone e animações dos dados Normal, Hard e Wiggle e clique em Gerar/Aplicar CSS.</p>`;
+      div0.innerHTML = `<strong class="svelte-jbzwzi"><i class="fas fa-Sliders-h"></i> CONSTRUTOR MODULAR DE CARD DE TALENTO</strong> <p class="svelte-jbzwzi">Configure cores, texturas, formato do ícone e animações dos dados Normal, Hard e Wiggle e clique em Gerar/Aplicar CSS.</p>`;
       t3 = space();
       button = element("button");
       button.innerHTML = `<i class="fas fa-sync-alt"></i> APLICAR MÓDULOS AO CARD`;
@@ -121770,9 +123788,9 @@ function create_if_block_21$3(ctx) {
       option38 = element("option");
       option38.textContent = "Estático";
       attr(button, "type", "button");
-      attr(button, "class", "apply-mod-btn svelte-hpf20o");
-      attr(div1, "class", "modular-toggle-banner svelte-hpf20o");
-      attr(label0, "class", "svelte-hpf20o");
+      attr(button, "class", "apply-mod-btn svelte-jbzwzi");
+      attr(div1, "class", "modular-toggle-banner svelte-jbzwzi");
+      attr(label0, "class", "svelte-jbzwzi");
       option0.__value = "solid";
       set_input_value(option0, option0.__value);
       option1.__value = "linear-v";
@@ -121785,16 +123803,16 @@ function create_if_block_21$3(ctx) {
       set_input_value(option4, option4.__value);
       option5.__value = "amp-mesh";
       set_input_value(option5, option5.__value);
-      attr(select0, "class", "svelte-hpf20o");
+      attr(select0, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.bgStyle === void 0
+        ctx[11].modularConfig.bgStyle === void 0
       ) add_render_callback(() => (
         /*select0_change_handler_2*/
-        ctx[91].call(select0)
+        ctx[96].call(select0)
       ));
-      attr(div2, "class", "field svelte-hpf20o");
-      attr(label1, "class", "svelte-hpf20o");
+      attr(div2, "class", "field svelte-jbzwzi");
+      attr(label1, "class", "svelte-jbzwzi");
       option6.__value = "holo-shine";
       set_input_value(option6, option6.__value);
       option7.__value = "border-pulse";
@@ -121807,46 +123825,46 @@ function create_if_block_21$3(ctx) {
       set_input_value(option10, option10.__value);
       option11.__value = "none";
       set_input_value(option11, option11.__value);
-      attr(select1, "class", "svelte-hpf20o");
+      attr(select1, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.cardAnimation === void 0
+        ctx[11].modularConfig.cardAnimation === void 0
       ) add_render_callback(() => (
         /*select1_change_handler_2*/
-        ctx[92].call(select1)
+        ctx[97].call(select1)
       ));
-      attr(div3, "class", "field svelte-hpf20o");
-      attr(div4, "class", "grid-2 svelte-hpf20o");
-      attr(label2, "class", "svelte-hpf20o");
+      attr(div3, "class", "field svelte-jbzwzi");
+      attr(div4, "class", "grid-2 svelte-jbzwzi");
+      attr(label2, "class", "svelte-jbzwzi");
       attr(input0, "type", "color");
-      attr(input0, "class", "svelte-hpf20o");
+      attr(input0, "class", "svelte-jbzwzi");
       attr(input1, "type", "text");
-      attr(input1, "class", "svelte-hpf20o");
-      attr(div5, "class", "color-input-row svelte-hpf20o");
-      attr(div6, "class", "color-field svelte-hpf20o");
-      attr(label3, "class", "svelte-hpf20o");
+      attr(input1, "class", "svelte-jbzwzi");
+      attr(div5, "class", "color-input-row svelte-jbzwzi");
+      attr(div6, "class", "color-field svelte-jbzwzi");
+      attr(label3, "class", "svelte-jbzwzi");
       attr(input2, "type", "color");
-      attr(input2, "class", "svelte-hpf20o");
+      attr(input2, "class", "svelte-jbzwzi");
       attr(input3, "type", "text");
-      attr(input3, "class", "svelte-hpf20o");
-      attr(div7, "class", "color-input-row svelte-hpf20o");
-      attr(div8, "class", "color-field svelte-hpf20o");
-      attr(label4, "class", "svelte-hpf20o");
+      attr(input3, "class", "svelte-jbzwzi");
+      attr(div7, "class", "color-input-row svelte-jbzwzi");
+      attr(div8, "class", "color-field svelte-jbzwzi");
+      attr(label4, "class", "svelte-jbzwzi");
       attr(input4, "type", "color");
-      attr(input4, "class", "svelte-hpf20o");
+      attr(input4, "class", "svelte-jbzwzi");
       attr(input5, "type", "text");
-      attr(input5, "class", "svelte-hpf20o");
-      attr(div9, "class", "color-input-row svelte-hpf20o");
-      attr(div10, "class", "color-field svelte-hpf20o");
-      attr(label5, "class", "svelte-hpf20o");
+      attr(input5, "class", "svelte-jbzwzi");
+      attr(div9, "class", "color-input-row svelte-jbzwzi");
+      attr(div10, "class", "color-field svelte-jbzwzi");
+      attr(label5, "class", "svelte-jbzwzi");
       attr(input6, "type", "color");
-      attr(input6, "class", "svelte-hpf20o");
+      attr(input6, "class", "svelte-jbzwzi");
       attr(input7, "type", "text");
-      attr(input7, "class", "svelte-hpf20o");
-      attr(div11, "class", "color-input-row svelte-hpf20o");
-      attr(div12, "class", "color-field svelte-hpf20o");
-      attr(div13, "class", "color-grid svelte-hpf20o");
-      attr(label6, "class", "svelte-hpf20o");
+      attr(input7, "class", "svelte-jbzwzi");
+      attr(div11, "class", "color-input-row svelte-jbzwzi");
+      attr(div12, "class", "color-field svelte-jbzwzi");
+      attr(div13, "class", "color-grid svelte-jbzwzi");
+      attr(label6, "class", "svelte-jbzwzi");
       option12.__value = "solid";
       set_input_value(option12, option12.__value);
       option13.__value = "double";
@@ -121855,16 +123873,16 @@ function create_if_block_21$3(ctx) {
       set_input_value(option14, option14.__value);
       option15.__value = "left-accent";
       set_input_value(option15, option15.__value);
-      attr(select2, "class", "svelte-hpf20o");
+      attr(select2, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.borderStyle === void 0
+        ctx[11].modularConfig.borderStyle === void 0
       ) add_render_callback(() => (
         /*select2_change_handler_1*/
-        ctx[101].call(select2)
+        ctx[106].call(select2)
       ));
-      attr(div14, "class", "field svelte-hpf20o");
-      attr(label7, "class", "svelte-hpf20o");
+      attr(div14, "class", "field svelte-jbzwzi");
+      attr(label7, "class", "svelte-jbzwzi");
       option16.__value = "0px";
       set_input_value(option16, option16.__value);
       option17.__value = "6px";
@@ -121875,16 +123893,16 @@ function create_if_block_21$3(ctx) {
       set_input_value(option19, option19.__value);
       option20.__value = "40px 4px 40px 4px";
       set_input_value(option20, option20.__value);
-      attr(select3, "class", "svelte-hpf20o");
+      attr(select3, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.cardRadius === void 0
+        ctx[11].modularConfig.cardRadius === void 0
       ) add_render_callback(() => (
         /*select3_change_handler_1*/
-        ctx[102].call(select3)
+        ctx[107].call(select3)
       ));
-      attr(div15, "class", "field svelte-hpf20o");
-      attr(label8, "class", "svelte-hpf20o");
+      attr(div15, "class", "field svelte-jbzwzi");
+      attr(label8, "class", "svelte-jbzwzi");
       option21.__value = "rounded";
       set_input_value(option21, option21.__value);
       option22.__value = "circle";
@@ -121895,24 +123913,24 @@ function create_if_block_21$3(ctx) {
       set_input_value(option24, option24.__value);
       option25.__value = "flame-shield";
       set_input_value(option25, option25.__value);
-      attr(select4, "class", "svelte-hpf20o");
+      attr(select4, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.iconBoxShape === void 0
+        ctx[11].modularConfig.iconBoxShape === void 0
       ) add_render_callback(() => (
         /*select4_change_handler_1*/
-        ctx[103].call(select4)
+        ctx[108].call(select4)
       ));
-      attr(div16, "class", "field svelte-hpf20o");
-      attr(div17, "class", "grid-3 svelte-hpf20o");
+      attr(div16, "class", "field svelte-jbzwzi");
+      attr(div17, "class", "grid-3 svelte-jbzwzi");
       set_style(div17, "margin-top", "8px");
-      attr(h3, "class", "svelte-hpf20o");
-      attr(label9, "class", "svelte-hpf20o");
+      attr(h3, "class", "svelte-jbzwzi");
+      attr(label9, "class", "svelte-jbzwzi");
       attr(input8, "type", "color");
-      attr(input8, "class", "svelte-hpf20o");
+      attr(input8, "class", "svelte-jbzwzi");
       attr(input9, "type", "text");
-      attr(input9, "class", "svelte-hpf20o");
-      attr(div18, "class", "color-input-row svelte-hpf20o");
+      attr(input9, "class", "svelte-jbzwzi");
+      attr(div18, "class", "color-input-row svelte-jbzwzi");
       option26.__value = "none";
       set_input_value(option26, option26.__value);
       option27.__value = "float";
@@ -121921,21 +123939,21 @@ function create_if_block_21$3(ctx) {
       set_input_value(option28, option28.__value);
       option29.__value = "reactor-pulse";
       set_input_value(option29, option29.__value);
-      attr(select5, "class", "svelte-hpf20o");
+      attr(select5, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.dieNormalAnim === void 0
+        ctx[11].modularConfig.dieNormalAnim === void 0
       ) add_render_callback(() => (
         /*select5_change_handler_1*/
-        ctx[106].call(select5)
+        ctx[111].call(select5)
       ));
-      attr(div19, "class", "die-cfg-box svelte-hpf20o");
-      attr(label10, "class", "svelte-hpf20o");
+      attr(div19, "class", "die-cfg-box svelte-jbzwzi");
+      attr(label10, "class", "svelte-jbzwzi");
       attr(input10, "type", "color");
-      attr(input10, "class", "svelte-hpf20o");
+      attr(input10, "class", "svelte-jbzwzi");
       attr(input11, "type", "text");
-      attr(input11, "class", "svelte-hpf20o");
-      attr(div20, "class", "color-input-row svelte-hpf20o");
+      attr(input11, "class", "svelte-jbzwzi");
+      attr(div20, "class", "color-input-row svelte-jbzwzi");
       option30.__value = "none";
       set_input_value(option30, option30.__value);
       option31.__value = "reactor-pulse";
@@ -121944,21 +123962,21 @@ function create_if_block_21$3(ctx) {
       set_input_value(option32, option32.__value);
       option33.__value = "float";
       set_input_value(option33, option33.__value);
-      attr(select6, "class", "svelte-hpf20o");
+      attr(select6, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.dieHardAnim === void 0
+        ctx[11].modularConfig.dieHardAnim === void 0
       ) add_render_callback(() => (
         /*select6_change_handler_1*/
-        ctx[109].call(select6)
+        ctx[114].call(select6)
       ));
-      attr(div21, "class", "die-cfg-box svelte-hpf20o");
-      attr(label11, "class", "svelte-hpf20o");
+      attr(div21, "class", "die-cfg-box svelte-jbzwzi");
+      attr(label11, "class", "svelte-jbzwzi");
       attr(input12, "type", "color");
-      attr(input12, "class", "svelte-hpf20o");
+      attr(input12, "class", "svelte-jbzwzi");
       attr(input13, "type", "text");
-      attr(input13, "class", "svelte-hpf20o");
-      attr(div22, "class", "color-input-row svelte-hpf20o");
+      attr(input13, "class", "svelte-jbzwzi");
+      attr(div22, "class", "color-input-row svelte-jbzwzi");
       option34.__value = "reactor-pulse";
       set_input_value(option34, option34.__value);
       option35.__value = "heartbeat";
@@ -121969,17 +123987,17 @@ function create_if_block_21$3(ctx) {
       set_input_value(option37, option37.__value);
       option38.__value = "none";
       set_input_value(option38, option38.__value);
-      attr(select7, "class", "svelte-hpf20o");
+      attr(select7, "class", "svelte-jbzwzi");
       if (
         /*editTalent*/
-        ctx[10].modularConfig.dieWiggleAnim === void 0
+        ctx[11].modularConfig.dieWiggleAnim === void 0
       ) add_render_callback(() => (
         /*select7_change_handler*/
-        ctx[112].call(select7)
+        ctx[117].call(select7)
       ));
-      attr(div23, "class", "die-cfg-box svelte-hpf20o");
-      attr(div24, "class", "grid-3 svelte-hpf20o");
-      attr(div25, "class", "form-section svelte-hpf20o");
+      attr(div23, "class", "die-cfg-box svelte-jbzwzi");
+      attr(div24, "class", "grid-3 svelte-jbzwzi");
+      attr(div25, "class", "form-section svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div25, anchor);
@@ -122002,7 +124020,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select0,
         /*editTalent*/
-        ctx[10].modularConfig.bgStyle,
+        ctx[11].modularConfig.bgStyle,
         true
       );
       append(div4, t14);
@@ -122019,7 +124037,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select1,
         /*editTalent*/
-        ctx[10].modularConfig.cardAnimation,
+        ctx[11].modularConfig.cardAnimation,
         true
       );
       append(div25, t23);
@@ -122032,14 +124050,14 @@ function create_if_block_21$3(ctx) {
       set_input_value(
         input0,
         /*editTalent*/
-        ctx[10].modularConfig.bgColor1
+        ctx[11].modularConfig.bgColor1
       );
       append(div5, t26);
       append(div5, input1);
       set_input_value(
         input1,
         /*editTalent*/
-        ctx[10].modularConfig.bgColor1
+        ctx[11].modularConfig.bgColor1
       );
       append(div13, t27);
       append(div13, div8);
@@ -122050,14 +124068,14 @@ function create_if_block_21$3(ctx) {
       set_input_value(
         input2,
         /*editTalent*/
-        ctx[10].modularConfig.bgColor2
+        ctx[11].modularConfig.bgColor2
       );
       append(div7, t30);
       append(div7, input3);
       set_input_value(
         input3,
         /*editTalent*/
-        ctx[10].modularConfig.bgColor2
+        ctx[11].modularConfig.bgColor2
       );
       append(div13, t31);
       append(div13, div10);
@@ -122068,14 +124086,14 @@ function create_if_block_21$3(ctx) {
       set_input_value(
         input4,
         /*editTalent*/
-        ctx[10].modularConfig.borderColor
+        ctx[11].modularConfig.borderColor
       );
       append(div9, t34);
       append(div9, input5);
       set_input_value(
         input5,
         /*editTalent*/
-        ctx[10].modularConfig.borderColor
+        ctx[11].modularConfig.borderColor
       );
       append(div13, t35);
       append(div13, div12);
@@ -122086,14 +124104,14 @@ function create_if_block_21$3(ctx) {
       set_input_value(
         input6,
         /*editTalent*/
-        ctx[10].modularConfig.accentColor
+        ctx[11].modularConfig.accentColor
       );
       append(div11, t38);
       append(div11, input7);
       set_input_value(
         input7,
         /*editTalent*/
-        ctx[10].modularConfig.accentColor
+        ctx[11].modularConfig.accentColor
       );
       append(div25, t39);
       append(div25, div17);
@@ -122108,7 +124126,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select2,
         /*editTalent*/
-        ctx[10].modularConfig.borderStyle,
+        ctx[11].modularConfig.borderStyle,
         true
       );
       append(div17, t46);
@@ -122124,7 +124142,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select3,
         /*editTalent*/
-        ctx[10].modularConfig.cardRadius,
+        ctx[11].modularConfig.cardRadius,
         true
       );
       append(div17, t54);
@@ -122140,7 +124158,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select4,
         /*editTalent*/
-        ctx[10].modularConfig.iconBoxShape,
+        ctx[11].modularConfig.iconBoxShape,
         true
       );
       append(div25, t62);
@@ -122155,14 +124173,14 @@ function create_if_block_21$3(ctx) {
       set_input_value(
         input8,
         /*editTalent*/
-        ctx[10].modularConfig.dieNormalColor
+        ctx[11].modularConfig.dieNormalColor
       );
       append(div18, t67);
       append(div18, input9);
       set_input_value(
         input9,
         /*editTalent*/
-        ctx[10].modularConfig.dieNormalColor
+        ctx[11].modularConfig.dieNormalColor
       );
       append(div19, t68);
       append(div19, select5);
@@ -122173,7 +124191,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select5,
         /*editTalent*/
-        ctx[10].modularConfig.dieNormalAnim,
+        ctx[11].modularConfig.dieNormalAnim,
         true
       );
       append(div24, t73);
@@ -122185,14 +124203,14 @@ function create_if_block_21$3(ctx) {
       set_input_value(
         input10,
         /*editTalent*/
-        ctx[10].modularConfig.dieHardColor
+        ctx[11].modularConfig.dieHardColor
       );
       append(div20, t76);
       append(div20, input11);
       set_input_value(
         input11,
         /*editTalent*/
-        ctx[10].modularConfig.dieHardColor
+        ctx[11].modularConfig.dieHardColor
       );
       append(div21, t77);
       append(div21, select6);
@@ -122203,7 +124221,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select6,
         /*editTalent*/
-        ctx[10].modularConfig.dieHardAnim,
+        ctx[11].modularConfig.dieHardAnim,
         true
       );
       append(div24, t82);
@@ -122215,14 +124233,14 @@ function create_if_block_21$3(ctx) {
       set_input_value(
         input12,
         /*editTalent*/
-        ctx[10].modularConfig.dieWiggleColor
+        ctx[11].modularConfig.dieWiggleColor
       );
       append(div22, t85);
       append(div22, input13);
       set_input_value(
         input13,
         /*editTalent*/
-        ctx[10].modularConfig.dieWiggleColor
+        ctx[11].modularConfig.dieWiggleColor
       );
       append(div23, t86);
       append(div23, select7);
@@ -122234,7 +124252,7 @@ function create_if_block_21$3(ctx) {
       select_option(
         select7,
         /*editTalent*/
-        ctx[10].modularConfig.dieWiggleAnim,
+        ctx[11].modularConfig.dieWiggleAnim,
         true
       );
       if (!mounted) {
@@ -122243,271 +124261,271 @@ function create_if_block_21$3(ctx) {
             button,
             "click",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler_2*/
-            ctx[91]
+            ctx[96]
           ),
           listen(
             select0,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler_2*/
-            ctx[92]
+            ctx[97]
           ),
           listen(
             select1,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input0,
             "input",
             /*input0_input_handler_2*/
-            ctx[93]
+            ctx[98]
           ),
           listen(
             input0,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_4*/
-            ctx[94]
+            ctx[99]
           ),
           listen(
             input1,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler_2*/
-            ctx[95]
+            ctx[100]
           ),
           listen(
             input2,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler_2*/
-            ctx[96]
+            ctx[101]
           ),
           listen(
             input3,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler_2*/
-            ctx[97]
+            ctx[102]
           ),
           listen(
             input4,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input5,
             "input",
             /*input5_input_handler_1*/
-            ctx[98]
+            ctx[103]
           ),
           listen(
             input5,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input6,
             "input",
             /*input6_input_handler_1*/
-            ctx[99]
+            ctx[104]
           ),
           listen(
             input6,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input7,
             "input",
             /*input7_input_handler_1*/
-            ctx[100]
+            ctx[105]
           ),
           listen(
             input7,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler_1*/
-            ctx[101]
+            ctx[106]
           ),
           listen(
             select2,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select3,
             "change",
             /*select3_change_handler_1*/
-            ctx[102]
+            ctx[107]
           ),
           listen(
             select3,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select4,
             "change",
             /*select4_change_handler_1*/
-            ctx[103]
+            ctx[108]
           ),
           listen(
             select4,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input8,
             "input",
             /*input8_input_handler_1*/
-            ctx[104]
+            ctx[109]
           ),
           listen(
             input8,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input9,
             "input",
             /*input9_input_handler_1*/
-            ctx[105]
+            ctx[110]
           ),
           listen(
             input9,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select5,
             "change",
             /*select5_change_handler_1*/
-            ctx[106]
+            ctx[111]
           ),
           listen(
             select5,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input10,
             "input",
             /*input10_input_handler_1*/
-            ctx[107]
+            ctx[112]
           ),
           listen(
             input10,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input11,
             "input",
             /*input11_input_handler_1*/
-            ctx[108]
+            ctx[113]
           ),
           listen(
             input11,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select6,
             "change",
             /*select6_change_handler_1*/
-            ctx[109]
+            ctx[114]
           ),
           listen(
             select6,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input12,
             "input",
             /*input12_input_handler_1*/
-            ctx[110]
+            ctx[115]
           ),
           listen(
             input12,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             input13,
             "input",
             /*input13_input_handler_1*/
-            ctx[111]
+            ctx[116]
           ),
           listen(
             input13,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             select7,
             "change",
             /*select7_change_handler*/
-            ctx[112]
+            ctx[117]
           ),
           listen(
             select7,
             "change",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           )
         ];
         mounted = true;
@@ -122515,186 +124533,186 @@ function create_if_block_21$3(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select0,
           /*editTalent*/
-          ctx2[10].modularConfig.bgStyle
+          ctx2[11].modularConfig.bgStyle
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select1,
           /*editTalent*/
-          ctx2[10].modularConfig.cardAnimation
+          ctx2[11].modularConfig.cardAnimation
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input0,
           /*editTalent*/
-          ctx2[10].modularConfig.bgColor1
+          ctx2[11].modularConfig.bgColor1
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input1.value !== /*editTalent*/
-      ctx2[10].modularConfig.bgColor1) {
+      2048 && input1.value !== /*editTalent*/
+      ctx2[11].modularConfig.bgColor1) {
         set_input_value(
           input1,
           /*editTalent*/
-          ctx2[10].modularConfig.bgColor1
+          ctx2[11].modularConfig.bgColor1
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input2,
           /*editTalent*/
-          ctx2[10].modularConfig.bgColor2
+          ctx2[11].modularConfig.bgColor2
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input3.value !== /*editTalent*/
-      ctx2[10].modularConfig.bgColor2) {
+      2048 && input3.value !== /*editTalent*/
+      ctx2[11].modularConfig.bgColor2) {
         set_input_value(
           input3,
           /*editTalent*/
-          ctx2[10].modularConfig.bgColor2
+          ctx2[11].modularConfig.bgColor2
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input4,
           /*editTalent*/
-          ctx2[10].modularConfig.borderColor
+          ctx2[11].modularConfig.borderColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input5.value !== /*editTalent*/
-      ctx2[10].modularConfig.borderColor) {
+      2048 && input5.value !== /*editTalent*/
+      ctx2[11].modularConfig.borderColor) {
         set_input_value(
           input5,
           /*editTalent*/
-          ctx2[10].modularConfig.borderColor
+          ctx2[11].modularConfig.borderColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input6,
           /*editTalent*/
-          ctx2[10].modularConfig.accentColor
+          ctx2[11].modularConfig.accentColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input7.value !== /*editTalent*/
-      ctx2[10].modularConfig.accentColor) {
+      2048 && input7.value !== /*editTalent*/
+      ctx2[11].modularConfig.accentColor) {
         set_input_value(
           input7,
           /*editTalent*/
-          ctx2[10].modularConfig.accentColor
+          ctx2[11].modularConfig.accentColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select2,
           /*editTalent*/
-          ctx2[10].modularConfig.borderStyle
+          ctx2[11].modularConfig.borderStyle
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select3,
           /*editTalent*/
-          ctx2[10].modularConfig.cardRadius
+          ctx2[11].modularConfig.cardRadius
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select4,
           /*editTalent*/
-          ctx2[10].modularConfig.iconBoxShape
+          ctx2[11].modularConfig.iconBoxShape
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input8,
           /*editTalent*/
-          ctx2[10].modularConfig.dieNormalColor
+          ctx2[11].modularConfig.dieNormalColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input9.value !== /*editTalent*/
-      ctx2[10].modularConfig.dieNormalColor) {
+      2048 && input9.value !== /*editTalent*/
+      ctx2[11].modularConfig.dieNormalColor) {
         set_input_value(
           input9,
           /*editTalent*/
-          ctx2[10].modularConfig.dieNormalColor
+          ctx2[11].modularConfig.dieNormalColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select5,
           /*editTalent*/
-          ctx2[10].modularConfig.dieNormalAnim
+          ctx2[11].modularConfig.dieNormalAnim
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input10,
           /*editTalent*/
-          ctx2[10].modularConfig.dieHardColor
+          ctx2[11].modularConfig.dieHardColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input11.value !== /*editTalent*/
-      ctx2[10].modularConfig.dieHardColor) {
+      2048 && input11.value !== /*editTalent*/
+      ctx2[11].modularConfig.dieHardColor) {
         set_input_value(
           input11,
           /*editTalent*/
-          ctx2[10].modularConfig.dieHardColor
+          ctx2[11].modularConfig.dieHardColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select6,
           /*editTalent*/
-          ctx2[10].modularConfig.dieHardAnim
+          ctx2[11].modularConfig.dieHardAnim
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input12,
           /*editTalent*/
-          ctx2[10].modularConfig.dieWiggleColor
+          ctx2[11].modularConfig.dieWiggleColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input13.value !== /*editTalent*/
-      ctx2[10].modularConfig.dieWiggleColor) {
+      2048 && input13.value !== /*editTalent*/
+      ctx2[11].modularConfig.dieWiggleColor) {
         set_input_value(
           input13,
           /*editTalent*/
-          ctx2[10].modularConfig.dieWiggleColor
+          ctx2[11].modularConfig.dieWiggleColor
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         select_option(
           select7,
           /*editTalent*/
-          ctx2[10].modularConfig.dieWiggleAnim
+          ctx2[11].modularConfig.dieWiggleAnim
         );
       }
     },
@@ -122718,7 +124736,7 @@ function create_if_block_21$3(ctx) {
     }
   };
 }
-function create_if_block_19$3(ctx) {
+function create_if_block_23$3(ctx) {
   let div9;
   let h3;
   let t1;
@@ -122758,15 +124776,15 @@ function create_if_block_19$3(ctx) {
   function select_block_type_4(ctx2, dirty) {
     if (
       /*isCreatingNew*/
-      ctx2[7]
-    ) return create_if_block_20$3;
-    return create_else_block_6;
+      ctx2[8]
+    ) return create_if_block_24$3;
+    return create_else_block_5$1;
   }
   let current_block_type = select_block_type_4(ctx);
   let if_block = current_block_type(ctx);
   let each_value_6 = ensure_array_like(
     /*ICON_PRESETS*/
-    ctx[26]
+    ctx[29]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_6.length; i += 1) {
@@ -122817,36 +124835,36 @@ function create_if_block_19$3(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(h3, "class", "svelte-hpf20o");
-      attr(label0, "class", "svelte-hpf20o");
-      attr(div0, "class", "field svelte-hpf20o");
-      attr(label1, "class", "svelte-hpf20o");
+      attr(h3, "class", "svelte-jbzwzi");
+      attr(label0, "class", "svelte-jbzwzi");
+      attr(div0, "class", "field svelte-jbzwzi");
+      attr(label1, "class", "svelte-jbzwzi");
       attr(input0, "type", "text");
       attr(input0, "placeholder", "ex: DEUS DO TROVÃO");
-      attr(input0, "class", "svelte-hpf20o");
-      attr(div1, "class", "field svelte-hpf20o");
-      attr(div2, "class", "grid-2 svelte-hpf20o");
-      attr(label2, "class", "svelte-hpf20o");
+      attr(input0, "class", "svelte-jbzwzi");
+      attr(div1, "class", "field svelte-jbzwzi");
+      attr(div2, "class", "grid-2 svelte-jbzwzi");
+      attr(label2, "class", "svelte-jbzwzi");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "ex: Relâmpagos percorrem os dados deste poder.");
-      attr(input1, "class", "svelte-hpf20o");
-      attr(div3, "class", "field svelte-hpf20o");
-      attr(label3, "class", "svelte-hpf20o");
+      attr(input1, "class", "svelte-jbzwzi");
+      attr(div3, "class", "field svelte-jbzwzi");
+      attr(label3, "class", "svelte-jbzwzi");
       attr(input2, "type", "color");
-      attr(input2, "class", "svelte-hpf20o");
+      attr(input2, "class", "svelte-jbzwzi");
       attr(input3, "type", "text");
-      attr(input3, "class", "svelte-hpf20o");
-      attr(div4, "class", "color-input-row svelte-hpf20o");
-      attr(div5, "class", "color-field svelte-hpf20o");
-      attr(div6, "class", "grid-2 svelte-hpf20o");
-      attr(label4, "class", "svelte-hpf20o");
+      attr(input3, "class", "svelte-jbzwzi");
+      attr(div4, "class", "color-input-row svelte-jbzwzi");
+      attr(div5, "class", "color-field svelte-jbzwzi");
+      attr(div6, "class", "grid-2 svelte-jbzwzi");
+      attr(label4, "class", "svelte-jbzwzi");
       attr(input4, "type", "text");
       attr(input4, "placeholder", "fa-bolt");
       set_style(input4, "margin-bottom", "6px");
-      attr(input4, "class", "svelte-hpf20o");
-      attr(div7, "class", "icon-picker-grid svelte-hpf20o");
-      attr(div8, "class", "field svelte-hpf20o");
-      attr(div9, "class", "form-section svelte-hpf20o");
+      attr(input4, "class", "svelte-jbzwzi");
+      attr(div7, "class", "icon-picker-grid svelte-jbzwzi");
+      attr(div8, "class", "field svelte-jbzwzi");
+      attr(div9, "class", "form-section svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div9, anchor);
@@ -122865,7 +124883,7 @@ function create_if_block_19$3(ctx) {
       set_input_value(
         input0,
         /*editTalent*/
-        ctx[10].label
+        ctx[11].label
       );
       append(div9, t7);
       append(div9, div6);
@@ -122876,7 +124894,7 @@ function create_if_block_19$3(ctx) {
       set_input_value(
         input1,
         /*editTalent*/
-        ctx[10].desc
+        ctx[11].desc
       );
       append(div6, t10);
       append(div6, div5);
@@ -122887,14 +124905,14 @@ function create_if_block_19$3(ctx) {
       set_input_value(
         input2,
         /*editTalent*/
-        ctx[10].color
+        ctx[11].color
       );
       append(div4, t13);
       append(div4, input3);
       set_input_value(
         input3,
         /*editTalent*/
-        ctx[10].color
+        ctx[11].color
       );
       append(div9, t14);
       append(div9, div8);
@@ -122904,7 +124922,7 @@ function create_if_block_19$3(ctx) {
       set_input_value(
         input4,
         /*editTalent*/
-        ctx[10].icon
+        ctx[11].icon
       );
       append(div8, t17);
       append(div8, div7);
@@ -122919,31 +124937,31 @@ function create_if_block_19$3(ctx) {
             input0,
             "input",
             /*input0_input_handler_1*/
-            ctx[85]
+            ctx[90]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_3*/
-            ctx[86]
+            ctx[91]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler_1*/
-            ctx[87]
+            ctx[92]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler_1*/
-            ctx[88]
+            ctx[93]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler_1*/
-            ctx[89]
+            ctx[94]
           )
         ];
         mounted = true;
@@ -122961,54 +124979,54 @@ function create_if_block_19$3(ctx) {
         }
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input0.value !== /*editTalent*/
-      ctx2[10].label) {
+      2048 && input0.value !== /*editTalent*/
+      ctx2[11].label) {
         set_input_value(
           input0,
           /*editTalent*/
-          ctx2[10].label
+          ctx2[11].label
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input1.value !== /*editTalent*/
-      ctx2[10].desc) {
+      2048 && input1.value !== /*editTalent*/
+      ctx2[11].desc) {
         set_input_value(
           input1,
           /*editTalent*/
-          ctx2[10].desc
+          ctx2[11].desc
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           input2,
           /*editTalent*/
-          ctx2[10].color
+          ctx2[11].color
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input3.value !== /*editTalent*/
-      ctx2[10].color) {
+      2048 && input3.value !== /*editTalent*/
+      ctx2[11].color) {
         set_input_value(
           input3,
           /*editTalent*/
-          ctx2[10].color
+          ctx2[11].color
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && input4.value !== /*editTalent*/
-      ctx2[10].icon) {
+      2048 && input4.value !== /*editTalent*/
+      ctx2[11].icon) {
         set_input_value(
           input4,
           /*editTalent*/
-          ctx2[10].icon
+          ctx2[11].icon
         );
       }
       if (dirty[0] & /*ICON_PRESETS, editTalent*/
-      67109888) {
+      536872960) {
         each_value_6 = ensure_array_like(
           /*ICON_PRESETS*/
-          ctx2[26]
+          ctx2[29]
         );
         let i;
         for (i = 0; i < each_value_6.length; i += 1) {
@@ -123049,26 +125067,26 @@ function create_if_block_19$3(ctx) {
     }
   };
 }
-function create_else_block_6(ctx) {
+function create_else_block_5$1(ctx) {
   let input;
   return {
     c() {
       input = element("input");
       attr(input, "type", "text");
       input.value = /*selectedKey*/
-      ctx[6];
+      ctx[7];
       input.disabled = true;
-      attr(input, "class", "svelte-hpf20o");
+      attr(input, "class", "svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, input, anchor);
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*selectedKey*/
-      64 && input.value !== /*selectedKey*/
-      ctx2[6]) {
+      128 && input.value !== /*selectedKey*/
+      ctx2[7]) {
         input.value = /*selectedKey*/
-        ctx2[6];
+        ctx2[7];
       }
     },
     d(detaching) {
@@ -123078,7 +125096,7 @@ function create_else_block_6(ctx) {
     }
   };
 }
-function create_if_block_20$3(ctx) {
+function create_if_block_24$3(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -123087,33 +125105,33 @@ function create_if_block_20$3(ctx) {
       input = element("input");
       attr(input, "type", "text");
       attr(input, "placeholder", "ex: deus_trovao");
-      attr(input, "class", "svelte-hpf20o");
+      attr(input, "class", "svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, input, anchor);
       set_input_value(
         input,
         /*newKeyInput*/
-        ctx[8]
+        ctx[9]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler_1*/
-          ctx[84]
+          ctx[89]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*newKeyInput*/
-      256 && input.value !== /*newKeyInput*/
-      ctx2[8]) {
+      512 && input.value !== /*newKeyInput*/
+      ctx2[9]) {
         set_input_value(
           input,
           /*newKeyInput*/
-          ctx2[8]
+          ctx2[9]
         );
       }
     },
@@ -123132,12 +125150,12 @@ function create_each_block_6$5(ctx) {
   let t_1;
   let mounted;
   let dispose;
-  function click_handler_8() {
+  function click_handler_9() {
     return (
-      /*click_handler_8*/
-      ctx[90](
+      /*click_handler_9*/
+      ctx[95](
         /*ic*/
-        ctx[137]
+        ctx[165]
       )
     );
   }
@@ -123147,21 +125165,21 @@ function create_each_block_6$5(ctx) {
       i = element("i");
       t_1 = space();
       attr(i, "class", "fas " + /*ic*/
-      ctx[137] + " svelte-hpf20o");
+      ctx[165] + " svelte-jbzwzi");
       attr(button, "type", "button");
-      attr(button, "class", "icon-pick-btn svelte-hpf20o");
+      attr(button, "class", "icon-pick-btn svelte-jbzwzi");
       attr(
         button,
         "title",
         /*ic*/
-        ctx[137]
+        ctx[165]
       );
       toggle_class(
         button,
         "active",
         /*editTalent*/
-        ctx[10].icon === /*ic*/
-        ctx[137]
+        ctx[11].icon === /*ic*/
+        ctx[165]
       );
     },
     m(target, anchor) {
@@ -123169,20 +125187,20 @@ function create_each_block_6$5(ctx) {
       append(button, i);
       append(button, t_1);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_8);
+        dispose = listen(button, "click", click_handler_9);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*editTalent, ICON_PRESETS*/
-      67109888) {
+      536872960) {
         toggle_class(
           button,
           "active",
           /*editTalent*/
-          ctx[10].icon === /*ic*/
-          ctx[137]
+          ctx[11].icon === /*ic*/
+          ctx[165]
         );
       }
     },
@@ -123195,7 +125213,7 @@ function create_each_block_6$5(ctx) {
     }
   };
 }
-function create_if_block_18$4(ctx) {
+function create_if_block_21$3(ctx) {
   let div12;
   let div1;
   let div0;
@@ -123206,7 +125224,7 @@ function create_if_block_18$4(ctx) {
   let span;
   let t5_value = (
     /*editSheet*/
-    ctx[9].modularConfig.enabled ? "ATIVO" : "DESATIVADO"
+    ctx[10].modularConfig.enabled ? "ATIVO" : "DESATIVADO"
   );
   let t5;
   let t6;
@@ -123295,7 +125313,7 @@ function create_if_block_18$4(ctx) {
       div12 = element("div");
       div1 = element("div");
       div0 = element("div");
-      div0.innerHTML = `<strong class="svelte-hpf20o"><i class="fas fa-bolt"></i> MOTOR DE EFEITOS &amp; ANIMAÇÕES MODULARES</strong> <p class="svelte-hpf20o">Gera automaticamente animações, formatos de ícones, partículas e efeitos de hover combinados com as cores do tema.</p>`;
+      div0.innerHTML = `<strong class="svelte-jbzwzi"><i class="fas fa-bolt"></i> MOTOR DE EFEITOS &amp; ANIMAÇÕES MODULARES</strong> <p class="svelte-jbzwzi">Gera automaticamente animações, formatos de ícones, partículas e efeitos de hover combinados com as cores do tema.</p>`;
       t3 = space();
       label0 = element("label");
       input0 = element("input");
@@ -123424,8 +125442,8 @@ function create_if_block_18$4(ctx) {
       button1.innerHTML = `<i class="fas fa-folder-open"></i>`;
       attr(input0, "type", "checkbox");
       attr(label0, "class", "cyber-switch");
-      attr(div1, "class", "modular-toggle-banner svelte-hpf20o");
-      attr(label1, "class", "svelte-hpf20o");
+      attr(div1, "class", "modular-toggle-banner svelte-jbzwzi");
+      attr(label1, "class", "svelte-jbzwzi");
       option0.__value = "rounded-glass";
       set_input_value(option0, option0.__value);
       option1.__value = "hex-tech";
@@ -123436,16 +125454,16 @@ function create_if_block_18$4(ctx) {
       set_input_value(option3, option3.__value);
       option4.__value = "custom";
       set_input_value(option4, option4.__value);
-      attr(select0, "class", "svelte-hpf20o");
+      attr(select0, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].modularConfig.shapePreset === void 0
+        ctx[10].modularConfig.shapePreset === void 0
       ) add_render_callback(() => (
         /*select0_change_handler_1*/
-        ctx[76].call(select0)
+        ctx[81].call(select0)
       ));
-      attr(div2, "class", "field svelte-hpf20o");
-      attr(label2, "class", "svelte-hpf20o");
+      attr(div2, "class", "field svelte-jbzwzi");
+      attr(label2, "class", "svelte-jbzwzi");
       option5.__value = "clipped";
       set_input_value(option5, option5.__value);
       option6.__value = "hexagon";
@@ -123456,16 +125474,16 @@ function create_if_block_18$4(ctx) {
       set_input_value(option8, option8.__value);
       option9.__value = "rounded";
       set_input_value(option9, option9.__value);
-      attr(select1, "class", "svelte-hpf20o");
+      attr(select1, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].modularConfig.iconShape === void 0
+        ctx[10].modularConfig.iconShape === void 0
       ) add_render_callback(() => (
         /*select1_change_handler_1*/
-        ctx[77].call(select1)
+        ctx[82].call(select1)
       ));
-      attr(div3, "class", "field svelte-hpf20o");
-      attr(label3, "class", "svelte-hpf20o");
+      attr(div3, "class", "field svelte-jbzwzi");
+      attr(label3, "class", "svelte-jbzwzi");
       option10.__value = "grid";
       set_input_value(option10, option10.__value);
       option11.__value = "pentagram";
@@ -123480,18 +125498,18 @@ function create_if_block_18$4(ctx) {
       set_input_value(option15, option15.__value);
       option16.__value = "custom";
       set_input_value(option16, option16.__value);
-      attr(select2, "class", "svelte-hpf20o");
+      attr(select2, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].modularConfig.iconLayout === void 0
+        ctx[10].modularConfig.iconLayout === void 0
       ) add_render_callback(() => (
         /*select2_change_handler*/
-        ctx[78].call(select2)
+        ctx[83].call(select2)
       ));
       attr(button0, "type", "button");
-      attr(button0, "class", "open-layout-editor-btn svelte-hpf20o");
-      attr(div4, "class", "field svelte-hpf20o");
-      attr(label4, "class", "svelte-hpf20o");
+      attr(button0, "class", "open-layout-editor-btn svelte-jbzwzi");
+      attr(div4, "class", "field svelte-jbzwzi");
+      attr(label4, "class", "svelte-jbzwzi");
       option17.__value = "none";
       set_input_value(option17, option17.__value);
       option18.__value = "embers";
@@ -123502,16 +125520,16 @@ function create_if_block_18$4(ctx) {
       set_input_value(option20, option20.__value);
       option21.__value = "radial-aura";
       set_input_value(option21, option21.__value);
-      attr(select3, "class", "svelte-hpf20o");
+      attr(select3, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].modularConfig.bgAnimation === void 0
+        ctx[10].modularConfig.bgAnimation === void 0
       ) add_render_callback(() => (
         /*select3_change_handler*/
-        ctx[79].call(select3)
+        ctx[84].call(select3)
       ));
-      attr(div5, "class", "field svelte-hpf20o");
-      attr(label5, "class", "svelte-hpf20o");
+      attr(div5, "class", "field svelte-jbzwzi");
+      attr(label5, "class", "svelte-jbzwzi");
       option22.__value = "neon-glow";
       set_input_value(option22, option22.__value);
       option23.__value = "heat-wave";
@@ -123522,55 +125540,55 @@ function create_if_block_18$4(ctx) {
       set_input_value(option25, option25.__value);
       option26.__value = "royal-shine";
       set_input_value(option26, option26.__value);
-      attr(select4, "class", "svelte-hpf20o");
+      attr(select4, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].modularConfig.hoverAnimation === void 0
+        ctx[10].modularConfig.hoverAnimation === void 0
       ) add_render_callback(() => (
         /*select4_change_handler*/
-        ctx[80].call(select4)
+        ctx[85].call(select4)
       ));
-      attr(div6, "class", "field svelte-hpf20o");
-      attr(label6, "class", "svelte-hpf20o");
+      attr(div6, "class", "field svelte-jbzwzi");
+      attr(label6, "class", "svelte-jbzwzi");
       option27.__value = "pulse-ring";
       set_input_value(option27, option27.__value);
       option28.__value = "burn-aura";
       set_input_value(option28, option28.__value);
       option29.__value = "magic-seal";
       set_input_value(option29, option29.__value);
-      attr(select5, "class", "svelte-hpf20o");
+      attr(select5, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].modularConfig.scannerAnimation === void 0
+        ctx[10].modularConfig.scannerAnimation === void 0
       ) add_render_callback(() => (
         /*select5_change_handler*/
-        ctx[81].call(select5)
+        ctx[86].call(select5)
       ));
-      attr(div7, "class", "field svelte-hpf20o");
-      attr(label7, "class", "svelte-hpf20o");
+      attr(div7, "class", "field svelte-jbzwzi");
+      attr(label7, "class", "svelte-jbzwzi");
       option30.__value = "gradient-flow";
       set_input_value(option30, option30.__value);
       option31.__value = "default";
       set_input_value(option31, option31.__value);
-      attr(select6, "class", "svelte-hpf20o");
+      attr(select6, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].modularConfig.barStyle === void 0
+        ctx[10].modularConfig.barStyle === void 0
       ) add_render_callback(() => (
         /*select6_change_handler*/
-        ctx[82].call(select6)
+        ctx[87].call(select6)
       ));
-      attr(div8, "class", "field svelte-hpf20o");
-      attr(div9, "class", "grid-2 svelte-hpf20o");
-      attr(label8, "class", "svelte-hpf20o");
+      attr(div8, "class", "field svelte-jbzwzi");
+      attr(div9, "class", "grid-2 svelte-jbzwzi");
+      attr(label8, "class", "svelte-jbzwzi");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "https://... ou caminho no Foundry (opcional)");
-      attr(input1, "class", "svelte-hpf20o");
+      attr(input1, "class", "svelte-jbzwzi");
       attr(button1, "type", "button");
       attr(button1, "title", "Selecionar Arquivo");
-      attr(button1, "class", "svelte-hpf20o");
-      attr(div10, "class", "input-with-btn svelte-hpf20o");
-      attr(div11, "class", "field svelte-hpf20o");
+      attr(button1, "class", "svelte-jbzwzi");
+      attr(div10, "class", "input-with-btn svelte-jbzwzi");
+      attr(div11, "class", "field svelte-jbzwzi");
       set_style(div11, "margin-top", "10px");
       attr(div12, "class", "form-section");
     },
@@ -123582,7 +125600,7 @@ function create_if_block_18$4(ctx) {
       append(div1, label0);
       append(label0, input0);
       input0.checked = /*editSheet*/
-      ctx[9].modularConfig.enabled;
+      ctx[10].modularConfig.enabled;
       append(label0, t4);
       append(label0, span);
       append(span, t5);
@@ -123600,7 +125618,7 @@ function create_if_block_18$4(ctx) {
       select_option(
         select0,
         /*editSheet*/
-        ctx[9].modularConfig.shapePreset,
+        ctx[10].modularConfig.shapePreset,
         true
       );
       append(div9, t14);
@@ -123616,7 +125634,7 @@ function create_if_block_18$4(ctx) {
       select_option(
         select1,
         /*editSheet*/
-        ctx[9].modularConfig.iconShape,
+        ctx[10].modularConfig.iconShape,
         true
       );
       append(div9, t22);
@@ -123634,7 +125652,7 @@ function create_if_block_18$4(ctx) {
       select_option(
         select2,
         /*editSheet*/
-        ctx[9].modularConfig.iconLayout,
+        ctx[10].modularConfig.iconLayout,
         true
       );
       append(div4, t32);
@@ -123652,7 +125670,7 @@ function create_if_block_18$4(ctx) {
       select_option(
         select3,
         /*editSheet*/
-        ctx[9].modularConfig.bgAnimation,
+        ctx[10].modularConfig.bgAnimation,
         true
       );
       append(div9, t42);
@@ -123668,7 +125686,7 @@ function create_if_block_18$4(ctx) {
       select_option(
         select4,
         /*editSheet*/
-        ctx[9].modularConfig.hoverAnimation,
+        ctx[10].modularConfig.hoverAnimation,
         true
       );
       append(div9, t50);
@@ -123682,7 +125700,7 @@ function create_if_block_18$4(ctx) {
       select_option(
         select5,
         /*editSheet*/
-        ctx[9].modularConfig.scannerAnimation,
+        ctx[10].modularConfig.scannerAnimation,
         true
       );
       append(div9, t56);
@@ -123695,7 +125713,7 @@ function create_if_block_18$4(ctx) {
       select_option(
         select6,
         /*editSheet*/
-        ctx[9].modularConfig.barStyle,
+        ctx[10].modularConfig.barStyle,
         true
       );
       append(div12, t61);
@@ -123707,7 +125725,7 @@ function create_if_block_18$4(ctx) {
       set_input_value(
         input1,
         /*editSheet*/
-        ctx[9].modularConfig.overlayImageUrl
+        ctx[10].modularConfig.overlayImageUrl
       );
       append(div10, t64);
       append(div10, button1);
@@ -123717,67 +125735,67 @@ function create_if_block_18$4(ctx) {
             input0,
             "change",
             /*input0_change_handler*/
-            ctx[75]
+            ctx[80]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler_1*/
-            ctx[76]
+            ctx[81]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler_1*/
-            ctx[77]
+            ctx[82]
           ),
           listen(
             select2,
             "change",
             /*select2_change_handler*/
-            ctx[78]
+            ctx[83]
           ),
           listen(
             button0,
             "click",
             /*openIconLayoutEditor*/
-            ctx[42]
+            ctx[46]
           ),
           listen(
             select3,
             "change",
             /*select3_change_handler*/
-            ctx[79]
+            ctx[84]
           ),
           listen(
             select4,
             "change",
             /*select4_change_handler*/
-            ctx[80]
+            ctx[85]
           ),
           listen(
             select5,
             "change",
             /*select5_change_handler*/
-            ctx[81]
+            ctx[86]
           ),
           listen(
             select6,
             "change",
             /*select6_change_handler*/
-            ctx[82]
+            ctx[87]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_2*/
-            ctx[83]
+            ctx[88]
           ),
           listen(
             button1,
             "click",
             /*pickOverlayImage*/
-            ctx[34]
+            ctx[38]
           )
         ];
         mounted = true;
@@ -123785,76 +125803,76 @@ function create_if_block_18$4(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         input0.checked = /*editSheet*/
-        ctx2[9].modularConfig.enabled;
+        ctx2[10].modularConfig.enabled;
       }
       if (dirty[0] & /*editSheet*/
-      512 && t5_value !== (t5_value = /*editSheet*/
-      ctx2[9].modularConfig.enabled ? "ATIVO" : "DESATIVADO")) set_data(t5, t5_value);
+      1024 && t5_value !== (t5_value = /*editSheet*/
+      ctx2[10].modularConfig.enabled ? "ATIVO" : "DESATIVADO")) set_data(t5, t5_value);
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select0,
           /*editSheet*/
-          ctx2[9].modularConfig.shapePreset
+          ctx2[10].modularConfig.shapePreset
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select1,
           /*editSheet*/
-          ctx2[9].modularConfig.iconShape
+          ctx2[10].modularConfig.iconShape
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select2,
           /*editSheet*/
-          ctx2[9].modularConfig.iconLayout
+          ctx2[10].modularConfig.iconLayout
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select3,
           /*editSheet*/
-          ctx2[9].modularConfig.bgAnimation
+          ctx2[10].modularConfig.bgAnimation
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select4,
           /*editSheet*/
-          ctx2[9].modularConfig.hoverAnimation
+          ctx2[10].modularConfig.hoverAnimation
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select5,
           /*editSheet*/
-          ctx2[9].modularConfig.scannerAnimation
+          ctx2[10].modularConfig.scannerAnimation
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select6,
           /*editSheet*/
-          ctx2[9].modularConfig.barStyle
+          ctx2[10].modularConfig.barStyle
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input1.value !== /*editSheet*/
-      ctx2[9].modularConfig.overlayImageUrl) {
+      1024 && input1.value !== /*editSheet*/
+      ctx2[10].modularConfig.overlayImageUrl) {
         set_input_value(
           input1,
           /*editSheet*/
-          ctx2[9].modularConfig.overlayImageUrl
+          ctx2[10].modularConfig.overlayImageUrl
         );
       }
     },
@@ -123878,7 +125896,7 @@ function create_if_block_18$4(ctx) {
     }
   };
 }
-function create_if_block_16$5(ctx) {
+function create_if_block_19$3(ctx) {
   let div21;
   let h30;
   let t1;
@@ -123972,15 +125990,15 @@ function create_if_block_16$5(ctx) {
   function select_block_type_2(ctx2, dirty) {
     if (
       /*isCreatingNew*/
-      ctx2[7]
-    ) return create_if_block_17$5;
+      ctx2[8]
+    ) return create_if_block_20$3;
     return create_else_block_4$2;
   }
   let current_block_type = select_block_type_2(ctx);
   let if_block = current_block_type(ctx);
   let each_value_5 = ensure_array_like(
     /*ICON_PRESETS*/
-    ctx[26]
+    ctx[29]
   );
   let each_blocks_2 = [];
   for (let i = 0; i < each_value_5.length; i += 1) {
@@ -123988,7 +126006,7 @@ function create_if_block_16$5(ctx) {
   }
   let each_value_4 = ensure_array_like(
     /*FONT_PRESETS*/
-    ctx[27]
+    ctx[30]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_4.length; i += 1) {
@@ -123996,7 +126014,7 @@ function create_if_block_16$5(ctx) {
   }
   let each_value_3 = ensure_array_like(
     /*FONT_PRESETS*/
-    ctx[27]
+    ctx[30]
   );
   let each_blocks = [];
   for (let i = 0; i < each_value_3.length; i += 1) {
@@ -124116,98 +126134,98 @@ function create_if_block_16$5(ctx) {
       }
       t47 = space();
       input14 = element("input");
-      attr(h30, "class", "svelte-hpf20o");
-      attr(label0, "class", "svelte-hpf20o");
-      attr(div0, "class", "field svelte-hpf20o");
-      attr(label1, "class", "svelte-hpf20o");
+      attr(h30, "class", "svelte-jbzwzi");
+      attr(label0, "class", "svelte-jbzwzi");
+      attr(div0, "class", "field svelte-jbzwzi");
+      attr(label1, "class", "svelte-jbzwzi");
       attr(input0, "type", "text");
       attr(input0, "placeholder", "ex: PROTOCOLO_ECLIPSE");
-      attr(input0, "class", "svelte-hpf20o");
-      attr(div1, "class", "field svelte-hpf20o");
-      attr(div2, "class", "grid-2 svelte-hpf20o");
-      attr(label2, "class", "svelte-hpf20o");
+      attr(input0, "class", "svelte-jbzwzi");
+      attr(div1, "class", "field svelte-jbzwzi");
+      attr(div2, "class", "grid-2 svelte-jbzwzi");
+      attr(label2, "class", "svelte-jbzwzi");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "ex: SINTONIA ABISSAL ESTABELECIDA.");
-      attr(input1, "class", "svelte-hpf20o");
-      attr(div3, "class", "field svelte-hpf20o");
-      attr(label3, "class", "svelte-hpf20o");
+      attr(input1, "class", "svelte-jbzwzi");
+      attr(div3, "class", "field svelte-jbzwzi");
+      attr(label3, "class", "svelte-jbzwzi");
       attr(input2, "type", "text");
       attr(input2, "placeholder", "fa-terminal");
       set_style(input2, "margin-bottom", "6px");
-      attr(input2, "class", "svelte-hpf20o");
-      attr(div4, "class", "icon-picker-grid svelte-hpf20o");
-      attr(div5, "class", "field svelte-hpf20o");
-      attr(h31, "class", "svelte-hpf20o");
-      attr(label4, "class", "svelte-hpf20o");
+      attr(input2, "class", "svelte-jbzwzi");
+      attr(div4, "class", "icon-picker-grid svelte-jbzwzi");
+      attr(div5, "class", "field svelte-jbzwzi");
+      attr(h31, "class", "svelte-jbzwzi");
+      attr(label4, "class", "svelte-jbzwzi");
       attr(input3, "type", "color");
-      attr(input3, "class", "svelte-hpf20o");
+      attr(input3, "class", "svelte-jbzwzi");
       attr(input4, "type", "text");
-      attr(input4, "class", "svelte-hpf20o");
-      attr(div6, "class", "color-input-row svelte-hpf20o");
-      attr(div7, "class", "color-field svelte-hpf20o");
-      attr(label5, "class", "svelte-hpf20o");
+      attr(input4, "class", "svelte-jbzwzi");
+      attr(div6, "class", "color-input-row svelte-jbzwzi");
+      attr(div7, "class", "color-field svelte-jbzwzi");
+      attr(label5, "class", "svelte-jbzwzi");
       attr(input5, "type", "color");
-      attr(input5, "class", "svelte-hpf20o");
+      attr(input5, "class", "svelte-jbzwzi");
       attr(input6, "type", "text");
-      attr(input6, "class", "svelte-hpf20o");
-      attr(div8, "class", "color-input-row svelte-hpf20o");
-      attr(div9, "class", "color-field svelte-hpf20o");
-      attr(label6, "class", "svelte-hpf20o");
+      attr(input6, "class", "svelte-jbzwzi");
+      attr(div8, "class", "color-input-row svelte-jbzwzi");
+      attr(div9, "class", "color-field svelte-jbzwzi");
+      attr(label6, "class", "svelte-jbzwzi");
       attr(input7, "type", "color");
-      attr(input7, "class", "svelte-hpf20o");
+      attr(input7, "class", "svelte-jbzwzi");
       attr(input8, "type", "text");
-      attr(input8, "class", "svelte-hpf20o");
-      attr(div10, "class", "color-input-row svelte-hpf20o");
-      attr(div11, "class", "color-field svelte-hpf20o");
-      attr(label7, "class", "svelte-hpf20o");
+      attr(input8, "class", "svelte-jbzwzi");
+      attr(div10, "class", "color-input-row svelte-jbzwzi");
+      attr(div11, "class", "color-field svelte-jbzwzi");
+      attr(label7, "class", "svelte-jbzwzi");
       attr(input9, "type", "color");
-      attr(input9, "class", "svelte-hpf20o");
+      attr(input9, "class", "svelte-jbzwzi");
       attr(input10, "type", "text");
-      attr(input10, "class", "svelte-hpf20o");
-      attr(div12, "class", "color-input-row svelte-hpf20o");
-      attr(div13, "class", "color-field svelte-hpf20o");
-      attr(div14, "class", "color-grid svelte-hpf20o");
-      attr(label8, "class", "svelte-hpf20o");
+      attr(input10, "class", "svelte-jbzwzi");
+      attr(div12, "class", "color-input-row svelte-jbzwzi");
+      attr(div13, "class", "color-field svelte-jbzwzi");
+      attr(div14, "class", "color-grid svelte-jbzwzi");
+      attr(label8, "class", "svelte-jbzwzi");
       attr(input11, "type", "text");
       attr(input11, "placeholder", "rgba(10, 15, 20, 0.85)");
-      attr(input11, "class", "svelte-hpf20o");
-      attr(div15, "class", "field svelte-hpf20o");
-      attr(label9, "class", "svelte-hpf20o");
+      attr(input11, "class", "svelte-jbzwzi");
+      attr(div15, "class", "field svelte-jbzwzi");
+      attr(label9, "class", "svelte-jbzwzi");
       attr(input12, "type", "text");
       attr(input12, "placeholder", "1px solid #00ff41");
-      attr(input12, "class", "svelte-hpf20o");
-      attr(div16, "class", "field svelte-hpf20o");
-      attr(div17, "class", "grid-2 svelte-hpf20o");
+      attr(input12, "class", "svelte-jbzwzi");
+      attr(div16, "class", "field svelte-jbzwzi");
+      attr(div17, "class", "grid-2 svelte-jbzwzi");
       set_style(div17, "margin-top", "10px");
-      attr(h32, "class", "svelte-hpf20o");
-      attr(label10, "class", "svelte-hpf20o");
-      attr(select0, "class", "svelte-hpf20o");
+      attr(h32, "class", "svelte-jbzwzi");
+      attr(label10, "class", "svelte-jbzwzi");
+      attr(select0, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].vars["--font-head"] === void 0
+        ctx[10].vars["--font-head"] === void 0
       ) add_render_callback(() => (
         /*select0_change_handler*/
-        ctx[71].call(select0)
+        ctx[76].call(select0)
       ));
       attr(input13, "type", "text");
       set_style(input13, "margin-top", "4px");
-      attr(input13, "class", "svelte-hpf20o");
-      attr(div18, "class", "field svelte-hpf20o");
-      attr(label11, "class", "svelte-hpf20o");
-      attr(select1, "class", "svelte-hpf20o");
+      attr(input13, "class", "svelte-jbzwzi");
+      attr(div18, "class", "field svelte-jbzwzi");
+      attr(label11, "class", "svelte-jbzwzi");
+      attr(select1, "class", "svelte-jbzwzi");
       if (
         /*editSheet*/
-        ctx[9].vars["--font-body"] === void 0
+        ctx[10].vars["--font-body"] === void 0
       ) add_render_callback(() => (
         /*select1_change_handler*/
-        ctx[73].call(select1)
+        ctx[78].call(select1)
       ));
       attr(input14, "type", "text");
       set_style(input14, "margin-top", "4px");
-      attr(input14, "class", "svelte-hpf20o");
-      attr(div19, "class", "field svelte-hpf20o");
-      attr(div20, "class", "grid-2 svelte-hpf20o");
-      attr(div21, "class", "form-section svelte-hpf20o");
+      attr(input14, "class", "svelte-jbzwzi");
+      attr(div19, "class", "field svelte-jbzwzi");
+      attr(div20, "class", "grid-2 svelte-jbzwzi");
+      attr(div21, "class", "form-section svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div21, anchor);
@@ -124226,7 +126244,7 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input0,
         /*editSheet*/
-        ctx[9].label
+        ctx[10].label
       );
       append(div21, t7);
       append(div21, div3);
@@ -124236,7 +126254,7 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input1,
         /*editSheet*/
-        ctx[9].desc
+        ctx[10].desc
       );
       append(div21, t10);
       append(div21, div5);
@@ -124246,7 +126264,7 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input2,
         /*editSheet*/
-        ctx[9].icon
+        ctx[10].icon
       );
       append(div5, t13);
       append(div5, div4);
@@ -124267,14 +126285,14 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input3,
         /*editSheet*/
-        ctx[9].vars["--c-primary"]
+        ctx[10].vars["--c-primary"]
       );
       append(div6, t19);
       append(div6, input4);
       set_input_value(
         input4,
         /*editSheet*/
-        ctx[9].vars["--c-primary"]
+        ctx[10].vars["--c-primary"]
       );
       append(div14, t20);
       append(div14, div9);
@@ -124285,14 +126303,14 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input5,
         /*editSheet*/
-        ctx[9].vars["--c-secondary"]
+        ctx[10].vars["--c-secondary"]
       );
       append(div8, t23);
       append(div8, input6);
       set_input_value(
         input6,
         /*editSheet*/
-        ctx[9].vars["--c-secondary"]
+        ctx[10].vars["--c-secondary"]
       );
       append(div14, t24);
       append(div14, div11);
@@ -124303,14 +126321,14 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input7,
         /*editSheet*/
-        ctx[9].vars["--c-bg"]
+        ctx[10].vars["--c-bg"]
       );
       append(div10, t27);
       append(div10, input8);
       set_input_value(
         input8,
         /*editSheet*/
-        ctx[9].vars["--c-bg"]
+        ctx[10].vars["--c-bg"]
       );
       append(div14, t28);
       append(div14, div13);
@@ -124321,14 +126339,14 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input9,
         /*editSheet*/
-        ctx[9].vars["--c-text"]
+        ctx[10].vars["--c-text"]
       );
       append(div12, t31);
       append(div12, input10);
       set_input_value(
         input10,
         /*editSheet*/
-        ctx[9].vars["--c-text"]
+        ctx[10].vars["--c-text"]
       );
       append(div21, t32);
       append(div21, div17);
@@ -124339,7 +126357,7 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input11,
         /*editSheet*/
-        ctx[9].vars["--c-panel"]
+        ctx[10].vars["--c-panel"]
       );
       append(div17, t35);
       append(div17, div16);
@@ -124349,7 +126367,7 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input12,
         /*editSheet*/
-        ctx[9].vars["--f-border"]
+        ctx[10].vars["--f-border"]
       );
       append(div21, t38);
       append(div21, h32);
@@ -124367,7 +126385,7 @@ function create_if_block_16$5(ctx) {
       select_option(
         select0,
         /*editSheet*/
-        ctx[9].vars["--font-head"],
+        ctx[10].vars["--font-head"],
         true
       );
       append(div18, t43);
@@ -124375,7 +126393,7 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input13,
         /*editSheet*/
-        ctx[9].vars["--font-head"]
+        ctx[10].vars["--font-head"]
       );
       append(div20, t44);
       append(div20, div19);
@@ -124390,7 +126408,7 @@ function create_if_block_16$5(ctx) {
       select_option(
         select1,
         /*editSheet*/
-        ctx[9].vars["--font-body"],
+        ctx[10].vars["--font-body"],
         true
       );
       append(div19, t47);
@@ -124398,7 +126416,7 @@ function create_if_block_16$5(ctx) {
       set_input_value(
         input14,
         /*editSheet*/
-        ctx[9].vars["--font-body"]
+        ctx[10].vars["--font-body"]
       );
       if (!mounted) {
         dispose = [
@@ -124406,103 +126424,103 @@ function create_if_block_16$5(ctx) {
             input0,
             "input",
             /*input0_input_handler*/
-            ctx[57]
+            ctx[62]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler_1*/
-            ctx[58]
+            ctx[63]
           ),
           listen(
             input2,
             "input",
             /*input2_input_handler*/
-            ctx[59]
+            ctx[64]
           ),
           listen(
             input3,
             "input",
             /*input3_input_handler*/
-            ctx[61]
+            ctx[66]
           ),
           listen(
             input4,
             "input",
             /*input4_input_handler*/
-            ctx[62]
+            ctx[67]
           ),
           listen(
             input5,
             "input",
             /*input5_input_handler*/
-            ctx[63]
+            ctx[68]
           ),
           listen(
             input6,
             "input",
             /*input6_input_handler*/
-            ctx[64]
+            ctx[69]
           ),
           listen(
             input7,
             "input",
             /*input7_input_handler*/
-            ctx[65]
+            ctx[70]
           ),
           listen(
             input8,
             "input",
             /*input8_input_handler*/
-            ctx[66]
+            ctx[71]
           ),
           listen(
             input9,
             "input",
             /*input9_input_handler*/
-            ctx[67]
+            ctx[72]
           ),
           listen(
             input10,
             "input",
             /*input10_input_handler*/
-            ctx[68]
+            ctx[73]
           ),
           listen(
             input11,
             "input",
             /*input11_input_handler*/
-            ctx[69]
+            ctx[74]
           ),
           listen(
             input12,
             "input",
             /*input12_input_handler*/
-            ctx[70]
+            ctx[75]
           ),
           listen(
             select0,
             "change",
             /*select0_change_handler*/
-            ctx[71]
+            ctx[76]
           ),
           listen(
             input13,
             "input",
             /*input13_input_handler*/
-            ctx[72]
+            ctx[77]
           ),
           listen(
             select1,
             "change",
             /*select1_change_handler*/
-            ctx[73]
+            ctx[78]
           ),
           listen(
             input14,
             "input",
             /*input14_input_handler*/
-            ctx[74]
+            ctx[79]
           )
         ];
         mounted = true;
@@ -124520,37 +126538,37 @@ function create_if_block_16$5(ctx) {
         }
       }
       if (dirty[0] & /*editSheet*/
-      512 && input0.value !== /*editSheet*/
-      ctx2[9].label) {
+      1024 && input0.value !== /*editSheet*/
+      ctx2[10].label) {
         set_input_value(
           input0,
           /*editSheet*/
-          ctx2[9].label
+          ctx2[10].label
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input1.value !== /*editSheet*/
-      ctx2[9].desc) {
+      1024 && input1.value !== /*editSheet*/
+      ctx2[10].desc) {
         set_input_value(
           input1,
           /*editSheet*/
-          ctx2[9].desc
+          ctx2[10].desc
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input2.value !== /*editSheet*/
-      ctx2[9].icon) {
+      1024 && input2.value !== /*editSheet*/
+      ctx2[10].icon) {
         set_input_value(
           input2,
           /*editSheet*/
-          ctx2[9].icon
+          ctx2[10].icon
         );
       }
       if (dirty[0] & /*ICON_PRESETS, editSheet*/
-      67109376) {
+      536871936) {
         each_value_5 = ensure_array_like(
           /*ICON_PRESETS*/
-          ctx2[26]
+          ctx2[29]
         );
         let i;
         for (i = 0; i < each_value_5.length; i += 1) {
@@ -124569,96 +126587,96 @@ function create_if_block_16$5(ctx) {
         each_blocks_2.length = each_value_5.length;
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         set_input_value(
           input3,
           /*editSheet*/
-          ctx2[9].vars["--c-primary"]
+          ctx2[10].vars["--c-primary"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input4.value !== /*editSheet*/
-      ctx2[9].vars["--c-primary"]) {
+      1024 && input4.value !== /*editSheet*/
+      ctx2[10].vars["--c-primary"]) {
         set_input_value(
           input4,
           /*editSheet*/
-          ctx2[9].vars["--c-primary"]
+          ctx2[10].vars["--c-primary"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         set_input_value(
           input5,
           /*editSheet*/
-          ctx2[9].vars["--c-secondary"]
+          ctx2[10].vars["--c-secondary"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input6.value !== /*editSheet*/
-      ctx2[9].vars["--c-secondary"]) {
+      1024 && input6.value !== /*editSheet*/
+      ctx2[10].vars["--c-secondary"]) {
         set_input_value(
           input6,
           /*editSheet*/
-          ctx2[9].vars["--c-secondary"]
+          ctx2[10].vars["--c-secondary"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         set_input_value(
           input7,
           /*editSheet*/
-          ctx2[9].vars["--c-bg"]
+          ctx2[10].vars["--c-bg"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input8.value !== /*editSheet*/
-      ctx2[9].vars["--c-bg"]) {
+      1024 && input8.value !== /*editSheet*/
+      ctx2[10].vars["--c-bg"]) {
         set_input_value(
           input8,
           /*editSheet*/
-          ctx2[9].vars["--c-bg"]
+          ctx2[10].vars["--c-bg"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         set_input_value(
           input9,
           /*editSheet*/
-          ctx2[9].vars["--c-text"]
+          ctx2[10].vars["--c-text"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input10.value !== /*editSheet*/
-      ctx2[9].vars["--c-text"]) {
+      1024 && input10.value !== /*editSheet*/
+      ctx2[10].vars["--c-text"]) {
         set_input_value(
           input10,
           /*editSheet*/
-          ctx2[9].vars["--c-text"]
+          ctx2[10].vars["--c-text"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input11.value !== /*editSheet*/
-      ctx2[9].vars["--c-panel"]) {
+      1024 && input11.value !== /*editSheet*/
+      ctx2[10].vars["--c-panel"]) {
         set_input_value(
           input11,
           /*editSheet*/
-          ctx2[9].vars["--c-panel"]
+          ctx2[10].vars["--c-panel"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input12.value !== /*editSheet*/
-      ctx2[9].vars["--f-border"]) {
+      1024 && input12.value !== /*editSheet*/
+      ctx2[10].vars["--f-border"]) {
         set_input_value(
           input12,
           /*editSheet*/
-          ctx2[9].vars["--f-border"]
+          ctx2[10].vars["--f-border"]
         );
       }
       if (dirty[0] & /*FONT_PRESETS*/
-      134217728) {
+      1073741824) {
         each_value_4 = ensure_array_like(
           /*FONT_PRESETS*/
-          ctx2[27]
+          ctx2[30]
         );
         let i;
         for (i = 0; i < each_value_4.length; i += 1) {
@@ -124677,27 +126695,27 @@ function create_if_block_16$5(ctx) {
         each_blocks_1.length = each_value_4.length;
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select0,
           /*editSheet*/
-          ctx2[9].vars["--font-head"]
+          ctx2[10].vars["--font-head"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input13.value !== /*editSheet*/
-      ctx2[9].vars["--font-head"]) {
+      1024 && input13.value !== /*editSheet*/
+      ctx2[10].vars["--font-head"]) {
         set_input_value(
           input13,
           /*editSheet*/
-          ctx2[9].vars["--font-head"]
+          ctx2[10].vars["--font-head"]
         );
       }
       if (dirty[0] & /*FONT_PRESETS*/
-      134217728) {
+      1073741824) {
         each_value_3 = ensure_array_like(
           /*FONT_PRESETS*/
-          ctx2[27]
+          ctx2[30]
         );
         let i;
         for (i = 0; i < each_value_3.length; i += 1) {
@@ -124716,20 +126734,20 @@ function create_if_block_16$5(ctx) {
         each_blocks.length = each_value_3.length;
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         select_option(
           select1,
           /*editSheet*/
-          ctx2[9].vars["--font-body"]
+          ctx2[10].vars["--font-body"]
         );
       }
       if (dirty[0] & /*editSheet*/
-      512 && input14.value !== /*editSheet*/
-      ctx2[9].vars["--font-body"]) {
+      1024 && input14.value !== /*editSheet*/
+      ctx2[10].vars["--font-body"]) {
         set_input_value(
           input14,
           /*editSheet*/
-          ctx2[9].vars["--font-body"]
+          ctx2[10].vars["--font-body"]
         );
       }
     },
@@ -124764,19 +126782,19 @@ function create_else_block_4$2(ctx) {
       input = element("input");
       attr(input, "type", "text");
       input.value = /*selectedKey*/
-      ctx[6];
+      ctx[7];
       input.disabled = true;
-      attr(input, "class", "svelte-hpf20o");
+      attr(input, "class", "svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, input, anchor);
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*selectedKey*/
-      64 && input.value !== /*selectedKey*/
-      ctx2[6]) {
+      128 && input.value !== /*selectedKey*/
+      ctx2[7]) {
         input.value = /*selectedKey*/
-        ctx2[6];
+        ctx2[7];
       }
     },
     d(detaching) {
@@ -124786,7 +126804,7 @@ function create_else_block_4$2(ctx) {
     }
   };
 }
-function create_if_block_17$5(ctx) {
+function create_if_block_20$3(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -124795,33 +126813,33 @@ function create_if_block_17$5(ctx) {
       input = element("input");
       attr(input, "type", "text");
       attr(input, "placeholder", "ex: protocolo_eclipse");
-      attr(input, "class", "svelte-hpf20o");
+      attr(input, "class", "svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, input, anchor);
       set_input_value(
         input,
         /*newKeyInput*/
-        ctx[8]
+        ctx[9]
       );
       if (!mounted) {
         dispose = listen(
           input,
           "input",
           /*input_input_handler*/
-          ctx[56]
+          ctx[61]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*newKeyInput*/
-      256 && input.value !== /*newKeyInput*/
-      ctx2[8]) {
+      512 && input.value !== /*newKeyInput*/
+      ctx2[9]) {
         set_input_value(
           input,
           /*newKeyInput*/
-          ctx2[8]
+          ctx2[9]
         );
       }
     },
@@ -124840,12 +126858,12 @@ function create_each_block_5$6(ctx) {
   let t_1;
   let mounted;
   let dispose;
-  function click_handler_7() {
+  function click_handler_8() {
     return (
-      /*click_handler_7*/
-      ctx[60](
+      /*click_handler_8*/
+      ctx[65](
         /*ic*/
-        ctx[137]
+        ctx[165]
       )
     );
   }
@@ -124855,21 +126873,21 @@ function create_each_block_5$6(ctx) {
       i = element("i");
       t_1 = space();
       attr(i, "class", "fas " + /*ic*/
-      ctx[137] + " svelte-hpf20o");
+      ctx[165] + " svelte-jbzwzi");
       attr(button, "type", "button");
-      attr(button, "class", "icon-pick-btn svelte-hpf20o");
+      attr(button, "class", "icon-pick-btn svelte-jbzwzi");
       attr(
         button,
         "title",
         /*ic*/
-        ctx[137]
+        ctx[165]
       );
       toggle_class(
         button,
         "active",
         /*editSheet*/
-        ctx[9].icon === /*ic*/
-        ctx[137]
+        ctx[10].icon === /*ic*/
+        ctx[165]
       );
     },
     m(target, anchor) {
@@ -124877,20 +126895,20 @@ function create_each_block_5$6(ctx) {
       append(button, i);
       append(button, t_1);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_7);
+        dispose = listen(button, "click", click_handler_8);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
       if (dirty[0] & /*editSheet, ICON_PRESETS*/
-      67109376) {
+      536871936) {
         toggle_class(
           button,
           "active",
           /*editSheet*/
-          ctx[9].icon === /*ic*/
-          ctx[137]
+          ctx[10].icon === /*ic*/
+          ctx[165]
         );
       }
     },
@@ -124907,7 +126925,7 @@ function create_each_block_4$8(ctx) {
   let option;
   let t_1_value = (
     /*fp*/
-    ctx[152].label + ""
+    ctx[180].label + ""
   );
   let t_1;
   return {
@@ -124915,7 +126933,7 @@ function create_each_block_4$8(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*fp*/
-      ctx[152].val;
+      ctx[180].val;
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -124934,7 +126952,7 @@ function create_each_block_3$a(ctx) {
   let option;
   let t_1_value = (
     /*fp*/
-    ctx[152].label + ""
+    ctx[180].label + ""
   );
   let t_1;
   return {
@@ -124942,7 +126960,7 @@ function create_each_block_3$a(ctx) {
       option = element("option");
       t_1 = text(t_1_value);
       option.__value = /*fp*/
-      ctx[152].val;
+      ctx[180].val;
       set_input_value(option, option.__value);
     },
     m(target, anchor) {
@@ -124957,7 +126975,7 @@ function create_each_block_3$a(ctx) {
     }
   };
 }
-function create_if_block_12$6(ctx) {
+function create_if_block_14$6(ctx) {
   let div5;
   let h30;
   let t1;
@@ -124993,28 +127011,32 @@ function create_if_block_12$6(ctx) {
   let dispose;
   let each_value_2 = ensure_array_like(
     /*PASS_OPTIONS*/
-    ctx[28]
+    ctx[31]
   );
   let each_blocks_1 = [];
   for (let i = 0; i < each_value_2.length; i += 1) {
     each_blocks_1[i] = create_each_block_2$b(get_each_context_2$b(ctx, each_value_2, i));
   }
-  function select_block_type_5(ctx2, dirty) {
+  function select_block_type_6(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
-    ) return create_if_block_14$6;
+    ) return create_if_block_16$5;
+    if (
+      /*studioMode*/
+      ctx2[0] === "talent"
+    ) return create_if_block_17$5;
     return create_else_block_3$3;
   }
-  let current_block_type = select_block_type_5(ctx);
+  let current_block_type = select_block_type_6(ctx);
   let if_block0 = current_block_type(ctx);
   let each_value_1 = ensure_array_like(
     /*allPlayers*/
-    ctx[24]
+    ctx[27]
   );
   const get_key = (ctx2) => (
     /*u*/
-    ctx2[144].id
+    ctx2[172].id
   );
   for (let i = 0; i < each_value_1.length; i += 1) {
     let child_ctx = get_each_context_1$f(ctx, each_value_1, i);
@@ -125023,7 +127045,7 @@ function create_if_block_12$6(ctx) {
   }
   let if_block1 = (
     /*allPlayers*/
-    ctx[24].length === 0 && create_if_block_13$6()
+    ctx[27].length === 0 && create_if_block_15$5()
   );
   return {
     c() {
@@ -125070,29 +127092,29 @@ function create_if_block_12$6(ctx) {
       }
       t23 = space();
       if (if_block1) if_block1.c();
-      attr(h30, "class", "svelte-hpf20o");
-      attr(p0, "class", "section-hint svelte-hpf20o");
-      attr(div0, "class", "tier-selector-cards svelte-hpf20o");
+      attr(h30, "class", "svelte-jbzwzi");
+      attr(p0, "class", "section-hint svelte-jbzwzi");
+      attr(div0, "class", "tier-selector-cards svelte-jbzwzi");
       set_style(label, "display", "flex");
       set_style(label, "align-items", "center");
       set_style(label, "gap", "8px");
       set_style(label, "cursor", "pointer");
-      attr(div1, "class", "hide-locked-row svelte-hpf20o");
-      attr(h31, "class", "svelte-hpf20o");
-      attr(p1, "class", "section-hint svelte-hpf20o");
+      attr(div1, "class", "hide-locked-row svelte-jbzwzi");
+      attr(h31, "class", "svelte-jbzwzi");
+      attr(p1, "class", "section-hint svelte-jbzwzi");
       attr(i2, "class", "fas fa-search");
       attr(input, "type", "text");
       attr(input, "placeholder", "Pesquisar jogador ou personagem...");
-      attr(input, "class", "svelte-hpf20o");
-      attr(div2, "class", "search-input-wrap svelte-hpf20o");
+      attr(input, "class", "svelte-jbzwzi");
+      attr(div2, "class", "search-input-wrap svelte-jbzwzi");
       set_style(div2, "flex", "1");
       attr(button0, "type", "button");
-      attr(button0, "class", "mini-btn svelte-hpf20o");
+      attr(button0, "class", "mini-btn svelte-jbzwzi");
       attr(button1, "type", "button");
-      attr(button1, "class", "mini-btn svelte-hpf20o");
-      attr(div3, "class", "player-access-toolbar svelte-hpf20o");
-      attr(div4, "class", "players-check-grid svelte-hpf20o");
-      attr(div5, "class", "form-section svelte-hpf20o");
+      attr(button1, "class", "mini-btn svelte-jbzwzi");
+      attr(div3, "class", "player-access-toolbar svelte-jbzwzi");
+      attr(div4, "class", "players-check-grid svelte-jbzwzi");
+      attr(div5, "class", "form-section svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div5, anchor);
@@ -125145,31 +127167,32 @@ function create_if_block_12$6(ctx) {
           listen(
             input,
             "input",
-            /*input_input_handler_2*/
-            ctx[116]
+            /*input_input_handler_3*/
+            ctx[143]
           ),
           listen(
             button0,
             "click",
-            /*click_handler_10*/
-            ctx[117]
+            /*click_handler_12*/
+            ctx[144]
           ),
           listen(
             button1,
             "click",
-            /*click_handler_11*/
-            ctx[118]
+            /*click_handler_13*/
+            ctx[145]
           )
         ];
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*PASS_OPTIONS, studioMode, editSheet, editTalent*/
-      268436993) {
+      if (dirty[0] & /*studioMode, editSheet, editTalent, editGlobalUi*/
+      7169 | dirty[1] & /*PASS_OPTIONS*/
+      1) {
         each_value_2 = ensure_array_like(
           /*PASS_OPTIONS*/
-          ctx2[28]
+          ctx2[31]
         );
         let i;
         for (i = 0; i < each_value_2.length; i += 1) {
@@ -125187,7 +127210,7 @@ function create_if_block_12$6(ctx) {
         }
         each_blocks_1.length = each_value_2.length;
       }
-      if (current_block_type === (current_block_type = select_block_type_5(ctx2)) && if_block0) {
+      if (current_block_type === (current_block_type = select_block_type_6(ctx2)) && if_block0) {
         if_block0.p(ctx2, dirty);
       } else {
         if_block0.d(1);
@@ -125206,22 +127229,22 @@ function create_if_block_12$6(ctx) {
           ctx2[3]
         );
       }
-      if (dirty[0] & /*studioMode, editSheet, editTalent, allPlayers*/
-      16778753 | dirty[1] & /*toggleAllowedUser*/
-      16) {
+      if (dirty[0] & /*studioMode, editSheet, editTalent, editGlobalUi, allPlayers*/
+      134224897 | dirty[1] & /*toggleAllowedUser*/
+      256) {
         each_value_1 = ensure_array_like(
           /*allPlayers*/
-          ctx2[24]
+          ctx2[27]
         );
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_1, each1_lookup, div4, destroy_block, create_each_block_1$f, t23, get_each_context_1$f);
       }
       if (
         /*allPlayers*/
-        ctx2[24].length === 0
+        ctx2[27].length === 0
       ) {
         if (if_block1) ;
         else {
-          if_block1 = create_if_block_13$6();
+          if_block1 = create_if_block_15$5();
           if_block1.c();
           if_block1.m(div4, null);
         }
@@ -125262,12 +127285,12 @@ function create_each_block_2$b(ctx) {
   let t1;
   let mounted;
   let dispose;
-  function click_handler_9() {
+  function click_handler_11() {
     return (
-      /*click_handler_9*/
-      ctx[113](
+      /*click_handler_11*/
+      ctx[139](
         /*po*/
-        ctx[149]
+        ctx[177]
       )
     );
   }
@@ -125276,23 +127299,23 @@ function create_each_block_2$b(ctx) {
       button = element("button");
       span = element("span");
       span.textContent = `${/*po*/
-      ctx[149].label}`;
+      ctx[177].label}`;
       t1 = space();
       attr(span, "class", "t-name");
       attr(button, "type", "button");
-      attr(button, "class", "tier-option-card svelte-hpf20o");
+      attr(button, "class", "tier-option-card svelte-jbzwzi");
       set_style(
         button,
         "--t-col",
         /*po*/
-        ctx[149].color
+        ctx[177].color
       );
       toggle_class(
         button,
         "active",
         /*targetObj*/
-        ctx[143].minPassTier === /*po*/
-        ctx[149].id
+        ctx[171].minPassTier === /*po*/
+        ctx[177].id
       );
     },
     m(target, anchor) {
@@ -125300,20 +127323,21 @@ function create_each_block_2$b(ctx) {
       append(button, span);
       append(button, t1);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_9);
+        dispose = listen(button, "click", click_handler_11);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       ctx = new_ctx;
-      if (dirty[0] & /*studioMode, editSheet, editTalent, PASS_OPTIONS*/
-      268436993) {
+      if (dirty[0] & /*studioMode, editSheet, editTalent, editGlobalUi*/
+      7169 | dirty[1] & /*PASS_OPTIONS*/
+      1) {
         toggle_class(
           button,
           "active",
           /*targetObj*/
-          ctx[143].minPassTier === /*po*/
-          ctx[149].id
+          ctx[171].minPassTier === /*po*/
+          ctx[177].id
         );
       }
     },
@@ -125337,23 +127361,23 @@ function create_else_block_3$3(ctx) {
     },
     m(target, anchor) {
       insert(target, input, anchor);
-      input.checked = /*editTalent*/
-      ctx[10].hideWhenLocked;
+      input.checked = /*editGlobalUi*/
+      ctx[12].hideWhenLocked;
       if (!mounted) {
         dispose = listen(
           input,
           "change",
-          /*input_change_handler_1*/
-          ctx[115]
+          /*input_change_handler_2*/
+          ctx[142]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
-      if (dirty[0] & /*editTalent*/
-      1024) {
-        input.checked = /*editTalent*/
-        ctx2[10].hideWhenLocked;
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        input.checked = /*editGlobalUi*/
+        ctx2[12].hideWhenLocked;
       }
     },
     d(detaching) {
@@ -125365,7 +127389,46 @@ function create_else_block_3$3(ctx) {
     }
   };
 }
-function create_if_block_14$6(ctx) {
+function create_if_block_17$5(ctx) {
+  let input;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      input = element("input");
+      attr(input, "type", "checkbox");
+    },
+    m(target, anchor) {
+      insert(target, input, anchor);
+      input.checked = /*editTalent*/
+      ctx[11].hideWhenLocked;
+      if (!mounted) {
+        dispose = listen(
+          input,
+          "change",
+          /*input_change_handler_1*/
+          ctx[141]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*editTalent*/
+      2048) {
+        input.checked = /*editTalent*/
+        ctx2[11].hideWhenLocked;
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(input);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_16$5(ctx) {
   let input;
   let mounted;
   let dispose;
@@ -125377,22 +127440,22 @@ function create_if_block_14$6(ctx) {
     m(target, anchor) {
       insert(target, input, anchor);
       input.checked = /*editSheet*/
-      ctx[9].hideWhenLocked;
+      ctx[10].hideWhenLocked;
       if (!mounted) {
         dispose = listen(
           input,
           "change",
           /*input_change_handler*/
-          ctx[114]
+          ctx[140]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         input.checked = /*editSheet*/
-        ctx2[9].hideWhenLocked;
+        ctx2[10].hideWhenLocked;
       }
     },
     d(detaching) {
@@ -125415,31 +127478,31 @@ function create_each_block_1$f(key_2, ctx) {
   let span0;
   let t1_value = (
     /*u*/
-    ctx[144].name + ""
+    ctx[172].name + ""
   );
   let t1;
   let t2;
   let span1;
   let t3_value = (
     /*u*/
-    (((_a = ctx[144].character) == null ? void 0 : _a.name) || "Sem ficha vinculada") + ""
+    (((_a = ctx[172].character) == null ? void 0 : _a.name) || "Sem ficha vinculada") + ""
   );
   let t3;
   let t4;
   let span2;
   let t5_value = (
     /*pTier*/
-    ctx[145].id.toUpperCase() + ""
+    ctx[173].id.toUpperCase() + ""
   );
   let t5;
   let mounted;
   let dispose;
-  function click_handler_12() {
+  function click_handler_14() {
     return (
-      /*click_handler_12*/
-      ctx[119](
+      /*click_handler_14*/
+      ctx[146](
         /*u*/
-        ctx[144]
+        ctx[172]
       )
     );
   }
@@ -125461,31 +127524,31 @@ function create_each_block_1$f(key_2, ctx) {
       span2 = element("span");
       t5 = text(t5_value);
       attr(i, "class", i_class_value = "fas " + /*isChecked*/
-      (ctx[146] ? "fa-check-square" : "fa-square"));
-      attr(div0, "class", "p-check-icon svelte-hpf20o");
-      attr(span0, "class", "p-uname svelte-hpf20o");
-      attr(span1, "class", "p-cname svelte-hpf20o");
-      attr(div1, "class", "p-info svelte-hpf20o");
-      attr(span2, "class", "p-tier-badge svelte-hpf20o");
+      (ctx[174] ? "fa-check-square" : "fa-square"));
+      attr(div0, "class", "p-check-icon svelte-jbzwzi");
+      attr(span0, "class", "p-uname svelte-jbzwzi");
+      attr(span1, "class", "p-cname svelte-jbzwzi");
+      attr(div1, "class", "p-info svelte-jbzwzi");
+      attr(span2, "class", "p-tier-badge svelte-jbzwzi");
       set_style(
         span2,
         "color",
         /*pTier*/
-        ctx[145].color
+        ctx[173].color
       );
       set_style(
         span2,
         "border-color",
         /*pTier*/
-        ctx[145].color + "55"
+        ctx[173].color + "55"
       );
       attr(button, "type", "button");
-      attr(button, "class", "player-check-card svelte-hpf20o");
+      attr(button, "class", "player-check-card svelte-jbzwzi");
       toggle_class(
         button,
         "checked",
         /*isChecked*/
-        ctx[146]
+        ctx[174]
       );
       this.first = button;
     },
@@ -125504,52 +127567,52 @@ function create_each_block_1$f(key_2, ctx) {
       append(button, span2);
       append(span2, t5);
       if (!mounted) {
-        dispose = listen(button, "click", click_handler_12);
+        dispose = listen(button, "click", click_handler_14);
         mounted = true;
       }
     },
     p(new_ctx, dirty) {
       var _a2;
       ctx = new_ctx;
-      if (dirty[0] & /*studioMode, editSheet, editTalent, allPlayers*/
-      16778753 && i_class_value !== (i_class_value = "fas " + /*isChecked*/
-      (ctx[146] ? "fa-check-square" : "fa-square"))) {
+      if (dirty[0] & /*studioMode, editSheet, editTalent, editGlobalUi, allPlayers, FONT_PRESETS*/
+      1207966721 && i_class_value !== (i_class_value = "fas " + /*isChecked*/
+      (ctx[174] ? "fa-check-square" : "fa-square"))) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*allPlayers*/
-      16777216 && t1_value !== (t1_value = /*u*/
-      ctx[144].name + "")) set_data(t1, t1_value);
+      134217728 && t1_value !== (t1_value = /*u*/
+      ctx[172].name + "")) set_data(t1, t1_value);
       if (dirty[0] & /*allPlayers*/
-      16777216 && t3_value !== (t3_value = /*u*/
-      (((_a2 = ctx[144].character) == null ? void 0 : _a2.name) || "Sem ficha vinculada") + "")) set_data(t3, t3_value);
+      134217728 && t3_value !== (t3_value = /*u*/
+      (((_a2 = ctx[172].character) == null ? void 0 : _a2.name) || "Sem ficha vinculada") + "")) set_data(t3, t3_value);
       if (dirty[0] & /*allPlayers*/
-      16777216 && t5_value !== (t5_value = /*pTier*/
-      ctx[145].id.toUpperCase() + "")) set_data(t5, t5_value);
+      134217728 && t5_value !== (t5_value = /*pTier*/
+      ctx[173].id.toUpperCase() + "")) set_data(t5, t5_value);
       if (dirty[0] & /*allPlayers*/
-      16777216) {
+      134217728) {
         set_style(
           span2,
           "color",
           /*pTier*/
-          ctx[145].color
+          ctx[173].color
         );
       }
       if (dirty[0] & /*allPlayers*/
-      16777216) {
+      134217728) {
         set_style(
           span2,
           "border-color",
           /*pTier*/
-          ctx[145].color + "55"
+          ctx[173].color + "55"
         );
       }
-      if (dirty[0] & /*studioMode, editSheet, editTalent, allPlayers*/
-      16778753) {
+      if (dirty[0] & /*studioMode, editSheet, editTalent, editGlobalUi, allPlayers*/
+      134224897) {
         toggle_class(
           button,
           "checked",
           /*isChecked*/
-          ctx[146]
+          ctx[174]
         );
       }
     },
@@ -125562,7 +127625,7 @@ function create_each_block_1$f(key_2, ctx) {
     }
   };
 }
-function create_if_block_13$6(ctx) {
+function create_if_block_15$5(ctx) {
   let div;
   return {
     c() {
@@ -125580,30 +127643,34 @@ function create_if_block_13$6(ctx) {
     }
   };
 }
-function create_if_block_10$7(ctx) {
+function create_if_block_11$7(ctx) {
   let div;
   let div_intro;
-  function select_block_type_6(ctx2, dirty) {
+  function select_block_type_7(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
-    ) return create_if_block_11$7;
+    ) return create_if_block_12$6;
+    if (
+      /*studioMode*/
+      ctx2[0] === "talent"
+    ) return create_if_block_13$6;
     return create_else_block_2$4;
   }
-  let current_block_type = select_block_type_6(ctx);
+  let current_block_type = select_block_type_7(ctx);
   let if_block = current_block_type(ctx);
   return {
     c() {
       div = element("div");
       if_block.c();
-      attr(div, "class", "form-section svelte-hpf20o");
+      attr(div, "class", "form-section svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div, anchor);
       if_block.m(div, null);
     },
     p(ctx2, dirty) {
-      if (current_block_type === (current_block_type = select_block_type_6(ctx2)) && if_block) {
+      if (current_block_type === (current_block_type = select_block_type_7(ctx2)) && if_block) {
         if_block.p(ctx2, dirty);
       } else {
         if_block.d(1);
@@ -125637,6 +127704,107 @@ function create_else_block_2$4(ctx) {
   let div;
   let h3;
   let t1;
+  let span;
+  let t2;
+  let code0;
+  let t4;
+  let code1;
+  let t5;
+  let t6;
+  let t7;
+  let t8;
+  let textarea;
+  let mounted;
+  let dispose;
+  return {
+    c() {
+      div = element("div");
+      h3 = element("h3");
+      h3.innerHTML = `<i class="fas fa-code"></i> CSS EXTRA DO TEMA GERAL DE INTERFACE (OPCIONAL)`;
+      t1 = space();
+      span = element("span");
+      t2 = text("Use ");
+      code0 = element("code");
+      code0.textContent = "&";
+      t4 = text(" como raiz para ");
+      code1 = element("code");
+      t5 = text('body[data-mv-ui-theme="');
+      t6 = text(
+        /*activePreviewKey*/
+        ctx[13]
+      );
+      t7 = text('"]');
+      t8 = space();
+      textarea = element("textarea");
+      attr(h3, "class", "svelte-jbzwzi");
+      set_style(span, "font-size", "10px");
+      set_style(span, "color", "#888");
+      set_style(div, "display", "flex");
+      set_style(div, "justify-content", "space-between");
+      set_style(div, "align-items", "center");
+      attr(textarea, "class", "code-textarea custom-scroll svelte-jbzwzi");
+      attr(textarea, "placeholder", "/* Opcional: regras CSS extras ou @keyframes aplicados quando este Tema Principal da Conta estiver ativo. Ex: & #sidebar { ... } */");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, h3);
+      append(div, t1);
+      append(div, span);
+      append(span, t2);
+      append(span, code0);
+      append(span, t4);
+      append(span, code1);
+      append(code1, t5);
+      append(code1, t6);
+      append(code1, t7);
+      insert(target, t8, anchor);
+      insert(target, textarea, anchor);
+      set_input_value(
+        textarea,
+        /*editGlobalUi*/
+        ctx[12].extraCSS
+      );
+      if (!mounted) {
+        dispose = listen(
+          textarea,
+          "input",
+          /*textarea_input_handler_2*/
+          ctx[149]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*activePreviewKey*/
+      8192) set_data(
+        t6,
+        /*activePreviewKey*/
+        ctx2[13]
+      );
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920) {
+        set_input_value(
+          textarea,
+          /*editGlobalUi*/
+          ctx2[12].extraCSS
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+        detach(t8);
+        detach(textarea);
+      }
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function create_if_block_13$6(ctx) {
+  let div;
+  let h3;
+  let t1;
   let button;
   let t3;
   let textarea;
@@ -125653,15 +127821,15 @@ function create_else_block_2$4(ctx) {
       button.innerHTML = `<i class="fas fa-magic"></i> Regerar CSS dos Módulos`;
       t3 = space();
       textarea = element("textarea");
-      attr(h3, "class", "svelte-hpf20o");
+      attr(h3, "class", "svelte-jbzwzi");
       attr(button, "type", "button");
-      attr(button, "class", "mini-btn svelte-hpf20o");
+      attr(button, "class", "mini-btn svelte-jbzwzi");
       set_style(div, "display", "flex");
       set_style(div, "justify-content", "space-between");
       set_style(div, "align-items", "center");
-      attr(textarea, "class", "code-textarea custom-scroll svelte-hpf20o");
+      attr(textarea, "class", "code-textarea custom-scroll svelte-jbzwzi");
       attr(textarea, "placeholder", textarea_placeholder_value = "/* O símbolo & é substituído automaticamente por .power-card.theme-" + /*activePreviewKey*/
-      ctx[11] + " */");
+      ctx[13] + " */");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -125673,7 +127841,7 @@ function create_else_block_2$4(ctx) {
       set_input_value(
         textarea,
         /*editTalent*/
-        ctx[10].css
+        ctx[11].css
       );
       if (!mounted) {
         dispose = [
@@ -125681,13 +127849,13 @@ function create_else_block_2$4(ctx) {
             button,
             "click",
             /*applyModularToTalentCSS*/
-            ctx[33]
+            ctx[37]
           ),
           listen(
             textarea,
             "input",
             /*textarea_input_handler_1*/
-            ctx[121]
+            ctx[148]
           )
         ];
         mounted = true;
@@ -125695,16 +127863,16 @@ function create_else_block_2$4(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*activePreviewKey*/
-      2048 && textarea_placeholder_value !== (textarea_placeholder_value = "/* O símbolo & é substituído automaticamente por .power-card.theme-" + /*activePreviewKey*/
-      ctx2[11] + " */")) {
+      8192 && textarea_placeholder_value !== (textarea_placeholder_value = "/* O símbolo & é substituído automaticamente por .power-card.theme-" + /*activePreviewKey*/
+      ctx2[13] + " */")) {
         attr(textarea, "placeholder", textarea_placeholder_value);
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_input_value(
           textarea,
           /*editTalent*/
-          ctx2[10].css
+          ctx2[11].css
         );
       }
     },
@@ -125719,7 +127887,7 @@ function create_else_block_2$4(ctx) {
     }
   };
 }
-function create_if_block_11$7(ctx) {
+function create_if_block_12$6(ctx) {
   let div;
   let h3;
   let i;
@@ -125746,7 +127914,7 @@ function create_if_block_11$7(ctx) {
       t0 = text(" EXTRA CSS DO TEMA DE FICHA (.theme-");
       t1 = text(
         /*activePreviewKey*/
-        ctx[11]
+        ctx[13]
       );
       t2 = text(")");
       t3 = space();
@@ -125756,21 +127924,21 @@ function create_if_block_11$7(ctx) {
       t5 = text(".theme-");
       t6 = text(
         /*activePreviewKey*/
-        ctx[11]
+        ctx[13]
       );
       t7 = text(" como seletor raiz");
       t8 = space();
       textarea = element("textarea");
       attr(i, "class", "fas fa-code");
-      attr(h3, "class", "svelte-hpf20o");
+      attr(h3, "class", "svelte-jbzwzi");
       set_style(span, "font-size", "10px");
       set_style(span, "color", "#888");
       set_style(div, "display", "flex");
       set_style(div, "justify-content", "space-between");
       set_style(div, "align-items", "center");
-      attr(textarea, "class", "code-textarea custom-scroll svelte-hpf20o");
+      attr(textarea, "class", "code-textarea custom-scroll svelte-jbzwzi");
       attr(textarea, "placeholder", textarea_placeholder_value = "/* Insira regras CSS e @keyframes personalizados para .theme-" + /*activePreviewKey*/
-      ctx[11] + " */");
+      ctx[13] + " */");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -125791,42 +127959,42 @@ function create_if_block_11$7(ctx) {
       set_input_value(
         textarea,
         /*editSheet*/
-        ctx[9].rawExtraCSS
+        ctx[10].rawExtraCSS
       );
       if (!mounted) {
         dispose = listen(
           textarea,
           "input",
           /*textarea_input_handler*/
-          ctx[120]
+          ctx[147]
         );
         mounted = true;
       }
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*activePreviewKey*/
-      2048) set_data(
+      8192) set_data(
         t1,
         /*activePreviewKey*/
-        ctx2[11]
+        ctx2[13]
       );
       if (dirty[0] & /*activePreviewKey*/
-      2048) set_data(
+      8192) set_data(
         t6,
         /*activePreviewKey*/
-        ctx2[11]
+        ctx2[13]
       );
       if (dirty[0] & /*activePreviewKey*/
-      2048 && textarea_placeholder_value !== (textarea_placeholder_value = "/* Insira regras CSS e @keyframes personalizados para .theme-" + /*activePreviewKey*/
-      ctx2[11] + " */")) {
+      8192 && textarea_placeholder_value !== (textarea_placeholder_value = "/* Insira regras CSS e @keyframes personalizados para .theme-" + /*activePreviewKey*/
+      ctx2[13] + " */")) {
         attr(textarea, "placeholder", textarea_placeholder_value);
       }
       if (dirty[0] & /*editSheet*/
-      512) {
+      1024) {
         set_input_value(
           textarea,
           /*editSheet*/
-          ctx2[9].rawExtraCSS
+          ctx2[10].rawExtraCSS
         );
       }
     },
@@ -125857,7 +128025,7 @@ function create_else_block_1$a(ctx) {
     }
   };
 }
-function create_if_block_9$8(ctx) {
+function create_if_block_10$7(ctx) {
   let t_1;
   return {
     c() {
@@ -125873,7 +128041,7 @@ function create_if_block_9$8(ctx) {
     }
   };
 }
-function create_if_block_8$a(ctx) {
+function create_if_block_9$8(ctx) {
   let t_1;
   return {
     c() {
@@ -125892,6 +128060,325 @@ function create_if_block_8$a(ctx) {
 function create_else_block$n(ctx) {
   let html_tag;
   let t0;
+  let div10;
+  let div1;
+  let span0;
+  let i0;
+  let i0_class_value;
+  let t1;
+  let t2_value = (
+    /*editGlobalUi*/
+    (ctx[12].label || "NOVO TEMA") + ""
+  );
+  let t2;
+  let t3;
+  let div0;
+  let t7;
+  let div6;
+  let div2;
+  let strong0;
+  let i3;
+  let i3_class_value;
+  let t8;
+  let t9;
+  let span3;
+  let t11;
+  let div5;
+  let t25;
+  let div9;
+  let div7;
+  let t27;
+  let p0;
+  let t28_value = (
+    /*editGlobalUi*/
+    (ctx[12].desc || "Paleta aplicada ao Chat, Roll Engine, Menu Principal e HUD de Combate.") + ""
+  );
+  let t28;
+  let t29;
+  let div8;
+  let t33;
+  let p1;
+  return {
+    c() {
+      html_tag = new HtmlTag(false);
+      t0 = space();
+      div10 = element("div");
+      div1 = element("div");
+      span0 = element("span");
+      i0 = element("i");
+      t1 = space();
+      t2 = text(t2_value);
+      t3 = space();
+      div0 = element("div");
+      div0.innerHTML = `<span class="gui-mini-chip svelte-jbzwzi"><i class="fas fa-dice-d10"></i> ROLAR</span> <span class="gui-mini-chip active svelte-jbzwzi"><i class="fas fa-palette"></i> TEMA</span>`;
+      t7 = space();
+      div6 = element("div");
+      div2 = element("div");
+      strong0 = element("strong");
+      i3 = element("i");
+      t8 = text(" ATAQUE MULTIVERSAL");
+      t9 = space();
+      span3 = element("span");
+      span3.textContent = "ORE // 6D";
+      t11 = space();
+      div5 = element("div");
+      div5.innerHTML = `<div class="gui-prev-set svelte-jbzwzi"><span class="gui-set-badge svelte-jbzwzi">3x10</span> <span class="gui-set-desc svelte-jbzwzi">CONJUNTO CRÍTICO • DANO MÁXIMO</span></div> <div class="gui-prev-dice-row svelte-jbzwzi"><span class="gui-die hit svelte-jbzwzi">10</span> <span class="gui-die hit svelte-jbzwzi">10</span> <span class="gui-die hit svelte-jbzwzi">10</span> <span class="gui-die svelte-jbzwzi">7</span> <span class="gui-die svelte-jbzwzi">4</span></div>`;
+      t25 = space();
+      div9 = element("div");
+      div7 = element("div");
+      div7.textContent = "MENU PRINCIPAL // LOJA & COMBATE";
+      t27 = space();
+      p0 = element("p");
+      t28 = text(t28_value);
+      t29 = space();
+      div8 = element("div");
+      div8.innerHTML = `<span class="gui-btn-primary svelte-jbzwzi"><i class="fas fa-play"></i> ENTRAR NA SESSÃO</span> <span class="gui-btn-sec svelte-jbzwzi"><i class="fas fa-store"></i> LOJA</span>`;
+      t33 = space();
+      p1 = element("p");
+      p1.innerHTML = `Este tema aparecerá automaticamente no botão <strong>TEMA</strong> da barra do Chat para os jogadores autorizados.`;
+      html_tag.a = t0;
+      attr(i0, "class", i0_class_value = "fas " + /*editGlobalUi*/
+      (ctx[12].icon || "fa-globe") + " svelte-jbzwzi");
+      attr(span0, "class", "gui-prev-pill svelte-jbzwzi");
+      attr(div0, "class", "gui-prev-btns svelte-jbzwzi");
+      attr(div1, "class", "gui-prev-bar svelte-jbzwzi");
+      attr(i3, "class", i3_class_value = "fas " + /*editGlobalUi*/
+      (ctx[12].icon || "fa-globe") + " svelte-jbzwzi");
+      attr(span3, "class", "svelte-jbzwzi");
+      attr(div2, "class", "gui-prev-ore-head svelte-jbzwzi");
+      attr(div5, "class", "gui-prev-ore-body svelte-jbzwzi");
+      attr(div6, "class", "gui-prev-ore svelte-jbzwzi");
+      attr(div7, "class", "gui-prev-panel-title svelte-jbzwzi");
+      attr(p0, "class", "gui-prev-desc svelte-jbzwzi");
+      attr(div8, "class", "gui-prev-action-row svelte-jbzwzi");
+      attr(div9, "class", "gui-prev-panel svelte-jbzwzi");
+      attr(p1, "class", "preview-tip svelte-jbzwzi");
+      attr(div10, "class", "global-ui-preview-stage svelte-jbzwzi");
+      set_style(
+        div10,
+        "--gui-p",
+        /*editGlobalUi*/
+        ctx[12].primary || "#00ff41"
+      );
+      set_style(
+        div10,
+        "--gui-s",
+        /*editGlobalUi*/
+        ctx[12].secondary || "#00bfff"
+      );
+      set_style(
+        div10,
+        "--gui-bg",
+        /*editGlobalUi*/
+        ctx[12].bg || "#040806"
+      );
+      set_style(
+        div10,
+        "--gui-grad",
+        /*editGlobalUi*/
+        ctx[12].bgGrad || /*editGlobalUi*/
+        ctx[12].bg || "#040806"
+      );
+      set_style(
+        div10,
+        "--gui-panel",
+        /*editGlobalUi*/
+        ctx[12].panel || "rgba(10, 16, 24, 0.78)"
+      );
+      set_style(
+        div10,
+        "--gui-text",
+        /*editGlobalUi*/
+        ctx[12].text || "#f1f5f9"
+      );
+      set_style(
+        div10,
+        "--gui-fh",
+        /*editGlobalUi*/
+        ctx[12].fontHead || "monospace"
+      );
+      set_style(
+        div10,
+        "--gui-fb",
+        /*editGlobalUi*/
+        ctx[12].fontBody || "monospace"
+      );
+      set_style(
+        div10,
+        "--gui-rad",
+        /*editGlobalUi*/
+        ctx[12].radius || "6px"
+      );
+      set_style(
+        div10,
+        "--gui-bw",
+        /*editGlobalUi*/
+        ctx[12].borderW || "2px"
+      );
+    },
+    m(target, anchor) {
+      html_tag.m(
+        /*previewGlobalUiScopedCSS*/
+        ctx[23],
+        target,
+        anchor
+      );
+      insert(target, t0, anchor);
+      insert(target, div10, anchor);
+      append(div10, div1);
+      append(div1, span0);
+      append(span0, i0);
+      append(span0, t1);
+      append(span0, t2);
+      append(div1, t3);
+      append(div1, div0);
+      append(div10, t7);
+      append(div10, div6);
+      append(div6, div2);
+      append(div2, strong0);
+      append(strong0, i3);
+      append(strong0, t8);
+      append(div2, t9);
+      append(div2, span3);
+      append(div6, t11);
+      append(div6, div5);
+      append(div10, t25);
+      append(div10, div9);
+      append(div9, div7);
+      append(div9, t27);
+      append(div9, p0);
+      append(p0, t28);
+      append(div9, t29);
+      append(div9, div8);
+      append(div10, t33);
+      append(div10, p1);
+    },
+    p(ctx2, dirty) {
+      if (dirty[0] & /*previewGlobalUiScopedCSS*/
+      8388608) html_tag.p(
+        /*previewGlobalUiScopedCSS*/
+        ctx2[23]
+      );
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && i0_class_value !== (i0_class_value = "fas " + /*editGlobalUi*/
+      (ctx2[12].icon || "fa-globe") + " svelte-jbzwzi")) {
+        attr(i0, "class", i0_class_value);
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096 && t2_value !== (t2_value = /*editGlobalUi*/
+      (ctx2[12].label || "NOVO TEMA") + "")) set_data(t2, t2_value);
+      if (dirty[0] & /*editGlobalUi, FONT_PRESETS*/
+      1073745920 && i3_class_value !== (i3_class_value = "fas " + /*editGlobalUi*/
+      (ctx2[12].icon || "fa-globe") + " svelte-jbzwzi")) {
+        attr(i3, "class", i3_class_value);
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096 && t28_value !== (t28_value = /*editGlobalUi*/
+      (ctx2[12].desc || "Paleta aplicada ao Chat, Roll Engine, Menu Principal e HUD de Combate.") + "")) set_data(t28, t28_value);
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-p",
+          /*editGlobalUi*/
+          ctx2[12].primary || "#00ff41"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-s",
+          /*editGlobalUi*/
+          ctx2[12].secondary || "#00bfff"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-bg",
+          /*editGlobalUi*/
+          ctx2[12].bg || "#040806"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-grad",
+          /*editGlobalUi*/
+          ctx2[12].bgGrad || /*editGlobalUi*/
+          ctx2[12].bg || "#040806"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-panel",
+          /*editGlobalUi*/
+          ctx2[12].panel || "rgba(10, 16, 24, 0.78)"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-text",
+          /*editGlobalUi*/
+          ctx2[12].text || "#f1f5f9"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-fh",
+          /*editGlobalUi*/
+          ctx2[12].fontHead || "monospace"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-fb",
+          /*editGlobalUi*/
+          ctx2[12].fontBody || "monospace"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-rad",
+          /*editGlobalUi*/
+          ctx2[12].radius || "6px"
+        );
+      }
+      if (dirty[0] & /*editGlobalUi*/
+      4096) {
+        set_style(
+          div10,
+          "--gui-bw",
+          /*editGlobalUi*/
+          ctx2[12].borderW || "2px"
+        );
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        html_tag.d();
+        detach(t0);
+        detach(div10);
+      }
+    }
+  };
+}
+function create_if_block_8$a(ctx) {
+  let html_tag;
+  let t0;
   let div23;
   let div22;
   let div4;
@@ -125904,7 +128391,7 @@ function create_else_block$n(ctx) {
   let span0;
   let t2_value = (
     /*editTalent*/
-    (ctx[10].label || "TALENTO EXEMPLO") + ""
+    (ctx[11].label || "TALENTO EXEMPLO") + ""
   );
   let t2;
   let t3;
@@ -125934,52 +128421,52 @@ function create_else_block$n(ctx) {
       span1.textContent = "32 XP";
       t5 = space();
       div2 = element("div");
-      div2.innerHTML = `<span class="meta-tag svelte-hpf20o">PRINCIPAL</span> <span class="meta-tag svelte-hpf20o">MÍTICO</span> <span class="dice-count">TOTAL: <strong>6</strong></span>`;
+      div2.innerHTML = `<span class="meta-tag svelte-jbzwzi">PRINCIPAL</span> <span class="meta-tag svelte-jbzwzi">MÍTICO</span> <span class="dice-count">TOTAL: <strong>6</strong></span>`;
       t12 = space();
       div21 = element("div");
-      div21.innerHTML = `<div class="xp-hud svelte-hpf20o"><div class="xp-label svelte-hpf20o">XP DISPONÍVEL</div> <div class="xp-value svelte-hpf20o">120</div></div> <div class="dice-matrix svelte-hpf20o"><div class="die-card normal affordable svelte-hpf20o"><div class="die-header svelte-hpf20o"><div class="die-icon normal svelte-hpf20o"><i class="fas fa-dice-d10"></i></div> <span class="die-text svelte-hpf20o">NORMAL</span></div> <div class="die-screen svelte-hpf20o">3</div> <button type="button" class="btn-buy svelte-hpf20o"><span class="lbl">UPGRADE</span> <span class="cost">8 XP</span></button></div> <div class="die-card hard affordable svelte-hpf20o"><div class="die-header svelte-hpf20o"><div class="die-icon hard svelte-hpf20o"><i class="fas fa-dice-d6"></i></div> <span class="die-text svelte-hpf20o">HARD</span></div> <div class="die-screen svelte-hpf20o">2</div> <button type="button" class="btn-buy svelte-hpf20o"><span class="lbl">UPGRADE</span> <span class="cost">16 XP</span></button></div> <div class="die-card wiggle affordable svelte-hpf20o"><div class="die-header svelte-hpf20o"><div class="die-icon wiggle svelte-hpf20o"><i class="fas fa-dice-d20"></i></div> <span class="die-text svelte-hpf20o">WIGGLE</span></div> <div class="die-screen svelte-hpf20o">1</div> <button type="button" class="btn-buy svelte-hpf20o"><span class="lbl">UPGRADE</span> <span class="cost">32 XP</span></button></div></div>`;
+      div21.innerHTML = `<div class="xp-hud svelte-jbzwzi"><div class="xp-label svelte-jbzwzi">XP DISPONÍVEL</div> <div class="xp-value svelte-jbzwzi">120</div></div> <div class="dice-matrix svelte-jbzwzi"><div class="die-card normal affordable svelte-jbzwzi"><div class="die-header svelte-jbzwzi"><div class="die-icon normal svelte-jbzwzi"><i class="fas fa-dice-d10"></i></div> <span class="die-text svelte-jbzwzi">NORMAL</span></div> <div class="die-screen svelte-jbzwzi">3</div> <button type="button" class="btn-buy svelte-jbzwzi"><span class="lbl">UPGRADE</span> <span class="cost">8 XP</span></button></div> <div class="die-card hard affordable svelte-jbzwzi"><div class="die-header svelte-jbzwzi"><div class="die-icon hard svelte-jbzwzi"><i class="fas fa-dice-d6"></i></div> <span class="die-text svelte-jbzwzi">HARD</span></div> <div class="die-screen svelte-jbzwzi">2</div> <button type="button" class="btn-buy svelte-jbzwzi"><span class="lbl">UPGRADE</span> <span class="cost">16 XP</span></button></div> <div class="die-card wiggle affordable svelte-jbzwzi"><div class="die-header svelte-jbzwzi"><div class="die-icon wiggle svelte-jbzwzi"><i class="fas fa-dice-d20"></i></div> <span class="die-text svelte-jbzwzi">WIGGLE</span></div> <div class="die-screen svelte-jbzwzi">1</div> <button type="button" class="btn-buy svelte-jbzwzi"><span class="lbl">UPGRADE</span> <span class="cost">32 XP</span></button></div></div>`;
       t43 = space();
       p = element("p");
       p.textContent = "Passe o mouse sobre os botões de UPGRADE e observe as animações dos dados e do card ao vivo.";
       html_tag.a = t0;
       attr(i0, "class", i0_class_value = "fas " + /*editTalent*/
-      (ctx[10].icon || "fa-bolt") + " power-img svelte-hpf20o");
+      (ctx[11].icon || "fa-bolt") + " power-img svelte-jbzwzi");
       set_style(i0, "font-size", "22px");
       set_style(
         i0,
         "color",
         /*editTalent*/
-        ctx[10].color
+        ctx[11].color
       );
       set_style(i0, "display", "flex");
       set_style(i0, "align-items", "center");
       set_style(i0, "justify-content", "center");
-      attr(div0, "class", "icon-box svelte-hpf20o");
+      attr(div0, "class", "icon-box svelte-jbzwzi");
       set_style(div0, "display", "flex");
       set_style(div0, "align-items", "center");
       set_style(div0, "justify-content", "center");
-      attr(span0, "class", "power-name svelte-hpf20o");
-      attr(span1, "class", "xp-badge svelte-hpf20o");
-      attr(div1, "class", "header-row svelte-hpf20o");
-      attr(div2, "class", "meta-row svelte-hpf20o");
-      attr(div3, "class", "info-box svelte-hpf20o");
-      attr(div4, "class", "card-front svelte-hpf20o");
-      attr(div21, "class", "panel-drawer upgrade-panel svelte-hpf20o");
-      attr(div22, "class", "power-card theme-preview-live expanded svelte-hpf20o");
+      attr(span0, "class", "power-name svelte-jbzwzi");
+      attr(span1, "class", "xp-badge svelte-jbzwzi");
+      attr(div1, "class", "header-row svelte-jbzwzi");
+      attr(div2, "class", "meta-row svelte-jbzwzi");
+      attr(div3, "class", "info-box svelte-jbzwzi");
+      attr(div4, "class", "card-front svelte-jbzwzi");
+      attr(div21, "class", "panel-drawer upgrade-panel svelte-jbzwzi");
+      attr(div22, "class", "power-card theme-preview-live expanded svelte-jbzwzi");
       set_style(
         div22,
         "--glow",
         /*editTalent*/
-        ctx[10].color || "#00ff41"
+        ctx[11].color || "#00ff41"
       );
       set_style(div22, "cursor", "default");
-      attr(p, "class", "preview-tip svelte-hpf20o");
-      attr(div23, "class", "talent-preview-stage svelte-hpf20o");
+      attr(p, "class", "preview-tip svelte-jbzwzi");
+      attr(div23, "class", "talent-preview-stage svelte-jbzwzi");
     },
     m(target, anchor) {
       html_tag.m(
         /*previewTalentScopedCSS*/
-        ctx[21],
+        ctx[24],
         target,
         anchor
       );
@@ -126005,34 +128492,34 @@ function create_else_block$n(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*previewTalentScopedCSS*/
-      2097152) html_tag.p(
+      16777216) html_tag.p(
         /*previewTalentScopedCSS*/
-        ctx2[21]
+        ctx2[24]
       );
       if (dirty[0] & /*editTalent*/
-      1024 && i0_class_value !== (i0_class_value = "fas " + /*editTalent*/
-      (ctx2[10].icon || "fa-bolt") + " power-img svelte-hpf20o")) {
+      2048 && i0_class_value !== (i0_class_value = "fas " + /*editTalent*/
+      (ctx2[11].icon || "fa-bolt") + " power-img svelte-jbzwzi")) {
         attr(i0, "class", i0_class_value);
       }
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_style(
           i0,
           "color",
           /*editTalent*/
-          ctx2[10].color
+          ctx2[11].color
         );
       }
       if (dirty[0] & /*editTalent*/
-      1024 && t2_value !== (t2_value = /*editTalent*/
-      (ctx2[10].label || "TALENTO EXEMPLO") + "")) set_data(t2, t2_value);
+      2048 && t2_value !== (t2_value = /*editTalent*/
+      (ctx2[11].label || "TALENTO EXEMPLO") + "")) set_data(t2, t2_value);
       if (dirty[0] & /*editTalent*/
-      1024) {
+      2048) {
         set_style(
           div22,
           "--glow",
           /*editTalent*/
-          ctx2[10].color || "#00ff41"
+          ctx2[11].color || "#00ff41"
         );
       }
     },
@@ -126057,7 +128544,7 @@ function create_if_block_7$c(ctx) {
   let t3;
   let t4_value = (
     /*editSheet*/
-    ctx[9].label + ""
+    ctx[10].label + ""
   );
   let t4;
   let t5;
@@ -126082,7 +128569,7 @@ function create_if_block_7$c(ctx) {
   let div4;
   let t15_value = (
     /*editSheet*/
-    (ctx[9].desc || "SISTEMA OPERACIONAL ATIVO.") + ""
+    (ctx[10].desc || "SISTEMA OPERACIONAL ATIVO.") + ""
   );
   let t15;
   let t16;
@@ -126137,10 +128624,10 @@ function create_if_block_7$c(ctx) {
       t15 = text(t15_value);
       t16 = space();
       div6 = element("div");
-      div6.innerHTML = `<div class="xp-fill preview-xp-fill svelte-hpf20o"></div>`;
+      div6.innerHTML = `<div class="xp-fill preview-xp-fill svelte-jbzwzi"></div>`;
       t17 = space();
       div13 = element("div");
-      div13.innerHTML = `<button type="button" class="icon-btn preview-icon-btn svelte-hpf20o"><div class="icon-frame preview-icon-frame svelte-hpf20o"><i class="fas fa-crosshairs"></i></div> <span class="preview-icon-lbl svelte-hpf20o">COMBATE</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-hpf20o"><div class="icon-frame preview-icon-frame svelte-hpf20o"><i class="fas fa-id-card"></i></div> <span class="preview-icon-lbl svelte-hpf20o">PERFIL</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-hpf20o"><div class="icon-frame preview-icon-frame svelte-hpf20o"><i class="fas fa-bolt"></i></div> <span class="preview-icon-lbl svelte-hpf20o">TALENTOS</span></button>`;
+      div13.innerHTML = `<button type="button" class="icon-btn preview-icon-btn svelte-jbzwzi"><div class="icon-frame preview-icon-frame svelte-jbzwzi"><i class="fas fa-crosshairs"></i></div> <span class="preview-icon-lbl svelte-jbzwzi">COMBATE</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-jbzwzi"><div class="icon-frame preview-icon-frame svelte-jbzwzi"><i class="fas fa-id-card"></i></div> <span class="preview-icon-lbl svelte-jbzwzi">PERFIL</span></button> <button type="button" class="icon-btn preview-icon-btn svelte-jbzwzi"><div class="icon-frame preview-icon-frame svelte-jbzwzi"><i class="fas fa-bolt"></i></div> <span class="preview-icon-lbl svelte-jbzwzi">TALENTOS</span></button>`;
       t26 = space();
       div17 = element("div");
       div16 = element("div");
@@ -126150,45 +128637,45 @@ function create_if_block_7$c(ctx) {
       div15 = element("div");
       div15.textContent = "PASSE O MOUSE PARA TESTAR EFEITOS";
       html_tag.a = t0;
-      attr(span0, "class", "svelte-hpf20o");
-      attr(span1, "class", "svelte-hpf20o");
-      attr(span2, "class", "svelte-hpf20o");
-      attr(div0, "class", "preview-status-bar svelte-hpf20o");
+      attr(span0, "class", "svelte-jbzwzi");
+      attr(span1, "class", "svelte-jbzwzi");
+      attr(span2, "class", "svelte-jbzwzi");
+      attr(div0, "class", "preview-status-bar svelte-jbzwzi");
       attr(i0, "class", i0_class_value = "fas " + /*editSheet*/
-      (ctx[9].icon || "fa-terminal") + " svelte-hpf20o");
-      attr(span3, "class", "svelte-hpf20o");
+      (ctx[10].icon || "fa-terminal") + " svelte-jbzwzi");
+      attr(span3, "class", "svelte-jbzwzi");
       attr(button0, "type", "button");
-      attr(button0, "class", "sync-btn preview-mini-btn svelte-hpf20o");
-      attr(div1, "class", "card-header preview-card-head svelte-hpf20o");
-      attr(div2, "class", "portrait preview-portrait svelte-hpf20o");
-      attr(div3, "class", "input-name preview-name svelte-hpf20o");
-      attr(div4, "class", "preview-desc svelte-hpf20o");
-      attr(div6, "class", "xp-header preview-xp-track svelte-hpf20o");
-      attr(div7, "class", "preview-stats svelte-hpf20o");
-      attr(div8, "class", "preview-profile-row svelte-hpf20o");
-      attr(div9, "class", "bio-card preview-bio-card svelte-hpf20o");
-      attr(div13, "class", "preview-desktop-icons svelte-hpf20o");
+      attr(button0, "class", "sync-btn preview-mini-btn svelte-jbzwzi");
+      attr(div1, "class", "card-header preview-card-head svelte-jbzwzi");
+      attr(div2, "class", "portrait preview-portrait svelte-jbzwzi");
+      attr(div3, "class", "input-name preview-name svelte-jbzwzi");
+      attr(div4, "class", "preview-desc svelte-jbzwzi");
+      attr(div6, "class", "xp-header preview-xp-track svelte-jbzwzi");
+      attr(div7, "class", "preview-stats svelte-jbzwzi");
+      attr(div8, "class", "preview-profile-row svelte-jbzwzi");
+      attr(div9, "class", "bio-card preview-bio-card svelte-jbzwzi");
+      attr(div13, "class", "preview-desktop-icons svelte-jbzwzi");
       attr(i5, "class", i5_class_value = "fas " + /*editSheet*/
-      (ctx[9].icon || "fa-fingerprint") + " svelte-hpf20o");
-      attr(div14, "class", "bio-scanner preview-bio-scanner svelte-hpf20o");
-      attr(div15, "class", "login-msg preview-login-msg svelte-hpf20o");
-      attr(div16, "class", "login-container preview-login-container svelte-hpf20o");
-      attr(div17, "class", "login-layer preview-login-box svelte-hpf20o");
-      attr(div18, "class", "preview-body svelte-hpf20o");
-      attr(div19, "class", "inner-terminal-screen preview-terminal-screen svelte-hpf20o");
+      (ctx[10].icon || "fa-fingerprint") + " svelte-jbzwzi");
+      attr(div14, "class", "bio-scanner preview-bio-scanner svelte-jbzwzi");
+      attr(div15, "class", "login-msg preview-login-msg svelte-jbzwzi");
+      attr(div16, "class", "login-container preview-login-container svelte-jbzwzi");
+      attr(div17, "class", "login-layer preview-login-box svelte-jbzwzi");
+      attr(div18, "class", "preview-body svelte-jbzwzi");
+      attr(div19, "class", "inner-terminal-screen preview-terminal-screen svelte-jbzwzi");
       attr(div20, "class", div20_class_value = "sheet-preview-stage theme-" + /*activePreviewKey*/
-      ctx[11] + " svelte-hpf20o");
+      ctx[13] + " svelte-jbzwzi");
       attr(
         div20,
         "style",
         /*previewSheetVars*/
-        ctx[23]
+        ctx[26]
       );
     },
     m(target, anchor) {
       html_tag.m(
         /*previewSheetScopedCSS*/
-        ctx[22],
+        ctx[25],
         target,
         anchor
       );
@@ -126235,38 +128722,38 @@ function create_if_block_7$c(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*previewSheetScopedCSS*/
-      4194304) html_tag.p(
+      33554432) html_tag.p(
         /*previewSheetScopedCSS*/
-        ctx2[22]
+        ctx2[25]
       );
       if (dirty[0] & /*editSheet*/
-      512 && t4_value !== (t4_value = /*editSheet*/
-      ctx2[9].label + "")) set_data(t4, t4_value);
+      1024 && t4_value !== (t4_value = /*editSheet*/
+      ctx2[10].label + "")) set_data(t4, t4_value);
       if (dirty[0] & /*editSheet*/
-      512 && i0_class_value !== (i0_class_value = "fas " + /*editSheet*/
-      (ctx2[9].icon || "fa-terminal") + " svelte-hpf20o")) {
+      1024 && i0_class_value !== (i0_class_value = "fas " + /*editSheet*/
+      (ctx2[10].icon || "fa-terminal") + " svelte-jbzwzi")) {
         attr(i0, "class", i0_class_value);
       }
       if (dirty[0] & /*editSheet*/
-      512 && t15_value !== (t15_value = /*editSheet*/
-      (ctx2[9].desc || "SISTEMA OPERACIONAL ATIVO.") + "")) set_data(t15, t15_value);
+      1024 && t15_value !== (t15_value = /*editSheet*/
+      (ctx2[10].desc || "SISTEMA OPERACIONAL ATIVO.") + "")) set_data(t15, t15_value);
       if (dirty[0] & /*editSheet*/
-      512 && i5_class_value !== (i5_class_value = "fas " + /*editSheet*/
-      (ctx2[9].icon || "fa-fingerprint") + " svelte-hpf20o")) {
+      1024 && i5_class_value !== (i5_class_value = "fas " + /*editSheet*/
+      (ctx2[10].icon || "fa-fingerprint") + " svelte-jbzwzi")) {
         attr(i5, "class", i5_class_value);
       }
       if (dirty[0] & /*activePreviewKey*/
-      2048 && div20_class_value !== (div20_class_value = "sheet-preview-stage theme-" + /*activePreviewKey*/
-      ctx2[11] + " svelte-hpf20o")) {
+      8192 && div20_class_value !== (div20_class_value = "sheet-preview-stage theme-" + /*activePreviewKey*/
+      ctx2[13] + " svelte-jbzwzi")) {
         attr(div20, "class", div20_class_value);
       }
       if (dirty[0] & /*previewSheetVars*/
-      8388608) {
+      67108864) {
         attr(
           div20,
           "style",
           /*previewSheetVars*/
-          ctx2[23]
+          ctx2[26]
         );
       }
     },
@@ -126290,7 +128777,7 @@ function create_if_block$w(ctx) {
   let t1;
   let t2_value = (
     /*editSheet*/
-    ctx[9].label + ""
+    ctx[10].label + ""
   );
   let t2;
   let t3;
@@ -126337,7 +128824,7 @@ function create_if_block$w(ctx) {
   let t34;
   let t35_value = (
     /*editSheet*/
-    ctx[9].label + ""
+    ctx[10].label + ""
   );
   let t35;
   let t36;
@@ -126355,23 +128842,23 @@ function create_if_block$w(ctx) {
   let dispose;
   let if_block0 = (
     /*showHelperGrid*/
-    ctx[18] && create_if_block_6$c()
+    ctx[20] && create_if_block_6$c()
   );
   let if_block1 = (
     /*alignGuides*/
-    ctx[20].x !== null && create_if_block_5$d(ctx)
+    ctx[22].x !== null && create_if_block_5$d(ctx)
   );
   let if_block2 = (
     /*alignGuides*/
-    ctx[20].y !== null && create_if_block_4$h(ctx)
+    ctx[22].y !== null && create_if_block_4$h(ctx)
   );
   let each_value = ensure_array_like(
     /*DESKTOP_ICON_DEFS*/
-    ctx[41]
+    ctx[45]
   );
   const get_key = (ctx2) => (
     /*ic*/
-    ctx2[137].id
+    ctx2[165].id
   );
   for (let i = 0; i < each_value.length; i += 1) {
     let child_ctx = get_each_context$l(ctx, each_value, i);
@@ -126440,7 +128927,7 @@ function create_if_block$w(ctx) {
       div9 = element("div");
       div7 = element("div");
       div4 = element("div");
-      div4.innerHTML = `<span class="led svelte-hpf20o"></span> ONLINE`;
+      div4.innerHTML = `<span class="led svelte-jbzwzi"></span> ONLINE`;
       t33 = space();
       div5 = element("div");
       t34 = text("MULTIVERSUS OS // ");
@@ -126460,54 +128947,54 @@ function create_if_block$w(ctx) {
         each_blocks[i].c();
       }
       attr(i0, "class", "fas fa-arrows-alt");
-      attr(div0, "class", "ilm-title svelte-hpf20o");
+      attr(div0, "class", "ilm-title svelte-jbzwzi");
       attr(input0, "type", "checkbox");
-      attr(label0, "class", "ilm-toggle svelte-hpf20o");
+      attr(label0, "class", "ilm-toggle svelte-jbzwzi");
       attr(label0, "title", "Ativar/desativar imã de alinhamento (ou segure ALT enquanto arrasta)");
       attr(input1, "type", "checkbox");
-      attr(label1, "class", "ilm-toggle svelte-hpf20o");
+      attr(label1, "class", "ilm-toggle svelte-jbzwzi");
       attr(label1, "title", "Exibir grade guia 10% no fundo");
       attr(button0, "type", "button");
-      attr(button0, "class", "ilm-btn apply svelte-hpf20o");
+      attr(button0, "class", "ilm-btn apply svelte-jbzwzi");
       attr(button1, "type", "button");
-      attr(button1, "class", "ilm-btn close svelte-hpf20o");
-      attr(div1, "class", "ilm-controls svelte-hpf20o");
-      attr(div2, "class", "ilm-header svelte-hpf20o");
-      attr(span3, "class", "ilm-presets-lbl svelte-hpf20o");
+      attr(button1, "class", "ilm-btn close svelte-jbzwzi");
+      attr(div1, "class", "ilm-controls svelte-jbzwzi");
+      attr(div2, "class", "ilm-header svelte-jbzwzi");
+      attr(span3, "class", "ilm-presets-lbl svelte-jbzwzi");
       attr(button2, "type", "button");
-      attr(button2, "class", "svelte-hpf20o");
+      attr(button2, "class", "svelte-jbzwzi");
       attr(button3, "type", "button");
-      attr(button3, "class", "svelte-hpf20o");
+      attr(button3, "class", "svelte-jbzwzi");
       attr(button4, "type", "button");
-      attr(button4, "class", "svelte-hpf20o");
+      attr(button4, "class", "svelte-jbzwzi");
       attr(button5, "type", "button");
-      attr(button5, "class", "svelte-hpf20o");
+      attr(button5, "class", "svelte-jbzwzi");
       attr(button6, "type", "button");
-      attr(button6, "class", "svelte-hpf20o");
+      attr(button6, "class", "svelte-jbzwzi");
       attr(button7, "type", "button");
-      attr(button7, "class", "svelte-hpf20o");
-      attr(span4, "class", "ilm-hint svelte-hpf20o");
-      attr(div3, "class", "ilm-presets-bar svelte-hpf20o");
+      attr(button7, "class", "svelte-jbzwzi");
+      attr(span4, "class", "ilm-hint svelte-jbzwzi");
+      attr(div3, "class", "ilm-presets-bar svelte-jbzwzi");
       html_tag.a = t31;
-      attr(div7, "class", "ilm-status-bar status-bar svelte-hpf20o");
-      attr(div8, "class", "ilm-canvas desktop-grid layout-custom svelte-hpf20o");
+      attr(div7, "class", "ilm-status-bar status-bar svelte-jbzwzi");
+      attr(div8, "class", "ilm-canvas desktop-grid layout-custom svelte-jbzwzi");
       toggle_class(
         div8,
         "show-grid",
         /*showHelperGrid*/
-        ctx[18]
+        ctx[20]
       );
       attr(div9, "class", div9_class_value = "ilm-sheet-shell root-terminal theme-" + /*activePreviewKey*/
-      ctx[11] + " svelte-hpf20o");
+      ctx[13] + " svelte-jbzwzi");
       attr(
         div9,
         "style",
         /*previewSheetVars*/
-        ctx[23]
+        ctx[26]
       );
-      attr(div10, "class", "ilm-stage-wrap svelte-hpf20o");
-      attr(div11, "class", "icon-layout-modal svelte-hpf20o");
-      attr(div12, "class", "icon-layout-modal-backdrop svelte-hpf20o");
+      attr(div10, "class", "ilm-stage-wrap svelte-jbzwzi");
+      attr(div11, "class", "icon-layout-modal svelte-jbzwzi");
+      attr(div12, "class", "icon-layout-modal-backdrop svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div12, anchor);
@@ -126524,14 +129011,14 @@ function create_if_block$w(ctx) {
       append(div1, label0);
       append(label0, input0);
       input0.checked = /*snapEnabled*/
-      ctx[17];
+      ctx[19];
       append(label0, t4);
       append(label0, span1);
       append(div1, t6);
       append(div1, label1);
       append(label1, input1);
       input1.checked = /*showHelperGrid*/
-      ctx[18];
+      ctx[20];
       append(label1, t7);
       append(label1, span2);
       append(div1, t9);
@@ -126559,7 +129046,7 @@ function create_if_block$w(ctx) {
       append(div11, div10);
       html_tag.m(
         /*previewSheetScopedCSS*/
-        ctx[22],
+        ctx[25],
         div10
       );
       append(div10, t31);
@@ -126585,68 +129072,68 @@ function create_if_block$w(ctx) {
           each_blocks[i].m(div8, null);
         }
       }
-      ctx[132](div8);
+      ctx[160](div8);
       if (!mounted) {
         dispose = [
           listen(
             input0,
             "change",
             /*input0_change_handler_1*/
-            ctx[122]
+            ctx[150]
           ),
           listen(
             input1,
             "change",
             /*input1_change_handler*/
-            ctx[123]
+            ctx[151]
           ),
           listen(
             button0,
             "click",
             /*applyIconLayoutModal*/
-            ctx[45]
+            ctx[49]
           ),
           listen(
             button1,
             "click",
-            /*click_handler_13*/
-            ctx[124]
+            /*click_handler_15*/
+            ctx[152]
           ),
           listen(
             button2,
             "click",
-            /*click_handler_14*/
-            ctx[125]
+            /*click_handler_16*/
+            ctx[153]
           ),
           listen(
             button3,
             "click",
-            /*click_handler_15*/
-            ctx[126]
+            /*click_handler_17*/
+            ctx[154]
           ),
           listen(
             button4,
             "click",
-            /*click_handler_16*/
-            ctx[127]
+            /*click_handler_18*/
+            ctx[155]
           ),
           listen(
             button5,
             "click",
-            /*click_handler_17*/
-            ctx[128]
+            /*click_handler_19*/
+            ctx[156]
           ),
           listen(
             button6,
             "click",
-            /*click_handler_18*/
-            ctx[129]
+            /*click_handler_20*/
+            ctx[157]
           ),
           listen(
             button7,
             "click",
-            /*click_handler_19*/
-            ctx[130]
+            /*click_handler_21*/
+            ctx[158]
           )
         ];
         mounted = true;
@@ -126654,29 +129141,29 @@ function create_if_block$w(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*editSheet*/
-      512 && t2_value !== (t2_value = /*editSheet*/
-      ctx2[9].label + "")) set_data(t2, t2_value);
+      1024 && t2_value !== (t2_value = /*editSheet*/
+      ctx2[10].label + "")) set_data(t2, t2_value);
       if (dirty[0] & /*snapEnabled*/
-      131072) {
+      524288) {
         input0.checked = /*snapEnabled*/
-        ctx2[17];
+        ctx2[19];
       }
       if (dirty[0] & /*showHelperGrid*/
-      262144) {
+      1048576) {
         input1.checked = /*showHelperGrid*/
-        ctx2[18];
+        ctx2[20];
       }
       if (dirty[0] & /*previewSheetScopedCSS*/
-      4194304) html_tag.p(
+      33554432) html_tag.p(
         /*previewSheetScopedCSS*/
-        ctx2[22]
+        ctx2[25]
       );
       if (dirty[0] & /*editSheet*/
-      512 && t35_value !== (t35_value = /*editSheet*/
-      ctx2[9].label + "")) set_data(t35, t35_value);
+      1024 && t35_value !== (t35_value = /*editSheet*/
+      ctx2[10].label + "")) set_data(t35, t35_value);
       if (
         /*showHelperGrid*/
-        ctx2[18]
+        ctx2[20]
       ) {
         if (if_block0) ;
         else {
@@ -126690,7 +129177,7 @@ function create_if_block$w(ctx) {
       }
       if (
         /*alignGuides*/
-        ctx2[20].x !== null
+        ctx2[22].x !== null
       ) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
@@ -126705,7 +129192,7 @@ function create_if_block$w(ctx) {
       }
       if (
         /*alignGuides*/
-        ctx2[20].y !== null
+        ctx2[22].y !== null
       ) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
@@ -126719,35 +129206,35 @@ function create_if_block$w(ctx) {
         if_block2 = null;
       }
       if (dirty[0] & /*draftIconPositions, draggingIconId, alignGuides*/
-      1146880 | dirty[1] & /*DESKTOP_ICON_DEFS, onIconPointerDown*/
-      9216) {
+      4587520 | dirty[1] & /*DESKTOP_ICON_DEFS, onIconPointerDown*/
+      147456) {
         each_value = ensure_array_like(
           /*DESKTOP_ICON_DEFS*/
-          ctx2[41]
+          ctx2[45]
         );
         each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value, each_1_lookup, div8, destroy_block, create_each_block$l, null, get_each_context$l);
       }
       if (dirty[0] & /*showHelperGrid*/
-      262144) {
+      1048576) {
         toggle_class(
           div8,
           "show-grid",
           /*showHelperGrid*/
-          ctx2[18]
+          ctx2[20]
         );
       }
       if (dirty[0] & /*activePreviewKey*/
-      2048 && div9_class_value !== (div9_class_value = "ilm-sheet-shell root-terminal theme-" + /*activePreviewKey*/
-      ctx2[11] + " svelte-hpf20o")) {
+      8192 && div9_class_value !== (div9_class_value = "ilm-sheet-shell root-terminal theme-" + /*activePreviewKey*/
+      ctx2[13] + " svelte-jbzwzi")) {
         attr(div9, "class", div9_class_value);
       }
       if (dirty[0] & /*previewSheetVars*/
-      8388608) {
+      67108864) {
         attr(
           div9,
           "style",
           /*previewSheetVars*/
-          ctx2[23]
+          ctx2[26]
         );
       }
     },
@@ -126772,7 +129259,7 @@ function create_if_block$w(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
-      ctx[132](null);
+      ctx[160](null);
       mounted = false;
       run_all(dispose);
     }
@@ -126787,8 +129274,8 @@ function create_if_block_6$c(ctx) {
       div0 = element("div");
       t_1 = space();
       div1 = element("div");
-      attr(div0, "class", "ilm-center-axis-x svelte-hpf20o");
-      attr(div1, "class", "ilm-center-axis-y svelte-hpf20o");
+      attr(div0, "class", "ilm-center-axis-x svelte-jbzwzi");
+      attr(div1, "class", "ilm-center-axis-y svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -126810,13 +129297,13 @@ function create_if_block_5$d(ctx) {
   let t0;
   let t1_value = (
     /*alignGuides*/
-    ctx[20].x + ""
+    ctx[22].x + ""
   );
   let t1;
   let t2;
   let t3_value = (
     /*alignGuides*/
-    ctx[20].centerX ? "• CENTRO" : "• ALINHADO"
+    ctx[22].centerX ? "• CENTRO" : "• ALINHADO"
   );
   let t3;
   return {
@@ -126827,19 +129314,19 @@ function create_if_block_5$d(ctx) {
       t1 = text(t1_value);
       t2 = text("% ");
       t3 = text(t3_value);
-      attr(span, "class", "ilm-snap-badge svelte-hpf20o");
-      attr(div, "class", "ilm-snap-line vertical svelte-hpf20o");
+      attr(span, "class", "ilm-snap-badge svelte-jbzwzi");
+      attr(div, "class", "ilm-snap-line vertical svelte-jbzwzi");
       set_style(
         div,
         "left",
         /*alignGuides*/
-        ctx[20].x + "%"
+        ctx[22].x + "%"
       );
       toggle_class(
         div,
         "is-center",
         /*alignGuides*/
-        ctx[20].centerX
+        ctx[22].centerX
       );
     },
     m(target, anchor) {
@@ -126852,27 +129339,27 @@ function create_if_block_5$d(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*alignGuides*/
-      1048576 && t1_value !== (t1_value = /*alignGuides*/
-      ctx2[20].x + "")) set_data(t1, t1_value);
+      4194304 && t1_value !== (t1_value = /*alignGuides*/
+      ctx2[22].x + "")) set_data(t1, t1_value);
       if (dirty[0] & /*alignGuides*/
-      1048576 && t3_value !== (t3_value = /*alignGuides*/
-      ctx2[20].centerX ? "• CENTRO" : "• ALINHADO")) set_data(t3, t3_value);
+      4194304 && t3_value !== (t3_value = /*alignGuides*/
+      ctx2[22].centerX ? "• CENTRO" : "• ALINHADO")) set_data(t3, t3_value);
       if (dirty[0] & /*alignGuides*/
-      1048576) {
+      4194304) {
         set_style(
           div,
           "left",
           /*alignGuides*/
-          ctx2[20].x + "%"
+          ctx2[22].x + "%"
         );
       }
       if (dirty[0] & /*alignGuides*/
-      1048576) {
+      4194304) {
         toggle_class(
           div,
           "is-center",
           /*alignGuides*/
-          ctx2[20].centerX
+          ctx2[22].centerX
         );
       }
     },
@@ -126889,13 +129376,13 @@ function create_if_block_4$h(ctx) {
   let t0;
   let t1_value = (
     /*alignGuides*/
-    ctx[20].y + ""
+    ctx[22].y + ""
   );
   let t1;
   let t2;
   let t3_value = (
     /*alignGuides*/
-    ctx[20].centerY ? "• CENTRO" : "• ALINHADO"
+    ctx[22].centerY ? "• CENTRO" : "• ALINHADO"
   );
   let t3;
   return {
@@ -126906,19 +129393,19 @@ function create_if_block_4$h(ctx) {
       t1 = text(t1_value);
       t2 = text("% ");
       t3 = text(t3_value);
-      attr(span, "class", "ilm-snap-badge svelte-hpf20o");
-      attr(div, "class", "ilm-snap-line horizontal svelte-hpf20o");
+      attr(span, "class", "ilm-snap-badge svelte-jbzwzi");
+      attr(div, "class", "ilm-snap-line horizontal svelte-jbzwzi");
       set_style(
         div,
         "top",
         /*alignGuides*/
-        ctx[20].y + "%"
+        ctx[22].y + "%"
       );
       toggle_class(
         div,
         "is-center",
         /*alignGuides*/
-        ctx[20].centerY
+        ctx[22].centerY
       );
     },
     m(target, anchor) {
@@ -126931,27 +129418,27 @@ function create_if_block_4$h(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*alignGuides*/
-      1048576 && t1_value !== (t1_value = /*alignGuides*/
-      ctx2[20].y + "")) set_data(t1, t1_value);
+      4194304 && t1_value !== (t1_value = /*alignGuides*/
+      ctx2[22].y + "")) set_data(t1, t1_value);
       if (dirty[0] & /*alignGuides*/
-      1048576 && t3_value !== (t3_value = /*alignGuides*/
-      ctx2[20].centerY ? "• CENTRO" : "• ALINHADO")) set_data(t3, t3_value);
+      4194304 && t3_value !== (t3_value = /*alignGuides*/
+      ctx2[22].centerY ? "• CENTRO" : "• ALINHADO")) set_data(t3, t3_value);
       if (dirty[0] & /*alignGuides*/
-      1048576) {
+      4194304) {
         set_style(
           div,
           "top",
           /*alignGuides*/
-          ctx2[20].y + "%"
+          ctx2[22].y + "%"
         );
       }
       if (dirty[0] & /*alignGuides*/
-      1048576) {
+      4194304) {
         toggle_class(
           div,
           "is-center",
           /*alignGuides*/
-          ctx2[20].centerY
+          ctx2[22].centerY
         );
       }
     },
@@ -126967,24 +129454,24 @@ function create_if_block_1$r(ctx) {
   let t0;
   let t1_value = (
     /*pos*/
-    ctx[138].x + ""
+    ctx[166].x + ""
   );
   let t1;
   let t2;
   let t3_value = (
     /*pos*/
-    ctx[138].y + ""
+    ctx[166].y + ""
   );
   let t3;
   let t4;
   let t5;
   let if_block0 = (
     /*alignGuides*/
-    ctx[20].x !== null && create_if_block_3$m()
+    ctx[22].x !== null && create_if_block_3$m()
   );
   let if_block1 = (
     /*alignGuides*/
-    ctx[20].y !== null && create_if_block_2$o()
+    ctx[22].y !== null && create_if_block_2$o()
   );
   return {
     c() {
@@ -126997,7 +129484,7 @@ function create_if_block_1$r(ctx) {
       if (if_block0) if_block0.c();
       t5 = space();
       if (if_block1) if_block1.c();
-      attr(div, "class", "ilm-coord-pill svelte-hpf20o");
+      attr(div, "class", "ilm-coord-pill svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -127012,14 +129499,14 @@ function create_if_block_1$r(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty[0] & /*draftIconPositions*/
-      32768 && t1_value !== (t1_value = /*pos*/
-      ctx2[138].x + "")) set_data(t1, t1_value);
+      131072 && t1_value !== (t1_value = /*pos*/
+      ctx2[166].x + "")) set_data(t1, t1_value);
       if (dirty[0] & /*draftIconPositions*/
-      32768 && t3_value !== (t3_value = /*pos*/
-      ctx2[138].y + "")) set_data(t3, t3_value);
+      131072 && t3_value !== (t3_value = /*pos*/
+      ctx2[166].y + "")) set_data(t3, t3_value);
       if (
         /*alignGuides*/
-        ctx2[20].x !== null
+        ctx2[22].x !== null
       ) {
         if (if_block0) ;
         else {
@@ -127033,7 +129520,7 @@ function create_if_block_1$r(ctx) {
       }
       if (
         /*alignGuides*/
-        ctx2[20].y !== null
+        ctx2[22].y !== null
       ) {
         if (if_block1) ;
         else {
@@ -127061,7 +129548,7 @@ function create_if_block_3$m(ctx) {
     c() {
       span = element("span");
       span.textContent = "↔";
-      attr(span, "class", "svelte-hpf20o");
+      attr(span, "class", "svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, span, anchor);
@@ -127079,7 +129566,7 @@ function create_if_block_2$o(ctx) {
     c() {
       span = element("span");
       span.textContent = "↕";
-      attr(span, "class", "svelte-hpf20o");
+      attr(span, "class", "svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, span, anchor);
@@ -127105,14 +129592,14 @@ function create_each_block$l(key_2, ctx) {
   let dispose;
   let if_block = (
     /*isDragging*/
-    ctx[139] && create_if_block_1$r(ctx)
+    ctx[167] && create_if_block_1$r(ctx)
   );
   function pointerdown_handler(...args) {
     return (
       /*pointerdown_handler*/
-      ctx[131](
+      ctx[159](
         /*ic*/
-        ctx[137],
+        ctx[165],
         ...args
       )
     );
@@ -127130,46 +129617,46 @@ function create_each_block$l(key_2, ctx) {
       div1 = element("div");
       span = element("span");
       span.textContent = `${/*ic*/
-      ctx[137].label}`;
+      ctx[165].label}`;
       t3 = space();
       attr(i, "class", "fas " + /*ic*/
-      ctx[137].icon + " svelte-hpf20o");
-      attr(div0, "class", "icon-frame svelte-hpf20o");
-      attr(span, "class", "icon-label svelte-hpf20o");
+      ctx[165].icon + " svelte-jbzwzi");
+      attr(div0, "class", "icon-frame svelte-jbzwzi");
+      attr(span, "class", "icon-label svelte-jbzwzi");
       attr(div1, "class", "label-box");
-      attr(div2, "class", "ilm-drag-icon icon-btn svelte-hpf20o");
+      attr(div2, "class", "ilm-drag-icon icon-btn svelte-jbzwzi");
       set_style(
         div2,
         "left",
         /*pos*/
-        ctx[138].x + "%"
+        ctx[166].x + "%"
       );
       set_style(
         div2,
         "top",
         /*pos*/
-        ctx[138].y + "%"
+        ctx[166].y + "%"
       );
       attr(div2, "title", div2_title_value = "Arraste para posicionar (" + /*pos*/
-      ctx[138].x + "%, " + /*pos*/
-      ctx[138].y + "%)");
+      ctx[166].x + "%, " + /*pos*/
+      ctx[166].y + "%)");
       toggle_class(
         div2,
         "danger",
         /*ic*/
-        ctx[137].danger
+        ctx[165].danger
       );
       toggle_class(
         div2,
         "is-dragging",
         /*isDragging*/
-        ctx[139]
+        ctx[167]
       );
       toggle_class(
         div2,
         "is-matched",
         /*isMatched*/
-        ctx[140]
+        ctx[168]
       );
       this.first = div2;
     },
@@ -127192,7 +129679,7 @@ function create_each_block$l(key_2, ctx) {
       ctx = new_ctx;
       if (
         /*isDragging*/
-        ctx[139]
+        ctx[167]
       ) {
         if (if_block) {
           if_block.p(ctx, dirty);
@@ -127206,47 +129693,47 @@ function create_each_block$l(key_2, ctx) {
         if_block = null;
       }
       if (dirty[0] & /*draftIconPositions*/
-      32768) {
+      131072) {
         set_style(
           div2,
           "left",
           /*pos*/
-          ctx[138].x + "%"
+          ctx[166].x + "%"
         );
       }
       if (dirty[0] & /*draftIconPositions*/
-      32768) {
+      131072) {
         set_style(
           div2,
           "top",
           /*pos*/
-          ctx[138].y + "%"
+          ctx[166].y + "%"
         );
       }
       if (dirty[0] & /*draftIconPositions*/
-      32768 && div2_title_value !== (div2_title_value = "Arraste para posicionar (" + /*pos*/
-      ctx[138].x + "%, " + /*pos*/
-      ctx[138].y + "%)")) {
+      131072 && div2_title_value !== (div2_title_value = "Arraste para posicionar (" + /*pos*/
+      ctx[166].x + "%, " + /*pos*/
+      ctx[166].y + "%)")) {
         attr(div2, "title", div2_title_value);
       }
       if (dirty[0] & /*draggingIconId*/
-      65536 | dirty[1] & /*DESKTOP_ICON_DEFS*/
-      1024) {
+      262144 | dirty[1] & /*DESKTOP_ICON_DEFS*/
+      16384) {
         toggle_class(
           div2,
           "is-dragging",
           /*isDragging*/
-          ctx[139]
+          ctx[167]
         );
       }
       if (dirty[0] & /*alignGuides*/
-      1048576 | dirty[1] & /*DESKTOP_ICON_DEFS*/
-      1024) {
+      4194304 | dirty[1] & /*DESKTOP_ICON_DEFS*/
+      16384) {
         toggle_class(
           div2,
           "is-matched",
           /*isMatched*/
-          ctx[140]
+          ctx[168]
         );
       }
     },
@@ -127284,34 +129771,47 @@ function create_fragment$y(ctx) {
   let t5;
   let t6;
   let t7;
+  let button2;
+  let i2;
+  let t8;
+  let t9_value = Object.keys(
+    /*globalUiThemes*/
+    ctx[6]
+  ).length + "";
+  let t9;
+  let t10;
+  let t11;
   let div1;
   let input0;
-  let t8;
-  let button2;
-  let t10;
-  let button3;
   let t12;
-  let button4;
-  let i4;
-  let t13;
-  let t14_value = (
-    /*studioMode*/
-    ctx[0] === "sheet" ? "TEMA DE FICHA" : "TEMA DE TALENTO"
-  );
+  let button3;
   let t14;
-  let t15;
+  let button4;
+  let t16;
   let button5;
+  let i5;
   let t17;
-  let button6;
+  let t18_value = (
+    /*studioMode*/
+    ctx[0] === "sheet" ? "TEMA DE FICHA" : (
+      /*studioMode*/
+      ctx[0] === "talent" ? "TEMA DE TALENTO" : "TEMA GERAL DE INTERFACE"
+    )
+  );
+  let t18;
   let t19;
+  let button6;
+  let t21;
+  let button7;
+  let t23;
   let div9;
   let aside0;
   let div4;
   let div3;
-  let i7;
-  let t20;
+  let i8;
+  let t24;
   let input1;
-  let t21;
+  let t25;
   let select;
   let option0;
   let option1;
@@ -127321,121 +129821,163 @@ function create_fragment$y(ctx) {
   let option5;
   let option6;
   let option7;
-  let t30;
+  let t34;
   let div5;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
-  let t31;
+  let t35;
   let section;
   let div6;
-  let button7;
-  let t33;
   let button8;
-  let t35;
-  let t36;
-  let button9;
+  let t37;
   let t38;
-  let button10;
+  let t39;
+  let button9;
+  let i10;
   let t40;
-  let div7;
+  let t41_value = (
+    /*studioMode*/
+    ctx[0] === "global_ui" ? "2" : "3"
+  );
   let t41;
   let t42;
   let t43;
+  let button10;
+  let i11;
+  let t44;
+  let t45_value = (
+    /*studioMode*/
+    ctx[0] === "global_ui" ? "3" : "4"
+  );
+  let t45;
+  let t46;
+  let t47;
+  let div7;
+  let t48;
+  let t49;
+  let t50;
   let footer;
   let button11;
   let i12;
-  let t44;
+  let t51;
   let show_if;
-  let t45;
+  let t52;
   let button12;
-  let t47;
+  let t54;
   let aside1;
   let div8;
   let span0;
-  let t49;
+  let t56;
   let span1;
-  let t50_value = CustomThemeDB.getAccessRequirementLabel(
+  let t57_value = CustomThemeDB.getAccessRequirementLabel(
     /*studioMode*/
     ctx[0] === "sheet" ? (
       /*editSheet*/
-      ctx[9]
-    ) : (
-      /*editTalent*/
       ctx[10]
+    ) : (
+      /*studioMode*/
+      ctx[0] === "talent" ? (
+        /*editTalent*/
+        ctx[11]
+      ) : (
+        /*editGlobalUi*/
+        ctx[12]
+      )
     )
   ) + "";
-  let t50;
-  let t51;
-  let t52;
+  let t57;
+  let t58;
+  let t59;
   let div10_intro;
   let mounted;
   let dispose;
-  let each_value_7 = ensure_array_like(
+  let each_value_10 = ensure_array_like(
     /*activeListEntries*/
-    ctx[25]
+    ctx[28]
   );
   const get_key = (ctx2) => (
     /*key*/
-    ctx2[161]
+    ctx2[195]
   );
-  for (let i = 0; i < each_value_7.length; i += 1) {
-    let child_ctx = get_each_context_7$5(ctx, each_value_7, i);
+  for (let i = 0; i < each_value_10.length; i += 1) {
+    let child_ctx = get_each_context_10$4(ctx, each_value_10, i);
     let key = get_key(child_ctx);
-    each_1_lookup.set(key, each_blocks[i] = create_each_block_7$5(key, child_ctx));
+    each_1_lookup.set(key, each_blocks[i] = create_each_block_10$4(key, child_ctx));
   }
   let if_block0 = (
     /*studioMode*/
-    ctx[0] === "sheet" && create_if_block_22$3(ctx)
+    ctx[0] !== "global_ui" && create_if_block_30$1(ctx)
+  );
+  let if_block1 = (
+    /*studioMode*/
+    ctx[0] === "sheet" && create_if_block_29$2(ctx)
   );
   function select_block_type(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
-    ) return create_if_block_15$5;
-    return create_else_block_5$1;
+    ) return create_if_block_18$4;
+    if (
+      /*studioMode*/
+      ctx2[0] === "talent"
+    ) return create_if_block_22$3;
+    if (
+      /*studioMode*/
+      ctx2[0] === "global_ui"
+    ) return create_if_block_26$3;
   }
   let current_block_type = select_block_type(ctx);
-  let if_block1 = current_block_type(ctx);
-  let if_block2 = (
-    /*editorSubTab*/
-    ctx[12] === "access" && create_if_block_12$6(get_if_ctx$4(ctx))
-  );
+  let if_block2 = current_block_type && current_block_type(ctx);
   let if_block3 = (
     /*editorSubTab*/
-    ctx[12] === "code" && create_if_block_10$7(ctx)
+    ctx[14] === "access" && create_if_block_14$6(get_if_ctx$4(ctx))
   );
-  function select_block_type_7(ctx2, dirty) {
+  let if_block4 = (
+    /*editorSubTab*/
+    ctx[14] === "code" && create_if_block_11$7(ctx)
+  );
+  function select_block_type_8(ctx2, dirty) {
     if (dirty[0] & /*studioMode, selectedKey*/
-    65) show_if = null;
+    129) show_if = null;
     if (
       /*isCreatingNew*/
-      ctx2[7]
-    ) return create_if_block_8$a;
+      ctx2[8]
+    ) return create_if_block_9$8;
     if (show_if == null) show_if = !!/*studioMode*/
     (ctx2[0] === "sheet" ? CustomThemeDB.isBuiltinSheetTheme(
       /*selectedKey*/
-      ctx2[6]
-    ) : CustomThemeDB.isBuiltinTalentTheme(
-      /*selectedKey*/
-      ctx2[6]
+      ctx2[7]
+    ) : (
+      /*studioMode*/
+      ctx2[0] === "talent" ? CustomThemeDB.isBuiltinTalentTheme(
+        /*selectedKey*/
+        ctx2[7]
+      ) : CustomThemeDB.isBuiltinGlobalUiTheme(
+        /*selectedKey*/
+        ctx2[7]
+      )
     ));
-    if (show_if) return create_if_block_9$8;
+    if (show_if) return create_if_block_10$7;
     return create_else_block_1$a;
   }
-  let current_block_type_1 = select_block_type_7(ctx, [-1, -1, -1, -1, -1, -1]);
-  let if_block4 = current_block_type_1(ctx);
-  function select_block_type_8(ctx2, dirty) {
+  let current_block_type_1 = select_block_type_8(ctx, [-1, -1, -1, -1, -1, -1, -1]);
+  let if_block5 = current_block_type_1(ctx);
+  function select_block_type_9(ctx2, dirty) {
     if (
       /*studioMode*/
       ctx2[0] === "sheet"
     ) return create_if_block_7$c;
+    if (
+      /*studioMode*/
+      ctx2[0] === "talent"
+    ) return create_if_block_8$a;
     return create_else_block$n;
   }
-  let current_block_type_2 = select_block_type_8(ctx);
-  let if_block5 = current_block_type_2(ctx);
-  let if_block6 = (
+  let current_block_type_2 = select_block_type_9(ctx);
+  let if_block6 = current_block_type_2(ctx);
+  let if_block7 = (
     /*showIconLayoutModal*/
-    ctx[14] && create_if_block$w(ctx)
+    ctx[16] && create_if_block$w(ctx)
   );
   return {
     c() {
@@ -127454,34 +129996,40 @@ function create_fragment$y(ctx) {
       t5 = text(t5_value);
       t6 = text(")");
       t7 = space();
+      button2 = element("button");
+      i2 = element("i");
+      t8 = text(" TEMAS GERAIS DE INTERFACE (");
+      t9 = text(t9_value);
+      t10 = text(")");
+      t11 = space();
       div1 = element("div");
       input0 = element("input");
-      t8 = space();
-      button2 = element("button");
-      button2.innerHTML = `<i class="fas fa-file-import"></i> IMPORTAR JSON`;
-      t10 = space();
-      button3 = element("button");
-      button3.innerHTML = `<i class="fas fa-file-export"></i> EXPORTAR JSON`;
       t12 = space();
+      button3 = element("button");
+      button3.innerHTML = `<i class="fas fa-file-import"></i> IMPORTAR JSON`;
+      t14 = space();
       button4 = element("button");
-      i4 = element("i");
-      t13 = text(" + CRIAR ");
-      t14 = text(t14_value);
-      t15 = space();
+      button4.innerHTML = `<i class="fas fa-file-export"></i> EXPORTAR JSON`;
+      t16 = space();
       button5 = element("button");
-      button5.innerHTML = `<i class="fas fa-copy"></i> DUPLICAR`;
-      t17 = space();
-      button6 = element("button");
-      button6.innerHTML = `<i class="fas fa-save"></i> SALVAR TEMA`;
+      i5 = element("i");
+      t17 = text(" + CRIAR ");
+      t18 = text(t18_value);
       t19 = space();
+      button6 = element("button");
+      button6.innerHTML = `<i class="fas fa-copy"></i> DUPLICAR`;
+      t21 = space();
+      button7 = element("button");
+      button7.innerHTML = `<i class="fas fa-save"></i> SALVAR TEMA`;
+      t23 = space();
       div9 = element("div");
       aside0 = element("aside");
       div4 = element("div");
       div3 = element("div");
-      i7 = element("i");
-      t20 = space();
+      i8 = element("i");
+      t24 = space();
       input1 = element("input");
-      t21 = space();
+      t25 = space();
       select = element("select");
       option0 = element("option");
       option0.textContent = "Todos os Tiers / Acessos";
@@ -127499,57 +130047,62 @@ function create_fragment$y(ctx) {
       option6.textContent = "🔒 Exclusivo / Loja";
       option7 = element("option");
       option7.textContent = "⭐ Com Jogadores VIP";
-      t30 = space();
+      t34 = space();
       div5 = element("div");
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      t31 = space();
+      t35 = space();
       section = element("section");
       div6 = element("div");
-      button7 = element("button");
-      button7.innerHTML = `<i class="fas fa-palette"></i> 1. IDENTIDADE &amp; CORES`;
-      t33 = space();
       button8 = element("button");
-      button8.innerHTML = `<i class="fas fa-magic"></i> 2. ANIMAÇÕES &amp; MÓDULOS`;
-      t35 = space();
+      button8.innerHTML = `<i class="fas fa-palette"></i> 1. IDENTIDADE &amp; CORES`;
+      t37 = space();
       if (if_block0) if_block0.c();
-      t36 = space();
-      button9 = element("button");
-      button9.innerHTML = `<i class="fas fa-ticket-alt"></i> 3. PASSE &amp; JOGADORES`;
       t38 = space();
-      button10 = element("button");
-      button10.innerHTML = `<i class="fas fa-code"></i> 4. CSS AVANÇADO`;
+      if (if_block1) if_block1.c();
+      t39 = space();
+      button9 = element("button");
+      i10 = element("i");
       t40 = space();
-      div7 = element("div");
-      if_block1.c();
-      t41 = space();
-      if (if_block2) if_block2.c();
-      t42 = space();
-      if (if_block3) if_block3.c();
+      t41 = text(t41_value);
+      t42 = text(". PASSE & JOGADORES");
       t43 = space();
+      button10 = element("button");
+      i11 = element("i");
+      t44 = space();
+      t45 = text(t45_value);
+      t46 = text(". CSS AVANÇADO");
+      t47 = space();
+      div7 = element("div");
+      if (if_block2) if_block2.c();
+      t48 = space();
+      if (if_block3) if_block3.c();
+      t49 = space();
+      if (if_block4) if_block4.c();
+      t50 = space();
       footer = element("footer");
       button11 = element("button");
       i12 = element("i");
-      t44 = space();
-      if_block4.c();
-      t45 = space();
+      t51 = space();
+      if_block5.c();
+      t52 = space();
       button12 = element("button");
       button12.innerHTML = `<i class="fas fa-save"></i> SALVAR E APLICAR NA MESA`;
-      t47 = space();
+      t54 = space();
       aside1 = element("aside");
       div8 = element("div");
       span0 = element("span");
       span0.innerHTML = `<i class="fas fa-eye"></i> LIVE PREVIEW INTERATIVO`;
-      t49 = space();
+      t56 = space();
       span1 = element("span");
-      t50 = text(t50_value);
-      t51 = space();
-      if_block5.c();
-      t52 = space();
-      if (if_block6) if_block6.c();
+      t57 = text(t57_value);
+      t58 = space();
+      if_block6.c();
+      t59 = space();
+      if (if_block7) if_block7.c();
       attr(i0, "class", "fas fa-desktop");
-      attr(button0, "class", "mode-tab svelte-hpf20o");
+      attr(button0, "class", "mode-tab svelte-jbzwzi");
       toggle_class(
         button0,
         "active",
@@ -127557,33 +130110,41 @@ function create_fragment$y(ctx) {
         ctx[0] === "sheet"
       );
       attr(i1, "class", "fas fa-bolt");
-      attr(button1, "class", "mode-tab svelte-hpf20o");
+      attr(button1, "class", "mode-tab svelte-jbzwzi");
       toggle_class(
         button1,
         "active",
         /*studioMode*/
         ctx[0] === "talent"
       );
-      attr(div0, "class", "mode-tabs svelte-hpf20o");
+      attr(i2, "class", "fas fa-globe");
+      attr(button2, "class", "mode-tab svelte-jbzwzi");
+      toggle_class(
+        button2,
+        "active",
+        /*studioMode*/
+        ctx[0] === "global_ui"
+      );
+      attr(div0, "class", "mode-tabs svelte-jbzwzi");
       attr(input0, "type", "file");
       attr(input0, "accept", ".json,application/json");
       set_style(input0, "display", "none");
-      attr(button2, "class", "action-btn io-btn svelte-hpf20o");
-      attr(button2, "title", "Importar um tema exportado (.json)");
-      attr(button3, "class", "action-btn io-btn svelte-hpf20o");
-      attr(button3, "title", "Exportar o tema atual em arquivo .json");
-      attr(i4, "class", "fas fa-plus-circle");
-      attr(button4, "class", "action-btn new-btn svelte-hpf20o");
-      attr(button5, "class", "action-btn dup-btn svelte-hpf20o");
-      attr(button5, "title", "Usar tema atual como base para um novo");
-      attr(button6, "class", "action-btn save-btn svelte-hpf20o");
-      attr(div1, "class", "topbar-actions svelte-hpf20o");
-      attr(div2, "class", "studio-topbar svelte-hpf20o");
-      attr(i7, "class", "fas fa-search");
+      attr(button3, "class", "action-btn io-btn svelte-jbzwzi");
+      attr(button3, "title", "Importar um tema exportado (.json)");
+      attr(button4, "class", "action-btn io-btn svelte-jbzwzi");
+      attr(button4, "title", "Exportar o tema atual em arquivo .json");
+      attr(i5, "class", "fas fa-plus-circle");
+      attr(button5, "class", "action-btn new-btn svelte-jbzwzi");
+      attr(button6, "class", "action-btn dup-btn svelte-jbzwzi");
+      attr(button6, "title", "Usar tema atual como base para um novo");
+      attr(button7, "class", "action-btn save-btn svelte-jbzwzi");
+      attr(div1, "class", "topbar-actions svelte-jbzwzi");
+      attr(div2, "class", "studio-topbar svelte-jbzwzi");
+      attr(i8, "class", "fas fa-search");
       attr(input1, "type", "text");
       attr(input1, "placeholder", "Buscar tema...");
-      attr(input1, "class", "svelte-hpf20o");
-      attr(div3, "class", "search-input-wrap svelte-hpf20o");
+      attr(input1, "class", "svelte-jbzwzi");
+      attr(div3, "class", "search-input-wrap svelte-jbzwzi");
       option0.__value = "all";
       set_input_value(option0, option0.__value);
       option1.__value = "cobre";
@@ -127600,59 +130161,54 @@ function create_fragment$y(ctx) {
       set_input_value(option6, option6.__value);
       option7.__value = "vip";
       set_input_value(option7, option7.__value);
-      attr(select, "class", "tier-filter-select svelte-hpf20o");
+      attr(select, "class", "tier-filter-select svelte-jbzwzi");
       if (
         /*filterTier*/
         ctx[2] === void 0
       ) add_render_callback(() => (
         /*select_change_handler*/
-        ctx[50].call(select)
+        ctx[55].call(select)
       ));
-      attr(div4, "class", "sidebar-filters svelte-hpf20o");
-      attr(div5, "class", "themes-list custom-scroll svelte-hpf20o");
-      attr(aside0, "class", "themes-sidebar svelte-hpf20o");
-      attr(button7, "class", "svelte-hpf20o");
-      toggle_class(
-        button7,
-        "active",
-        /*editorSubTab*/
-        ctx[12] === "visual"
-      );
-      attr(button8, "class", "svelte-hpf20o");
+      attr(div4, "class", "sidebar-filters svelte-jbzwzi");
+      attr(div5, "class", "themes-list custom-scroll svelte-jbzwzi");
+      attr(aside0, "class", "themes-sidebar svelte-jbzwzi");
+      attr(button8, "class", "svelte-jbzwzi");
       toggle_class(
         button8,
         "active",
         /*editorSubTab*/
-        ctx[12] === "modular"
+        ctx[14] === "visual"
       );
-      attr(button9, "class", "svelte-hpf20o");
+      attr(i10, "class", "fas fa-ticket-alt");
+      attr(button9, "class", "svelte-jbzwzi");
       toggle_class(
         button9,
         "active",
         /*editorSubTab*/
-        ctx[12] === "access"
+        ctx[14] === "access"
       );
-      attr(button10, "class", "svelte-hpf20o");
+      attr(i11, "class", "fas fa-code");
+      attr(button10, "class", "svelte-jbzwzi");
       toggle_class(
         button10,
         "active",
         /*editorSubTab*/
-        ctx[12] === "code"
+        ctx[14] === "code"
       );
-      attr(div6, "class", "editor-subtabs svelte-hpf20o");
-      attr(div7, "class", "editor-body custom-scroll svelte-hpf20o");
+      attr(div6, "class", "editor-subtabs svelte-jbzwzi");
+      attr(div7, "class", "editor-body custom-scroll svelte-jbzwzi");
       attr(i12, "class", "fas fa-undo");
       attr(button11, "type", "button");
-      attr(button11, "class", "reset-del-btn svelte-hpf20o");
+      attr(button11, "class", "reset-del-btn svelte-jbzwzi");
       attr(button12, "type", "button");
-      attr(button12, "class", "action-btn save-btn svelte-hpf20o");
-      attr(footer, "class", "editor-footer svelte-hpf20o");
-      attr(section, "class", "editor-main svelte-hpf20o");
-      attr(span1, "class", "preview-badge svelte-hpf20o");
-      attr(div8, "class", "preview-header svelte-hpf20o");
-      attr(aside1, "class", "preview-sidebar svelte-hpf20o");
-      attr(div9, "class", "studio-workspace svelte-hpf20o");
-      attr(div10, "class", "theme-studio-root svelte-hpf20o");
+      attr(button12, "class", "action-btn save-btn svelte-jbzwzi");
+      attr(footer, "class", "editor-footer svelte-jbzwzi");
+      attr(section, "class", "editor-main svelte-jbzwzi");
+      attr(span1, "class", "preview-badge svelte-jbzwzi");
+      attr(div8, "class", "preview-header svelte-jbzwzi");
+      attr(aside1, "class", "preview-sidebar svelte-jbzwzi");
+      attr(div9, "class", "studio-workspace svelte-jbzwzi");
+      attr(div10, "class", "theme-studio-root svelte-jbzwzi");
     },
     m(target, anchor) {
       insert(target, div10, anchor);
@@ -127669,37 +130225,43 @@ function create_fragment$y(ctx) {
       append(button1, t4);
       append(button1, t5);
       append(button1, t6);
-      append(div2, t7);
+      append(div0, t7);
+      append(div0, button2);
+      append(button2, i2);
+      append(button2, t8);
+      append(button2, t9);
+      append(button2, t10);
+      append(div2, t11);
       append(div2, div1);
       append(div1, input0);
-      ctx[48](input0);
-      append(div1, t8);
-      append(div1, button2);
-      append(div1, t10);
-      append(div1, button3);
+      ctx[53](input0);
       append(div1, t12);
+      append(div1, button3);
+      append(div1, t14);
       append(div1, button4);
-      append(button4, i4);
-      append(button4, t13);
-      append(button4, t14);
-      append(div1, t15);
+      append(div1, t16);
       append(div1, button5);
-      append(div1, t17);
+      append(button5, i5);
+      append(button5, t17);
+      append(button5, t18);
+      append(div1, t19);
       append(div1, button6);
-      append(div10, t19);
+      append(div1, t21);
+      append(div1, button7);
+      append(div10, t23);
       append(div10, div9);
       append(div9, aside0);
       append(aside0, div4);
       append(div4, div3);
-      append(div3, i7);
-      append(div3, t20);
+      append(div3, i8);
+      append(div3, t24);
       append(div3, input1);
       set_input_value(
         input1,
         /*searchQuery*/
         ctx[1]
       );
-      append(div4, t21);
+      append(div4, t25);
       append(div4, select);
       append(select, option0);
       append(select, option1);
@@ -127715,148 +130277,156 @@ function create_fragment$y(ctx) {
         ctx[2],
         true
       );
-      append(aside0, t30);
+      append(aside0, t34);
       append(aside0, div5);
       for (let i = 0; i < each_blocks.length; i += 1) {
         if (each_blocks[i]) {
           each_blocks[i].m(div5, null);
         }
       }
-      append(div9, t31);
+      append(div9, t35);
       append(div9, section);
       append(section, div6);
-      append(div6, button7);
-      append(div6, t33);
       append(div6, button8);
-      append(div6, t35);
+      append(div6, t37);
       if (if_block0) if_block0.m(div6, null);
-      append(div6, t36);
-      append(div6, button9);
       append(div6, t38);
+      if (if_block1) if_block1.m(div6, null);
+      append(div6, t39);
+      append(div6, button9);
+      append(button9, i10);
+      append(button9, t40);
+      append(button9, t41);
+      append(button9, t42);
+      append(div6, t43);
       append(div6, button10);
-      append(section, t40);
+      append(button10, i11);
+      append(button10, t44);
+      append(button10, t45);
+      append(button10, t46);
+      append(section, t47);
       append(section, div7);
-      if_block1.m(div7, null);
-      append(div7, t41);
       if (if_block2) if_block2.m(div7, null);
-      append(div7, t42);
+      append(div7, t48);
       if (if_block3) if_block3.m(div7, null);
-      append(section, t43);
+      append(div7, t49);
+      if (if_block4) if_block4.m(div7, null);
+      append(section, t50);
       append(section, footer);
       append(footer, button11);
       append(button11, i12);
-      append(button11, t44);
-      if_block4.m(button11, null);
-      append(footer, t45);
+      append(button11, t51);
+      if_block5.m(button11, null);
+      append(footer, t52);
       append(footer, button12);
-      append(div9, t47);
+      append(div9, t54);
       append(div9, aside1);
       append(aside1, div8);
       append(div8, span0);
-      append(div8, t49);
+      append(div8, t56);
       append(div8, span1);
-      append(span1, t50);
-      append(aside1, t51);
-      if_block5.m(aside1, null);
-      append(div10, t52);
-      if (if_block6) if_block6.m(div10, null);
+      append(span1, t57);
+      append(aside1, t58);
+      if_block6.m(aside1, null);
+      append(div10, t59);
+      if (if_block7) if_block7.m(div10, null);
       if (!mounted) {
         dispose = [
           listen(
             button0,
             "click",
             /*click_handler*/
-            ctx[46]
+            ctx[50]
           ),
           listen(
             button1,
             "click",
             /*click_handler_1*/
-            ctx[47]
+            ctx[51]
+          ),
+          listen(
+            button2,
+            "click",
+            /*click_handler_2*/
+            ctx[52]
           ),
           listen(
             input0,
             "change",
             /*handleImportThemeFile*/
-            ctx[40]
-          ),
-          listen(
-            button2,
-            "click",
-            /*triggerImportThemeJSON*/
-            ctx[39]
+            ctx[44]
           ),
           listen(
             button3,
             "click",
-            /*exportCurrentThemeJSON*/
-            ctx[38]
+            /*triggerImportThemeJSON*/
+            ctx[43]
           ),
           listen(
             button4,
             "click",
-            /*startNewTheme*/
-            ctx[31]
+            /*exportCurrentThemeJSON*/
+            ctx[42]
           ),
           listen(
             button5,
             "click",
-            /*duplicateCurrentTheme*/
-            ctx[32]
+            /*startNewTheme*/
+            ctx[35]
           ),
           listen(
             button6,
             "click",
-            /*saveCurrentTheme*/
+            /*duplicateCurrentTheme*/
             ctx[36]
+          ),
+          listen(
+            button7,
+            "click",
+            /*saveCurrentTheme*/
+            ctx[40]
           ),
           listen(
             input1,
             "input",
             /*input1_input_handler*/
-            ctx[49]
+            ctx[54]
           ),
           listen(
             select,
             "change",
             /*select_change_handler*/
-            ctx[50]
-          ),
-          listen(
-            button7,
-            "click",
-            /*click_handler_3*/
-            ctx[52]
+            ctx[55]
           ),
           listen(
             button8,
             "click",
             /*click_handler_4*/
-            ctx[53]
+            ctx[57]
           ),
           listen(
             button9,
             "click",
-            /*click_handler_5*/
-            ctx[54]
+            /*click_handler_6*/
+            ctx[59]
           ),
           listen(
             button10,
             "click",
-            /*click_handler_6*/
-            ctx[55]
+            /*click_handler_7*/
+            ctx[60]
           ),
           listen(
             button11,
             "click",
             /*resetOrDeleteCurrent*/
-            ctx[37]
+            ctx[41]
           ),
           listen(
             button12,
             "click",
             /*saveCurrentTheme*/
-            ctx[36]
+            ctx[40]
           )
         ];
         mounted = true;
@@ -127891,9 +130461,26 @@ function create_fragment$y(ctx) {
           ctx2[0] === "talent"
         );
       }
+      if (dirty[0] & /*globalUiThemes*/
+      64 && t9_value !== (t9_value = Object.keys(
+        /*globalUiThemes*/
+        ctx2[6]
+      ).length + "")) set_data(t9, t9_value);
       if (dirty[0] & /*studioMode*/
-      1 && t14_value !== (t14_value = /*studioMode*/
-      ctx2[0] === "sheet" ? "TEMA DE FICHA" : "TEMA DE TALENTO")) set_data(t14, t14_value);
+      1) {
+        toggle_class(
+          button2,
+          "active",
+          /*studioMode*/
+          ctx2[0] === "global_ui"
+        );
+      }
+      if (dirty[0] & /*studioMode*/
+      1 && t18_value !== (t18_value = /*studioMode*/
+      ctx2[0] === "sheet" ? "TEMA DE FICHA" : (
+        /*studioMode*/
+        ctx2[0] === "talent" ? "TEMA DE TALENTO" : "TEMA GERAL DE INTERFACE"
+      ))) set_data(t18, t18_value);
       if (dirty[0] & /*searchQuery*/
       2 && input1.value !== /*searchQuery*/
       ctx2[1]) {
@@ -127911,169 +130498,188 @@ function create_fragment$y(ctx) {
           ctx2[2]
         );
       }
-      if (dirty[0] & /*studioMode, activeListEntries, isCreatingNew, selectedKey, selectTheme*/
-      1107296449) {
-        each_value_7 = ensure_array_like(
+      if (dirty[0] & /*studioMode, activeListEntries, isCreatingNew, selectedKey*/
+      268435841 | dirty[1] & /*selectTheme*/
+      8) {
+        each_value_10 = ensure_array_like(
           /*activeListEntries*/
-          ctx2[25]
+          ctx2[28]
         );
-        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_7, each_1_lookup, div5, destroy_block, create_each_block_7$5, null, get_each_context_7$5);
+        each_blocks = update_keyed_each(each_blocks, dirty, get_key, 1, ctx2, each_value_10, each_1_lookup, div5, destroy_block, create_each_block_10$4, null, get_each_context_10$4);
       }
       if (dirty[0] & /*editorSubTab*/
-      4096) {
-        toggle_class(
-          button7,
-          "active",
-          /*editorSubTab*/
-          ctx2[12] === "visual"
-        );
-      }
-      if (dirty[0] & /*editorSubTab*/
-      4096) {
+      16384) {
         toggle_class(
           button8,
           "active",
           /*editorSubTab*/
-          ctx2[12] === "modular"
+          ctx2[14] === "visual"
         );
       }
       if (
         /*studioMode*/
-        ctx2[0] === "sheet"
+        ctx2[0] !== "global_ui"
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_22$3(ctx2);
+          if_block0 = create_if_block_30$1(ctx2);
           if_block0.c();
-          if_block0.m(div6, t36);
+          if_block0.m(div6, t38);
         }
       } else if (if_block0) {
         if_block0.d(1);
         if_block0 = null;
       }
+      if (
+        /*studioMode*/
+        ctx2[0] === "sheet"
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block_29$2(ctx2);
+          if_block1.c();
+          if_block1.m(div6, t39);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
+      }
+      if (dirty[0] & /*studioMode*/
+      1 && t41_value !== (t41_value = /*studioMode*/
+      ctx2[0] === "global_ui" ? "2" : "3")) set_data(t41, t41_value);
       if (dirty[0] & /*editorSubTab*/
-      4096) {
+      16384) {
         toggle_class(
           button9,
           "active",
           /*editorSubTab*/
-          ctx2[12] === "access"
+          ctx2[14] === "access"
         );
       }
+      if (dirty[0] & /*studioMode*/
+      1 && t45_value !== (t45_value = /*studioMode*/
+      ctx2[0] === "global_ui" ? "3" : "4")) set_data(t45, t45_value);
       if (dirty[0] & /*editorSubTab*/
-      4096) {
+      16384) {
         toggle_class(
           button10,
           "active",
           /*editorSubTab*/
-          ctx2[12] === "code"
+          ctx2[14] === "code"
         );
       }
-      if (current_block_type === (current_block_type = select_block_type(ctx2)) && if_block1) {
-        if_block1.p(ctx2, dirty);
+      if (current_block_type === (current_block_type = select_block_type(ctx2)) && if_block2) {
+        if_block2.p(ctx2, dirty);
       } else {
-        if_block1.d(1);
-        if_block1 = current_block_type(ctx2);
-        if (if_block1) {
-          if_block1.c();
-          if_block1.m(div7, t41);
-        }
-      }
-      if (
-        /*editorSubTab*/
-        ctx2[12] === "access"
-      ) {
+        if (if_block2) if_block2.d(1);
+        if_block2 = current_block_type && current_block_type(ctx2);
         if (if_block2) {
-          if_block2.p(get_if_ctx$4(ctx2), dirty);
-          if (dirty[0] & /*editorSubTab*/
-          4096) {
-            transition_in(if_block2, 1);
-          }
-        } else {
-          if_block2 = create_if_block_12$6(get_if_ctx$4(ctx2));
           if_block2.c();
-          transition_in(if_block2, 1);
-          if_block2.m(div7, t42);
+          if_block2.m(div7, t48);
         }
-      } else if (if_block2) {
-        if_block2.d(1);
-        if_block2 = null;
       }
       if (
         /*editorSubTab*/
-        ctx2[12] === "code"
+        ctx2[14] === "access"
       ) {
         if (if_block3) {
-          if_block3.p(ctx2, dirty);
+          if_block3.p(get_if_ctx$4(ctx2), dirty);
           if (dirty[0] & /*editorSubTab*/
-          4096) {
+          16384) {
             transition_in(if_block3, 1);
           }
         } else {
-          if_block3 = create_if_block_10$7(ctx2);
+          if_block3 = create_if_block_14$6(get_if_ctx$4(ctx2));
           if_block3.c();
           transition_in(if_block3, 1);
-          if_block3.m(div7, null);
+          if_block3.m(div7, t49);
         }
       } else if (if_block3) {
         if_block3.d(1);
         if_block3 = null;
       }
-      if (current_block_type_1 !== (current_block_type_1 = select_block_type_7(ctx2, dirty))) {
-        if_block4.d(1);
-        if_block4 = current_block_type_1(ctx2);
+      if (
+        /*editorSubTab*/
+        ctx2[14] === "code"
+      ) {
         if (if_block4) {
+          if_block4.p(ctx2, dirty);
+          if (dirty[0] & /*editorSubTab*/
+          16384) {
+            transition_in(if_block4, 1);
+          }
+        } else {
+          if_block4 = create_if_block_11$7(ctx2);
           if_block4.c();
-          if_block4.m(button11, null);
+          transition_in(if_block4, 1);
+          if_block4.m(div7, null);
+        }
+      } else if (if_block4) {
+        if_block4.d(1);
+        if_block4 = null;
+      }
+      if (current_block_type_1 !== (current_block_type_1 = select_block_type_8(ctx2, dirty))) {
+        if_block5.d(1);
+        if_block5 = current_block_type_1(ctx2);
+        if (if_block5) {
+          if_block5.c();
+          if_block5.m(button11, null);
         }
       }
-      if (dirty[0] & /*studioMode, editSheet, editTalent*/
-      1537 && t50_value !== (t50_value = CustomThemeDB.getAccessRequirementLabel(
+      if (dirty[0] & /*studioMode, editSheet, editTalent, editGlobalUi*/
+      7169 && t57_value !== (t57_value = CustomThemeDB.getAccessRequirementLabel(
         /*studioMode*/
         ctx2[0] === "sheet" ? (
           /*editSheet*/
-          ctx2[9]
-        ) : (
-          /*editTalent*/
           ctx2[10]
+        ) : (
+          /*studioMode*/
+          ctx2[0] === "talent" ? (
+            /*editTalent*/
+            ctx2[11]
+          ) : (
+            /*editGlobalUi*/
+            ctx2[12]
+          )
         )
-      ) + "")) set_data(t50, t50_value);
-      if (current_block_type_2 === (current_block_type_2 = select_block_type_8(ctx2)) && if_block5) {
-        if_block5.p(ctx2, dirty);
+      ) + "")) set_data(t57, t57_value);
+      if (current_block_type_2 === (current_block_type_2 = select_block_type_9(ctx2)) && if_block6) {
+        if_block6.p(ctx2, dirty);
       } else {
-        if_block5.d(1);
-        if_block5 = current_block_type_2(ctx2);
-        if (if_block5) {
-          if_block5.c();
-          if_block5.m(aside1, null);
+        if_block6.d(1);
+        if_block6 = current_block_type_2(ctx2);
+        if (if_block6) {
+          if_block6.c();
+          if_block6.m(aside1, null);
         }
       }
       if (
         /*showIconLayoutModal*/
-        ctx2[14]
+        ctx2[16]
       ) {
-        if (if_block6) {
-          if_block6.p(ctx2, dirty);
+        if (if_block7) {
+          if_block7.p(ctx2, dirty);
           if (dirty[0] & /*showIconLayoutModal*/
-          16384) {
-            transition_in(if_block6, 1);
+          65536) {
+            transition_in(if_block7, 1);
           }
         } else {
-          if_block6 = create_if_block$w(ctx2);
-          if_block6.c();
-          transition_in(if_block6, 1);
-          if_block6.m(div10, null);
+          if_block7 = create_if_block$w(ctx2);
+          if_block7.c();
+          transition_in(if_block7, 1);
+          if_block7.m(div10, null);
         }
-      } else if (if_block6) {
-        if_block6.d(1);
-        if_block6 = null;
+      } else if (if_block7) {
+        if_block7.d(1);
+        if_block7 = null;
       }
     },
     i(local) {
-      transition_in(if_block2);
       transition_in(if_block3);
-      transition_in(if_block6);
+      transition_in(if_block4);
+      transition_in(if_block7);
       if (local) {
         if (!div10_intro) {
           add_render_callback(() => {
@@ -128088,17 +130694,20 @@ function create_fragment$y(ctx) {
       if (detaching) {
         detach(div10);
       }
-      ctx[48](null);
+      ctx[53](null);
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].d();
       }
       if (if_block0) if_block0.d();
-      if_block1.d();
-      if (if_block2) if_block2.d();
+      if (if_block1) if_block1.d();
+      if (if_block2) {
+        if_block2.d();
+      }
       if (if_block3) if_block3.d();
-      if_block4.d();
+      if (if_block4) if_block4.d();
       if_block5.d();
-      if (if_block6) if_block6.d();
+      if_block6.d();
+      if (if_block7) if_block7.d();
       mounted = false;
       run_all(dispose);
     }
@@ -128139,6 +130748,27 @@ function createEmptySheetTheme() {
     rawExtraCSS: ""
   };
 }
+function createEmptyGlobalUiTheme() {
+  return {
+    label: "NOVA INTERFACE",
+    icon: "fa-globe",
+    desc: "Tema Geral de Interface customizado para Chat, Menu, Loja, Roll Engine e Combate.",
+    primary: "#38bdf8",
+    secondary: "#0ea5e9",
+    bg: "#040814",
+    bgGrad: "radial-gradient(circle at center, #0c1f3d 0%, #02050c 85%)",
+    panel: "rgba(8, 16, 32, 0.78)",
+    text: "#e0f2fe",
+    fontHead: "'Orbitron', sans-serif",
+    fontBody: "'Share Tech Mono', monospace",
+    radius: "6px",
+    borderW: "2px",
+    minPassTier: "cobre",
+    allowedUsers: [],
+    hideWhenLocked: false,
+    extraCSS: ""
+  };
+}
 function instance$y($$self, $$props, $$invalidate) {
   let activeListEntries;
   let allPlayers;
@@ -128146,6 +130776,7 @@ function instance$y($$self, $$props, $$invalidate) {
   let previewSheetVars;
   let previewSheetScopedCSS;
   let previewTalentScopedCSS;
+  let previewGlobalUiScopedCSS;
   const ICON_PRESETS = [
     "fa-terminal",
     "fa-fire-alt",
@@ -128253,11 +130884,13 @@ function instance$y($$self, $$props, $$invalidate) {
   let playerSearchQuery = "";
   let sheetThemes = {};
   let talentThemes = {};
+  let globalUiThemes = {};
   let selectedKey = "terminal";
   let isCreatingNew = false;
   let newKeyInput = "";
   let editSheet = createEmptySheetTheme();
   let editTalent = createEmptyTalentTheme();
+  let editGlobalUi = createEmptyGlobalUiTheme();
   let hookId;
   function createEmptyTalentTheme() {
     const defaultModular = {
@@ -128291,10 +130924,16 @@ function instance$y($$self, $$props, $$invalidate) {
       css: generateModularTalentCSS(defaultModular, "#00e5ff")
     };
   }
+  function autoGenerateGlobalBgGrad() {
+    const bg = editGlobalUi.bg || "#050812";
+    const pri = editGlobalUi.primary || "#38bdf8";
+    $$invalidate(12, editGlobalUi.bgGrad = `radial-gradient(circle at 50% 25%, ${pri}26 0%, transparent 52%), radial-gradient(circle at center, ${bg} 0%, #020306 88%)`, editGlobalUi);
+  }
   function refreshLists() {
     CustomThemeDB.syncAll();
     $$invalidate(4, sheetThemes = { ...SHEET_THEMES });
     $$invalidate(5, talentThemes = { ...THEME_DB$1 });
+    $$invalidate(6, globalUiThemes = { ...GLOBAL_UI_THEMES });
   }
   onMount(() => {
     refreshLists();
@@ -128302,6 +130941,7 @@ function instance$y($$self, $$props, $$invalidate) {
     hookId = Hooks.on("nexusThemesUpdated", () => {
       $$invalidate(4, sheetThemes = { ...SHEET_THEMES });
       $$invalidate(5, talentThemes = { ...THEME_DB$1 });
+      $$invalidate(6, globalUiThemes = { ...GLOBAL_UI_THEMES });
     });
   });
   onDestroy(() => {
@@ -128309,20 +130949,23 @@ function instance$y($$self, $$props, $$invalidate) {
   });
   function switchStudioMode(mode) {
     $$invalidate(0, studioMode = mode);
-    $$invalidate(7, isCreatingNew = false);
-    $$invalidate(12, editorSubTab = "visual");
+    $$invalidate(8, isCreatingNew = false);
+    $$invalidate(14, editorSubTab = "visual");
     if (mode === "sheet") {
       const firstKey = Object.keys(sheetThemes)[0] || "terminal";
       selectTheme(firstKey, "sheet");
-    } else {
+    } else if (mode === "talent") {
       const firstKey = Object.keys(talentThemes)[0] || "default";
       selectTheme(firstKey, "talent");
+    } else {
+      const firstKey = Object.keys(globalUiThemes)[0] || "terminal";
+      selectTheme(firstKey, "global_ui");
     }
   }
   function selectTheme(key, mode = studioMode) {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D, _E, _F;
-    $$invalidate(7, isCreatingNew = false);
-    $$invalidate(6, selectedKey = key);
+    $$invalidate(8, isCreatingNew = false);
+    $$invalidate(7, selectedKey = key);
     if (mode === "sheet") {
       const src = sheetThemes[key] || SHEET_THEMES["terminal"];
       const baseVars = {
@@ -128338,7 +130981,7 @@ function instance$y($$self, $$props, $$invalidate) {
         "--f-shadow": `0 0 20px rgba(0, 255, 65, 0.2)`,
         ...(src == null ? void 0 : src.vars) || {}
       };
-      $$invalidate(9, editSheet = {
+      $$invalidate(10, editSheet = {
         label: (src == null ? void 0 : src.label) || key.toUpperCase(),
         class: (src == null ? void 0 : src.class) || `theme-${key}`,
         desc: (src == null ? void 0 : src.desc) || "",
@@ -128361,10 +131004,10 @@ function instance$y($$self, $$props, $$invalidate) {
         },
         rawExtraCSS: (src == null ? void 0 : src.rawExtraCSS) !== void 0 ? src.rawExtraCSS : (src == null ? void 0 : src.extraCSS) || ""
       });
-    } else {
+    } else if (mode === "talent") {
       const src = talentThemes[key] || THEME_DB$1["default"];
       const col = (src == null ? void 0 : src.color) || "#00ff41";
-      $$invalidate(10, editTalent = {
+      $$invalidate(11, editTalent = {
         label: (src == null ? void 0 : src.label) || key.toUpperCase(),
         icon: (src == null ? void 0 : src.icon) || "fa-bolt",
         color: col,
@@ -128393,35 +131036,62 @@ function instance$y($$self, $$props, $$invalidate) {
         },
         css: (src == null ? void 0 : src.css) || ""
       });
+    } else {
+      const src = globalUiThemes[key] || GLOBAL_UI_THEMES["terminal"] || createEmptyGlobalUiTheme();
+      $$invalidate(12, editGlobalUi = {
+        label: (src == null ? void 0 : src.label) || key.toUpperCase(),
+        icon: (src == null ? void 0 : src.icon) || "fa-palette",
+        desc: (src == null ? void 0 : src.desc) || "",
+        primary: (src == null ? void 0 : src.primary) || "#00ff41",
+        secondary: (src == null ? void 0 : src.secondary) || (src == null ? void 0 : src.primary) || "#00bfff",
+        bg: (src == null ? void 0 : src.bg) || "#040806",
+        bgGrad: (src == null ? void 0 : src.bgGrad) || `radial-gradient(circle at center, ${(src == null ? void 0 : src.bg) || "#040806"} 0%, #020305 88%)`,
+        panel: (src == null ? void 0 : src.panel) || "rgba(8, 16, 26, 0.76)",
+        text: (src == null ? void 0 : src.text) || "#f1f5f9",
+        fontHead: (src == null ? void 0 : src.fontHead) || "'Share Tech Mono', monospace",
+        fontBody: (src == null ? void 0 : src.fontBody) || "'Share Tech Mono', monospace",
+        radius: (src == null ? void 0 : src.radius) || "6px",
+        borderW: (src == null ? void 0 : src.borderW) || "2px",
+        minPassTier: (src == null ? void 0 : src.minPassTier) || "cobre",
+        allowedUsers: Array.isArray(src == null ? void 0 : src.allowedUsers) ? [...src.allowedUsers] : [],
+        hideWhenLocked: Boolean(src == null ? void 0 : src.hideWhenLocked),
+        extraCSS: (src == null ? void 0 : src.extraCSS) || ""
+      });
     }
   }
   function startNewTheme() {
-    $$invalidate(7, isCreatingNew = true);
-    $$invalidate(8, newKeyInput = studioMode === "sheet" ? `protocolo_${Math.floor(Math.random() * 900 + 100)}` : `talento_${Math.floor(Math.random() * 900 + 100)}`);
-    $$invalidate(6, selectedKey = newKeyInput);
-    $$invalidate(12, editorSubTab = "visual");
+    $$invalidate(8, isCreatingNew = true);
+    const rnd = Math.floor(Math.random() * 900 + 100);
+    $$invalidate(9, newKeyInput = studioMode === "sheet" ? `protocolo_${rnd}` : studioMode === "talent" ? `talento_${rnd}` : `interface_${rnd}`);
+    $$invalidate(7, selectedKey = newKeyInput);
+    $$invalidate(14, editorSubTab = "visual");
     if (studioMode === "sheet") {
-      $$invalidate(9, editSheet = createEmptySheetTheme());
+      $$invalidate(10, editSheet = createEmptySheetTheme());
+    } else if (studioMode === "talent") {
+      $$invalidate(11, editTalent = createEmptyTalentTheme());
     } else {
-      $$invalidate(10, editTalent = createEmptyTalentTheme());
+      $$invalidate(12, editGlobalUi = createEmptyGlobalUiTheme());
     }
   }
   function duplicateCurrentTheme() {
-    $$invalidate(7, isCreatingNew = true);
+    $$invalidate(8, isCreatingNew = true);
     const baseKey = `${selectedKey}_copia`;
-    $$invalidate(8, newKeyInput = baseKey);
+    $$invalidate(9, newKeyInput = baseKey);
     if (studioMode === "sheet") {
-      $$invalidate(9, editSheet = JSON.parse(JSON.stringify(editSheet)));
-      $$invalidate(9, editSheet.label = `${editSheet.label} (CÓPIA)`, editSheet);
+      $$invalidate(10, editSheet = JSON.parse(JSON.stringify(editSheet)));
+      $$invalidate(10, editSheet.label = `${editSheet.label} (CÓPIA)`, editSheet);
+    } else if (studioMode === "talent") {
+      $$invalidate(11, editTalent = JSON.parse(JSON.stringify(editTalent)));
+      $$invalidate(11, editTalent.label = `${editTalent.label} (CÓPIA)`, editTalent);
     } else {
-      $$invalidate(10, editTalent = JSON.parse(JSON.stringify(editTalent)));
-      $$invalidate(10, editTalent.label = `${editTalent.label} (CÓPIA)`, editTalent);
+      $$invalidate(12, editGlobalUi = JSON.parse(JSON.stringify(editGlobalUi)));
+      $$invalidate(12, editGlobalUi.label = `${editGlobalUi.label} (CÓPIA)`, editGlobalUi);
     }
-    $$invalidate(6, selectedKey = newKeyInput);
+    $$invalidate(7, selectedKey = newKeyInput);
     ui.notifications.info("Tema duplicado! Defina o ID e clique em SALVAR TEMA.");
   }
   function applyModularToTalentCSS() {
-    $$invalidate(10, editTalent.css = generateModularTalentCSS(editTalent.modularConfig, editTalent.color), editTalent);
+    $$invalidate(11, editTalent.css = generateModularTalentCSS(editTalent.modularConfig, editTalent.color), editTalent);
     ui.notifications.info("CSS do Card de Talento atualizado com os módulos visuais!");
   }
   function pickOverlayImage() {
@@ -128429,22 +131099,28 @@ function instance$y($$self, $$props, $$invalidate) {
       type: "imagevideo",
       current: editSheet.modularConfig.overlayImageUrl || "",
       callback: (path) => {
-        $$invalidate(9, editSheet.modularConfig.overlayImageUrl = path, editSheet);
+        $$invalidate(10, editSheet.modularConfig.overlayImageUrl = path, editSheet);
       }
     }).browse();
   }
   function toggleAllowedUser(userId) {
     if (studioMode === "sheet") {
       if (editSheet.allowedUsers.includes(userId)) {
-        $$invalidate(9, editSheet.allowedUsers = editSheet.allowedUsers.filter((id) => id !== userId), editSheet);
+        $$invalidate(10, editSheet.allowedUsers = editSheet.allowedUsers.filter((id) => id !== userId), editSheet);
       } else {
-        $$invalidate(9, editSheet.allowedUsers = [...editSheet.allowedUsers, userId], editSheet);
+        $$invalidate(10, editSheet.allowedUsers = [...editSheet.allowedUsers, userId], editSheet);
+      }
+    } else if (studioMode === "talent") {
+      if (editTalent.allowedUsers.includes(userId)) {
+        $$invalidate(11, editTalent.allowedUsers = editTalent.allowedUsers.filter((id) => id !== userId), editTalent);
+      } else {
+        $$invalidate(11, editTalent.allowedUsers = [...editTalent.allowedUsers, userId], editTalent);
       }
     } else {
-      if (editTalent.allowedUsers.includes(userId)) {
-        $$invalidate(10, editTalent.allowedUsers = editTalent.allowedUsers.filter((id) => id !== userId), editTalent);
+      if (editGlobalUi.allowedUsers.includes(userId)) {
+        $$invalidate(12, editGlobalUi.allowedUsers = editGlobalUi.allowedUsers.filter((id) => id !== userId), editGlobalUi);
       } else {
-        $$invalidate(10, editTalent.allowedUsers = [...editTalent.allowedUsers, userId], editTalent);
+        $$invalidate(12, editGlobalUi.allowedUsers = [...editGlobalUi.allowedUsers, userId], editGlobalUi);
       }
     }
   }
@@ -128455,18 +131131,23 @@ function instance$y($$self, $$props, $$invalidate) {
       return ui.notifications.warn("Insira um ID válido para o tema (apenas letras, números e _).");
     }
     if (studioMode === "sheet") {
-      $$invalidate(9, editSheet.class = `theme-${cleanKey}`, editSheet);
+      $$invalidate(10, editSheet.class = `theme-${cleanKey}`, editSheet);
       await CustomThemeDB.saveSheetTheme(cleanKey, editSheet);
       refreshLists();
       selectTheme(cleanKey, "sheet");
       ui.notifications.info(`Tema de Ficha [${editSheet.label}] salvo e sincronizado com a mesa!`);
-    } else {
+    } else if (studioMode === "talent") {
       await CustomThemeDB.saveTalentTheme(cleanKey, editTalent);
       refreshLists();
       selectTheme(cleanKey, "talent");
       ui.notifications.info(`Tema de Talento [${editTalent.label}] salvo e sincronizado com a mesa!`);
+    } else {
+      await CustomThemeDB.saveGlobalUiTheme(cleanKey, editGlobalUi);
+      refreshLists();
+      selectTheme(cleanKey, "global_ui");
+      ui.notifications.info(`Tema Geral de Interface [${editGlobalUi.label}] salvo e disponível no botão TEMA da mesa!`);
     }
-    $$invalidate(7, isCreatingNew = false);
+    $$invalidate(8, isCreatingNew = false);
   }
   async function resetOrDeleteCurrent() {
     if (isCreatingNew) {
@@ -128474,17 +131155,22 @@ function instance$y($$self, $$props, $$invalidate) {
       return;
     }
     const key = selectedKey;
-    const isBuiltin = studioMode === "sheet" ? CustomThemeDB.isBuiltinSheetTheme(key) : CustomThemeDB.isBuiltinTalentTheme(key);
+    const isBuiltin = studioMode === "sheet" ? CustomThemeDB.isBuiltinSheetTheme(key) : studioMode === "talent" ? CustomThemeDB.isBuiltinTalentTheme(key) : CustomThemeDB.isBuiltinGlobalUiTheme(key);
     if (studioMode === "sheet") {
       await CustomThemeDB.resetOrDeleteSheetTheme(key);
       refreshLists();
       selectTheme(isBuiltin ? key : "terminal", "sheet");
       ui.notifications.info(isBuiltin ? `Tema [${key}] restaurado para o original.` : `Tema [${key}] removido.`);
-    } else {
+    } else if (studioMode === "talent") {
       await CustomThemeDB.resetOrDeleteTalentTheme(key);
       refreshLists();
       selectTheme(isBuiltin ? key : "default", "talent");
       ui.notifications.info(isBuiltin ? `Tema [${key}] restaurado para o original.` : `Tema [${key}] removido.`);
+    } else {
+      await CustomThemeDB.resetOrDeleteGlobalUiTheme(key);
+      refreshLists();
+      selectTheme(isBuiltin ? key : "terminal", "global_ui");
+      ui.notifications.info(isBuiltin ? `Tema Geral [${key}] restaurado para o original.` : `Tema Geral [${key}] removido.`);
     }
   }
   let importFileInputEl = null;
@@ -128500,18 +131186,24 @@ function instance$y($$self, $$props, $$invalidate) {
         class: `theme-${key}`,
         extraCSS: editSheet.rawExtraCSS || ""
       }
-    } : {
+    } : studioMode === "talent" ? {
       mvThemeExport: true,
       version: 1,
       kind: "talent",
       key,
       theme: JSON.parse(JSON.stringify(editTalent))
+    } : {
+      mvThemeExport: true,
+      version: 1,
+      kind: "global_ui",
+      key,
+      theme: JSON.parse(JSON.stringify(editGlobalUi))
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${key}_${studioMode === "sheet" ? "Tema_Ficha" : "Tema_Talento"}.json`;
+    a.download = `${key}_${studioMode === "sheet" ? "Tema_Ficha" : studioMode === "talent" ? "Tema_Talento" : "Tema_Interface"}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -128528,16 +131220,16 @@ function instance$y($$self, $$props, $$invalidate) {
     try {
       const text2 = await file.text();
       const parsed = JSON.parse(text2);
-      const kind = parsed.kind === "talent" ? "talent" : "sheet";
+      const kind = parsed.kind === "talent" ? "talent" : parsed.kind === "global_ui" ? "global_ui" : "sheet";
       const rawTheme = parsed.theme || parsed;
       const importedKey = String(parsed.key || rawTheme.key || file.name.replace(/\.json$/i, "")).trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
       $$invalidate(0, studioMode = kind);
-      $$invalidate(7, isCreatingNew = true);
-      $$invalidate(8, newKeyInput = importedKey);
-      $$invalidate(6, selectedKey = importedKey);
-      $$invalidate(12, editorSubTab = "visual");
+      $$invalidate(8, isCreatingNew = true);
+      $$invalidate(9, newKeyInput = importedKey);
+      $$invalidate(7, selectedKey = importedKey);
+      $$invalidate(14, editorSubTab = "visual");
       if (kind === "sheet") {
-        $$invalidate(9, editSheet = {
+        $$invalidate(10, editSheet = {
           label: rawTheme.label || importedKey.toUpperCase(),
           class: `theme-${importedKey}`,
           desc: rawTheme.desc || "",
@@ -128569,9 +131261,9 @@ function instance$y($$self, $$props, $$invalidate) {
           },
           rawExtraCSS: rawTheme.rawExtraCSS !== void 0 ? rawTheme.rawExtraCSS : rawTheme.extraCSS || ""
         });
-      } else {
+      } else if (kind === "talent") {
         const col = rawTheme.color || "#00ff41";
-        $$invalidate(10, editTalent = {
+        $$invalidate(11, editTalent = {
           label: rawTheme.label || importedKey.toUpperCase(),
           icon: rawTheme.icon || "fa-bolt",
           color: col,
@@ -128599,6 +131291,13 @@ function instance$y($$self, $$props, $$invalidate) {
             dieWiggleAnim: ((_C = rawTheme.modularConfig) == null ? void 0 : _C.dieWiggleAnim) || "reactor-pulse"
           },
           css: rawTheme.css || ""
+        });
+      } else {
+        $$invalidate(12, editGlobalUi = {
+          ...createEmptyGlobalUiTheme(),
+          ...rawTheme,
+          label: rawTheme.label || importedKey.toUpperCase(),
+          allowedUsers: Array.isArray(rawTheme.allowedUsers) ? [...rawTheme.allowedUsers] : []
         });
       }
       ui.notifications.info(`Tema [${importedKey}] importado! Revise e clique em SALVAR TEMA para aplicar na mesa.`);
@@ -128766,11 +131465,11 @@ function instance$y($$self, $$props, $$invalidate) {
     const basePreset = buildPresetPositions(((_a = editSheet.modularConfig) == null ? void 0 : _a.iconLayout) || "grid");
     const existing = (_b = editSheet.modularConfig) == null ? void 0 : _b.customIconPositions;
     const hasAny = existing && Object.keys(existing).length > 0;
-    $$invalidate(15, draftIconPositions = hasAny ? {
+    $$invalidate(17, draftIconPositions = hasAny ? {
       ...basePreset,
       ...JSON.parse(JSON.stringify(existing))
     } : basePreset);
-    $$invalidate(20, alignGuides = {
+    $$invalidate(22, alignGuides = {
       x: null,
       y: null,
       matchedXIds: [],
@@ -128778,11 +131477,11 @@ function instance$y($$self, $$props, $$invalidate) {
       centerX: false,
       centerY: false
     });
-    $$invalidate(14, showIconLayoutModal = true);
+    $$invalidate(16, showIconLayoutModal = true);
   }
   function loadPresetIntoVisualEditor(preset) {
-    $$invalidate(15, draftIconPositions = buildPresetPositions(preset));
-    $$invalidate(20, alignGuides = {
+    $$invalidate(17, draftIconPositions = buildPresetPositions(preset));
+    $$invalidate(22, alignGuides = {
       x: null,
       y: null,
       matchedXIds: [],
@@ -128794,7 +131493,7 @@ function instance$y($$self, $$props, $$invalidate) {
   function onIconPointerDown(e, iconId) {
     e.preventDefault();
     e.stopPropagation();
-    $$invalidate(16, draggingIconId = iconId);
+    $$invalidate(18, draggingIconId = iconId);
     const onMove = (ev) => {
       if (!draggingIconId || !iconCanvasEl) return;
       const rect = iconCanvasEl.getBoundingClientRect();
@@ -128858,14 +131557,14 @@ function instance$y($$self, $$props, $$invalidate) {
           }
         }
       }
-      $$invalidate(15, draftIconPositions = {
+      $$invalidate(17, draftIconPositions = {
         ...draftIconPositions,
         [draggingIconId]: {
           x: Number(snappedX.toFixed(1)),
           y: Number(snappedY.toFixed(1))
         }
       });
-      $$invalidate(20, alignGuides = {
+      $$invalidate(22, alignGuides = {
         x: guideX,
         y: guideY,
         matchedXIds,
@@ -128875,8 +131574,8 @@ function instance$y($$self, $$props, $$invalidate) {
       });
     };
     const onUp = () => {
-      $$invalidate(16, draggingIconId = null);
-      $$invalidate(20, alignGuides = {
+      $$invalidate(18, draggingIconId = null);
+      $$invalidate(22, alignGuides = {
         x: null,
         y: null,
         matchedXIds: [],
@@ -128892,7 +131591,7 @@ function instance$y($$self, $$props, $$invalidate) {
   }
   function applyIconLayoutModal() {
     $$invalidate(
-      9,
+      10,
       editSheet.modularConfig = {
         ...editSheet.modularConfig,
         iconLayout: "custom",
@@ -128900,15 +131599,16 @@ function instance$y($$self, $$props, $$invalidate) {
       },
       editSheet
     );
-    $$invalidate(14, showIconLayoutModal = false);
+    $$invalidate(16, showIconLayoutModal = false);
     ui.notifications.info("Layout personalizado de ícones aplicado! Clique em SALVAR TEMA para confirmar.");
   }
   const click_handler = () => switchStudioMode("sheet");
   const click_handler_1 = () => switchStudioMode("talent");
+  const click_handler_2 = () => switchStudioMode("global_ui");
   function input0_binding($$value) {
     binding_callbacks[$$value ? "unshift" : "push"](() => {
       importFileInputEl = $$value;
-      $$invalidate(13, importFileInputEl);
+      $$invalidate(15, importFileInputEl);
     });
   }
   function input1_input_handler() {
@@ -128919,295 +131619,408 @@ function instance$y($$self, $$props, $$invalidate) {
     filterTier = select_value(this);
     $$invalidate(2, filterTier);
   }
-  const click_handler_2 = (key) => selectTheme(key);
-  const click_handler_3 = () => $$invalidate(12, editorSubTab = "visual");
-  const click_handler_4 = () => $$invalidate(12, editorSubTab = "modular");
-  const click_handler_5 = () => $$invalidate(12, editorSubTab = "access");
-  const click_handler_6 = () => $$invalidate(12, editorSubTab = "code");
+  const click_handler_3 = (key) => selectTheme(key);
+  const click_handler_4 = () => $$invalidate(14, editorSubTab = "visual");
+  const click_handler_5 = () => $$invalidate(14, editorSubTab = "modular");
+  const click_handler_6 = () => $$invalidate(14, editorSubTab = "access");
+  const click_handler_7 = () => $$invalidate(14, editorSubTab = "code");
   function input_input_handler() {
     newKeyInput = this.value;
-    $$invalidate(8, newKeyInput);
+    $$invalidate(9, newKeyInput);
   }
   function input0_input_handler() {
     editSheet.label = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input1_input_handler_1() {
     editSheet.desc = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input2_input_handler() {
     editSheet.icon = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
-  const click_handler_7 = (ic) => $$invalidate(9, editSheet.icon = ic, editSheet);
+  const click_handler_8 = (ic) => $$invalidate(10, editSheet.icon = ic, editSheet);
   function input3_input_handler() {
     editSheet.vars["--c-primary"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input4_input_handler() {
     editSheet.vars["--c-primary"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input5_input_handler() {
     editSheet.vars["--c-secondary"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input6_input_handler() {
     editSheet.vars["--c-secondary"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input7_input_handler() {
     editSheet.vars["--c-bg"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input8_input_handler() {
     editSheet.vars["--c-bg"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input9_input_handler() {
     editSheet.vars["--c-text"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input10_input_handler() {
     editSheet.vars["--c-text"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input11_input_handler() {
     editSheet.vars["--c-panel"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input12_input_handler() {
     editSheet.vars["--f-border"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select0_change_handler() {
     editSheet.vars["--font-head"] = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input13_input_handler() {
     editSheet.vars["--font-head"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select1_change_handler() {
     editSheet.vars["--font-body"] = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input14_input_handler() {
     editSheet.vars["--font-body"] = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input0_change_handler() {
     editSheet.modularConfig.enabled = this.checked;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select0_change_handler_1() {
     editSheet.modularConfig.shapePreset = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select1_change_handler_1() {
     editSheet.modularConfig.iconShape = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select2_change_handler() {
     editSheet.modularConfig.iconLayout = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select3_change_handler() {
     editSheet.modularConfig.bgAnimation = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select4_change_handler() {
     editSheet.modularConfig.hoverAnimation = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select5_change_handler() {
     editSheet.modularConfig.scannerAnimation = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function select6_change_handler() {
     editSheet.modularConfig.barStyle = select_value(this);
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input1_input_handler_2() {
     editSheet.modularConfig.overlayImageUrl = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input_input_handler_1() {
     newKeyInput = this.value;
-    $$invalidate(8, newKeyInput);
+    $$invalidate(9, newKeyInput);
   }
   function input0_input_handler_1() {
     editTalent.label = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input1_input_handler_3() {
     editTalent.desc = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input2_input_handler_1() {
     editTalent.color = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input3_input_handler_1() {
     editTalent.color = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input4_input_handler_1() {
     editTalent.icon = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
-  const click_handler_8 = (ic) => $$invalidate(10, editTalent.icon = ic, editTalent);
+  const click_handler_9 = (ic) => $$invalidate(11, editTalent.icon = ic, editTalent);
   function select0_change_handler_2() {
     editTalent.modularConfig.bgStyle = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function select1_change_handler_2() {
     editTalent.modularConfig.cardAnimation = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input0_input_handler_2() {
     editTalent.modularConfig.bgColor1 = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input1_input_handler_4() {
     editTalent.modularConfig.bgColor1 = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input2_input_handler_2() {
     editTalent.modularConfig.bgColor2 = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input3_input_handler_2() {
     editTalent.modularConfig.bgColor2 = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input4_input_handler_2() {
     editTalent.modularConfig.borderColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input5_input_handler_1() {
     editTalent.modularConfig.borderColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input6_input_handler_1() {
     editTalent.modularConfig.accentColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input7_input_handler_1() {
     editTalent.modularConfig.accentColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function select2_change_handler_1() {
     editTalent.modularConfig.borderStyle = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function select3_change_handler_1() {
     editTalent.modularConfig.cardRadius = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function select4_change_handler_1() {
     editTalent.modularConfig.iconBoxShape = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input8_input_handler_1() {
     editTalent.modularConfig.dieNormalColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input9_input_handler_1() {
     editTalent.modularConfig.dieNormalColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function select5_change_handler_1() {
     editTalent.modularConfig.dieNormalAnim = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input10_input_handler_1() {
     editTalent.modularConfig.dieHardColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input11_input_handler_1() {
     editTalent.modularConfig.dieHardColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function select6_change_handler_1() {
     editTalent.modularConfig.dieHardAnim = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input12_input_handler_1() {
     editTalent.modularConfig.dieWiggleColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function input13_input_handler_1() {
     editTalent.modularConfig.dieWiggleColor = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
   function select7_change_handler() {
     editTalent.modularConfig.dieWiggleAnim = select_value(this);
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
-  const click_handler_9 = (po) => {
-    if (studioMode === "sheet") $$invalidate(9, editSheet.minPassTier = po.id, editSheet);
-    else $$invalidate(10, editTalent.minPassTier = po.id, editTalent);
+  function input_input_handler_2() {
+    newKeyInput = this.value;
+    $$invalidate(9, newKeyInput);
+  }
+  function input0_input_handler_3() {
+    editGlobalUi.label = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input1_input_handler_5() {
+    editGlobalUi.desc = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input2_input_handler_3() {
+    editGlobalUi.icon = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  const click_handler_10 = (ic) => $$invalidate(12, editGlobalUi.icon = ic, editGlobalUi);
+  function input3_input_handler_3() {
+    editGlobalUi.primary = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input4_input_handler_3() {
+    editGlobalUi.primary = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input5_input_handler_2() {
+    editGlobalUi.secondary = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input6_input_handler_2() {
+    editGlobalUi.secondary = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input7_input_handler_2() {
+    editGlobalUi.bg = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input8_input_handler_2() {
+    editGlobalUi.bg = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input9_input_handler_2() {
+    editGlobalUi.text = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input10_input_handler_2() {
+    editGlobalUi.text = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input11_input_handler_2() {
+    editGlobalUi.bgGrad = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input12_input_handler_2() {
+    editGlobalUi.panel = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input13_input_handler_2() {
+    editGlobalUi.radius = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input14_input_handler_1() {
+    editGlobalUi.borderW = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function select0_change_handler_3() {
+    editGlobalUi.fontHead = select_value(this);
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input15_input_handler() {
+    editGlobalUi.fontHead = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function select1_change_handler_3() {
+    editGlobalUi.fontBody = select_value(this);
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input16_input_handler() {
+    editGlobalUi.fontBody = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  const click_handler_11 = (po) => {
+    if (studioMode === "sheet") $$invalidate(10, editSheet.minPassTier = po.id, editSheet);
+    else if (studioMode === "talent") $$invalidate(11, editTalent.minPassTier = po.id, editTalent);
+    else $$invalidate(12, editGlobalUi.minPassTier = po.id, editGlobalUi);
   };
   function input_change_handler() {
     editSheet.hideWhenLocked = this.checked;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function input_change_handler_1() {
     editTalent.hideWhenLocked = this.checked;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
   }
-  function input_input_handler_2() {
+  function input_change_handler_2() {
+    editGlobalUi.hideWhenLocked = this.checked;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
+  }
+  function input_input_handler_3() {
     playerSearchQuery = this.value;
     $$invalidate(3, playerSearchQuery);
   }
-  const click_handler_10 = () => {
+  const click_handler_12 = () => {
     var _a;
     const allIds = (((_a = game.users) == null ? void 0 : _a.contents) || []).filter((u) => !u.isGM).map((u) => u.id);
-    if (studioMode === "sheet") $$invalidate(9, editSheet.allowedUsers = allIds, editSheet);
-    else $$invalidate(10, editTalent.allowedUsers = allIds, editTalent);
+    if (studioMode === "sheet") $$invalidate(10, editSheet.allowedUsers = allIds, editSheet);
+    else if (studioMode === "talent") $$invalidate(11, editTalent.allowedUsers = allIds, editTalent);
+    else $$invalidate(12, editGlobalUi.allowedUsers = allIds, editGlobalUi);
   };
-  const click_handler_11 = () => {
-    if (studioMode === "sheet") $$invalidate(9, editSheet.allowedUsers = [], editSheet);
-    else $$invalidate(10, editTalent.allowedUsers = [], editTalent);
+  const click_handler_13 = () => {
+    if (studioMode === "sheet") $$invalidate(10, editSheet.allowedUsers = [], editSheet);
+    else if (studioMode === "talent") $$invalidate(11, editTalent.allowedUsers = [], editTalent);
+    else $$invalidate(12, editGlobalUi.allowedUsers = [], editGlobalUi);
   };
-  const click_handler_12 = (u) => toggleAllowedUser(u.id);
+  const click_handler_14 = (u) => toggleAllowedUser(u.id);
   function textarea_input_handler() {
     editSheet.rawExtraCSS = this.value;
-    $$invalidate(9, editSheet);
+    $$invalidate(10, editSheet);
   }
   function textarea_input_handler_1() {
     editTalent.css = this.value;
-    $$invalidate(10, editTalent);
+    $$invalidate(11, editTalent);
+  }
+  function textarea_input_handler_2() {
+    editGlobalUi.extraCSS = this.value;
+    $$invalidate(12, editGlobalUi);
+    $$invalidate(30, FONT_PRESETS);
   }
   function input0_change_handler_1() {
     snapEnabled = this.checked;
-    $$invalidate(17, snapEnabled);
+    $$invalidate(19, snapEnabled);
   }
   function input1_change_handler() {
     showHelperGrid = this.checked;
-    $$invalidate(18, showHelperGrid);
+    $$invalidate(20, showHelperGrid);
   }
-  const click_handler_13 = () => $$invalidate(14, showIconLayoutModal = false);
-  const click_handler_14 = () => loadPresetIntoVisualEditor("grid");
-  const click_handler_15 = () => loadPresetIntoVisualEditor("pentagram");
-  const click_handler_16 = () => loadPresetIntoVisualEditor("circle");
-  const click_handler_17 = () => loadPresetIntoVisualEditor("dock_bottom");
-  const click_handler_18 = () => loadPresetIntoVisualEditor("sidebar_left");
-  const click_handler_19 = () => loadPresetIntoVisualEditor("twin_wings");
+  const click_handler_15 = () => $$invalidate(16, showIconLayoutModal = false);
+  const click_handler_16 = () => loadPresetIntoVisualEditor("grid");
+  const click_handler_17 = () => loadPresetIntoVisualEditor("pentagram");
+  const click_handler_18 = () => loadPresetIntoVisualEditor("circle");
+  const click_handler_19 = () => loadPresetIntoVisualEditor("dock_bottom");
+  const click_handler_20 = () => loadPresetIntoVisualEditor("sidebar_left");
+  const click_handler_21 = () => loadPresetIntoVisualEditor("twin_wings");
   const pointerdown_handler = (ic, e) => onIconPointerDown(e, ic.id);
   function div8_binding($$value) {
     binding_callbacks[$$value ? "unshift" : "push"](() => {
       iconCanvasEl = $$value;
-      $$invalidate(19, iconCanvasEl);
+      $$invalidate(21, iconCanvasEl);
     });
   }
   $$self.$$.update = () => {
     var _a;
-    if ($$self.$$.dirty[0] & /*studioMode, sheetThemes, talentThemes, searchQuery, filterTier*/
-    55) {
-      $$invalidate(25, activeListEntries = Object.entries(studioMode === "sheet" ? sheetThemes : talentThemes).filter(([key, t]) => {
+    if ($$self.$$.dirty[0] & /*studioMode, sheetThemes, talentThemes, globalUiThemes, searchQuery, filterTier*/
+    119) {
+      $$invalidate(28, activeListEntries = Object.entries(studioMode === "sheet" ? sheetThemes : studioMode === "talent" ? talentThemes : globalUiThemes).filter(([key, t]) => {
         var _a2;
         if (!t) return false;
         const q = searchQuery.trim().toLowerCase();
@@ -129219,7 +132032,7 @@ function instance$y($$self, $$props, $$invalidate) {
     }
     if ($$self.$$.dirty[0] & /*playerSearchQuery*/
     8) {
-      $$invalidate(24, allPlayers = (((_a = game.users) == null ? void 0 : _a.contents) || []).filter((u) => !u.isGM).filter((u) => {
+      $$invalidate(27, allPlayers = (((_a = game.users) == null ? void 0 : _a.contents) || []).filter((u) => !u.isGM).filter((u) => {
         var _a2;
         const q = playerSearchQuery.trim().toLowerCase();
         if (!q) return true;
@@ -129228,16 +132041,16 @@ function instance$y($$self, $$props, $$invalidate) {
       }));
     }
     if ($$self.$$.dirty[0] & /*isCreatingNew, newKeyInput, selectedKey*/
-    448) {
-      $$invalidate(11, activePreviewKey = (isCreatingNew ? newKeyInput : selectedKey).trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_") || "preview");
+    896) {
+      $$invalidate(13, activePreviewKey = (isCreatingNew ? newKeyInput : selectedKey).trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_") || "preview");
     }
     if ($$self.$$.dirty[0] & /*editSheet*/
-    512) {
-      $$invalidate(23, previewSheetVars = Object.entries(editSheet.vars || {}).map(([k, v]) => `${k}: ${v};`).join(" "));
+    1024) {
+      $$invalidate(26, previewSheetVars = Object.entries(editSheet.vars || {}).map(([k, v]) => `${k}: ${v};`).join(" "));
     }
     if ($$self.$$.dirty[0] & /*editSheet, activePreviewKey*/
-    2560) {
-      $$invalidate(22, previewSheetScopedCSS = (() => {
+    9216) {
+      $$invalidate(25, previewSheetScopedCSS = (() => {
         var _a2;
         const mod = ((_a2 = editSheet.modularConfig) == null ? void 0 : _a2.enabled) ? generateModularSheetCSS(activePreviewKey, editSheet.modularConfig, editSheet.vars) : "";
         return `<style>${editSheet.rawExtraCSS || ""}
@@ -129245,9 +132058,16 @@ ${mod}</style>`;
       })());
     }
     if ($$self.$$.dirty[0] & /*editTalent*/
-    1024) {
-      $$invalidate(21, previewTalentScopedCSS = (() => {
+    2048) {
+      $$invalidate(24, previewTalentScopedCSS = (() => {
         const raw = (editTalent.css || "").replace(/&/g, `.power-card.theme-preview-live`);
+        return `<style>${raw}</style>`;
+      })());
+    }
+    if ($$self.$$.dirty[0] & /*editGlobalUi*/
+    4096) {
+      $$invalidate(23, previewGlobalUiScopedCSS = (() => {
+        const raw = (editGlobalUi.extraCSS || "").replace(/&/g, `.global-ui-preview-stage`);
         return `<style>${raw}</style>`;
       })());
     }
@@ -129259,11 +132079,13 @@ ${mod}</style>`;
     playerSearchQuery,
     sheetThemes,
     talentThemes,
+    globalUiThemes,
     selectedKey,
     isCreatingNew,
     newKeyInput,
     editSheet,
     editTalent,
+    editGlobalUi,
     activePreviewKey,
     editorSubTab,
     importFileInputEl,
@@ -129274,6 +132096,7 @@ ${mod}</style>`;
     showHelperGrid,
     iconCanvasEl,
     alignGuides,
+    previewGlobalUiScopedCSS,
     previewTalentScopedCSS,
     previewSheetScopedCSS,
     previewSheetVars,
@@ -129282,6 +132105,7 @@ ${mod}</style>`;
     ICON_PRESETS,
     FONT_PRESETS,
     PASS_OPTIONS,
+    autoGenerateGlobalBgGrad,
     switchStudioMode,
     selectTheme,
     startNewTheme,
@@ -129301,19 +132125,20 @@ ${mod}</style>`;
     applyIconLayoutModal,
     click_handler,
     click_handler_1,
+    click_handler_2,
     input0_binding,
     input1_input_handler,
     select_change_handler,
-    click_handler_2,
     click_handler_3,
     click_handler_4,
     click_handler_5,
     click_handler_6,
+    click_handler_7,
     input_input_handler,
     input0_input_handler,
     input1_input_handler_1,
     input2_input_handler,
-    click_handler_7,
+    click_handler_8,
     input3_input_handler,
     input4_input_handler,
     input5_input_handler,
@@ -129343,7 +132168,7 @@ ${mod}</style>`;
     input2_input_handler_1,
     input3_input_handler_1,
     input4_input_handler_1,
-    click_handler_8,
+    click_handler_9,
     select0_change_handler_2,
     select1_change_handler_2,
     input0_input_handler_2,
@@ -129366,24 +132191,47 @@ ${mod}</style>`;
     input12_input_handler_1,
     input13_input_handler_1,
     select7_change_handler,
-    click_handler_9,
+    input_input_handler_2,
+    input0_input_handler_3,
+    input1_input_handler_5,
+    input2_input_handler_3,
+    click_handler_10,
+    input3_input_handler_3,
+    input4_input_handler_3,
+    input5_input_handler_2,
+    input6_input_handler_2,
+    input7_input_handler_2,
+    input8_input_handler_2,
+    input9_input_handler_2,
+    input10_input_handler_2,
+    input11_input_handler_2,
+    input12_input_handler_2,
+    input13_input_handler_2,
+    input14_input_handler_1,
+    select0_change_handler_3,
+    input15_input_handler,
+    select1_change_handler_3,
+    input16_input_handler,
+    click_handler_11,
     input_change_handler,
     input_change_handler_1,
-    input_input_handler_2,
-    click_handler_10,
-    click_handler_11,
+    input_change_handler_2,
+    input_input_handler_3,
     click_handler_12,
-    textarea_input_handler,
-    textarea_input_handler_1,
-    input0_change_handler_1,
-    input1_change_handler,
     click_handler_13,
     click_handler_14,
+    textarea_input_handler,
+    textarea_input_handler_1,
+    textarea_input_handler_2,
+    input0_change_handler_1,
+    input1_change_handler,
     click_handler_15,
     click_handler_16,
     click_handler_17,
     click_handler_18,
     click_handler_19,
+    click_handler_20,
+    click_handler_21,
     pointerdown_handler,
     div8_binding
   ];
@@ -129391,7 +132239,7 @@ ${mod}</style>`;
 class ThemeStudioApp extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$y, create_fragment$y, safe_not_equal, {}, null, [-1, -1, -1, -1, -1, -1]);
+    init(this, options, instance$y, create_fragment$y, safe_not_equal, {}, null, [-1, -1, -1, -1, -1, -1, -1]);
   }
 }
 function get_each_context_9$4(ctx, list, i) {
@@ -180022,7 +182870,7 @@ function create_each_block_1$1(ctx) {
   let i_class_value;
   let t0;
   let span0;
-  let t1_value = (((_a = CAPACITY_TYPES.find(func_52)) == null ? void 0 : _a.name) || "...") + "";
+  let t1_value = (((_a = CAPACITY_TYPES.find(func_5)) == null ? void 0 : _a.name) || "...") + "";
   let t1;
   let t2;
   let span1;
@@ -180038,7 +182886,7 @@ function create_each_block_1$1(ctx) {
   let div1_class_value;
   let mounted;
   let dispose;
-  function func_52(...args) {
+  function func_5(...args) {
     return (
       /*func_5*/
       ctx[79](
@@ -180130,7 +182978,7 @@ function create_each_block_1$1(ctx) {
         attr(i, "class", i_class_value);
       }
       if (dirty[0] & /*qualities*/
-      4 && t1_value !== (t1_value = (((_a2 = CAPACITY_TYPES.find(func_52)) == null ? void 0 : _a2.name) || "...") + "")) set_data(t1, t1_value);
+      4 && t1_value !== (t1_value = (((_a2 = CAPACITY_TYPES.find(func_5)) == null ? void 0 : _a2.name) || "...") + "")) set_data(t1, t1_value);
       if (dirty[0] & /*qualities, totalDice*/
       65540 && t3_value !== (t3_value = /*capResult*/
       ctx[97] + "")) set_data(t3, t3_value);
@@ -181544,7 +184392,7 @@ function instance$1($$self, $$props, $$invalidate) {
   const click_handler_9 = (i) => openDescNotes(i);
   const change_handler_13 = (i, e) => updateQuality(i, "description", e.target.value);
   const click_handler_10 = (i) => addCapacity(i);
-  const func_52 = (cap, t) => t.id === cap.type;
+  const func_5 = (cap, t) => t.id === cap.type;
   const click_handler_11 = (i, cIndex) => removeCapacity(i, cIndex);
   const click_handler_12 = (i, cIndex) => toggleCapCollapse(i, cIndex);
   const change_handler_14 = (i, cIndex, e) => updateCapacity(i, cIndex, "type", e.target.value);
@@ -181745,7 +184593,7 @@ function instance$1($$self, $$props, $$invalidate) {
     click_handler_9,
     change_handler_13,
     click_handler_10,
-    func_52,
+    func_5,
     click_handler_11,
     click_handler_12,
     change_handler_14,
@@ -181921,6 +184769,56 @@ const PlayerDatabase = {
     }
   }
 };
+class StoreDatabase {
+  static init() {
+    console.log("MULTIVERSUS DB | Sistema de Persistência Global Ativo");
+    window.addEventListener("beforeunload", () => {
+      this.flush();
+    });
+  }
+  /**
+   * Função Mágica de Salvamento
+   * @param {Document} doc - O Ator ou Item
+   * @param {String} path - O caminho (ex: "survival.bio.fome")
+   * @param {Any} value - O valor
+   * @param {Boolean} force - Se true, salva agora (botões). Se false, espera parar de digitar.
+   */
+  static async scheduleUpdate(doc, path, value, force = false) {
+    if (!doc || !doc.id) return;
+    const rootKeys = ["name", "img", "folder", "sort", "ownership", "prototypeToken"];
+    const fullPath = rootKeys.includes(path.split(".")[0]) ? path : `system.${path}`;
+    if (force) {
+      await doc.update({ [fullPath]: value });
+      return;
+    }
+    const docId = doc.id;
+    if (!this._queue[docId]) this._queue[docId] = { doc, updates: {} };
+    this._queue[docId].updates[fullPath] = value;
+    if (this._timers[docId]) clearTimeout(this._timers[docId]);
+    this._timers[docId] = setTimeout(() => {
+      this._commit(docId);
+    }, 800);
+  }
+  static async _commit(docId) {
+    if (!this._queue[docId]) return;
+    const { doc, updates } = this._queue[docId];
+    delete this._queue[docId];
+    delete this._timers[docId];
+    try {
+      await doc.update(updates);
+      console.log(`[DB] Auto-Save ${doc.name}:`, updates);
+    } catch (err) {
+      console.error("[DB] Falha ao salvar:", err);
+    }
+  }
+  static async flush() {
+    for (const docId of Object.keys(this._queue)) {
+      await this._commit(docId);
+    }
+  }
+}
+__publicField(StoreDatabase, "_queue", {});
+__publicField(StoreDatabase, "_timers", {});
 const DISCORD_MODULE = "multiversus-rpg";
 Hooks.once("init", () => {
   game.settings.register(DISCORD_MODULE, "webhookShop", { name: "Discord: Canal do Mercado", scope: "world", config: true, type: String, default: "" });
@@ -211616,7 +214514,7 @@ function initTemaGlobalUI() {
         try {
           const custom = game.settings.get(NS, "customSheetThemes") || {};
           for (const [k, raw] of Object.entries(custom)) {
-            if (!raw || typeof raw !== "object") continue;
+            if (!raw || typeof raw !== "object" || raw._deleted) continue;
             const preset = THEME_PROFILES[k];
             const vars = raw.vars || {};
             const p = (preset == null ? void 0 : preset.primary) || vars["--c-primary"] || "#00ff41";
@@ -211638,6 +214536,36 @@ function initTemaGlobalUI() {
               minPassTier: raw.minPassTier || "cobre",
               allowedUsers: Array.isArray(raw.allowedUsers) ? raw.allowedUsers : [],
               hideWhenLocked: Boolean(raw.hideWhenLocked)
+            };
+          }
+        } catch (_) {
+        }
+        try {
+          const customGlobal = game.settings.get(NS, "customGlobalUiThemes") || {};
+          for (const [k, raw] of Object.entries(customGlobal)) {
+            if (!raw || typeof raw !== "object" || raw._deleted) continue;
+            const base = catalog[k] || THEME_PROFILES[k] || {};
+            const p = raw.primary || base.primary || "#00ff41";
+            const bg = raw.bg || base.bg || "#06080f";
+            catalog[k] = {
+              ...base,
+              key: k,
+              label: raw.label || base.label || k.toUpperCase(),
+              icon: raw.icon || base.icon || "fa-palette",
+              primary: p,
+              secondary: raw.secondary || base.secondary || p,
+              bg,
+              bgGrad: raw.bgGrad || base.bgGrad || `radial-gradient(circle at center, ${bg} 0%, #020305 90%)`,
+              panel: raw.panel || base.panel || "rgba(10, 14, 22, 0.78)",
+              text: raw.text || base.text || "#f1f5f9",
+              fontHead: raw.fontHead || base.fontHead || "'Share Tech Mono', monospace",
+              fontBody: raw.fontBody || base.fontBody || "'Share Tech Mono', monospace",
+              radius: raw.radius || base.radius || "6px",
+              borderW: raw.borderW || base.borderW || "2px",
+              minPassTier: raw.minPassTier || base.minPassTier || "cobre",
+              allowedUsers: Array.isArray(raw.allowedUsers) ? raw.allowedUsers : base.allowedUsers || [],
+              hideWhenLocked: Boolean(raw.hideWhenLocked),
+              extraCSS: raw.extraCSS || ""
             };
           }
         } catch (_) {
@@ -212107,6 +215035,13 @@ function initTemaGlobalUI() {
         }
         applyThemeToMainMenu(theme);
       }
+      Hooks.on("nexusThemesUpdated", () => {
+        try {
+          applyAccountUiTheme();
+          restyleExistingChatMessages();
+        } catch (_) {
+        }
+      });
       async function saveAccountThemeKey(key) {
         var _a, _b;
         localStorage.setItem(LS_THEME_KEY, key);
@@ -220203,7 +223138,7 @@ function initModulo2FerimentosAnatomia() {
         };
         document.body.appendChild(bg);
       }
-      function renderCombatOverlays(dash, actor) {
+      function renderCombatOverlays(dash, actor, forcePanel = false) {
         var _a, _b, _c;
         if (!dash || !actor) return;
         const canvas2 = dash.querySelector(".canvas-area");
@@ -220309,7 +223244,8 @@ function initModulo2FerimentosAnatomia() {
           node.addEventListener("mouseleave", hideTip);
         });
         let panel = sidebar.querySelector(".mv2-tac-panel");
-        if (panel && panel.contains(document.activeElement)) return;
+        const ae = document.activeElement;
+        if (panel && !forcePanel && panel.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/i.test((ae == null ? void 0 : ae.tagName) || "")) return;
         const activeSubTab = ((_b = panel == null ? void 0 : panel.dataset) == null ? void 0 : _b.subtab) || "wounds";
         if (!panel) {
           panel = document.createElement("div");
@@ -220354,15 +223290,20 @@ function initModulo2FerimentosAnatomia() {
                     <button type="button" class="mv2-btn active rect" id="t-n-save" style="width:100% !important;justify-content:center;">💾 Salvar Notas</button>
                 `;
         } else if (activeSubTab === "regen") {
+          const rgCfg = actor.getFlag(NS, "mvRegenCfg") || { hpHeal: 2, wHeal: 1, note: "" };
           bodyHtml = `
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                        <label class="mv2-field-lbl">Cura HP (membro)<input type="number" id="t-rg-hp" value="2" min="0" max="50" /></label>
-                        <label class="mv2-field-lbl">Cura Ferimentos<input type="number" id="t-rg-w" value="1" min="0" max="50" /></label>
+                        <label class="mv2-field-lbl">Cura HP (membro)<input type="number" id="t-rg-hp" value="${Number(rgCfg.hpHeal ?? 2)}" min="0" max="50" /></label>
+                        <label class="mv2-field-lbl">Cura Ferimentos<input type="number" id="t-rg-w" value="${Number(rgCfg.wHeal ?? 1)}" min="0" max="50" /></label>
                     </div>
+                    <label class="mv2-field-lbl">Regra / Notas de Regen<input type="text" id="t-rg-note" value="${esc(rgCfg.note || "")}" placeholder="Ex: 2 HP/turno, regenera membros..." /></label>
                     <div style="display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:rgba(0,0,0,0.4);border-radius:5px;">
                         ${limbs.map((l) => `<label style="display:flex;align-items:center;gap:3px;font-size:10px;cursor:pointer;"><input type="checkbox" class="t-rg-l" value="${esc(l.id)}" checked style="width:auto;" /> ${esc(l.name)}</label>`).join("")}
                     </div>
-                    <button type="button" class="mv2-btn heal rect" id="t-rg-go" style="width:100% !important;justify-content:center;">✨ Aplicar Regen</button>
+                    <div style="display:flex;gap:5px;">
+                        <button type="button" class="mv2-btn active rect" id="t-rg-save" style="flex:1;justify-content:center;">💾 Salvar</button>
+                        <button type="button" class="mv2-btn heal rect" id="t-rg-go" style="flex:1.4;justify-content:center;">✨ Aplicar Regen</button>
+                    </div>
                 `;
         }
         panel.innerHTML = `
@@ -220374,9 +223315,11 @@ function initModulo2FerimentosAnatomia() {
                 <div class="mv2-tac-body custom-scroll">${bodyHtml}</div>
             `;
         panel.querySelectorAll(".mv2-tac-tab").forEach((t) => {
-          t.onclick = () => {
+          t.onclick = (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
             panel.dataset.subtab = t.dataset.st;
-            renderCombatOverlays(dash, actor);
+            renderCombatOverlays(dash, actor, true);
           };
         });
         if (activeSubTab === "wounds") {
@@ -220407,10 +223350,20 @@ function initModulo2FerimentosAnatomia() {
             ui.notifications.info("✔ Anotações de combate salvas!");
           };
         } else if (activeSubTab === "regen") {
+          const saveRegenCfg = async (notify = false) => {
+            var _a2, _b2, _c2;
+            const hpHeal = Math.max(0, Number((_a2 = panel.querySelector("#t-rg-hp")) == null ? void 0 : _a2.value) || 0);
+            const wHeal = Math.max(0, Number((_b2 = panel.querySelector("#t-rg-w")) == null ? void 0 : _b2.value) || 0);
+            const note = String(((_c2 = panel.querySelector("#t-rg-note")) == null ? void 0 : _c2.value) || "");
+            await actor.setFlag(NS, "mvRegenCfg", { hpHeal, wHeal, note });
+            if (notify) ui.notifications.info("💾 Valores de Regeneração salvos!");
+            return { hpHeal, wHeal };
+          };
+          const saveBtn = panel.querySelector("#t-rg-save");
+          if (saveBtn) saveBtn.onclick = () => saveRegenCfg(true);
           panel.querySelector("#t-rg-go").onclick = async () => {
             var _a2, _b2, _c2;
-            const hpHeal = Math.max(0, Number(panel.querySelector("#t-rg-hp").value) || 0);
-            const wHeal = Math.max(0, Number(panel.querySelector("#t-rg-w").value) || 0);
+            const { hpHeal, wHeal } = await saveRegenCfg(false);
             const chosen = Array.from(panel.querySelectorAll(".t-rg-l:checked")).map((c) => c.value);
             if (!chosen.length) return ui.notifications.warn("Selecione ao menos um membro.");
             if (hpHeal > 0) {
@@ -220437,7 +223390,7 @@ function initModulo2FerimentosAnatomia() {
               await actor.setFlag(NS, WOUNDS_FLAG, nextW);
             }
             ui.notifications.info(`✨ Regen aplicada (+${hpHeal} HP / -${wHeal} Gravidade)!`);
-            renderCombatOverlays(dash, actor);
+            renderCombatOverlays(dash, actor, true);
           };
         }
       }
@@ -229232,11 +232185,22 @@ Hooks.once("ready", async function() {
   if (!window.multiversusMacroHUD) {
     window.multiversusMacroHUD = new MacroScanner({ target: macroRoot, props: { actor: null } });
   }
+  Hooks.on("mvRaffleBroadcast", (data) => {
+    if (data == null ? void 0 : data.payload) {
+      playRaffleBroadcast({ ...data.payload, raffleId: data.id || data.payload.raffleId, startedAt: data.startedAt || data.payload.startedAt });
+    }
+  });
   game.socket.on(`module.${MODULE_ID}`, async (payload) => {
     if ((payload == null ? void 0 : payload.type) === "THEMES_UPDATED") {
       CustomThemeDB.syncAll();
     }
     if (game.user.isGM) {
+      if (payload.type === "updateStock" && payload.itemId) {
+        const activeGMs = game.users.filter((u) => u.isGM && u.active).sort((a, b) => a.id.localeCompare(b.id));
+        if (!activeGMs[0] || activeGMs[0].id === game.user.id) {
+          await StoreDatabase$1.decreaseStock(payload.itemId);
+        }
+      }
       if (payload.type === "COMBAT_ADD_PASSIVE" && (!game.users.activeGM || game.users.activeGM.id === game.user.id)) {
         const activeCombat = game.combat;
         if (activeCombat) {

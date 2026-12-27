@@ -3,6 +3,7 @@
     import { fade, slide } from 'svelte/transition';
     import { SHEET_THEMES } from '../data/SheetThemeDB.js';
     import { THEME_DB } from '../data/ThemeDB.js';
+    import { GLOBAL_UI_THEMES } from '../data/GlobalUiThemeDB.js';
     import { PASS_TIERS, PassSystem } from '../PassSystem.js';
     import {
         CustomThemeDB,
@@ -40,7 +41,7 @@
         { id: 'none', label: '🔒 EXCLUSIVO / VENDA INDIVIDUAL (Só Jogadores Marcados)', color: '#d000ff' }
     ];
 
-    let studioMode = 'sheet'; // 'sheet' | 'talent'
+    let studioMode = 'sheet'; // 'sheet' | 'talent' | 'global_ui'
     let editorSubTab = 'visual'; // 'visual' | 'modular' | 'access' | 'code'
     let searchQuery = '';
     let filterTier = 'all';
@@ -48,6 +49,7 @@
 
     let sheetThemes = {};
     let talentThemes = {};
+    let globalUiThemes = {};
     let selectedKey = 'terminal';
     let isCreatingNew = false;
     let newKeyInput = '';
@@ -57,6 +59,9 @@
 
     // Estado editável para Tema de Talento
     let editTalent = createEmptyTalentTheme();
+
+    // Estado editável para Tema Geral de Interface (Tema Principal da Conta)
+    let editGlobalUi = createEmptyGlobalUiTheme();
 
     let hookId;
 
@@ -129,10 +134,39 @@
         };
     }
 
+    function createEmptyGlobalUiTheme() {
+        return {
+            label: "NOVA INTERFACE",
+            icon: "fa-globe",
+            desc: "Tema Geral de Interface customizado para Chat, Menu, Loja, Roll Engine e Combate.",
+            primary: "#38bdf8",
+            secondary: "#0ea5e9",
+            bg: "#040814",
+            bgGrad: "radial-gradient(circle at center, #0c1f3d 0%, #02050c 85%)",
+            panel: "rgba(8, 16, 32, 0.78)",
+            text: "#e0f2fe",
+            fontHead: "'Orbitron', sans-serif",
+            fontBody: "'Share Tech Mono', monospace",
+            radius: "6px",
+            borderW: "2px",
+            minPassTier: "cobre",
+            allowedUsers: [],
+            hideWhenLocked: false,
+            extraCSS: ""
+        };
+    }
+
+    function autoGenerateGlobalBgGrad() {
+        const bg = editGlobalUi.bg || "#050812";
+        const pri = editGlobalUi.primary || "#38bdf8";
+        editGlobalUi.bgGrad = `radial-gradient(circle at 50% 25%, ${pri}26 0%, transparent 52%), radial-gradient(circle at center, ${bg} 0%, #020306 88%)`;
+    }
+
     function refreshLists() {
         CustomThemeDB.syncAll();
         sheetThemes = { ...SHEET_THEMES };
         talentThemes = { ...THEME_DB };
+        globalUiThemes = { ...GLOBAL_UI_THEMES };
     }
 
     onMount(() => {
@@ -141,6 +175,7 @@
         hookId = Hooks.on("nexusThemesUpdated", () => {
             sheetThemes = { ...SHEET_THEMES };
             talentThemes = { ...THEME_DB };
+            globalUiThemes = { ...GLOBAL_UI_THEMES };
         });
     });
 
@@ -155,9 +190,12 @@
         if (mode === 'sheet') {
             const firstKey = Object.keys(sheetThemes)[0] || 'terminal';
             selectTheme(firstKey, 'sheet');
-        } else {
+        } else if (mode === 'talent') {
             const firstKey = Object.keys(talentThemes)[0] || 'default';
             selectTheme(firstKey, 'talent');
+        } else {
+            const firstKey = Object.keys(globalUiThemes)[0] || 'terminal';
+            selectTheme(firstKey, 'global_ui');
         }
     }
 
@@ -204,7 +242,7 @@
                 },
                 rawExtraCSS: src?.rawExtraCSS !== undefined ? src.rawExtraCSS : (src?.extraCSS || "")
             };
-        } else {
+        } else if (mode === 'talent') {
             const src = talentThemes[key] || THEME_DB['default'];
             const col = src?.color || "#00ff41";
             editTalent = {
@@ -236,18 +274,44 @@
                 },
                 css: src?.css || ""
             };
+        } else {
+            const src = globalUiThemes[key] || GLOBAL_UI_THEMES['terminal'] || createEmptyGlobalUiTheme();
+            editGlobalUi = {
+                label: src?.label || key.toUpperCase(),
+                icon: src?.icon || "fa-palette",
+                desc: src?.desc || "",
+                primary: src?.primary || "#00ff41",
+                secondary: src?.secondary || src?.primary || "#00bfff",
+                bg: src?.bg || "#040806",
+                bgGrad: src?.bgGrad || `radial-gradient(circle at center, ${src?.bg || "#040806"} 0%, #020305 88%)`,
+                panel: src?.panel || "rgba(8, 16, 26, 0.76)",
+                text: src?.text || "#f1f5f9",
+                fontHead: src?.fontHead || "'Share Tech Mono', monospace",
+                fontBody: src?.fontBody || "'Share Tech Mono', monospace",
+                radius: src?.radius || "6px",
+                borderW: src?.borderW || "2px",
+                minPassTier: src?.minPassTier || "cobre",
+                allowedUsers: Array.isArray(src?.allowedUsers) ? [...src.allowedUsers] : [],
+                hideWhenLocked: Boolean(src?.hideWhenLocked),
+                extraCSS: src?.extraCSS || ""
+            };
         }
     }
 
     function startNewTheme() {
         isCreatingNew = true;
-        newKeyInput = studioMode === 'sheet' ? `protocolo_${Math.floor(Math.random() * 900 + 100)}` : `talento_${Math.floor(Math.random() * 900 + 100)}`;
+        const rnd = Math.floor(Math.random() * 900 + 100);
+        newKeyInput = studioMode === 'sheet'
+            ? `protocolo_${rnd}`
+            : (studioMode === 'talent' ? `talento_${rnd}` : `interface_${rnd}`);
         selectedKey = newKeyInput;
         editorSubTab = 'visual';
         if (studioMode === 'sheet') {
             editSheet = createEmptySheetTheme();
-        } else {
+        } else if (studioMode === 'talent') {
             editTalent = createEmptyTalentTheme();
+        } else {
+            editGlobalUi = createEmptyGlobalUiTheme();
         }
     }
 
@@ -258,9 +322,12 @@
         if (studioMode === 'sheet') {
             editSheet = JSON.parse(JSON.stringify(editSheet));
             editSheet.label = `${editSheet.label} (CÓPIA)`;
-        } else {
+        } else if (studioMode === 'talent') {
             editTalent = JSON.parse(JSON.stringify(editTalent));
             editTalent.label = `${editTalent.label} (CÓPIA)`;
+        } else {
+            editGlobalUi = JSON.parse(JSON.stringify(editGlobalUi));
+            editGlobalUi.label = `${editGlobalUi.label} (CÓPIA)`;
         }
         selectedKey = newKeyInput;
         ui.notifications.info("Tema duplicado! Defina o ID e clique em SALVAR TEMA.");
@@ -288,11 +355,17 @@
             } else {
                 editSheet.allowedUsers = [...editSheet.allowedUsers, userId];
             }
-        } else {
+        } else if (studioMode === 'talent') {
             if (editTalent.allowedUsers.includes(userId)) {
                 editTalent.allowedUsers = editTalent.allowedUsers.filter(id => id !== userId);
             } else {
                 editTalent.allowedUsers = [...editTalent.allowedUsers, userId];
+            }
+        } else {
+            if (editGlobalUi.allowedUsers.includes(userId)) {
+                editGlobalUi.allowedUsers = editGlobalUi.allowedUsers.filter(id => id !== userId);
+            } else {
+                editGlobalUi.allowedUsers = [...editGlobalUi.allowedUsers, userId];
             }
         }
     }
@@ -310,11 +383,16 @@
             refreshLists();
             selectTheme(cleanKey, 'sheet');
             ui.notifications.info(`Tema de Ficha [${editSheet.label}] salvo e sincronizado com a mesa!`);
-        } else {
+        } else if (studioMode === 'talent') {
             await CustomThemeDB.saveTalentTheme(cleanKey, editTalent);
             refreshLists();
             selectTheme(cleanKey, 'talent');
             ui.notifications.info(`Tema de Talento [${editTalent.label}] salvo e sincronizado com a mesa!`);
+        } else {
+            await CustomThemeDB.saveGlobalUiTheme(cleanKey, editGlobalUi);
+            refreshLists();
+            selectTheme(cleanKey, 'global_ui');
+            ui.notifications.info(`Tema Geral de Interface [${editGlobalUi.label}] salvo e disponível no botão TEMA da mesa!`);
         }
         isCreatingNew = false;
     }
@@ -327,23 +405,30 @@
         const key = selectedKey;
         const isBuiltin = studioMode === 'sheet'
             ? CustomThemeDB.isBuiltinSheetTheme(key)
-            : CustomThemeDB.isBuiltinTalentTheme(key);
+            : (studioMode === 'talent' ? CustomThemeDB.isBuiltinTalentTheme(key) : CustomThemeDB.isBuiltinGlobalUiTheme(key));
 
         if (studioMode === 'sheet') {
             await CustomThemeDB.resetOrDeleteSheetTheme(key);
             refreshLists();
             selectTheme(isBuiltin ? key : 'terminal', 'sheet');
             ui.notifications.info(isBuiltin ? `Tema [${key}] restaurado para o original.` : `Tema [${key}] removido.`);
-        } else {
+        } else if (studioMode === 'talent') {
             await CustomThemeDB.resetOrDeleteTalentTheme(key);
             refreshLists();
             selectTheme(isBuiltin ? key : 'default', 'talent');
             ui.notifications.info(isBuiltin ? `Tema [${key}] restaurado para o original.` : `Tema [${key}] removido.`);
+        } else {
+            await CustomThemeDB.resetOrDeleteGlobalUiTheme(key);
+            refreshLists();
+            selectTheme(isBuiltin ? key : 'terminal', 'global_ui');
+            ui.notifications.info(isBuiltin ? `Tema Geral [${key}] restaurado para o original.` : `Tema Geral [${key}] removido.`);
         }
     }
 
     // Listas filtradas
-    $: activeListEntries = Object.entries(studioMode === 'sheet' ? sheetThemes : talentThemes).filter(([key, t]) => {
+    $: activeListEntries = Object.entries(
+        studioMode === 'sheet' ? sheetThemes : (studioMode === 'talent' ? talentThemes : globalUiThemes)
+    ).filter(([key, t]) => {
         if (!t) return false;
         const q = searchQuery.trim().toLowerCase();
         const matchesSearch = !q || key.toLowerCase().includes(q) || (t.label || '').toLowerCase().includes(q) || (t.desc || '').toLowerCase().includes(q);
@@ -375,6 +460,12 @@
         return `<style>${raw}</style>`;
     })();
 
+    // Preview CSS Dinâmico para Tema Geral de Interface
+    $: previewGlobalUiScopedCSS = (() => {
+        const raw = (editGlobalUi.extraCSS || "").replace(/&/g, `.global-ui-preview-stage`);
+        return `<style>${raw}</style>`;
+    })();
+
     // =========================================================================
     // IMPORTAR / EXPORTAR TEMAS EM JSON
     // =========================================================================
@@ -394,18 +485,26 @@
                     extraCSS: editSheet.rawExtraCSS || ""
                 }
             }
-            : {
-                mvThemeExport: true,
-                version: 1,
-                kind: 'talent',
-                key,
-                theme: JSON.parse(JSON.stringify(editTalent))
-            };
+            : (studioMode === 'talent'
+                ? {
+                    mvThemeExport: true,
+                    version: 1,
+                    kind: 'talent',
+                    key,
+                    theme: JSON.parse(JSON.stringify(editTalent))
+                }
+                : {
+                    mvThemeExport: true,
+                    version: 1,
+                    kind: 'global_ui',
+                    key,
+                    theme: JSON.parse(JSON.stringify(editGlobalUi))
+                });
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${key}_${studioMode === 'sheet' ? 'Tema_Ficha' : 'Tema_Talento'}.json`;
+        a.download = `${key}_${studioMode === 'sheet' ? 'Tema_Ficha' : (studioMode === 'talent' ? 'Tema_Talento' : 'Tema_Interface')}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -423,7 +522,7 @@
         try {
             const text = await file.text();
             const parsed = JSON.parse(text);
-            const kind = parsed.kind === 'talent' ? 'talent' : 'sheet';
+            const kind = parsed.kind === 'talent' ? 'talent' : (parsed.kind === 'global_ui' ? 'global_ui' : 'sheet');
             const rawTheme = parsed.theme || parsed;
             const importedKey = String(parsed.key || rawTheme.key || file.name.replace(/\.json$/i, '')).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
 
@@ -468,7 +567,7 @@
                     },
                     rawExtraCSS: rawTheme.rawExtraCSS !== undefined ? rawTheme.rawExtraCSS : (rawTheme.extraCSS || "")
                 };
-            } else {
+            } else if (kind === 'talent') {
                 const col = rawTheme.color || "#00ff41";
                 editTalent = {
                     label: rawTheme.label || importedKey.toUpperCase(),
@@ -499,6 +598,13 @@
                     },
                     css: rawTheme.css || ""
                 };
+            } else {
+                editGlobalUi = {
+                    ...createEmptyGlobalUiTheme(),
+                    ...rawTheme,
+                    label: rawTheme.label || importedKey.toUpperCase(),
+                    allowedUsers: Array.isArray(rawTheme.allowedUsers) ? [...rawTheme.allowedUsers] : []
+                };
             }
             ui.notifications.info(`Tema [${importedKey}] importado! Revise e clique em SALVAR TEMA para aplicar na mesa.`);
         } catch (err) {
@@ -513,6 +619,7 @@
     // EDITOR VISUAL INTERATIVO DE LAYOUT DE ÍCONES (ARRASTAR & ALINHAR)
     // =========================================================================
     const DESKTOP_ICON_DEFS = [
+        { id: 'central', icon: 'fa-globe-americas', label: 'CENTRAL' },
         { id: 'combat', icon: 'fa-crosshairs', label: 'ESTATÍSTICAS DE COMBATE' },
         { id: 'profile', icon: 'fa-id-card', label: 'PERFIL' },
         { id: 'stats', icon: 'fa-dna', label: 'ATRIBUTOS' },
@@ -542,9 +649,10 @@
         DESKTOP_ICON_DEFS.forEach((ic, idx) => {
             if (preset === 'pentagram') {
                 const pts = [
-                    { x: 50, y: 15 }, { x: 68, y: 39 }, { x: 61, y: 74 }, { x: 39, y: 74 }, { x: 32, y: 39 },
-                    { x: 14, y: 20 }, { x: 10, y: 40 }, { x: 10, y: 60 }, { x: 14, y: 80 },
-                    { x: 86, y: 20 }, { x: 90, y: 40 }, { x: 90, y: 60 }, { x: 86, y: 80 }
+                    { x: 50, y: 14 }, { x: 68, y: 38 }, { x: 61, y: 72 }, { x: 39, y: 72 }, { x: 32, y: 38 },
+                    { x: 14, y: 18 }, { x: 10, y: 39 }, { x: 10, y: 61 }, { x: 14, y: 82 },
+                    { x: 86, y: 18 }, { x: 90, y: 39 }, { x: 90, y: 61 }, { x: 86, y: 82 },
+                    { x: 50, y: 88 }
                 ];
                 pos[ic.id] = { ...pts[idx % pts.length] };
             } else if (preset === 'circle') {
@@ -587,11 +695,12 @@
     }
 
     function openIconLayoutEditor() {
+        const basePreset = buildPresetPositions(editSheet.modularConfig?.iconLayout || 'grid');
         const existing = editSheet.modularConfig?.customIconPositions;
-        const hasValid = existing && Object.keys(existing).length >= DESKTOP_ICON_DEFS.length;
-        draftIconPositions = hasValid
-            ? JSON.parse(JSON.stringify(existing))
-            : buildPresetPositions(editSheet.modularConfig?.iconLayout || 'grid');
+        const hasAny = existing && Object.keys(existing).length > 0;
+        draftIconPositions = hasAny
+            ? { ...basePreset, ...JSON.parse(JSON.stringify(existing)) }
+            : basePreset;
         alignGuides = { x: null, y: null, matchedXIds: [], matchedYIds: [], centerX: false, centerY: false };
         showIconLayoutModal = true;
     }
@@ -721,6 +830,9 @@
             <button class="mode-tab" class:active={studioMode === 'talent'} on:click={() => switchStudioMode('talent')}>
                 <i class="fas fa-bolt"></i> TEMAS DE TALENTO ({Object.keys(talentThemes).length})
             </button>
+            <button class="mode-tab" class:active={studioMode === 'global_ui'} on:click={() => switchStudioMode('global_ui')}>
+                <i class="fas fa-globe"></i> TEMAS GERAIS DE INTERFACE ({Object.keys(globalUiThemes).length})
+            </button>
         </div>
 
         <div class="topbar-actions">
@@ -732,7 +844,7 @@
                 <i class="fas fa-file-export"></i> EXPORTAR JSON
             </button>
             <button class="action-btn new-btn" on:click={startNewTheme}>
-                <i class="fas fa-plus-circle"></i> + CRIAR {studioMode === 'sheet' ? 'TEMA DE FICHA' : 'TEMA DE TALENTO'}
+                <i class="fas fa-plus-circle"></i> + CRIAR {studioMode === 'sheet' ? 'TEMA DE FICHA' : (studioMode === 'talent' ? 'TEMA DE TALENTO' : 'TEMA GERAL DE INTERFACE')}
             </button>
             <button class="action-btn dup-btn" on:click={duplicateCurrentTheme} title="Usar tema atual como base para um novo">
                 <i class="fas fa-copy"></i> DUPLICAR
@@ -765,8 +877,8 @@
 
             <div class="themes-list custom-scroll">
                 {#each activeListEntries as [key, t] (key)}
-                    {@const primaryCol = studioMode === 'sheet' ? (t.vars?.['--c-primary'] || '#00ff41') : (t.color || '#00ff41')}
-                    {@const isBuiltin = studioMode === 'sheet' ? CustomThemeDB.isBuiltinSheetTheme(key) : CustomThemeDB.isBuiltinTalentTheme(key)}
+                    {@const primaryCol = studioMode === 'sheet' ? (t.vars?.['--c-primary'] || '#00ff41') : (studioMode === 'talent' ? (t.color || '#00ff41') : (t.primary || '#00ff41'))}
+                    {@const isBuiltin = studioMode === 'sheet' ? CustomThemeDB.isBuiltinSheetTheme(key) : (studioMode === 'talent' ? CustomThemeDB.isBuiltinTalentTheme(key) : CustomThemeDB.isBuiltinGlobalUiTheme(key))}
                     <button
                         class="theme-list-item"
                         class:selected={!isCreatingNew && selectedKey === key}
@@ -774,7 +886,7 @@
                         on:click={() => selectTheme(key)}
                     >
                         <div class="item-icon">
-                            <i class="fas {t.icon || (studioMode === 'sheet' ? 'fa-terminal' : 'fa-bolt')}"></i>
+                            <i class="fas {t.icon || (studioMode === 'sheet' ? 'fa-terminal' : (studioMode === 'talent' ? 'fa-bolt' : 'fa-globe'))}"></i>
                         </div>
                         <div class="item-meta">
                             <div class="item-title-row">
@@ -802,19 +914,21 @@
                 <button class:active={editorSubTab === 'visual'} on:click={() => editorSubTab = 'visual'}>
                     <i class="fas fa-palette"></i> 1. IDENTIDADE & CORES
                 </button>
-                <button class:active={editorSubTab === 'modular'} on:click={() => editorSubTab = 'modular'}>
-                    <i class="fas fa-magic"></i> 2. ANIMAÇÕES & MÓDULOS
-                </button>
+                {#if studioMode !== 'global_ui'}
+                    <button class:active={editorSubTab === 'modular'} on:click={() => editorSubTab = 'modular'}>
+                        <i class="fas fa-magic"></i> 2. ANIMAÇÕES & MÓDULOS
+                    </button>
+                {/if}
                 {#if studioMode === 'sheet'}
                     <button class="layout-launch-tab" on:click={openIconLayoutEditor} title="Abrir Ficha Interativa para arrastar e alinhar os 13 ícones">
                         <i class="fas fa-arrows-alt"></i> POSIÇÃO DOS ÍCONES
                     </button>
                 {/if}
                 <button class:active={editorSubTab === 'access'} on:click={() => editorSubTab = 'access'}>
-                    <i class="fas fa-ticket-alt"></i> 3. PASSE & JOGADORES
+                    <i class="fas fa-ticket-alt"></i> {studioMode === 'global_ui' ? '2' : '3'}. PASSE & JOGADORES
                 </button>
                 <button class:active={editorSubTab === 'code'} on:click={() => editorSubTab = 'code'}>
-                    <i class="fas fa-code"></i> 4. CSS AVANÇADO
+                    <i class="fas fa-code"></i> {studioMode === 'global_ui' ? '3' : '4'}. CSS AVANÇADO
                 </button>
             </div>
 
@@ -1024,7 +1138,7 @@
                         </div>
                     {/if}
 
-                {:else}
+                {:else if studioMode === 'talent'}
                     <!-- ==================== EDITOR DE TEMA DE TALENTO ==================== -->
                     {#if editorSubTab === 'visual'}
                         <div class="form-section" in:fade={{ duration: 120 }}>
@@ -1218,11 +1332,131 @@
                             </div>
                         </div>
                     {/if}
+                {:else if studioMode === 'global_ui'}
+                    <!-- ==================== EDITOR DE TEMA GERAL DE INTERFACE ==================== -->
+                    {#if editorSubTab === 'visual'}
+                        <div class="form-section" in:fade={{ duration: 120 }}>
+                            <h3><i class="fas fa-globe"></i> IDENTIDADE DO TEMA GERAL DE INTERFACE (TEMA PRINCIPAL DA CONTA)</h3>
+                            <p class="section-hint">
+                                Controla automaticamente o visual do <strong>Chat, Rolagens ORE, Roll Engine, Menu Principal, Loja e HUD de Combate</strong> no seletor de Tema da Conta — sem precisar de código.
+                            </p>
+                            <div class="grid-2">
+                                <div class="field">
+                                    <label>ID ÚNICO (CHAVE)</label>
+                                    {#if isCreatingNew}
+                                        <input type="text" bind:value={newKeyInput} placeholder="ex: eclipse_arcano" />
+                                    {:else}
+                                        <input type="text" value={selectedKey} disabled />
+                                    {/if}
+                                </div>
+                                <div class="field">
+                                    <label>NOME DO TEMA (EXIBIDO NO SELETOR)</label>
+                                    <input type="text" bind:value={editGlobalUi.label} placeholder="ex: ECLIPSE ARCANO" />
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label>DESCRIÇÃO CURTA</label>
+                                <input type="text" bind:value={editGlobalUi.desc} placeholder="ex: Interface global com energia azul-celeste e molduras arcanas." />
+                            </div>
+
+                            <div class="field">
+                                <label>ÍCONE DO TEMA (CLIQUE OU DIGITE CLASSE FONTAWESOME)</label>
+                                <input type="text" bind:value={editGlobalUi.icon} placeholder="fa-globe" style="margin-bottom: 6px;" />
+                                <div class="icon-picker-grid">
+                                    {#each ICON_PRESETS as ic}
+                                        <button type="button" class="icon-pick-btn" class:active={editGlobalUi.icon === ic} on:click={() => editGlobalUi.icon = ic} title={ic}>
+                                            <i class="fas {ic}"></i>
+                                        </button>
+                                    {/each}
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-sliders-h"></i> PALETA GLOBAL DE CORES & SUPERFÍCIES</h3>
+                            <div class="color-grid">
+                                <div class="color-field">
+                                    <label>Cor Primária (Destaque / Bordas / Chat)</label>
+                                    <div class="color-input-row">
+                                        <input type="color" bind:value={editGlobalUi.primary} />
+                                        <input type="text" bind:value={editGlobalUi.primary} />
+                                    </div>
+                                </div>
+                                <div class="color-field">
+                                    <label>Cor Secundária (Gradientes / Acentos)</label>
+                                    <div class="color-input-row">
+                                        <input type="color" bind:value={editGlobalUi.secondary} />
+                                        <input type="text" bind:value={editGlobalUi.secondary} />
+                                    </div>
+                                </div>
+                                <div class="color-field">
+                                    <label>Cor de Fundo Base</label>
+                                    <div class="color-input-row">
+                                        <input type="color" bind:value={editGlobalUi.bg} />
+                                        <input type="text" bind:value={editGlobalUi.bg} />
+                                    </div>
+                                </div>
+                                <div class="color-field">
+                                    <label>Cor do Texto Principal</label>
+                                    <div class="color-input-row">
+                                        <input type="color" bind:value={editGlobalUi.text} />
+                                        <input type="text" bind:value={editGlobalUi.text} />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="field" style="margin-top: 10px;">
+                                <label>GRADIENTE DE FUNDO DO MENU & PAINÉIS (CSS BACKGROUND)</label>
+                                <div class="input-with-btn">
+                                    <input type="text" bind:value={editGlobalUi.bgGrad} placeholder="radial-gradient(circle at center, #082012 0%, #020503 85%)" />
+                                    <button type="button" on:click={autoGenerateGlobalBgGrad} title="Gerar gradiente automático com as cores acima">
+                                        <i class="fas fa-magic"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid-3" style="margin-top: 8px;">
+                                <div class="field">
+                                    <label>FUNDO TRANSLÚCIDO DOS PAINÉIS</label>
+                                    <input type="text" bind:value={editGlobalUi.panel} placeholder="rgba(6, 16, 10, 0.76)" />
+                                </div>
+                                <div class="field">
+                                    <label>ARREDONDAMENTO (RADIUS)</label>
+                                    <input type="text" bind:value={editGlobalUi.radius} placeholder="6px" />
+                                </div>
+                                <div class="field">
+                                    <label>ESPESSURA DA BORDA</label>
+                                    <input type="text" bind:value={editGlobalUi.borderW} placeholder="2px" />
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-font"></i> TIPOGRAFIA GLOBAL</h3>
+                            <div class="grid-2">
+                                <div class="field">
+                                    <label>Fonte de Títulos & Cabeçalhos</label>
+                                    <select bind:value={editGlobalUi.fontHead}>
+                                        {#each FONT_PRESETS as fp}
+                                            <option value={fp.val}>{fp.label}</option>
+                                        {/each}
+                                    </select>
+                                    <input type="text" bind:value={editGlobalUi.fontHead} style="margin-top:4px;" />
+                                </div>
+                                <div class="field">
+                                    <label>Fonte de Corpo & Mensagens</label>
+                                    <select bind:value={editGlobalUi.fontBody}>
+                                        {#each FONT_PRESETS as fp}
+                                            <option value={fp.val}>{fp.label}</option>
+                                        {/each}
+                                    </select>
+                                    <input type="text" bind:value={editGlobalUi.fontBody} style="margin-top:4px;" />
+                                </div>
+                            </div>
+                        </div>
+                    {/if}
                 {/if}
 
-                <!-- ==================== ABA 3: ACESSO, PASSE & JOGADORES (COMUM A AMBOS) ==================== -->
+                <!-- ==================== ABA 3: ACESSO, PASSE & JOGADORES (COMUM A TODOS) ==================== -->
                 {#if editorSubTab === 'access'}
-                    {@const targetObj = studioMode === 'sheet' ? editSheet : editTalent}
+                    {@const targetObj = studioMode === 'sheet' ? editSheet : (studioMode === 'talent' ? editTalent : editGlobalUi)}
                     <div class="form-section" in:fade={{ duration: 120 }}>
                         <h3><i class="fas fa-ticket-alt"></i> DISPONIBILIDADE POR TIER DO PASSE DE BATALHA</h3>
                         <p class="section-hint">
@@ -1238,7 +1472,8 @@
                                     style="--t-col: {po.color}"
                                     on:click={() => {
                                         if (studioMode === 'sheet') editSheet.minPassTier = po.id;
-                                        else editTalent.minPassTier = po.id;
+                                        else if (studioMode === 'talent') editTalent.minPassTier = po.id;
+                                        else editGlobalUi.minPassTier = po.id;
                                     }}
                                 >
                                     <span class="t-name">{po.label}</span>
@@ -1250,8 +1485,10 @@
                             <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
                                 {#if studioMode === 'sheet'}
                                     <input type="checkbox" bind:checked={editSheet.hideWhenLocked} />
-                                {:else}
+                                {:else if studioMode === 'talent'}
                                     <input type="checkbox" bind:checked={editTalent.hideWhenLocked} />
+                                {:else}
+                                    <input type="checkbox" bind:checked={editGlobalUi.hideWhenLocked} />
                                 {/if}
                                 <span><strong>Ocultar tema da lista</strong> para jogadores que ainda não possuem acesso (útil para temas secretos/comissionados).</span>
                             </label>
@@ -1270,11 +1507,13 @@
                             <button type="button" class="mini-btn" on:click={() => {
                                 const allIds = (game.users?.contents || []).filter(u => !u.isGM).map(u => u.id);
                                 if (studioMode === 'sheet') editSheet.allowedUsers = allIds;
-                                else editTalent.allowedUsers = allIds;
+                                else if (studioMode === 'talent') editTalent.allowedUsers = allIds;
+                                else editGlobalUi.allowedUsers = allIds;
                             }}>Marcar Todos</button>
                             <button type="button" class="mini-btn" on:click={() => {
                                 if (studioMode === 'sheet') editSheet.allowedUsers = [];
-                                else editTalent.allowedUsers = [];
+                                else if (studioMode === 'talent') editTalent.allowedUsers = [];
+                                else editGlobalUi.allowedUsers = [];
                             }}>Limpar</button>
                         </div>
 
@@ -1320,7 +1559,7 @@
                                 bind:value={editSheet.rawExtraCSS}
                                 placeholder="/* Insira regras CSS e @keyframes personalizados para .theme-{activePreviewKey} */"
                             ></textarea>
-                        {:else}
+                        {:else if studioMode === 'talent'}
                             <div style="display:flex; justify-content:space-between; align-items:center;">
                                 <h3><i class="fas fa-code"></i> CSS DO CARD DE TALENTO (USE & COMO RAIZ DO CARD)</h3>
                                 <button type="button" class="mini-btn" on:click={applyModularToTalentCSS}>
@@ -1332,6 +1571,16 @@
                                 bind:value={editTalent.css}
                                 placeholder="/* O símbolo & é substituído automaticamente por .power-card.theme-{activePreviewKey} */"
                             ></textarea>
+                        {:else}
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3><i class="fas fa-code"></i> CSS EXTRA DO TEMA GERAL DE INTERFACE (OPCIONAL)</h3>
+                                <span style="font-size:10px; color:#888;">Use <code>&</code> como raiz para <code>body[data-mv-ui-theme="{activePreviewKey}"]</code></span>
+                            </div>
+                            <textarea
+                                class="code-textarea custom-scroll"
+                                bind:value={editGlobalUi.extraCSS}
+                                placeholder="/* Opcional: regras CSS extras ou @keyframes aplicados quando este Tema Principal da Conta estiver ativo. Ex: & #sidebar &#123; ... &#125; */"
+                            ></textarea>
                         {/if}
                     </div>
                 {/if}
@@ -1342,7 +1591,7 @@
                     <i class="fas fa-undo"></i>
                     {#if isCreatingNew}
                         CANCELAR CRIAÇÃO
-                    {:else if (studioMode === 'sheet' ? CustomThemeDB.isBuiltinSheetTheme(selectedKey) : CustomThemeDB.isBuiltinTalentTheme(selectedKey))}
+                    {:else if (studioMode === 'sheet' ? CustomThemeDB.isBuiltinSheetTheme(selectedKey) : (studioMode === 'talent' ? CustomThemeDB.isBuiltinTalentTheme(selectedKey) : CustomThemeDB.isBuiltinGlobalUiTheme(selectedKey)))}
                         RESTAURAR PADRÃO ORIGINAL
                     {:else}
                         EXCLUIR TEMA CUSTOMIZADO
@@ -1358,7 +1607,7 @@
         <aside class="preview-sidebar">
             <div class="preview-header">
                 <span><i class="fas fa-eye"></i> LIVE PREVIEW INTERATIVO</span>
-                <span class="preview-badge">{CustomThemeDB.getAccessRequirementLabel(studioMode === 'sheet' ? editSheet : editTalent)}</span>
+                <span class="preview-badge">{CustomThemeDB.getAccessRequirementLabel(studioMode === 'sheet' ? editSheet : (studioMode === 'talent' ? editTalent : editGlobalUi))}</span>
             </div>
 
             {#if studioMode === 'sheet'}
@@ -1420,7 +1669,7 @@
                         </div>
                     </div>
                 </div>
-            {:else}
+            {:else if studioMode === 'talent'}
                 {@html previewTalentScopedCSS}
                 <div class="talent-preview-stage">
                     <div class="power-card theme-preview-live expanded" style="--glow: {editTalent.color || '#00ff41'}; cursor: default;">
@@ -1484,6 +1733,68 @@
                         </div>
                     </div>
                     <p class="preview-tip">Passe o mouse sobre os botões de UPGRADE e observe as animações dos dados e do card ao vivo.</p>
+                </div>
+            {:else}
+                {@html previewGlobalUiScopedCSS}
+                <div
+                    class="global-ui-preview-stage"
+                    style="
+                        --gui-p: {editGlobalUi.primary || '#00ff41'};
+                        --gui-s: {editGlobalUi.secondary || '#00bfff'};
+                        --gui-bg: {editGlobalUi.bg || '#040806'};
+                        --gui-grad: {editGlobalUi.bgGrad || editGlobalUi.bg || '#040806'};
+                        --gui-panel: {editGlobalUi.panel || 'rgba(10, 16, 24, 0.78)'};
+                        --gui-text: {editGlobalUi.text || '#f1f5f9'};
+                        --gui-fh: {editGlobalUi.fontHead || 'monospace'};
+                        --gui-fb: {editGlobalUi.fontBody || 'monospace'};
+                        --gui-rad: {editGlobalUi.radius || '6px'};
+                        --gui-bw: {editGlobalUi.borderW || '2px'};
+                    "
+                >
+                    <!-- Barra superior do Chat / Dock Rápido -->
+                    <div class="gui-prev-bar">
+                        <span class="gui-prev-pill">
+                            <i class="fas {editGlobalUi.icon || 'fa-globe'}"></i>
+                            {editGlobalUi.label || 'NOVO TEMA'}
+                        </span>
+                        <div class="gui-prev-btns">
+                            <span class="gui-mini-chip"><i class="fas fa-dice-d10"></i> ROLAR</span>
+                            <span class="gui-mini-chip active"><i class="fas fa-palette"></i> TEMA</span>
+                        </div>
+                    </div>
+
+                    <!-- Card de Rolagem ORE -->
+                    <div class="gui-prev-ore">
+                        <div class="gui-prev-ore-head">
+                            <strong><i class="fas {editGlobalUi.icon || 'fa-globe'}"></i> ATAQUE MULTIVERSAL</strong>
+                            <span>ORE // 6D</span>
+                        </div>
+                        <div class="gui-prev-ore-body">
+                            <div class="gui-prev-set">
+                                <span class="gui-set-badge">3x10</span>
+                                <span class="gui-set-desc">CONJUNTO CRÍTICO • DANO MÁXIMO</span>
+                            </div>
+                            <div class="gui-prev-dice-row">
+                                <span class="gui-die hit">10</span>
+                                <span class="gui-die hit">10</span>
+                                <span class="gui-die hit">10</span>
+                                <span class="gui-die">7</span>
+                                <span class="gui-die">4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Painel de Menu & Loja -->
+                    <div class="gui-prev-panel">
+                        <div class="gui-prev-panel-title">MENU PRINCIPAL // LOJA & COMBATE</div>
+                        <p class="gui-prev-desc">{editGlobalUi.desc || 'Paleta aplicada ao Chat, Roll Engine, Menu Principal e HUD de Combate.'}</p>
+                        <div class="gui-prev-action-row">
+                            <span class="gui-btn-primary"><i class="fas fa-play"></i> ENTRAR NA SESSÃO</span>
+                            <span class="gui-btn-sec"><i class="fas fa-store"></i> LOJA</span>
+                        </div>
+                    </div>
+
+                    <p class="preview-tip">Este tema aparecerá automaticamente no botão <strong>TEMA</strong> da barra do Chat para os jogadores autorizados.</p>
                 </div>
             {/if}
         </aside>
@@ -2608,5 +2919,176 @@
     }
     .ilm-coord-pill span {
         color: #facc15;
+    }
+
+    /* LIVE PREVIEW: TEMA GERAL DE INTERFACE */
+    .global-ui-preview-stage {
+        flex: 1;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: var(--gui-grad, var(--gui-bg, #040806));
+        color: var(--gui-text, #f1f5f9);
+        font-family: var(--gui-fb, monospace);
+        overflow-y: auto;
+    }
+    .gui-prev-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--gui-panel, rgba(10, 16, 24, 0.8));
+        border: 1px solid var(--gui-p, #00ff41);
+        border-radius: var(--gui-rad, 6px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    }
+    .gui-prev-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--gui-fh, monospace);
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--gui-p, #00ff41);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .gui-prev-btns {
+        display: flex;
+        gap: 5px;
+    }
+    .gui-mini-chip {
+        font-size: 9px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: var(--gui-rad, 4px);
+        border: 1px solid var(--gui-p, #00ff41);
+        color: var(--gui-text, #f1f5f9);
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .gui-mini-chip.active {
+        background: var(--gui-p, #00ff41);
+        color: #05070c;
+    }
+    .gui-prev-ore {
+        background: var(--gui-panel, rgba(10, 16, 24, 0.85));
+        border: var(--gui-bw, 2px) solid var(--gui-p, #00ff41);
+        border-radius: var(--gui-rad, 6px);
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+    }
+    .gui-prev-ore-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+        background: linear-gradient(90deg, color-mix(in srgb, var(--gui-p, #00ff41) 26%, #05060a) 0%, color-mix(in srgb, var(--gui-s, #00bfff) 16%, #05060a) 100%);
+        border-bottom: 1px solid var(--gui-p, #00ff41);
+        font-family: var(--gui-fh, monospace);
+        font-size: 11px;
+        color: #fff;
+    }
+    .gui-prev-ore-head span {
+        color: var(--gui-s, #00bfff);
+        font-size: 10px;
+    }
+    .gui-prev-ore-body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .gui-prev-set {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border-left: 3px solid var(--gui-p, #00ff41);
+        border-radius: 3px;
+    }
+    .gui-set-badge {
+        font-family: var(--gui-fh, monospace);
+        font-weight: 800;
+        font-size: 12px;
+        color: var(--gui-p, #00ff41);
+    }
+    .gui-set-desc {
+        font-size: 10px;
+        color: var(--gui-text, #f1f5f9);
+        opacity: 0.88;
+    }
+    .gui-prev-dice-row {
+        display: flex;
+        gap: 6px;
+    }
+    .gui-die {
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--gui-rad, 4px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(0, 0, 0, 0.45);
+        font-family: var(--gui-fh, monospace);
+        font-size: 11px;
+        font-weight: 800;
+        color: #94a3b8;
+    }
+    .gui-die.hit {
+        border-color: var(--gui-p, #00ff41);
+        color: var(--gui-p, #00ff41);
+        background: color-mix(in srgb, var(--gui-p, #00ff41) 16%, #05070c);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--gui-p, #00ff41) 45%, transparent);
+    }
+    .gui-prev-panel {
+        background: var(--gui-panel, rgba(10, 16, 24, 0.8));
+        border: 1px solid color-mix(in srgb, var(--gui-s, #00bfff) 55%, transparent);
+        border-radius: var(--gui-rad, 6px);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .gui-prev-panel-title {
+        font-family: var(--gui-fh, monospace);
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--gui-s, #00bfff);
+        letter-spacing: 0.6px;
+    }
+    .gui-prev-desc {
+        margin: 0;
+        font-size: 11px;
+        color: var(--gui-text, #f1f5f9);
+        opacity: 0.85;
+        line-height: 1.4;
+    }
+    .gui-prev-action-row {
+        display: flex;
+        gap: 8px;
+    }
+    .gui-btn-primary {
+        flex: 1;
+        text-align: center;
+        padding: 6px 8px;
+        border-radius: var(--gui-rad, 5px);
+        background: var(--gui-p, #00ff41);
+        color: #05070c;
+        font-family: var(--gui-fh, monospace);
+        font-size: 10px;
+        font-weight: 800;
+    }
+    .gui-btn-sec {
+        padding: 6px 10px;
+        border-radius: var(--gui-rad, 5px);
+        border: 1px solid var(--gui-s, #00bfff);
+        color: var(--gui-s, #00bfff);
+        font-family: var(--gui-fh, monospace);
+        font-size: 10px;
+        font-weight: 800;
     }
 </style>

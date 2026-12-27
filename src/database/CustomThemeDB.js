@@ -1,5 +1,6 @@
 import { SHEET_THEMES } from '../data/SheetThemeDB.js';
 import { THEME_DB } from '../data/ThemeDB.js';
+import { GLOBAL_UI_THEMES } from '../data/GlobalUiThemeDB.js';
 import { PASS_TIERS, PassSystem } from '../PassSystem.js';
 import { loadPowerThemes } from '../utils/ThemeLoader.js';
 import { ThemeEngine } from './ThemeEngine.js';
@@ -12,6 +13,7 @@ const DEFAULT_FREE_SHEET_THEMES = ['terminal', 'chamas', 'blue_magic', 'lobby'];
 
 const BUILTIN_SHEET_SNAPSHOT = {};
 const BUILTIN_TALENT_SNAPSHOT = {};
+const BUILTIN_GLOBAL_UI_SNAPSHOT = {};
 
 function cloneDeep(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -39,6 +41,20 @@ function captureSnapshotsOnce() {
                 minPassTier: v.minPassTier || 'cobre',
                 allowedUsers: Array.isArray(v.allowedUsers) ? v.allowedUsers : [],
                 hideWhenLocked: Boolean(v.hideWhenLocked),
+                isBuiltin: true
+            });
+        }
+    }
+    if (Object.keys(BUILTIN_GLOBAL_UI_SNAPSHOT).length === 0) {
+        for (const [k, v] of Object.entries(GLOBAL_UI_THEMES)) {
+            BUILTIN_GLOBAL_UI_SNAPSHOT[k] = cloneDeep({
+                ...v,
+                key: k,
+                icon: v.icon || 'fa-palette',
+                minPassTier: v.minPassTier || 'cobre',
+                allowedUsers: Array.isArray(v.allowedUsers) ? v.allowedUsers : [],
+                hideWhenLocked: Boolean(v.hideWhenLocked),
+                extraCSS: v.extraCSS || '',
                 isBuiltin: true
             });
         }
@@ -479,6 +495,19 @@ export const CustomThemeDB = {
             });
         }
 
+        if (!game.settings.settings.has(`${MODULE_ID}.customGlobalUiThemes`)) {
+            game.settings.register(MODULE_ID, "customGlobalUiThemes", {
+                name: "Temas Gerais de Interface Customizados e Editados",
+                scope: "world",
+                config: false,
+                type: Object,
+                default: {},
+                onChange: () => {
+                    CustomThemeDB.syncAll();
+                }
+            });
+        }
+
         CustomThemeDB.syncAll();
     },
 
@@ -549,13 +578,53 @@ export const CustomThemeDB = {
             THEME_DB[k] = entry;
         }
 
-        // 3. Reinjeta CSS de Temas de Talento e Ficha
+        // 2B. Limpa e reconstrói GLOBAL_UI_THEMES (Temas Gerais de Interface)
+        let savedGlobalUi = {};
+        try {
+            savedGlobalUi = game.settings?.get(MODULE_ID, "customGlobalUiThemes") || {};
+        } catch (e) {
+            savedGlobalUi = {};
+        }
+
+        for (const k of Object.keys(GLOBAL_UI_THEMES)) {
+            delete GLOBAL_UI_THEMES[k];
+        }
+
+        for (const [k, baseTheme] of Object.entries(BUILTIN_GLOBAL_UI_SNAPSHOT)) {
+            const override = savedGlobalUi[k];
+            if (override && override._deleted) continue;
+            const merged = override ? { ...cloneDeep(baseTheme), ...cloneDeep(override), key: k, isBuiltin: true } : { ...cloneDeep(baseTheme), key: k };
+            GLOBAL_UI_THEMES[k] = merged;
+        }
+
+        for (const [k, customTheme] of Object.entries(savedGlobalUi)) {
+            if (BUILTIN_GLOBAL_UI_SNAPSHOT[k] || customTheme?._deleted) continue;
+            const entry = cloneDeep(customTheme);
+            entry.key = k;
+            entry.isBuiltin = false;
+            GLOBAL_UI_THEMES[k] = entry;
+        }
+
+        // 3. Reinjeta CSS de Temas de Talento, Ficha e Interface Global
         if (typeof document !== 'undefined') {
             loadPowerThemes(true);
             const currentKey = ThemeEngine.getLastAppliedKey?.();
             if (currentKey && SHEET_THEMES[currentKey]) {
                 ThemeEngine.apply(currentKey, SHEET_THEMES[currentKey], true);
             }
+            let globalStyleEl = document.getElementById("mv-custom-global-ui-themes-css");
+            if (!globalStyleEl) {
+                globalStyleEl = document.createElement("style");
+                globalStyleEl.id = "mv-custom-global-ui-themes-css";
+                document.head.appendChild(globalStyleEl);
+            }
+            let combinedGlobalCss = "";
+            for (const [k, gt] of Object.entries(GLOBAL_UI_THEMES)) {
+                const raw = String(gt?.extraCSS || "").trim();
+                if (!raw) continue;
+                combinedGlobalCss += `\n/* GLOBAL UI: ${k} */\n${raw.replace(/&/g, `body[data-mv-ui-theme="${k}"]`)}\n`;
+            }
+            globalStyleEl.textContent = combinedGlobalCss;
         }
 
         if (typeof Hooks !== 'undefined') {
@@ -573,6 +642,11 @@ export const CustomThemeDB = {
         return THEME_DB;
     },
 
+    getGlobalUiThemes() {
+        CustomThemeDB.syncAll();
+        return GLOBAL_UI_THEMES;
+    },
+
     isBuiltinSheetTheme(key) {
         captureSnapshotsOnce();
         return Boolean(BUILTIN_SHEET_SNAPSHOT[key]);
@@ -581,6 +655,16 @@ export const CustomThemeDB = {
     isBuiltinTalentTheme(key) {
         captureSnapshotsOnce();
         return Boolean(BUILTIN_TALENT_SNAPSHOT[key]);
+    },
+
+    isBuiltinGlobalUiTheme(key) {
+        captureSnapshotsOnce();
+        return Boolean(BUILTIN_GLOBAL_UI_SNAPSHOT[key]);
+    },
+
+    getBuiltinGlobalUiDefault(key) {
+        captureSnapshotsOnce();
+        return BUILTIN_GLOBAL_UI_SNAPSHOT[key] ? cloneDeep(BUILTIN_GLOBAL_UI_SNAPSHOT[key]) : null;
     },
 
     getBuiltinSheetDefault(key) {
@@ -642,6 +726,30 @@ export const CustomThemeDB = {
         const currentSaved = cloneDeep(game.settings.get(MODULE_ID, "customTalentThemes") || {});
         delete currentSaved[key];
         await game.settings.set(MODULE_ID, "customTalentThemes", currentSaved);
+        CustomThemeDB.syncAll();
+        game.socket?.emit(`module.${MODULE_ID}`, { type: "THEMES_UPDATED" });
+    },
+
+    async saveGlobalUiTheme(key, themeData) {
+        if (!game.user.isGM) return;
+        const cleanKey = key.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+        if (!cleanKey) return;
+
+        const currentSaved = cloneDeep(game.settings.get(MODULE_ID, "customGlobalUiThemes") || {});
+        const dataToSave = cloneDeep(themeData);
+        dataToSave.key = cleanKey;
+        currentSaved[cleanKey] = dataToSave;
+
+        await game.settings.set(MODULE_ID, "customGlobalUiThemes", currentSaved);
+        CustomThemeDB.syncAll();
+        game.socket?.emit(`module.${MODULE_ID}`, { type: "THEMES_UPDATED" });
+    },
+
+    async resetOrDeleteGlobalUiTheme(key) {
+        if (!game.user.isGM) return;
+        const currentSaved = cloneDeep(game.settings.get(MODULE_ID, "customGlobalUiThemes") || {});
+        delete currentSaved[key];
+        await game.settings.set(MODULE_ID, "customGlobalUiThemes", currentSaved);
         CustomThemeDB.syncAll();
         game.socket?.emit(`module.${MODULE_ID}`, { type: "THEMES_UPDATED" });
     },

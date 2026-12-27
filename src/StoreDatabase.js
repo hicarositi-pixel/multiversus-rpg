@@ -6,7 +6,8 @@ const KEYS = {
     STORE: "storeCatalog",
     SEASON: "battlePassSeason",
     THEMATIC: "thematicStoreData", // <--- NOVA CHAVE
-    SHOWCASE: "storeShowcaseItem"
+    SHOWCASE: "storeShowcaseItem",
+    RAFFLE: "activeRaffleBroadcast"
 };
 
 
@@ -29,8 +30,9 @@ export const StoreDatabase = {
                     config: false,
                     type: Object,
                     default: defaultVal,
-                    onChange: () => {
+                    onChange: (val) => {
                         if (key === KEYS.SEASON) Hooks.callAll("passSystemUpdate");
+                        else if (key === KEYS.RAFFLE) Hooks.callAll("mvRaffleBroadcast", val);
                         else Hooks.callAll("storeUpdate");
                     }
                 });
@@ -42,6 +44,7 @@ export const StoreDatabase = {
         register(KEYS.SEASON, { status: 'closed', startDate: null, endDate: null, name: 'Temporada 1', rewardsMap: [] });
         register(KEYS.THEMATIC, { isActive: false, closeDate: null });
         register(KEYS.SHOWCASE, { item: null, updatedAt: null, updatedBy: "" });
+        register(KEYS.RAFFLE, { id: null, startedAt: 0, payload: null });
     },
 
     _safeGet: (key) => {
@@ -88,6 +91,15 @@ export const StoreDatabase = {
             updatedBy: ""
         });
         Hooks.callAll("storeUpdate");
+    },
+
+    broadcastRaffleData: async (payload) => {
+        if (!game.user?.isGM || !payload) return;
+        await StoreDatabase._safeSet(KEYS.RAFFLE, {
+            id: payload.raffleId || foundry.utils.randomID(),
+            startedAt: Date.now(),
+            payload: JSON.parse(JSON.stringify(payload))
+        });
     },
 
     getPlayerData: (userId) => {
@@ -382,8 +394,13 @@ buyItemLocal: async (itemToBuy) => {
 
         await user.setFlag(MODULE_ID, "playerData", userData);
 
-        if (itemToBuy.system.stock !== -1) {
-            game.socket.emit(`module.${MODULE_ID}`, { type: "updateStock", itemId: itemToBuy.id });
+        const curStock = Number(itemToBuy.system?.stock ?? -1);
+        if (curStock > 0) {
+            if (game.user.isGM) {
+                await StoreDatabase.decreaseStock(itemToBuy.id);
+            } else {
+                game.socket.emit(`module.${MODULE_ID}`, { type: "updateStock", itemId: itemToBuy.id });
+            }
         }
 
         // --- NOVO: AVISA O CAIXA QUE HOUVE UMA VENDA ---
@@ -410,8 +427,13 @@ buyItemLocal: async (itemToBuy) => {
         userData.coins -= eItem.price;
         eItem.purchased = true;
 
-        if (eItem.system?.stock !== -1) {
-            game.socket.emit(`module.${MODULE_ID}`, { type: "updateStock", itemId: eItem.id });
+        const exclStock = Number(eItem.system?.stock ?? -1);
+        if (exclStock > 0) {
+            if (game.user.isGM) {
+                await StoreDatabase.decreaseStock(eItem.id);
+            } else {
+                game.socket.emit(`module.${MODULE_ID}`, { type: "updateStock", itemId: eItem.id });
+            }
         }
         
         const newItem = { 
@@ -538,33 +560,47 @@ buyItemLocal: async (itemToBuy) => {
     },
 
 decreaseStock: async (itemId) => {
-        if (!game.user.isGM) return; // Só o Mestre processa a matemática real
+        if (!game.user?.isGM) return; // Só o Mestre processa a matemática real
 
-        let archive = StoreDatabase.getArchive();
-        let store = StoreDatabase.getStore();
+        let archive = foundry.utils.deepClone(StoreDatabase.getArchive() || []);
+        let store = foundry.utils.deepClone(StoreDatabase.getStore() || []);
         let mudouAlgo = false;
+        let zerouEstoque = false;
 
-        // 1. Tira do estoque da Vitrine (Loja/Thematic)
-        const sIdx = store.findIndex(i => i.id === itemId);
-        if (sIdx >= 0 && store[sIdx].system.stock > 0) {
-            store[sIdx].system.stock -= 1;
-            mudouAlgo = true;
-        }
-
-        // 2. Tira do estoque do Arquivo Global (Para não cair no Reroll)
+        // 1. Subtrai do estoque no Arquivo Global (DB GERAL)
         const aIdx = archive.findIndex(i => i.id === itemId);
-        if (aIdx >= 0 && archive[aIdx].system.stock > 0) {
-            archive[aIdx].system.stock -= 1;
-            mudouAlgo = true;
+        if (aIdx >= 0) {
+            archive[aIdx].system = archive[aIdx].system || {};
+            const aStock = Number(archive[aIdx].system.stock ?? -1);
+            if (aStock > 0) {
+                archive[aIdx].system.stock = Math.max(0, aStock - 1);
+                mudouAlgo = true;
+                if (archive[aIdx].system.stock === 0) zerouEstoque = true;
+            }
         }
 
-        // 3. Se houve compra e reduziu o estoque, salva as duas databases e atualiza as telas!
+        // 2. Subtrai do estoque na Vitrine (VENDENDO); se zerar, remove de VENDENDO e mantém apenas no DB GERAL
+        const sIdx = store.findIndex(i => i.id === itemId);
+        if (sIdx >= 0) {
+            store[sIdx].system = store[sIdx].system || {};
+            const sStock = Number(store[sIdx].system.stock ?? -1);
+            if (sStock > 0) {
+                const nextStock = Math.max(0, sStock - 1);
+                store[sIdx].system.stock = nextStock;
+                mudouAlgo = true;
+                if (nextStock === 0) zerouEstoque = true;
+            }
+            if (zerouEstoque || store[sIdx].system.stock === 0) {
+                store.splice(sIdx, 1);
+                mudouAlgo = true;
+            }
+        }
+
+        // 3. Salva as duas databases e sincroniza todas as telas
         if (mudouAlgo) {
             await StoreDatabase._safeSet(KEYS.STORE, store);
             await StoreDatabase._safeSet(KEYS.ARCHIVE, archive);
-            
-            // Avisa todas as telas de todos os jogadores para recarregarem os números
-            Hooks.callAll("storeUpdate"); 
+            Hooks.callAll("storeUpdate");
         }
     }
 };

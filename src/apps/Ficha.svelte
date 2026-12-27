@@ -108,9 +108,8 @@
         themeRevision++;
         const hookId = Hooks.on("updateActor", (doc, changes) => {
             if (doc.id === actor.id) {
-                if (doc.flags[MODULE_ID]) {
-                    flags = { ...doc.flags[MODULE_ID] };
-                }
+                flags = { ...(doc.flags?.[MODULE_ID] || {}) };
+                system = { ...(doc.system || {}) };
             }
         });
         const themeHookId = Hooks.on("nexusThemesUpdated", () => {

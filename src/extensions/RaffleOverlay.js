@@ -11,6 +11,7 @@ const WHEEL_PALETTE = [
 ];
 
 let activeRaffleCleanup = null;
+const playedRaffleIds = new Set();
 
 function ensureRaffleCSS() {
     if (document.getElementById("mv-raffle-overlay-css")) return;
@@ -307,6 +308,19 @@ export function buildInterleavedSlices(participants) {
 export function playRaffleBroadcast(payload, onComplete = null) {
     if (!payload || !Array.isArray(payload.slices) || payload.slices.length === 0) return;
 
+    const rid = payload.raffleId || null;
+    if (rid) {
+        if (playedRaffleIds.has(rid)) return;
+        playedRaffleIds.add(rid);
+        if (playedRaffleIds.size > 40) {
+            const first = playedRaffleIds.values().next().value;
+            playedRaffleIds.delete(first);
+        }
+    }
+    if (payload.startedAt && (Date.now() - Number(payload.startedAt)) > 25000 && !onComplete) {
+        return;
+    }
+
     if (typeof activeRaffleCleanup === "function") {
         activeRaffleCleanup();
     }
@@ -600,10 +614,21 @@ export function playRaffleBroadcast(payload, onComplete = null) {
 /**
  * Emite o sorteio para todos os jogadores conectados e inicia a roleta localmente no GM.
  */
-export function broadcastRaffleSpin(payload, onComplete = null) {
+export async function broadcastRaffleSpin(payload, onComplete = null, persistFn = null) {
+    const stamped = {
+        ...payload,
+        raffleId: payload.raffleId || foundry.utils.randomID(),
+        startedAt: Date.now()
+    };
+    // 1. Toca localmente no GM (com callback de entrega do prêmio ao concluir)
+    playRaffleBroadcast(stamped, onComplete);
+    // 2. Emite via socket (caminho rápido)
     game.socket?.emit(`module.${MODULE_ID}`, {
         type: "RAFFLE_SPIN_START",
-        payload
+        payload: stamped
     });
-    playRaffleBroadcast(payload, onComplete);
+    // 3. Replica via World Setting (garantia 100% igual à Exibição ao Vivo)
+    if (typeof persistFn === "function") {
+        try { await persistFn(stamped); } catch (_) {}
+    }
 }

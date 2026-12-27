@@ -125,10 +125,11 @@ export function initTemaGlobalUI() {
         for (const [k, v] of Object.entries(THEME_PROFILES)) {
             catalog[k] = { key: k, minPassTier: "cobre", allowedUsers: [], hideWhenLocked: false, ...v };
         }
+        // 1. Aplica Temas de Ficha customizados como fallback compatível
         try {
             const custom = game.settings.get(NS, "customSheetThemes") || {};
             for (const [k, raw] of Object.entries(custom)) {
-                if (!raw || typeof raw !== "object") continue;
+                if (!raw || typeof raw !== "object" || raw._deleted) continue;
                 const preset = THEME_PROFILES[k];
                 const vars = raw.vars || {};
                 const p = preset?.primary || vars["--c-primary"] || "#00ff41";
@@ -150,6 +151,36 @@ export function initTemaGlobalUI() {
                     minPassTier: raw.minPassTier || "cobre",
                     allowedUsers: Array.isArray(raw.allowedUsers) ? raw.allowedUsers : [],
                     hideWhenLocked: Boolean(raw.hideWhenLocked)
+                };
+            }
+        } catch (_) {}
+        // 2. Aplica Temas Gerais de Interface criados/editados no Theme Studio (prioridade máxima!)
+        try {
+            const customGlobal = game.settings.get(NS, "customGlobalUiThemes") || {};
+            for (const [k, raw] of Object.entries(customGlobal)) {
+                if (!raw || typeof raw !== "object" || raw._deleted) continue;
+                const base = catalog[k] || THEME_PROFILES[k] || {};
+                const p = raw.primary || base.primary || "#00ff41";
+                const bg = raw.bg || base.bg || "#06080f";
+                catalog[k] = {
+                    ...base,
+                    key: k,
+                    label: raw.label || base.label || k.toUpperCase(),
+                    icon: raw.icon || base.icon || "fa-palette",
+                    primary: p,
+                    secondary: raw.secondary || base.secondary || p,
+                    bg,
+                    bgGrad: raw.bgGrad || base.bgGrad || `radial-gradient(circle at center, ${bg} 0%, #020305 90%)`,
+                    panel: raw.panel || base.panel || "rgba(10, 14, 22, 0.78)",
+                    text: raw.text || base.text || "#f1f5f9",
+                    fontHead: raw.fontHead || base.fontHead || "'Share Tech Mono', monospace",
+                    fontBody: raw.fontBody || base.fontBody || "'Share Tech Mono', monospace",
+                    radius: raw.radius || base.radius || "6px",
+                    borderW: raw.borderW || base.borderW || "2px",
+                    minPassTier: raw.minPassTier || base.minPassTier || "cobre",
+                    allowedUsers: Array.isArray(raw.allowedUsers) ? raw.allowedUsers : (base.allowedUsers || []),
+                    hideWhenLocked: Boolean(raw.hideWhenLocked),
+                    extraCSS: raw.extraCSS || ""
                 };
             }
         } catch (_) {}
@@ -638,6 +669,13 @@ export function initTemaGlobalUI() {
 
         applyThemeToMainMenu(theme);
     }
+
+    Hooks.on("nexusThemesUpdated", () => {
+        try {
+            applyAccountUiTheme();
+            restyleExistingChatMessages();
+        } catch (_) {}
+    });
 
     async function saveAccountThemeKey(key) {
         localStorage.setItem(LS_THEME_KEY, key);

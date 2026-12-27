@@ -75,7 +75,23 @@
         return matchTag && matchRarity && matchSearch;
     };
 
+    let visibleMarketLimit = 24;
+    let visibleThematicLimit = 24;
+    let visibleStashLimit = 30;
+    let exclusiveLoadedOnce = false;
+
+    $: if (searchQuery !== undefined || selectedTag || selectedRarity || activeTab) {
+        visibleMarketLimit = 24;
+        visibleThematicLimit = 24;
+    }
+    $: if (stashSearch !== undefined) {
+        visibleStashLimit = 30;
+    }
+
     $: filteredStoreItems = storeItems.filter(checkFilter);
+    $: pagedStoreItems = filteredStoreItems.slice(0, visibleMarketLimit);
+    $: thematicStoreItems = storeItems.filter(i => i.system?.isThematic);
+    $: pagedThematicItems = thematicStoreItems.slice(0, visibleThematicLimit);
     $: filteredInventoryItems = inventoryItems.filter((item) => {
         if (!checkFilter(item)) return false;
         const q = stashSearch.trim().toLowerCase();
@@ -85,6 +101,21 @@
         const r = String(item.rarity || "").toLowerCase();
         return n.includes(q) || t.includes(q) || r.includes(q);
     });
+    $: pagedInventoryItems = filteredInventoryItems.slice(0, visibleStashLimit);
+
+    function handleViewportScroll(e) {
+        const el = e.currentTarget;
+        if (!el) return;
+        if (el.scrollTop + el.clientHeight >= el.scrollHeight - 260) {
+            if (activeTab === 'mercado' && visibleMarketLimit < filteredStoreItems.length) {
+                visibleMarketLimit += 24;
+            } else if (activeTab === 'tematica' && visibleThematicLimit < thematicStoreItems.length) {
+                visibleThematicLimit += 24;
+            } else if (activeTab === 'inventario' && visibleStashLimit < filteredInventoryItems.length) {
+                visibleStashLimit += 30;
+            }
+        }
+    }
 
     onMount(() => {
         StoreSocket.init();
@@ -121,9 +152,12 @@
             }
         }
 
-        let eItems = await StoreDatabase.generateExclusiveStore(game.user.id);
-        if (eItems) {
-            exclusiveItems = eItems.map(sanitizeItem).filter(i => i && !i.purchased);
+        if (activeTab === 'exclusiva' || !exclusiveLoadedOnce) {
+            let eItems = await StoreDatabase.generateExclusiveStore(game.user.id);
+            if (eItems) {
+                exclusiveItems = eItems.map(sanitizeItem).filter(i => i && !i.purchased);
+            }
+            exclusiveLoadedOnce = true;
         }
         formatNextReset();
     }
@@ -320,13 +354,20 @@
         </div>
     {/if}
 
-    <main class="data-viewport">
+    <main class="data-viewport" on:scroll={handleViewportScroll}>
         {#if activeTab === 'mercado'}
             <div class="items-grid">
-                {#each filteredStoreItems as item (item.id)}
+                {#each pagedStoreItems as item (item.id)}
                     <StoreCard {item} {isGM} on:click={() => openShopItem(item)} />
                 {/each}
             </div>
+            {#if visibleMarketLimit < filteredStoreItems.length}
+                <div class="load-more-wrap">
+                    <button type="button" class="load-more-btn" on:click={() => visibleMarketLimit += 24}>
+                        CARREGAR MAIS ({pagedStoreItems.length} / {filteredStoreItems.length})
+                    </button>
+                </div>
+            {/if}
             {#if filteredStoreItems.length === 0} <div class="empty-state">NO_DATA_FOUND</div> {/if}
 
         {:else if activeTab === 'exclusiva'}
@@ -375,7 +416,7 @@
                 </button>
             </div>
             <div class="items-grid">
-                {#each storeItems.filter(i => i.system?.isThematic) as item (item.id)}
+                {#each pagedThematicItems as item (item.id)}
                     <div class="inv-slot">
                         <StoreCard {item} {isGM} on:click={() => openShopItem(item)} />
                         
@@ -387,7 +428,14 @@
                     </div>
                 {/each}
             </div>
-            {#if storeItems.filter(i => i.system?.isThematic).length === 0} 
+            {#if visibleThematicLimit < thematicStoreItems.length}
+                <div class="load-more-wrap">
+                    <button type="button" class="load-more-btn" on:click={() => visibleThematicLimit += 24}>
+                        CARREGAR MAIS ({pagedThematicItems.length} / {thematicStoreItems.length})
+                    </button>
+                </div>
+            {/if}
+            {#if thematicStoreItems.length === 0} 
                 <div class="empty-state">NO_THEMATIC_DATA</div> 
             {/if}
 
@@ -401,7 +449,7 @@
                 <span class="stash-count">{filteredInventoryItems.length} / {inventoryItems.length}</span>
             </div>
             <div class="items-grid">
-                {#each filteredInventoryItems as item}
+                {#each pagedInventoryItems as item (item.uniqueId || item.id)}
                     <div class="inv-slot" class:active={item.active} class:pass-reward={item.isPassItem} class:theme-owned={item.systemTag === 'Temas'}>
                         <StoreCard {item} on:click={() => openInventoryItem(item)} />
                         
@@ -578,6 +626,15 @@
     .sc-pill-idle {
         font-size: 10px; opacity: 0.7; border: 1px dashed #666; padding: 1px 6px; border-radius: 3px;
     }
+    .load-more-wrap {
+        display: flex; justify-content: center; padding: 16px 0 8px;
+    }
+    .load-more-btn {
+        background: rgba(0, 255, 65, 0.12); border: 1px solid var(--c-theme); color: var(--c-theme);
+        padding: 8px 20px; border-radius: 4px; cursor: pointer; font-family: inherit;
+        font-size: 12px; font-weight: bold; letter-spacing: 1px; transition: 0.18s;
+    }
+    .load-more-btn:hover { background: var(--c-theme); color: #000; }
     .reroll-btn:hover { background: #ffcc00; color: #000; box-shadow: 0 0 20px #ffcc00; transform: scale(1.05); }
     .reroll-btn:active { transform: scale(0.95); }
 

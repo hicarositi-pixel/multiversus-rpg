@@ -22,10 +22,11 @@
 <div class="matrix-card" 
      class:featured={featured}
      style="--r-color: {rarityColor};" 
-     on:click={() => dispatch('click', item)}>
+     on:click={() => dispatch('click', item)}
+     on:contextmenu|preventDefault={(e) => dispatch('contextmenu', { e, item })}>
     
     <div class="holo-frame">
-        <img src={item.img} alt={item.name} />
+        <img src={item.img} alt={item.name} loading="lazy" decoding="async" />
         {#if item.discounted}
             <div class="discount-badge">20% OFF</div>
         {/if}
@@ -60,9 +61,12 @@
         background: rgba(10, 10, 10, 0.8);
         border: 1px solid #333;
         position: relative; cursor: pointer; overflow: hidden;
-        transition: 0.3s;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         height: 240px;
         display: flex; flex-direction: column;
+        content-visibility: auto;
+        contain-intrinsic-size: 180px 240px;
+        contain: layout style paint;
         /* Corte no canto superior direito */
         clip-path: polygon(
             0 0, calc(100% - 20px) 0, 100% 20px, 
